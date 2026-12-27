@@ -6,6 +6,8 @@ import {useThree} from '@react-three/fiber';
 import {Globe, Floor} from './S01';
 import {C} from './theme';
 import {Lock} from './kit';
+import {Logo} from './Logo';
+import {rnd} from './time';
 const Cam: React.FC<{x: number}> = ({x}) => {const {camera} = useThree(); camera.position.set(x, 0.9, 7.6); camera.lookAt(x, 0.2, 0); return null;};
 export const Thumb: React.FC<{v: number}> = ({v}) => (
 	<AbsoluteFill style={{background: C.bg}}>
@@ -28,6 +30,23 @@ export const Thumb: React.FC<{v: number}> = ({v}) => (
 				{[[120, C.r], [160, C.r], [560, C.g], [760, C.g], [960, C.g]].map(([h, col], i) => <div key={i} style={{width: 150, height: h as number, background: `linear-gradient(0deg, ${col}33, ${col})`, borderRadius: '12px 12px 0 0', boxShadow: `0 0 60px ${col}88`}} />)}
 			</div>
 			<svg width={1920} height={1080} style={{position: 'absolute'}}><path d="M880 1000 L1100 880 L1250 920 L1450 600 L1600 650 L1860 120" fill="none" stroke="#EAECEF" strokeWidth={10} style={{filter: 'drop-shadow(0 0 16px #16C784)'}} /><path d="M1860 120 l-70 10 M1860 120 l-10 70" stroke="#EAECEF" strokeWidth={10} strokeLinecap="round" /></svg>
+		</>}
+		{v === 4 && <>
+			<AbsoluteFill style={{background: 'radial-gradient(ellipse 45% 70% at 18% 55%, rgba(255,42,60,.38), transparent 70%), radial-gradient(ellipse 50% 70% at 78% 45%, rgba(0,240,255,.30), transparent 70%), #05060A'}} />
+			<div style={{position: 'absolute', inset: 0, perspective: 900}}><div style={{position: 'absolute', left: -600, right: -600, top: 760, height: 900, transform: 'rotateX(72deg)', backgroundImage: 'linear-gradient(rgba(0,240,255,.35) 2px, transparent 2px), linear-gradient(90deg, rgba(0,240,255,.35) 2px, transparent 2px)', backgroundSize: '90px 90px'}} /></div>
+			{Array.from({length: 70}).map((_, i) => <div key={i} style={{position: 'absolute', left: 900 + rnd(i) * 1000, top: rnd(i + 50) * 1000, fontFamily: 'JetBrains Mono', fontWeight: 800, fontSize: 14 + rnd(i + 9) * 22, color: i % 4 ? 'rgba(0,240,255,.5)' : 'rgba(255,42,60,.7)'}}>{rnd(i + 3) > 0.5 ? '1' : '0'}</div>)}
+			{/* giant lock */}
+			<div style={{position: 'absolute', left: 1040, top: 70, transform: 'rotate(8deg)'}}>
+				<svg width={720} height={860} viewBox="0 0 100 120" style={{overflow: 'visible', filter: 'drop-shadow(0 0 30px rgba(0,240,255,.8)) drop-shadow(0 30px 60px rgba(0,0,0,.9))'}}>
+					<defs><linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1B2230" /><stop offset="1" stopColor="#07090E" /></linearGradient></defs>
+					<path d="M28 56 V36 a22 22 0 0 1 44 0 V40" fill="none" stroke="#00F0FF" strokeWidth="9" strokeLinecap="round" transform="rotate(-24 28 56) translate(-2 -10)" />
+					<rect x="12" y="52" width="76" height="62" rx="11" fill="url(#lb)" stroke="#00F0FF" strokeWidth="4" />
+					<path d="M58 52 L52 66 L60 74 L48 90 L55 100 L46 114" fill="none" stroke="#FF2A3C" strokeWidth="2.6" style={{filter: 'drop-shadow(0 0 4px #FF2A3C)'}} />
+					<path d="M52 66 L40 70 M60 74 L72 80 M48 90 L36 96" fill="none" stroke="#FF2A3C" strokeWidth="1.6" />
+				</svg>
+				
+			</div>
+			{Array.from({length: 18}).map((_, i) => <div key={'s' + i} style={{position: 'absolute', left: 1150 + rnd(i * 7) * 700, top: 80 + rnd(i * 3) * 820, width: 18 + rnd(i) * 40, height: 10 + rnd(i + 1) * 26, background: 'linear-gradient(135deg, rgba(0,240,255,.9), rgba(255,255,255,.3))', clipPath: 'polygon(0 0, 100% 30%, 60% 100%)', transform: `rotate(${rnd(i + 4) * 360}deg)`, boxShadow: '0 0 20px #00F0FF'}} />)}
 		</>}
 	</AbsoluteFill>
 );

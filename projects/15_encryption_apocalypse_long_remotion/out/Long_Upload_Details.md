@@ -2,7 +2,8 @@
 
 Video file: `out/Encryption_Apocalypse_Long_1080p.mp4` (1920×1080, 30 fps)
 Thumbnails (1280×720 JPG, plus 1920×1080 PNG):
-1. `Long_Thumbnail_1.jpg`: Bill Gates + "AAPKA UPI TOOTEGA?" **(recommended main thumbnail)**
+0. `Long_Thumbnail_4.jpg`: **HERO (best):** Bill Gates + giant cracked ₹ lock + "AAPKA UPI HACK?"
+1. `Long_Thumbnail_1.jpg`: Bill Gates + "AAPKA UPI TOOTEGA?"
 2. `Long_Thumbnail_2.jpg`: broken lock + "AAJ CHORI, 10 SAAL BAAD HACK!"
 3. `Long_Thumbnail_3.jpg`: "CYBER STOCKS +153%, AGLA EMPIRE?"
 

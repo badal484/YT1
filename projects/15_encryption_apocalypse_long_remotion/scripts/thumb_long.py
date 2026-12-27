@@ -55,3 +55,16 @@ im=text(im,(70,270),'+153%',F('Montserrat-900',330),EM,glow=(22,199,132,230),ga=
 im=pill(im,90,700,'BIG TECH  −10%',F('JetBrainsMono-800',58),(255,42,60,255),WH,glow=(255,42,60,180))
 im=text(im,(90,830),'AGLA EMPIRE?',F('Montserrat-900',120),GO,glow=(255,150,0,180))
 save(im,3)
+# --- 4 (HERO): Gates + giant cracked lock: "UPI HACK HOGA?"
+import sys
+bg=Image.open(B+'bg4.png').convert('RGBA'); bg=bg.transform(bg.size,Image.AFFINE,(1,0,-90,0,1,0))
+im=Image.new('RGBA',(W,H),(5,6,10,255)); im.alpha_composite(bg); im=Image.alpha_composite(im,Image.new('RGBA',(W,H),(0,0,0,0)))
+lk=layer(); text_l=ImageDraw.Draw(lk)
+im=text(im,(1560,690),'₹',ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',340),WH,glow=(0,240,255,200),stroke=8,anchor='mm')
+im=person(im,B+'gates_cut.png',-330,90,990,RD)
+im=hgrad(im,0,10,0,0)
+im=pill(im,600,90,'QUANTUM ALERT • 2026',F('JetBrainsMono-800',46),(255,42,60,255),WH,glow=(255,42,60,220))
+im=text(im,(560,190),'AAPKA',F('Montserrat-900',140),WH,stroke=10)
+im=text(im,(560,330),'UPI',F('Montserrat-900',290),CY,glow=(0,240,255,230),ga=1.3)
+im=text(im,(560,640),'HACK?',F('Montserrat-900',215),RD,glow=(255,42,60,255),ga=1.4)
+save(im,4)
