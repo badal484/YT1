@@ -2,7 +2,8 @@
 
 Video file: `out/Encryption_Apocalypse_Long_1080p.mp4` (1920×1080, 30 fps)
 Thumbnails (1280×720 JPG, plus 1920×1080 PNG):
-0. `Long_Thumbnail_5.jpg`: **MAX-CLICK (best):** hacked phone ₹0.00 + hooded hacker + Bill Gates + "SAB KHATAM?"
+0. `Long_Thumbnail_6.jpg`: **BEST (3 titans):** Gates + Musk + Huang around a hacked ₹0.00 phone + "SAB KHATAM?"
+0a. `Long_Thumbnail_5.jpg`: **MAX-CLICK:** hacked phone ₹0.00 + hooded hacker + Bill Gates + "SAB KHATAM?"
 0b. `Long_Thumbnail_4.jpg`: Bill Gates + giant cracked ₹ lock + "AAPKA UPI HACK?"
 1. `Long_Thumbnail_1.jpg`: Bill Gates + "AAPKA UPI TOOTEGA?"
 2. `Long_Thumbnail_2.jpg`: broken lock + "AAJ CHORI, 10 SAAL BAAD HACK!"
