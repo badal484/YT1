@@ -1,0 +1,1343 @@
+{
+ "fps": 30,
+ "duration": 60.448,
+ "audio": "audio/short1_mastered_1.10x.wav",
+ "lines": [
+  {
+   "i": 0,
+   "block": 1,
+   "text": "Pichle ek saal mein Microsoft 9% gira, Google 10.5% gira,",
+   "s": 0.0,
+   "e": 3.509,
+   "pauseAfter": false
+  },
+  {
+   "i": 1,
+   "block": 1,
+   "text": "aur Meta sirf 6.6% badha.",
+   "s": 3.636,
+   "e": 5.491,
+   "pauseAfter": false
+  },
+  {
+   "i": 2,
+   "block": 1,
+   "text": "Par usi saal mein CrowdStrike 105% badha,",
+   "s": 5.764,
+   "e": 8.0,
+   "pauseAfter": false
+  },
+  {
+   "i": 3,
+   "block": 1,
+   "text": "Fortinet 126%,",
+   "s": 8.091,
+   "e": 9.518,
+   "pauseAfter": false
+  },
+  {
+   "i": 4,
+   "block": 1,
+   "text": "aur Palo Alto Networks 153% jump kar gaye!",
+   "s": 9.609,
+   "e": 12.064,
+   "pauseAfter": true
+  },
+  {
+   "i": 5,
+   "block": 1,
+   "text": "Achanak smart money AI chhod kar cybersecurity par kyun toot pada?",
+   "s": 12.473,
+   "e": 15.482,
+   "pauseAfter": false
+  },
+  {
+   "i": 6,
+   "block": 2,
+   "text": "December 2, 2026 ko US government aur NSA ne ek document release kiya —",
+   "s": 15.791,
+   "e": 20.127,
+   "pauseAfter": false
+  },
+  {
+   "i": 7,
+   "block": 2,
+   "text": "aur sirf 24 din mein 15 cybersecurity companies ki value 24% bhaag gayi jabki NASDAQ neeche tha!",
+   "s": 20.236,
+   "e": 25.036,
+   "pauseAfter": false
+  },
+  {
+   "i": 8,
+   "block": 2,
+   "text": "Usi hafte Elon Musk ne warn kiya: \"Purane encryption locks ab safe nahi hain.\"",
+   "s": 25.309,
+   "e": 29.027,
+   "pauseAfter": false
+  },
+  {
+   "i": 9,
+   "block": 2,
+   "text": "Aur Indian government ne India ke banks aur companies ko alert bhej diya!",
+   "s": 29.282,
+   "e": 32.536,
+   "pauseAfter": false
+  },
+  {
+   "i": 10,
+   "block": 3,
+   "text": "Reason? Quantum computers + Frontier AI.",
+   "s": 32.845,
+   "e": 34.755,
+   "pauseAfter": false
+  },
+  {
+   "i": 11,
+   "block": 3,
+   "text": "Aaj aapka UPI, net banking, WhatsApp aur Bitcoin jin math locks par chalte hain,",
+   "s": 35.027,
+   "e": 39.036,
+   "pauseAfter": false
+  },
+  {
+   "i": 12,
+   "block": 3,
+   "text": "unhe future ke quantum computers minutes mein tod denge!",
+   "s": 39.127,
+   "e": 41.427,
+   "pauseAfter": false
+  },
+  {
+   "i": 13,
+   "block": 3,
+   "text": "Isliye hackers aaj \"Harvest Now, Decrypt Later\" khel rahe hain —",
+   "s": 41.7,
+   "e": 44.718,
+   "pauseAfter": false
+  },
+  {
+   "i": 14,
+   "block": 3,
+   "text": "aaj locked data churao, 10 saal baad quantum computer se khol lo!",
+   "s": 44.864,
+   "e": 47.445,
+   "pauseAfter": false
+  },
+  {
+   "i": 15,
+   "block": 4,
+   "text": "Ab duniya ke har bank aur company ko apna poora lock system badalna padega —",
+   "s": 47.755,
+   "e": 51.064,
+   "pauseAfter": false
+  },
+  {
+   "i": 16,
+   "block": 4,
+   "text": "aur jab har company ko upgrade karna pade, toh sabse bada paisa cybersecurity companies banati hain.",
+   "s": 51.191,
+   "e": 55.564,
+   "pauseAfter": true
+  },
+  {
+   "i": 17,
+   "block": 4,
+   "text": "AI jitna powerful hoga,",
+   "s": 55.973,
+   "e": 57.145,
+   "pauseAfter": false
+  },
+  {
+   "i": 18,
+   "block": 4,
+   "text": "us AI se bachane wale locks ka business usse bhi bada hoga.",
+   "s": 57.236,
+   "e": 59.891,
+   "pauseAfter": false
+  }
+ ],
+ "words": [
+  {
+   "w": "Pichle",
+   "s": 0.09,
+   "e": 0.34,
+   "line": 0
+  },
+  {
+   "w": "ek",
+   "s": 0.34,
+   "e": 0.47,
+   "line": 0
+  },
+  {
+   "w": "saal",
+   "s": 0.47,
+   "e": 0.6,
+   "line": 0
+  },
+  {
+   "w": "mein",
+   "s": 0.6,
+   "e": 0.73,
+   "line": 0
+  },
+  {
+   "w": "Microsoft",
+   "s": 0.73,
+   "e": 1.12,
+   "line": 0
+  },
+  {
+   "w": "9%",
+   "s": 1.12,
+   "e": 1.67,
+   "line": 0
+  },
+  {
+   "w": "gira,",
+   "s": 1.67,
+   "e": 1.93,
+   "line": 0
+  },
+  {
+   "w": "Google",
+   "s": 1.93,
+   "e": 2.43,
+   "line": 0
+  },
+  {
+   "w": "10.5%",
+   "s": 2.43,
+   "e": 3.24,
+   "line": 0
+  },
+  {
+   "w": "gira,",
+   "s": 3.24,
+   "e": 3.49,
+   "line": 0
+  },
+  {
+   "w": "aur",
+   "s": 3.68,
+   "e": 3.82,
+   "line": 1
+  },
+  {
+   "w": "Meta",
+   "s": 3.82,
+   "e": 4.1,
+   "line": 1
+  },
+  {
+   "w": "sirf",
+   "s": 4.1,
+   "e": 4.24,
+   "line": 1
+  },
+  {
+   "w": "6.6%",
+   "s": 4.24,
+   "e": 5.17,
+   "line": 1
+  },
+  {
+   "w": "badha.",
+   "s": 5.17,
+   "e": 5.45,
+   "line": 1
+  },
+  {
+   "w": "Par",
+   "s": 5.84,
+   "e": 5.96,
+   "line": 2
+  },
+  {
+   "w": "usi",
+   "s": 5.96,
+   "e": 6.21,
+   "line": 2
+  },
+  {
+   "w": "saal",
+   "s": 6.21,
+   "e": 6.34,
+   "line": 2
+  },
+  {
+   "w": "mein",
+   "s": 6.34,
+   "e": 6.46,
+   "line": 2
+  },
+  {
+   "w": "CrowdStrike",
+   "s": 6.46,
+   "e": 6.84,
+   "line": 2
+  },
+  {
+   "w": "105%",
+   "s": 6.84,
+   "e": 7.71,
+   "line": 2
+  },
+  {
+   "w": "badha,",
+   "s": 7.71,
+   "e": 7.97,
+   "line": 2
+  },
+  {
+   "w": "Fortinet",
+   "s": 8.14,
+   "e": 8.51,
+   "line": 3
+  },
+  {
+   "w": "126%,",
+   "s": 8.51,
+   "e": 9.49,
+   "line": 3
+  },
+  {
+   "w": "aur",
+   "s": 9.67,
+   "e": 9.8,
+   "line": 4
+  },
+  {
+   "w": "Palo",
+   "s": 9.8,
+   "e": 10.06,
+   "line": 4
+  },
+  {
+   "w": "Alto",
+   "s": 10.06,
+   "e": 10.32,
+   "line": 4
+  },
+  {
+   "w": "Networks",
+   "s": 10.32,
+   "e": 10.59,
+   "line": 4
+  },
+  {
+   "w": "153%",
+   "s": 10.59,
+   "e": 11.64,
+   "line": 4
+  },
+  {
+   "w": "jump",
+   "s": 11.64,
+   "e": 11.79,
+   "line": 4
+  },
+  {
+   "w": "kar",
+   "s": 11.79,
+   "e": 11.92,
+   "line": 4
+  },
+  {
+   "w": "gaye!",
+   "s": 11.92,
+   "e": 12.05,
+   "line": 4
+  },
+  {
+   "w": "Achanak",
+   "s": 12.57,
+   "e": 12.98,
+   "line": 5
+  },
+  {
+   "w": "smart",
+   "s": 12.98,
+   "e": 13.11,
+   "line": 5
+  },
+  {
+   "w": "money",
+   "s": 13.11,
+   "e": 13.39,
+   "line": 5
+  },
+  {
+   "w": "AI",
+   "s": 13.39,
+   "e": 13.66,
+   "line": 5
+  },
+  {
+   "w": "chhod",
+   "s": 13.66,
+   "e": 13.8,
+   "line": 5
+  },
+  {
+   "w": "kar",
+   "s": 13.8,
+   "e": 13.94,
+   "line": 5
+  },
+  {
+   "w": "cybersecurity",
+   "s": 13.94,
+   "e": 14.76,
+   "line": 5
+  },
+  {
+   "w": "par",
+   "s": 14.76,
+   "e": 14.9,
+   "line": 5
+  },
+  {
+   "w": "kyun",
+   "s": 14.9,
+   "e": 15.04,
+   "line": 5
+  },
+  {
+   "w": "toot",
+   "s": 15.04,
+   "e": 15.18,
+   "line": 5
+  },
+  {
+   "w": "pada?",
+   "s": 15.18,
+   "e": 15.46,
+   "line": 5
+  },
+  {
+   "w": "December",
+   "s": 15.89,
+   "e": 16.33,
+   "line": 6
+  },
+  {
+   "w": "2,",
+   "s": 16.33,
+   "e": 16.48,
+   "line": 6
+  },
+  {
+   "w": "2026",
+   "s": 16.48,
+   "e": 17.23,
+   "line": 6
+  },
+  {
+   "w": "ko",
+   "s": 17.23,
+   "e": 17.38,
+   "line": 6
+  },
+  {
+   "w": "US",
+   "s": 17.38,
+   "e": 17.68,
+   "line": 6
+  },
+  {
+   "w": "government",
+   "s": 17.68,
+   "e": 18.13,
+   "line": 6
+  },
+  {
+   "w": "aur",
+   "s": 18.13,
+   "e": 18.28,
+   "line": 6
+  },
+  {
+   "w": "NSA",
+   "s": 18.28,
+   "e": 18.73,
+   "line": 6
+  },
+  {
+   "w": "ne",
+   "s": 18.73,
+   "e": 18.88,
+   "line": 6
+  },
+  {
+   "w": "ek",
+   "s": 18.88,
+   "e": 19.04,
+   "line": 6
+  },
+  {
+   "w": "document",
+   "s": 19.04,
+   "e": 19.49,
+   "line": 6
+  },
+  {
+   "w": "release",
+   "s": 19.49,
+   "e": 19.95,
+   "line": 6
+  },
+  {
+   "w": "kiya",
+   "s": 19.95,
+   "e": 20.09,
+   "line": 6
+  },
+  {
+   "w": "aur",
+   "s": 20.29,
+   "e": 20.41,
+   "line": 7
+  },
+  {
+   "w": "sirf",
+   "s": 20.41,
+   "e": 20.54,
+   "line": 7
+  },
+  {
+   "w": "24",
+   "s": 20.54,
+   "e": 20.93,
+   "line": 7
+  },
+  {
+   "w": "din",
+   "s": 20.93,
+   "e": 21.06,
+   "line": 7
+  },
+  {
+   "w": "mein",
+   "s": 21.06,
+   "e": 21.19,
+   "line": 7
+  },
+  {
+   "w": "15",
+   "s": 21.19,
+   "e": 21.44,
+   "line": 7
+  },
+  {
+   "w": "cybersecurity",
+   "s": 21.44,
+   "e": 22.22,
+   "line": 7
+  },
+  {
+   "w": "companies",
+   "s": 22.22,
+   "e": 22.61,
+   "line": 7
+  },
+  {
+   "w": "ki",
+   "s": 22.61,
+   "e": 22.74,
+   "line": 7
+  },
+  {
+   "w": "value",
+   "s": 22.74,
+   "e": 23.0,
+   "line": 7
+  },
+  {
+   "w": "24%",
+   "s": 23.0,
+   "e": 23.65,
+   "line": 7
+  },
+  {
+   "w": "bhaag",
+   "s": 23.65,
+   "e": 23.77,
+   "line": 7
+  },
+  {
+   "w": "gayi",
+   "s": 23.77,
+   "e": 23.96,
+   "line": 7
+  },
+  {
+   "w": "jabki",
+   "s": 23.96,
+   "e": 24.25,
+   "line": 7
+  },
+  {
+   "w": "NASDAQ",
+   "s": 24.25,
+   "e": 24.64,
+   "line": 7
+  },
+  {
+   "w": "neeche",
+   "s": 24.64,
+   "e": 24.9,
+   "line": 7
+  },
+  {
+   "w": "tha!",
+   "s": 24.9,
+   "e": 25.02,
+   "line": 7
+  },
+  {
+   "w": "Usi",
+   "s": 25.35,
+   "e": 25.64,
+   "line": 8
+  },
+  {
+   "w": "hafte",
+   "s": 25.64,
+   "e": 25.93,
+   "line": 8
+  },
+  {
+   "w": "Elon",
+   "s": 25.93,
+   "e": 26.22,
+   "line": 8
+  },
+  {
+   "w": "Musk",
+   "s": 26.22,
+   "e": 26.37,
+   "line": 8
+  },
+  {
+   "w": "ne",
+   "s": 26.37,
+   "e": 26.52,
+   "line": 8
+  },
+  {
+   "w": "warn",
+   "s": 26.52,
+   "e": 26.66,
+   "line": 8
+  },
+  {
+   "w": "kiya:",
+   "s": 26.66,
+   "e": 26.81,
+   "line": 8
+  },
+  {
+   "w": "\"Purane",
+   "s": 26.81,
+   "e": 27.52,
+   "line": 8
+  },
+  {
+   "w": "encryption",
+   "s": 27.52,
+   "e": 27.96,
+   "line": 8
+  },
+  {
+   "w": "locks",
+   "s": 27.96,
+   "e": 28.11,
+   "line": 8
+  },
+  {
+   "w": "ab",
+   "s": 28.11,
+   "e": 28.28,
+   "line": 8
+  },
+  {
+   "w": "safe",
+   "s": 28.28,
+   "e": 28.58,
+   "line": 8
+  },
+  {
+   "w": "nahi",
+   "s": 28.58,
+   "e": 28.87,
+   "line": 8
+  },
+  {
+   "w": "hain.\"",
+   "s": 28.87,
+   "e": 29.01,
+   "line": 8
+  },
+  {
+   "w": "Aur",
+   "s": 29.39,
+   "e": 29.54,
+   "line": 9
+  },
+  {
+   "w": "Indian",
+   "s": 29.54,
+   "e": 29.85,
+   "line": 9
+  },
+  {
+   "w": "government",
+   "s": 29.85,
+   "e": 30.33,
+   "line": 9
+  },
+  {
+   "w": "ne",
+   "s": 30.33,
+   "e": 30.49,
+   "line": 9
+  },
+  {
+   "w": "India",
+   "s": 30.49,
+   "e": 30.8,
+   "line": 9
+  },
+  {
+   "w": "ke",
+   "s": 30.8,
+   "e": 30.95,
+   "line": 9
+  },
+  {
+   "w": "banks",
+   "s": 30.95,
+   "e": 31.11,
+   "line": 9
+  },
+  {
+   "w": "aur",
+   "s": 31.11,
+   "e": 31.26,
+   "line": 9
+  },
+  {
+   "w": "companies",
+   "s": 31.26,
+   "e": 31.73,
+   "line": 9
+  },
+  {
+   "w": "ko",
+   "s": 31.73,
+   "e": 31.89,
+   "line": 9
+  },
+  {
+   "w": "alert",
+   "s": 31.89,
+   "e": 32.2,
+   "line": 9
+  },
+  {
+   "w": "bhej",
+   "s": 32.2,
+   "e": 32.37,
+   "line": 9
+  },
+  {
+   "w": "diya!",
+   "s": 32.37,
+   "e": 32.52,
+   "line": 9
+  },
+  {
+   "w": "Reason?",
+   "s": 32.89,
+   "e": 33.22,
+   "line": 10
+  },
+  {
+   "w": "Quantum",
+   "s": 33.22,
+   "e": 33.56,
+   "line": 10
+  },
+  {
+   "w": "computers",
+   "s": 33.56,
+   "e": 34.06,
+   "line": 10
+  },
+  {
+   "w": "+",
+   "s": 34.06,
+   "e": 34.23,
+   "line": 10
+  },
+  {
+   "w": "Frontier",
+   "s": 34.23,
+   "e": 34.57,
+   "line": 10
+  },
+  {
+   "w": "AI.",
+   "s": 34.57,
+   "e": 34.73,
+   "line": 10
+  },
+  {
+   "w": "Aaj",
+   "s": 35.08,
+   "e": 35.25,
+   "line": 11
+  },
+  {
+   "w": "aapka",
+   "s": 35.25,
+   "e": 35.61,
+   "line": 11
+  },
+  {
+   "w": "UPI,",
+   "s": 35.61,
+   "e": 36.14,
+   "line": 11
+  },
+  {
+   "w": "net",
+   "s": 36.14,
+   "e": 36.32,
+   "line": 11
+  },
+  {
+   "w": "banking,",
+   "s": 36.32,
+   "e": 36.67,
+   "line": 11
+  },
+  {
+   "w": "WhatsApp",
+   "s": 36.67,
+   "e": 37.03,
+   "line": 11
+  },
+  {
+   "w": "aur",
+   "s": 37.03,
+   "e": 37.28,
+   "line": 11
+  },
+  {
+   "w": "Bitcoin",
+   "s": 37.28,
+   "e": 37.65,
+   "line": 11
+  },
+  {
+   "w": "jin",
+   "s": 37.65,
+   "e": 37.83,
+   "line": 11
+  },
+  {
+   "w": "math",
+   "s": 37.83,
+   "e": 38.02,
+   "line": 11
+  },
+  {
+   "w": "locks",
+   "s": 38.02,
+   "e": 38.24,
+   "line": 11
+  },
+  {
+   "w": "par",
+   "s": 38.24,
+   "e": 38.42,
+   "line": 11
+  },
+  {
+   "w": "chalte",
+   "s": 38.42,
+   "e": 38.78,
+   "line": 11
+  },
+  {
+   "w": "hain,",
+   "s": 38.78,
+   "e": 38.99,
+   "line": 11
+  },
+  {
+   "w": "unhe",
+   "s": 39.18,
+   "e": 39.42,
+   "line": 12
+  },
+  {
+   "w": "future",
+   "s": 39.42,
+   "e": 39.79,
+   "line": 12
+  },
+  {
+   "w": "ke",
+   "s": 39.79,
+   "e": 39.92,
+   "line": 12
+  },
+  {
+   "w": "quantum",
+   "s": 39.92,
+   "e": 40.17,
+   "line": 12
+  },
+  {
+   "w": "computers",
+   "s": 40.17,
+   "e": 40.54,
+   "line": 12
+  },
+  {
+   "w": "minutes",
+   "s": 40.54,
+   "e": 40.91,
+   "line": 12
+  },
+  {
+   "w": "mein",
+   "s": 40.91,
+   "e": 41.03,
+   "line": 12
+  },
+  {
+   "w": "tod",
+   "s": 41.03,
+   "e": 41.16,
+   "line": 12
+  },
+  {
+   "w": "denge!",
+   "s": 41.16,
+   "e": 41.41,
+   "line": 12
+  },
+  {
+   "w": "Isliye",
+   "s": 41.75,
+   "e": 42.09,
+   "line": 13
+  },
+  {
+   "w": "hackers",
+   "s": 42.09,
+   "e": 42.43,
+   "line": 13
+  },
+  {
+   "w": "aaj",
+   "s": 42.43,
+   "e": 42.6,
+   "line": 13
+  },
+  {
+   "w": "\"Harvest",
+   "s": 42.6,
+   "e": 42.95,
+   "line": 13
+  },
+  {
+   "w": "Now,",
+   "s": 42.95,
+   "e": 43.12,
+   "line": 13
+  },
+  {
+   "w": "Decrypt",
+   "s": 43.12,
+   "e": 43.46,
+   "line": 13
+  },
+  {
+   "w": "Later\"",
+   "s": 43.46,
+   "e": 43.84,
+   "line": 13
+  },
+  {
+   "w": "khel",
+   "s": 43.84,
+   "e": 44.03,
+   "line": 13
+  },
+  {
+   "w": "rahe",
+   "s": 44.03,
+   "e": 44.5,
+   "line": 13
+  },
+  {
+   "w": "hain",
+   "s": 44.5,
+   "e": 44.67,
+   "line": 13
+  },
+  {
+   "w": "aaj",
+   "s": 44.95,
+   "e": 45.08,
+   "line": 14
+  },
+  {
+   "w": "locked",
+   "s": 45.08,
+   "e": 45.35,
+   "line": 14
+  },
+  {
+   "w": "data",
+   "s": 45.35,
+   "e": 45.63,
+   "line": 14
+  },
+  {
+   "w": "churao,",
+   "s": 45.63,
+   "e": 45.9,
+   "line": 14
+  },
+  {
+   "w": "10",
+   "s": 45.9,
+   "e": 46.04,
+   "line": 14
+  },
+  {
+   "w": "saal",
+   "s": 46.04,
+   "e": 46.17,
+   "line": 14
+  },
+  {
+   "w": "baad",
+   "s": 46.17,
+   "e": 46.31,
+   "line": 14
+  },
+  {
+   "w": "quantum",
+   "s": 46.31,
+   "e": 46.59,
+   "line": 14
+  },
+  {
+   "w": "computer",
+   "s": 46.59,
+   "e": 47.0,
+   "line": 14
+  },
+  {
+   "w": "se",
+   "s": 47.0,
+   "e": 47.14,
+   "line": 14
+  },
+  {
+   "w": "khol",
+   "s": 47.14,
+   "e": 47.28,
+   "line": 14
+  },
+  {
+   "w": "lo!",
+   "s": 47.28,
+   "e": 47.41,
+   "line": 14
+  },
+  {
+   "w": "Ab",
+   "s": 47.8,
+   "e": 47.93,
+   "line": 15
+  },
+  {
+   "w": "duniya",
+   "s": 47.93,
+   "e": 48.2,
+   "line": 15
+  },
+  {
+   "w": "ke",
+   "s": 48.2,
+   "e": 48.33,
+   "line": 15
+  },
+  {
+   "w": "har",
+   "s": 48.33,
+   "e": 48.47,
+   "line": 15
+  },
+  {
+   "w": "bank",
+   "s": 48.47,
+   "e": 48.6,
+   "line": 15
+  },
+  {
+   "w": "aur",
+   "s": 48.6,
+   "e": 48.74,
+   "line": 15
+  },
+  {
+   "w": "company",
+   "s": 48.74,
+   "e": 49.14,
+   "line": 15
+  },
+  {
+   "w": "ko",
+   "s": 49.14,
+   "e": 49.28,
+   "line": 15
+  },
+  {
+   "w": "apna",
+   "s": 49.28,
+   "e": 49.54,
+   "line": 15
+  },
+  {
+   "w": "poora",
+   "s": 49.54,
+   "e": 49.81,
+   "line": 15
+  },
+  {
+   "w": "lock",
+   "s": 49.81,
+   "e": 49.95,
+   "line": 15
+  },
+  {
+   "w": "system",
+   "s": 49.95,
+   "e": 50.22,
+   "line": 15
+  },
+  {
+   "w": "badalna",
+   "s": 50.22,
+   "e": 50.62,
+   "line": 15
+  },
+  {
+   "w": "padega",
+   "s": 50.62,
+   "e": 51.02,
+   "line": 15
+  },
+  {
+   "w": "aur",
+   "s": 51.23,
+   "e": 51.35,
+   "line": 16
+  },
+  {
+   "w": "jab",
+   "s": 51.35,
+   "e": 51.47,
+   "line": 16
+  },
+  {
+   "w": "har",
+   "s": 51.47,
+   "e": 51.6,
+   "line": 16
+  },
+  {
+   "w": "company",
+   "s": 51.6,
+   "e": 51.97,
+   "line": 16
+  },
+  {
+   "w": "ko",
+   "s": 51.97,
+   "e": 52.09,
+   "line": 16
+  },
+  {
+   "w": "upgrade",
+   "s": 52.09,
+   "e": 52.49,
+   "line": 16
+  },
+  {
+   "w": "karna",
+   "s": 52.49,
+   "e": 52.74,
+   "line": 16
+  },
+  {
+   "w": "pade,",
+   "s": 52.74,
+   "e": 52.99,
+   "line": 16
+  },
+  {
+   "w": "toh",
+   "s": 52.99,
+   "e": 53.11,
+   "line": 16
+  },
+  {
+   "w": "sabse",
+   "s": 53.11,
+   "e": 53.41,
+   "line": 16
+  },
+  {
+   "w": "bada",
+   "s": 53.41,
+   "e": 53.66,
+   "line": 16
+  },
+  {
+   "w": "paisa",
+   "s": 53.66,
+   "e": 53.91,
+   "line": 16
+  },
+  {
+   "w": "cybersecurity",
+   "s": 53.91,
+   "e": 54.65,
+   "line": 16
+  },
+  {
+   "w": "companies",
+   "s": 54.65,
+   "e": 55.02,
+   "line": 16
+  },
+  {
+   "w": "banati",
+   "s": 55.02,
+   "e": 55.39,
+   "line": 16
+  },
+  {
+   "w": "hain.",
+   "s": 55.39,
+   "e": 55.51,
+   "line": 16
+  },
+  {
+   "w": "AI",
+   "s": 56.08,
+   "e": 56.31,
+   "line": 17
+  },
+  {
+   "w": "jitna",
+   "s": 56.31,
+   "e": 56.55,
+   "line": 17
+  },
+  {
+   "w": "powerful",
+   "s": 56.55,
+   "e": 56.9,
+   "line": 17
+  },
+  {
+   "w": "hoga,",
+   "s": 56.9,
+   "e": 57.13,
+   "line": 17
+  },
+  {
+   "w": "us",
+   "s": 57.25,
+   "e": 57.37,
+   "line": 18
+  },
+  {
+   "w": "AI",
+   "s": 57.37,
+   "e": 57.61,
+   "line": 18
+  },
+  {
+   "w": "se",
+   "s": 57.61,
+   "e": 57.73,
+   "line": 18
+  },
+  {
+   "w": "bachane",
+   "s": 57.73,
+   "e": 58.1,
+   "line": 18
+  },
+  {
+   "w": "wale",
+   "s": 58.1,
+   "e": 58.35,
+   "line": 18
+  },
+  {
+   "w": "locks",
+   "s": 58.35,
+   "e": 58.47,
+   "line": 18
+  },
+  {
+   "w": "ka",
+   "s": 58.47,
+   "e": 58.59,
+   "line": 18
+  },
+  {
+   "w": "business",
+   "s": 58.59,
+   "e": 59.0,
+   "line": 18
+  },
+  {
+   "w": "usse",
+   "s": 59.0,
+   "e": 59.24,
+   "line": 18
+  },
+  {
+   "w": "bhi",
+   "s": 59.24,
+   "e": 59.37,
+   "line": 18
+  },
+  {
+   "w": "bada",
+   "s": 59.37,
+   "e": 59.61,
+   "line": 18
+  },
+  {
+   "w": "hoga.",
+   "s": 59.61,
+   "e": 59.85,
+   "line": 18
+  }
+ ]
+}

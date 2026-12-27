@@ -1,0 +1,54 @@
+TAKE REPORT  -  short2 (Rs20 chai, RSA math, Harvest Now Decrypt Later)
+source: short2_raw (IMG_3547.MOV, 141.9s)  ->  cleaned: 63.12s at 1.0x
+
+RULE: last complete, clean take of each sentence; earlier attempts/false starts discarded.
+
+=== KEPT (in output order) ===
+ 1. [B1] raw    2.65-   7.60s  ->  "Jab aap Rs20 ki chai ke liye UPI scan karte ho, toh aapka bank data open internet se jaata hai -"
+ 2. [B1] raw    8.13-   9.81s  ->  "phir bhi hacker use chura kyun nahi paata?"   + [PAUSE 0.42s]
+ 3. [B1] raw   10.43-  13.69s  ->  "Aur abhi December 2026 mein wahi system khatre mein kyun aa gaya hai?"
+ 4. [B2] raw   14.53-  22.98s  ->  "Simple math samjho. Aapka bank do secret 300-digit prime numbers (P aur Q) chunta hai aur unhe multiply karke ek 600-digit number bana deta hai."
+ 5. [B2] raw   28.64-  31.12s  ->  "Bank ye 600-digit poori duniya ko de deta hai -"
+ 6. [B2] raw   31.40-  34.04s  ->  "aapka phone isi 600-digit se payment lock karta hai."
+ 7. [B2] raw   34.74-  39.38s  ->  "Par taala kholne ke liye hacker ko us 600-digit number ko wapas P aur Q mein todna padega -"
+ 8. [B2] raw   43.42-  45.81s  ->  "jismein aaj ke computers ko lakhon saal lagte hain!"
+ 9. [B3] raw   56.51-  61.05s  ->  "Par ab twist suno. Future ka Quantum Computer is 600-digit taale ko minutes mein tod dega!"
+10. [B3] raw   62.10-  64.58s  ->  "Aap bologe "Quantum computer toh abhi bana hi nahi!""
+11. [B3] raw   72.76-  75.80s  ->  "Par 2 December 2026 ko NSA ne warn kiya -"
+12. [B3] raw   82.81-  85.17s  ->  "hackers "Harvest Now, Decrypt Later" kar rahe hain!"
+13. [B3] raw   93.80- 100.72s  ->  "Matlab wo defence files, banking records aur sensitive data aaj chura kar save kar rahe hain, taaki 10 saal baad quantum computer aate hi sab khol dein!"
+14. [B4] raw  112.06- 113.33s  ->  "Password aap kal badal loge -"
+15. [B4] raw  120.72- 124.65s  ->  "par aapka medical data, biometric aur secrets 10 saal baad bhi wahi rahenge."   + [PAUSE 0.42s]
+16. [B4] raw  137.10- 140.95s  ->  "Isliye poori duniya ki sarkarein abhi se naye Post-Quantum locks par shift ho rahi hain."
+
+=== DISCARDED (earlier takes / false starts / noise) ===
+    raw    0.00-   1.86s  ASR: प्रप्राइब लिए लिए लिए
+    raw   25.90-  27.58s  ASR: मैंकी 600 डिजित्स पूर।
+    raw   40.18-  42.84s  ASR: जिसमें आज के कंप्यूटर्स को लाखो साल लग जाते हैं।
+    raw   48.62-  50.32s  ASR: परप्ट विस्ट नो फ्यूचर किक परप्ट विस्ट नो फ्यूचर किक
+    raw   50.64-  51.78s  ASR: पर अप्ट वीस्ट नू
+    raw   54.86-  55.46s  ASR: प्रवादा
+    raw   65.00-  66.18s  ASR: पर दिसम्ब टूजिए
+    raw   78.84-  79.26s  ASR: प्रूप प्रूप
+    raw   79.82-  82.06s  ASR: हर्वेस्ट नॉटिकरिपल
+    raw   87.16-  91.52s  ASR: मतलब वो defense files, banking records और sensitive data आज चुरा कर save कर
+    raw   92.30-  93.30s  ASR: मतलव वो
+    raw  105.58- 111.08s  ASR: पासवर्ड आप कल बदलोगे पर आपका मेडिकल डेटा, बायोमेट्रिक और सीक्रेट्स दस तलबाद वही रहेगी
+    raw  112.02- 115.18s  ASR: (PARTLY KEPT - see in-utterance cuts) पासवर्ड आप कल बदल दोगी पर आपका medical data, biometric
+    raw  115.38- 117.56s  ASR: और सिक्रेट्स दस साल बाद वही रहेंगे।
+    raw  125.18- 126.48s  ASR: एषले पुरी दुन्यकिस
+    raw  128.88- 130.82s  ASR: इसलिए पुरी दुनिया की सरकारे अभी तुरी दुनिया की सरकारे अभी
+    raw  132.28- 133.68s  ASR: अब शब सने पुछ।
+    raw  133.90- 141.68s  ASR: (PARTLY KEPT - see in-utterance cuts) इसलिए पूरा दुनिया की सरकारे अभी से नए पोस्ट कॉंटम लॉक्स पर सिफ्ट हो रही हैं
+
+=== IN-UTTERANCE CUTS (head/tail verified) ===
+ 113.33  keep "Password aap kal badal doge" from the 112.0 take, drop its "par aapka medical data..." (clean retake at 120.74 used)
+
+=== SCRIPT vs SPOKEN ===
+  "N" is spoken as "600-digit" (as you said) - on-screen math still labels the 600-digit number N
+  "badal loge" is spoken as "badal doge"; "10 saal baad bhi wahi" spoken as "10 saal baad wahi" (meaning identical, kept)
+
+=== MASTERING ===
+  DeepFilterNet denoise (20 dB, gentle) -> edge click strip -> de-click -> HPF 85 Hz -> +2.5 dB @135 / -3 dB @310 / +3 dB @4 kHz / +1.5 dB shelf @10 kHz
+  -> exciter (clarity) -> de-ess ~7 kHz -> 4:1 peak comp @-14 dB -> 2.5:1 glue -> tanh tape warmth -> limiter -> -13.8 LUFS / -1 dBTP
+  micro-pauses >0.28 s tightened; two [PAUSE] beats kept at 0.42 s

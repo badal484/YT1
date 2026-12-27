@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Anton}
+.a{position:absolute}.c{left:0;right:0;text-align:center}
+.stamp{border:14px solid #e0001b;color:#e0001b;background:rgba(255,255,255,.95);font-family:Anton;padding:0 40px;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.mk{font-family:Marker}
+.plate{background:#fff;border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="root"></div>
+<script>
+const BAG=(col)=>`<svg viewBox="0 0 400 340" width="100%" height="100%"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="#b8480c"/></linearGradient></defs><path d="M120 120 Q120 30 200 30 Q280 30 280 120" fill="none" stroke="#7a2e05" stroke-width="22" stroke-linecap="round"/><path d="M40 120 L360 120 L385 320 Q385 335 370 335 L30 335 Q15 335 15 320 Z" fill="url(#g)"/><path d="M40 120 L360 120 L350 205 Q200 235 50 205 Z" fill="#d95a12"/><path d="M50 205 Q200 235 350 205" fill="none" stroke="#7a2e05" stroke-width="4" stroke-dasharray="10 8"/><rect x="175" y="195" width="50" height="58" rx="8" fill="#e8c66a" stroke="#8a6a1c" stroke-width="4"/><circle cx="200" cy="222" r="7" fill="#8a6a1c"/><path d="M30 320 L370 320" stroke="#7a2e05" stroke-width="3" stroke-dasharray="10 8"/></svg>`;
+const v=new URLSearchParams(location.search).get('v')||'1',R=document.getElementById('root');
+if(v==='1'){document.body.style.background='radial-gradient(circle at 50% 45%,#ffe45c 0,#ffd21f 45%,#f2b600 100%)';R.innerHTML=`
+<div class="a" style="inset:0;background:radial-gradient(rgba(0,0,0,.09) 3px,transparent 3.5px) 0 0/28px 28px"></div>
+<div class="a c" style="top:250px;font-size:150px;line-height:.95;color:#111;text-shadow:0 8px 0 rgba(0,0,0,.15)">₹12 LAKH CASH<br>PHIR BHI</div>
+<div class="a" style="left:190px;top:600px;width:700px;height:595px;filter:drop-shadow(0 40px 50px rgba(0,0,0,.4));transform:rotate(-4deg)">${BAG('#f37021')}</div>
+<div class="a stamp" style="left:110px;top:1110px;font-size:190px;line-height:1.1;transform:rotate(-7deg)">NO SALE!</div>
+<div class="a plate" style="left:760px;top:560px;width:260px;height:160px;transform:rotate(8deg)"><img src="Hermes.svg" style="height:130px"></div>
+<div class="a c" style="top:1520px"><span style="background:#111;color:#fff;font-size:80px;padding:6px 36px;border-radius:14px">AMEER CUSTOMER KO <span style="color:#ffd21f">MANA</span></span></div>`}
+if(v==='2'){document.body.style.background='#0a0705';R.innerHTML=`
+<div class="a" style="inset:0;background:radial-gradient(circle at 50% 46%,rgba(243,112,33,.6),rgba(120,40,0,.25) 35%,transparent 62%)"></div>
+<div class="a plate" style="left:340px;top:200px;width:400px;height:230px"><img src="Hermes.svg" style="height:190px"></div>
+<div class="a" style="left:240px;top:520px;width:600px;height:510px;filter:drop-shadow(0 40px 60px rgba(0,0,0,.8))">${BAG('#f37021')}</div>
+<div class="a mk" style="left:640px;top:520px;font-size:70px;color:#fff;transform:rotate(10deg);text-align:center;line-height:1">₹20 lakh+<br><span style="font-size:46px;color:#ffd21f">resale!</span></div>
+<div class="a c" style="top:1090px;font-size:230px;line-height:1;color:#fff">BECHTE HI</div>
+<div class="a c" style="top:1320px;font-size:230px;line-height:1;color:#ff3b3b;text-shadow:0 0 60px rgba(255,40,60,.5)">NAHI! 🚫</div>
+<div class="a c" style="top:1590px;font-family:Mont;font-weight:900;font-size:50px;color:#fff;opacity:.92">42.1% MARGIN KA ULTA RULE</div>`}
+</script></body></html>

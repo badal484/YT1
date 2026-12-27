@@ -1,0 +1,98 @@
+## lecture 15
+   11553 Raising hands to ask a question.
+   23300 Medical students sharing notes.
+   12892 Young business people listen to lecture in conference room.
+   16184 Lecturer writing on a board.
+   27729 Medical lecture at a University.
+   24259 Lecture of anatomy in the classroom.
+   23537 Man writing a chemical formula on the blackboard.
+   23806 Medical students at anatomy lecture.
+   23527 Business man doing a presentation with VR Glasses.
+   23318 Businessman talking to an audience.
+   24258 Medical students at anatomy lecture in an university .
+   23669 Man explaining charts to a small audience.
+   23231 Chemistry students in the classroom.
+   24146 Professor explaining human anatomy.
+   20836 Scrolling through a phone during a lecture.
+## calendar 12
+   17412 Marking a calendar.
+   38501 Crossing out days with down on a calendar.
+   2847 Marking the calendar.
+   42629 Checking the calendar on a tablet.
+   17413 Marking a calendar in July.
+   34197 Scheduling an appointment on a smartphone.
+   2848 Marking Christmas day on the calendar.
+   9160 Model points at days on calendar for instagram reveal.
+   42621 Business woman holding a cell phone with green screen.
+   35903 Man in suit writing in his diary.
+   22752 Figures on a calendar.
+   16105 Lawyer checks schedule and smiles.
+## scooter 16
+   12975 Free couple riding scooter on tree lined road in Asia.
+   40638 Group of people walking on the sidewalk at night.
+   40692 Sunny Austin Texas street with many businesses.
+   40630 Exterior of a small building in the city.
+   15807 Man rides red scooter through green farm fields.
+   25028 Little girl riding a scooter through the street.
+   45487 Young carefree people joyfully riding scooters down a country highway.
+   33351 Girl with glasses traveling on a scooter in the city.
+   12840 Cute little girl rides scooter down brick sidewalk.
+   25029 Little girl riding a scooter in the park.
+   45860 Happy couple taking a selfie while enjoying a ride through a park .
+   12841 Mom leads daughter on scooter through park.
+   34202 Walking along a road in a park on a sunny day.
+   37009 Couple enjoying a scooter ride on their vacation.
+   40453 A gamer playing a shooter video game.
+   14714 Man playing a shooter video game in VR.
+## aerial-land 24
+   40095 Jeep crossing a plain of land in an aerial shot.
+   27633 Drone flying slowly towards land.
+   30406 Land transport zone in a port, aerial shot.
+   4999 Beautiful sunset on a bay from above.
+   5002 Landscape of a lake during a red sunset.
+   52009 Flying over an arid land with the sun shining over the mesmerizing mountains in the distan
+   52012 Flying over a landscape of sun soaked desert land with majestic mountains and a clear blue
+   5000 View from the air of a lake during a sunset.
+   4995 Two speedboats on a lake seen from the air.
+   3873 Farm land seen from above.
+   52008 Flying over a straight road that crosses an arid land surrounded by mountains in the dista
+   40087 Convertible Jeep crossing a large desert in aerial shot.
+   52023 A black straight highway bustling with vehicles traverses the arid landscape.
+   44623 Aerial view of a truck crossing a desert.
+   14825 Aerial view of a river and a waterfall on a green land.
+   39935 Aerial view above a long highway.
+   44622 Pickup truck speeding across a desert.
+   39941 Traveling over a wide field in the desert of the highway.
+   3882 Shot flying over an arid area.
+   10250 Large agricultural land.
+   523 Small waterfall.
+   526 Waterfall landing in a small body of water.
+   49780 Speeding across an arid plain with a drone.
+   50255 Edge of a coast from an overhead aerial view.
+## crowd 23
+   4401 Crowds of people cross a street junction.
+   4390 Interior of the train station.
+   4437 People walking in the street in Japan.
+   14084 Crowd jumping at the concert.
+   4154 Subway entrance in a pedestrian zone.
+   28616 Time lapse of people walking on a street in Beijin.
+   4180 Commuters at New York's grand central station.
+   4188 Stage of an electronic music festival.
+   48509 Crowd at a concert with arms raised in slow motion.
+   15997 Movie Theater Audience Reacting.
+   17447 People feet walking.
+   17630 Crowd clapping at a concert.
+   23111 The crowd enjoying a rock concert.
+   13192 Politician escaping from journalists.
+   4185 Audience raise hands at business conference.
+   9585 Audience of a music festival.
+   48510 Crowd cheering at the stadium.
+   4456 A close-up shot in slow motion captures the crowd at the concert.
+   4344 A tourist beach with crowds of people.
+   4269 People dancing at a night club.
+   4450 Audience at a concert.
+   4026 Workers moving containers from a cargo ship.
+   4186 DJ playing music on stage.
+## store-front 2
+   1230 Woman in front of a neon sign .
+   49382 Woman posing in front of a mirror in a clothing store.

@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Anton}
+.a{position:absolute}.c{left:0;right:0;text-align:center}
+.stamp{border:14px solid #e0001b;color:#e0001b;background:rgba(255,255,255,.96);font-family:Anton;padding:0 40px;border-radius:18px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.mk{font-family:Marker}.plate{background:#fff;border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+</style></head><body><div id="root"></div>
+<script>
+const PILL=(c1,c2)=>`<svg viewBox="0 0 300 120" width="100%" height="100%"><rect x="6" y="6" width="288" height="108" rx="54" fill="${c2}" stroke="rgba(0,0,0,.25)" stroke-width="4"/><path d="M60 6 H150 V114 H60 A54 54 0 0 1 60 6Z" fill="${c1}"/><rect x="30" y="22" width="110" height="18" rx="9" fill="rgba(255,255,255,.5)"/></svg>`;
+const v=new URLSearchParams(location.search).get('v')||'1',R=document.getElementById('root');
+if(v==='1'){document.body.style.background='radial-gradient(circle at 50% 45%,#ffe45c 0,#ffd21f 45%,#f2b600 100%)';R.innerHTML=`
+<div class="a" style="inset:0;background:radial-gradient(rgba(0,0,0,.09) 3px,transparent 3.5px) 0 0/28px 28px"></div>
+<div class="a c" style="top:250px;font-size:120px;line-height:1;color:#111">SAME DAWAI</div>
+<div class="a" style="left:120px;top:420px;width:360px;height:144px;transform:rotate(-12deg);filter:drop-shadow(0 20px 20px rgba(0,0,0,.3))">${PILL('#e0001b','#fff')}</div>
+<div class="a" style="left:600px;top:420px;width:360px;height:144px;transform:rotate(12deg);filter:drop-shadow(0 20px 20px rgba(0,0,0,.3))">${PILL('#e0001b','#fff')}</div>
+<div class="a c" style="top:640px;font-size:250px;line-height:1;color:#e0001b;text-shadow:0 10px 0 rgba(0,0,0,.15)">₹1.2 LAKH</div>
+<div class="a c" style="top:900px;font-size:120px;line-height:1;color:#111">vs</div>
+<div class="a c" style="top:1030px;font-size:280px;line-height:1;color:#0b7a3e;text-shadow:0 10px 0 rgba(0,0,0,.15)">₹8,000</div>
+<div class="a stamp" style="left:190px;top:1340px;font-size:150px;line-height:1.1;transform:rotate(-6deg)">15X SASTI!</div>
+<div class="a c" style="top:1600px"><span style="background:#111;color:#fff;font-size:72px;padding:6px 36px;border-radius:14px">INDIA KA <span style="color:#ffd21f">JAADU?</span></span></div>`}
+if(v==='2'){document.body.style.background='#04100f';R.innerHTML=`
+<div class="a" style="inset:0;background:radial-gradient(circle at 50% 40%,rgba(22,199,183,.5),rgba(5,60,60,.25) 35%,transparent 62%)"></div>
+<div class="a plate" style="left:110px;top:240px;width:380px;height:200px;transform:rotate(-4deg);background:#f3efe2;gap:16px"><img src="Emblem_of_India.svg" style="height:160px"><span style="font-size:90px;color:#111">INDIA</span></div>
+<div class="a c" style="top:280px;left:440px;right:440px;font-size:110px;color:#ffd21f">VS</div>
+<div class="a plate" style="left:600px;top:270px;width:380px;height:160px;transform:rotate(4deg)"><img src="Novartis-Logo.svg" style="width:330px"></div>
+<div class="a" style="left:240px;top:560px;width:600px;height:240px;transform:rotate(-8deg);filter:drop-shadow(0 30px 50px rgba(0,0,0,.8))">${PILL('#ff3b3b','#fff')}</div>
+<div class="a mk" style="left:690px;top:780px;font-size:60px;color:#ffd21f;transform:rotate(8deg);text-align:center;line-height:1">1 law ne<br>hara diya!</div>
+<div class="a c" style="top:980px;font-size:180px;line-height:1;color:#fff">PHARMA<br>GIANTS</div>
+<div class="a c" style="top:1350px;font-size:200px;line-height:1;color:#ff3b3b;white-space:nowrap;text-shadow:0 0 60px rgba(255,40,60,.5)">GHUTNO PAR</div>
+<div class="a c" style="top:1600px;font-family:Mont;font-weight:900;font-size:50px;color:#fff;opacity:.92">CANCER DAWAI ₹1.2 LAKH → ₹8,000</div>`}
+</script></body></html>

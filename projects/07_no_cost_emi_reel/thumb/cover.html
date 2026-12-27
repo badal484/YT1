@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;position:relative;font-family:Anton}
+.bg{position:absolute;inset:0;background:url(bg.jpg) 66% center/cover;filter:saturate(.85) brightness(.55)}
+.grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.05) 30%,rgba(0,0,0,.2) 45%,rgba(0,0,0,.94) 66%)}
+.c{position:absolute;left:0;right:0;text-align:center}
+.chip{position:absolute;left:50%;transform:translateX(-50%) rotate(-3deg);top:170px;background:#ffd21f;color:#111;font-size:92px;padding:6px 40px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6);white-space:nowrap}
+.chip s{text-decoration-color:#e0001b;text-decoration-thickness:12px}
+.big{top:1000px;font-size:158px;line-height:.95;color:#fff;text-shadow:0 10px 40px #000}
+.big b{color:#ff3b3b;font-weight:400}
+.sub{top:1500px;font-size:96px;color:#2fe08a;line-height:1}
+.mba{top:1640px;font-family:Mont;font-weight:900;font-size:46px;color:#fff;opacity:.92}
+.rbi{position:absolute;right:70px;top:740px;width:190px;height:190px;border-radius:50%;background:#fff;padding:12px;box-shadow:0 0 50px rgba(0,0,0,.7)}
+.rbi img{width:100%}
+.ban{position:absolute;right:52px;top:722px;width:226px;height:226px;border:16px solid #ff3b3b;border-radius:50%;box-sizing:border-box}
+.ban:after{content:'';position:absolute;left:50%;top:-8px;bottom:-8px;width:16px;margin-left:-8px;background:#ff3b3b;transform:rotate(45deg)}
+</style></head><body><div class="bg"></div><div class="grad"></div>
+<div class="chip"><s>0% INTEREST</s> ?</div>
+<div class="rbi"><img src="rbi.svg"></div><div class="ban"></div>
+<div class="c big">"NO-COST EMI"<br><b>EXIST HI NAHI</b><br>KARTI</div>
+<div class="c sub">₹2,703 KAHAN GAYA?</div>
+<div class="c mba">RBI 2013 · BANK KI SMART TRICK</div>
+</body></html>

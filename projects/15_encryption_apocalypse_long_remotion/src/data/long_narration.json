@@ -1,0 +1,915 @@
+{
+ "segments": {
+  "seg_01": {
+   "dur": 9.427,
+   "lines": [
+    {
+     "s": 0.0,
+     "e": 4.009,
+     "text": "Duniya mein is waqt ek aisi cheez chal rahi hai jo history mein pehle kabhi nahi hui."
+    },
+    {
+     "s": 4.373,
+     "e": 9.427,
+     "text": "Har taraf aise level ke cyber attacks ho rahe hain jinhe dekh kar poori duniya ke banks aur governments hil gaye hain."
+    }
+   ]
+  },
+  "seg_02": {
+   "dur": 36.655,
+   "lines": [
+    {
+     "s": -0.0,
+     "e": 2.419,
+     "text": "Aur is ek darr ne America ke stock market mein"
+    },
+    {
+     "s": 2.473,
+     "e": 4.319,
+     "text": "seedha shockwave bhej diya!"
+    },
+    {
+     "s": 4.864,
+     "e": 10.537,
+     "text": "Zara ye numbers dekho. Meta, Amazon, Microsoft aur Google — ye chaar companies poori duniya mein AI ka sabse bada chehra hain."
+    },
+    {
+     "s": 10.809,
+     "e": 14.355,
+     "text": "Par pichle ek saal mein ye mushkil se 10–12% se zyada nahi hili."
+    },
+    {
+     "s": 14.673,
+     "e": 22.109,
+     "text": "Meta sirf lagbhag 6.6% upar. Microsoft 9% neeche. Amazon 12% upar. Aur Google lagbhag 10.5% neeche!"
+    },
+    {
+     "s": 22.655,
+     "e": 27.0,
+     "text": "Par ab in teen companies ko dekho — jinka naam humne shayad kabhi dhyan se suna bhi nahi hoga."
+    },
+    {
+     "s": 27.228,
+     "e": 30.1,
+     "text": "Palo Alto Networks, Fortinet aur CrowdStrike."
+    },
+    {
+     "s": 30.328,
+     "e": 31.946,
+     "text": "Teeno cybersecurity companies hain —"
+    },
+    {
+     "s": 32.128,
+     "e": 36.655,
+     "text": "aur pichle ek saal mein ye 106% se lekar 153% tak bhaag gayi hain!"
+    }
+   ]
+  },
+  "seg_03": {
+   "dur": 27.073,
+   "lines": [
+    {
+     "s": 0.0,
+     "e": 4.309,
+     "text": "2 December 2026 ko America ki sarkar ne ek document publish kiya —"
+    },
+    {
+     "s": 4.564,
+     "e": 6.873,
+     "text": "aur us ek document ne poore market ko hila diya."
+    },
+    {
+     "s": 7.236,
+     "e": 11.582,
+     "text": "Sirf 24 din ke andar, jab poora NASDAQ-100 lagbhag 2.5% neeche gir raha tha,"
+    },
+    {
+     "s": 11.836,
+     "e": 16.355,
+     "text": "in 15 cybersecurity companies ki value achanak lagbhag 24% upar bhaag gayi!"
+    },
+    {
+     "s": 16.855,
+     "e": 19.964,
+     "text": "Usi waqt Germany ki cyber agency ne urgent warning jaari kar di."
+    },
+    {
+     "s": 20.282,
+     "e": 24.336,
+     "text": "Elon Musk ne X par warn kiya ki purane encryption protocols ab safe nahi hain."
+    },
+    {
+     "s": 24.655,
+     "e": 27.073,
+     "text": "Aur European Union ki leadership ne khul kar bol diya —"
+    }
+   ]
+  },
+  "seg_04": {
+   "dur": 17.727,
+   "lines": [
+    {
+     "s": 0.0,
+     "e": 7.745,
+     "text": "Aur 7 December 2026 ke aas-paas Indian government aur CERT-In ne bhi India ke banks, companies aur sarkari offices ko seedha alert bhej diya!"
+    },
+    {
+     "s": 8.245,
+     "e": 10.191,
+     "text": "Yaar, ye koi door ki foreign news nahi hai —"
+    },
+    {
+     "s": 10.418,
+     "e": 15.782,
+     "text": "is darr ki wajah se aapka WhatsApp, UPI, Aadhaar, bank account aur Bitcoin — sab par khatra mandra raha hai."
+    },
+    {
+     "s": 16.145,
+     "e": 17.727,
+     "text": "India mein hi dekho abhi kya hua —"
+    }
+   ]
+  },
+  "seg_05": {
+   "dur": 346.291,
+   "lines": [
+    {
+     "s": -0.0,
+     "e": 1.618,
+     "text": "Toh agar aap ek entrepreneur ho,"
+    },
+    {
+     "s": 1.691,
+     "e": 2.418,
+     "text": "tech mein ho,"
+    },
+    {
+     "s": 2.491,
+     "e": 4.255,
+     "text": "ya stock market mein invest karte ho —"
+    },
+    {
+     "s": 4.364,
+     "e": 6.637,
+     "text": "toh ye agle 8 minute aapki aankhein khol denge."
+    },
+    {
+     "s": 7.137,
+     "e": 12.337,
+     "text": "Aakhir ek sarkari document ki kuch lines ne cybersecurity stocks ko aasmaan par kaise pahuncha diya?"
+    },
+    {
+     "s": 12.609,
+     "e": 15.446,
+     "text": "Duniya bhar ki sarkarein achanak itni ghabrayi hui kyun hain?"
+    },
+    {
+     "s": 15.718,
+     "e": 16.718,
+     "text": "Aur sabse zaroori —"
+    },
+    {
+     "s": 16.827,
+     "e": 20.482,
+     "text": "is poore crisis se hum Indians ke liye kaunsa billion-dollar mauka nikal raha hai?"
+    },
+    {
+     "s": 21.027,
+     "e": 23.355,
+     "text": "Chalo, bilkul simple tareeke se shuruat se samajhte hain —"
+    },
+    {
+     "s": 23.464,
+     "e": 25.409,
+     "text": "aur iske liye aapko koi coder nahi ban'na,"
+    },
+    {
+     "s": 25.5,
+     "e": 27.609,
+     "text": "bas apni roz ki ₹20 ki chai yaad karo."
+    },
+    {
+     "s": 28.155,
+     "e": 31.391,
+     "text": "Jab aap nukkad par QR code scan karke ₹20 UPI karte ho,"
+    },
+    {
+     "s": 31.482,
+     "e": 35.809,
+     "text": "toh us ek second mein aapka phone aapke paise ki saari details khule internet par bhej deta hai."
+    },
+    {
+     "s": 36.082,
+     "e": 39.3,
+     "text": "Wo data phone se nikal kar Wi-Fi router ya network tower,"
+    },
+    {
+     "s": 39.373,
+     "e": 40.318,
+     "text": "wahan se cables,"
+    },
+    {
+     "s": 40.391,
+     "e": 42.709,
+     "text": "aur seedha chaiwale ke bank tak jaata hai."
+    },
+    {
+     "s": 43.209,
+     "e": 46.246,
+     "text": "Toh seedha sawaal hai — raste mein itni saari wires aur servers hain,"
+    },
+    {
+     "s": 46.355,
+     "e": 51.082,
+     "text": "koi bhi smart hacker beech mein baith kar wo message padh sakta hai aur aapka paisa uda sakta hai, hai na?"
+    },
+    {
+     "s": 51.582,
+     "e": 57.037,
+     "text": "Phir wo uda kyun nahi paata? Kyunki aapka phone aur aapka bank us message par ek aisa secret taala laga dete hain,"
+    },
+    {
+     "s": 57.109,
+     "e": 59.455,
+     "text": "jise sirf aur sirf aapka bank hi khol sakta hai."
+    },
+    {
+     "s": 60.0,
+     "e": 64.364,
+     "text": "Ise aise imagine karo. Maan lo aapke bank ne poori duniya mein karodon khule hue taale baant diye hain."
+    },
+    {
+     "s": 64.637,
+     "e": 67.709,
+     "text": "Koi bhi ek taala utha kar kisi bhi box par band kar sakta hai —"
+    },
+    {
+     "s": 67.937,
+     "e": 70.1,
+     "text": "par un sabhi taalon ki chaabi sirf bank ke paas hai."
+    },
+    {
+     "s": 70.555,
+     "e": 74.137,
+     "text": "Toh jab aap ₹20 bhejte ho, aapka phone payment ko ek box mein daalta hai,"
+    },
+    {
+     "s": 74.337,
+     "e": 77.646,
+     "text": "bank ka wo khula taala lagakar CLICK band kar deta hai, aur bhej deta hai."
+    },
+    {
+     "s": 77.964,
+     "e": 81.891,
+     "text": "Ab agar raste mein koi chor wo box chura bhi le, toh bhi wo use khol nahi payega!"
+    },
+    {
+     "s": 82.391,
+     "e": 85.3,
+     "text": "Par internet ki wires ke andar koi lohe ka taala toh hota nahi —"
+    },
+    {
+     "s": 85.5,
+     "e": 86.627,
+     "text": "phir ye hota kaise hai?"
+    },
+    {
+     "s": 87.082,
+     "e": 92.1,
+     "text": "Math ki wajah se. Aur sach bolun, kaash school mein kisi ne humein math aise padhaya hota! Ab dhyan se sunna."
+    },
+    {
+     "s": 92.509,
+     "e": 98.055,
+     "text": "Math mein kuch ajeeb se sawaal hote hain — jinhe ek taraf se solve karna bachchon ka khel hai, par ulta solve karna lagbhag namumkin!"
+    },
+    {
+     "s": 98.509,
+     "e": 101.637,
+     "text": "Example dekho. Maan lo aap do bahut bade prime numbers lete ho —"
+    },
+    {
+     "s": 101.773,
+     "e": 102.5,
+     "text": "P aur Q,"
+    },
+    {
+     "s": 102.637,
+     "e": 104.182,
+     "text": "dono 300 digits lambe!"
+    },
+    {
+     "s": 104.5,
+     "e": 108.464,
+     "text": "Aaj ka koi bhi normal computer 1 second mein in dono ko multiply kar dega,"
+    },
+    {
+     "s": 108.627,
+     "e": 109.973,
+     "text": "aur aapko answer de dega:"
+    },
+    {
+     "s": 110.137,
+     "e": 113.137,
+     "text": "N = P × Q — ek giant 600-digit ka number."
+    },
+    {
+     "s": 113.591,
+     "e": 116.264,
+     "text": "Par ab usi computer ko sirf wo answer N do aur bolo —"
+    },
+    {
+     "s": 116.464,
+     "e": 120.718,
+     "text": "\"Chal, wapas dhoondh kar bata kin do numbers P aur Q ko multiply karke ye bana tha\" —"
+    },
+    {
+     "s": 120.918,
+     "e": 124.609,
+     "text": "toh aaj ke sabse tez supercomputer ko bhi lakhon saal lag jayenge!"
+    },
+    {
+     "s": 125.109,
+     "e": 131.127,
+     "text": "Yahi exact math aapke UPI ke peeche chalti hai! Aapka bank chupke se do bade prime numbers P aur Q chunta hai."
+    },
+    {
+     "s": 131.355,
+     "e": 132.773,
+     "text": "Ye uski secret chaabi hai —"
+    },
+    {
+     "s": 132.955,
+     "e": 134.409,
+     "text": "bank ye kisi ko nahi batata,"
+    },
+    {
+     "s": 134.546,
+     "e": 136.673,
+     "text": "na aapko, na chaiwale ko, kisi ko nahi!"
+    },
+    {
+     "s": 137.037,
+     "e": 139.418,
+     "text": "Phir bank dono ko multiply karke N bana leta hai"
+    },
+    {
+     "s": 139.527,
+     "e": 141.473,
+     "text": "aur wo N poori duniya ko de deta hai."
+    },
+    {
+     "s": 141.746,
+     "e": 143.327,
+     "text": "Yahi N hai wo khula taala!"
+    },
+    {
+     "s": 143.782,
+     "e": 149.946,
+     "text": "Aapka phone isi N se aapka payment lock karta hai. Par twist ye hai ki N sirf payment ko lock kar sakta hai, unlock nahi!"
+    },
+    {
+     "s": 150.173,
+     "e": 155.391,
+     "text": "Unlock karne ke liye jo special number chahiye, wo sirf tab nikalta hai jab aapko asli P aur Q pata hon."
+    },
+    {
+     "s": 155.664,
+     "e": 159.046,
+     "text": "Aur wo sirf bank ke paas hain — toh bank ek second mein payment khol leta hai."
+    },
+    {
+     "s": 159.5,
+     "e": 164.5,
+     "text": "Ab agar koi hacker raste mein box pakad bhi le — uske paas box hai, uske paas public N bhi hai,"
+    },
+    {
+     "s": 164.609,
+     "e": 166.209,
+     "text": "par N se taala khulega nahi!"
+    },
+    {
+     "s": 166.391,
+     "e": 169.246,
+     "text": "Kholne ke liye use N ko tod kar P aur Q nikaalna padega —"
+    },
+    {
+     "s": 169.355,
+     "e": 170.846,
+     "text": "jismein lakhon saal lag jayenge!"
+    },
+    {
+     "s": 171.346,
+     "e": 173.418,
+     "text": "Ek second socho ye kitni kamaal ki cheez hai:"
+    },
+    {
+     "s": 173.6,
+     "e": 176.927,
+     "text": "aap ek aise chaiwale ko paisa bhej dete ho jisse aap kabhi mile nahi,"
+    },
+    {
+     "s": 177.091,
+     "e": 179.382,
+     "text": "ek aise bank ke through jahan aap kabhi gaye nahi,"
+    },
+    {
+     "s": 179.564,
+     "e": 182.346,
+     "text": "bina koi password share kiye! Taala poori duniya ke paas tha,"
+    },
+    {
+     "s": 182.455,
+     "e": 184.437,
+     "text": "par chaabi kabhi bank se bahar nikli hi nahi!"
+    },
+    {
+     "s": 184.891,
+     "e": 186.8,
+     "text": "Ise kehte hain RSA Algorithm —"
+    },
+    {
+     "s": 186.982,
+     "e": 190.909,
+     "text": "aur yahi aapke UPI, net banking, Aadhaar aur debit card chip ko safe rakhta hai."
+    },
+    {
+     "s": 191.455,
+     "e": 195.682,
+     "text": "Par RSA akela taala nahi hai. Doosra taala hai Elliptic Curve Cryptography —"
+    },
+    {
+     "s": 195.882,
+     "e": 198.682,
+     "text": "aur trust me, is poori kahani ki sabse khoobsurat cheez yahi hai!"
+    },
+    {
+     "s": 199.137,
+     "e": 201.646,
+     "text": "Ye shuru hota hai ek simple si math ki curve se:"
+    },
+    {
+     "s": 201.827,
+     "e": 203.973,
+     "text": "y² = x³ + 7."
+    },
+    {
+     "s": 204.337,
+     "e": 208.791,
+     "text": "Bitcoin exact isi equation par chalta hai, aur isi wajah se Bitcoin ko todna itna mushkil hai."
+    },
+    {
+     "s": 209.246,
+     "e": 212.518,
+     "text": "Is curve par sab ek starting point maan lete hain — chalo use G bolte hain."
+    },
+    {
+     "s": 212.837,
+     "e": 214.309,
+     "text": "Ab game dekho kitna simple hai:"
+    },
+    {
+     "s": 214.491,
+     "e": 218.818,
+     "text": "aap G ko chhooti hui ek seedhi line khichte ho, wo curve par ek aur jagah takrati hai."
+    },
+    {
+     "s": 218.955,
+     "e": 220.773,
+     "text": "Us point ko neeche flip kar do —"
+    },
+    {
+     "s": 220.882,
+     "e": 224.327,
+     "text": "ye ho gaya 1 Jump. Phir G aur us naye point se line khicho,"
+    },
+    {
+     "s": 224.437,
+     "e": 225.455,
+     "text": "wo phir takrayegi,"
+    },
+    {
+     "s": 225.564,
+     "e": 227.891,
+     "text": "use phir flip kar do — ye ho gaya 2 Jumps."
+    },
+    {
+     "s": 228.164,
+     "e": 230.309,
+     "text": "Aur aise aap jitni baar chaaho jump maarte jao!"
+    },
+    {
+     "s": 230.809,
+     "e": 234.882,
+     "text": "Ab asli jaadu dekho: aapne chupke se kitni jumps maari, wo aapki secret chaabi hai."
+    },
+    {
+     "s": 235.109,
+     "e": 237.673,
+     "text": "Aur aap aakhir mein jis point par ruke, wo hai khula taala!"
+    },
+    {
+     "s": 238.127,
+     "e": 244.018,
+     "text": "Ab kisi ko bhi aapka account kholne ke liye sirf landing point dekh kar ye guess karna padega ki aapne kitni jumps maari thi —"
+    },
+    {
+     "s": 244.182,
+     "e": 250.091,
+     "text": "aur ismein aaj ke computers ko arabon saal lag jayenge! Exact isi tarike se Bitcoin aur aapka WhatsApp safe rehta hai."
+    },
+    {
+     "s": 250.637,
+     "e": 257.618,
+     "text": "Toh ab aap samajh gaye na? Aapka UPI, net banking, WhatsApp, Aadhaar, debit card, har shopping website — sab sirf ek bharose par tike hain:"
+    },
+    {
+     "s": 257.755,
+     "e": 260.373,
+     "text": "ki koi hacker in math tricks ko jaldi solve nahi kar payega."
+    },
+    {
+     "s": 260.873,
+     "e": 263.764,
+     "text": "Par pichle 30 saal se scientists ko ek kadwa sach pata tha —"
+    },
+    {
+     "s": 263.927,
+     "e": 266.055,
+     "text": "jis din ek bada Quantum Computer ban gaya,"
+    },
+    {
+     "s": 266.164,
+     "e": 269.418,
+     "text": "wo in dono math taalon ko badi aasaani se ulta solve kar dega,"
+    },
+    {
+     "s": 269.527,
+     "e": 271.673,
+     "text": "aur ye saare taale bina chaabi ke khul jayenge!"
+    },
+    {
+     "s": 272.173,
+     "e": 275.827,
+     "text": "Ab aap poochoge — \"Toh kya AI ki wajah se ye math solve karna aasan ho gaya?\""
+    },
+    {
+     "s": 276.191,
+     "e": 279.191,
+     "text": "Ruko — us AI wale twist par abhi ek minute mein aate hain."
+    },
+    {
+     "s": 279.691,
+     "e": 283.764,
+     "text": "Kyunki usse pehle ek aur darawna sach hai. Bada quantum computer toh abhi bana hi nahi hai!"
+    },
+    {
+     "s": 283.991,
+     "e": 287.155,
+     "text": "Par problem ye hai ki hackers ko wo computer AAJ chahiye hi nahi!"
+    },
+    {
+     "s": 287.409,
+     "e": 291.809,
+     "text": "Wo aaj saara locked data chura kar save kar sakte hain, aur 10 saal baad jab wo computer ban jayega,"
+    },
+    {
+     "s": 291.918,
+     "e": 293.027,
+     "text": "tab aaram se khol lenge!"
+    },
+    {
+     "s": 293.527,
+     "e": 300.027,
+     "text": "Imagine karo — agar kuch hackers ya dushman desh aaj India ke Defence Ministry se nikalne wala encrypted data chupchaap record kar rahe hain."
+    },
+    {
+     "s": 300.3,
+     "e": 303.082,
+     "text": "Aaj unke liye wo sab kachra hai — ek shabd samajh nahi aayega..."
+    },
+    {
+     "s": 303.355,
+     "e": 304.5,
+     "text": "par sirf AAJ ke liye."
+    },
+    {
+     "s": 304.773,
+     "e": 307.155,
+     "text": "Wo har ek byte save karke intezaar karenge."
+    },
+    {
+     "s": 307.564,
+     "e": 311.855,
+     "text": "Aur 10 saal baad, jab bada quantum computer ready hoga, wo saari purani recordings khol denge!"
+    },
+    {
+     "s": 312.082,
+     "e": 314.718,
+     "text": "Unhe humare spies ke naam, weapons ke blueprints,"
+    },
+    {
+     "s": 314.9,
+     "e": 318.755,
+     "text": "aur wo har secret mil jayega jo 10 saal baad bhi desh ke khilaaf use ho sakta hai!"
+    },
+    {
+     "s": 319.3,
+     "e": 327.9,
+     "text": "Ye koi Hollywood script nahi hai. 2 December 2026 ko khud NSA ne bola ki adversaries aaj hi encrypted data collect kar rahe hain taaki future mein decrypt kar sakein!"
+    },
+    {
+     "s": 328.173,
+     "e": 329.482,
+     "text": "Experts ise kehte hain"
+    },
+    {
+     "s": 329.618,
+     "e": 331.091,
+     "text": "\"Harvest Now, Decrypt Later.\""
+    },
+    {
+     "s": 331.637,
+     "e": 338.255,
+     "text": "2015 mein hackers ne America ke government systems se 2.15 crore logon ki security files aur 56 lakh fingerprints chura liye the!"
+    },
+    {
+     "s": 338.573,
+     "e": 341.209,
+     "text": "Socho — aap password badal sakte ho, apne fingerprints nahi!"
+    },
+    {
+     "s": 341.527,
+     "e": 346.291,
+     "text": "Aur India mein bhi 2020 se 2022 ke beech aisi hi khabrein saamne aayi thi —"
+    }
+   ]
+  },
+  "seg_06": {
+   "dur": 63.745,
+   "lines": [
+    {
+     "s": -0.0,
+     "e": 4.909,
+     "text": "Isi darr ki wajah se, duniya bhar ki sarkaron ne dheere-dheere ek aur bhi khatarnak taale par shift hona shuru kiya —"
+    },
+    {
+     "s": 5.046,
+     "e": 6.246,
+     "text": "jise kehte hain Lattices."
+    },
+    {
+     "s": 6.7,
+     "e": 10.046,
+     "text": "Simple words mein samjho: ek giant points ka jaal imagine karo — 3D mein nahi,"
+    },
+    {
+     "s": 10.155,
+     "e": 11.282,
+     "text": "hundreds of dimensions mein!"
+    },
+    {
+     "s": 11.555,
+     "e": 14.327,
+     "text": "Us jaal ke andar ek chhupa hua dot dhoondhna itna mushkil tha ki"
+    },
+    {
+     "s": 14.418,
+     "e": 17.364,
+     "text": "maana jaata tha Quantum Computer bhi ise nahi tod payega."
+    },
+    {
+     "s": 17.637,
+     "e": 22.509,
+     "text": "Ye waada tha! Toh duniya bhar ke banks aur governments ne karodon kharch karke dheere-dheere apne purane taale"
+    },
+    {
+     "s": 22.6,
+     "e": 24.855,
+     "text": "in naye Lattice taalon mein badalne shuru kar diye."
+    },
+    {
+     "s": 25.4,
+     "e": 27.091,
+     "text": "Par phir aaya November 2026."
+    },
+    {
+     "s": 27.5,
+     "e": 30.773,
+     "text": "Claude banane wali AI company Anthropic ne ek research paper publish kiya —"
+    },
+    {
+     "s": 30.909,
+     "e": 37.764,
+     "text": "jismein dikhaya ki unke AI models ne aise theoretical tareeke dhoondh nikale hain jinse future ka quantum computer Lattice taalon par bhi attack kar sakta hai!"
+    },
+    {
+     "s": 38.264,
+     "e": 39.973,
+     "text": "Ab ek honest fact check zaroori hai:"
+    },
+    {
+     "s": 40.173,
+     "e": 43.1,
+     "text": "kai logon ko laga ki Claude aaj hi ye saare taale tod sakta hai —"
+    },
+    {
+     "s": 43.237,
+     "e": 43.909,
+     "text": "ye galat hai."
+    },
+    {
+     "s": 44.182,
+     "e": 49.291,
+     "text": "Khud Anthropic ne saaf likha ki is research se aaj ke real-world security systems ko koi practical khatra nahi hai."
+    },
+    {
+     "s": 49.564,
+     "e": 54.437,
+     "text": "Par unhone ishaara de diya ki ye naye structured Lattice taale bhi bahut lambe time tak safe nahi rahenge!"
+    },
+    {
+     "s": 54.937,
+     "e": 58.009,
+     "text": "Toh poori picture jodo — ek taraf hackers roz data jama kar rahe hain,"
+    },
+    {
+     "s": 58.146,
+     "e": 60.4,
+     "text": "doosri taraf AI models har mahine aur tez ho rahe hain,"
+    },
+    {
+     "s": 60.564,
+     "e": 63.746,
+     "text": "aur duniya ke sabse bade tech leaders khud kya bol rahe hain, zara suno —"
+    }
+   ]
+  },
+  "seg_07": {
+   "dur": 106.045,
+   "lines": [
+    {
+     "s": 0.0,
+     "e": 3.618,
+     "text": "Yahi wajah hai ki jaise hi Wall Street khula, cybersecurity stocks phat pade!"
+    },
+    {
+     "s": 3.891,
+     "e": 7.145,
+     "text": "Kyunki agar duniya ke har ek bank, har government aur har system"
+    },
+    {
+     "s": 7.218,
+     "e": 8.582,
+     "text": "ko dobara lock karna padega,"
+    },
+    {
+     "s": 8.718,
+     "e": 10.945,
+     "text": "toh jo companies ye naye locks banati hain,"
+    },
+    {
+     "s": 11.054,
+     "e": 12.963,
+     "text": "wo aage chalkar beintehaa paisa banayengi!"
+    },
+    {
+     "s": 13.509,
+     "e": 16.091,
+     "text": "Ab asli sawaal — hum Indians ke liye ismein kya mauka hai?"
+    },
+    {
+     "s": 16.318,
+     "e": 17.827,
+     "text": "Teen baatein bilkul dhyaan se sunna."
+    },
+    {
+     "s": 18.372,
+     "e": 21.082,
+     "text": "Pehli baat — agar aap stock market mein invest karte ho,"
+    },
+    {
+     "s": 21.218,
+     "e": 25.618,
+     "text": "toh cybersecurity companies par nazar zaroor rakhna, kyunki ab ye kisi company ke liye optional nahi,"
+    },
+    {
+     "s": 25.691,
+     "e": 27.0,
+     "text": "majboori ban chuki hai."
+    },
+    {
+     "s": 27.545,
+     "e": 29.836,
+     "text": "Doosri baat — agar aap IT ya tech services mein ho,"
+    },
+    {
+     "s": 29.945,
+     "e": 32.018,
+     "text": "toh ye India ke liye 1999 ke"
+    },
+    {
+     "s": 32.063,
+     "e": 34.209,
+     "text": "Y2K jaisa naya mauka ban sakta hai!"
+    },
+    {
+     "s": 34.572,
+     "e": 38.227,
+     "text": "1999 mein purane computers saal ko sirf do digits mein save karte the."
+    },
+    {
+     "s": 38.5,
+     "e": 41.372,
+     "text": "Kisi ko nahi pata tha 99 se 00 hone par kya hoga —"
+    },
+    {
+     "s": 41.482,
+     "e": 43.154,
+     "text": "banks aur flights crash hone ka darr tha."
+    },
+    {
+     "s": 43.382,
+     "e": 45.563,
+     "text": "Karodon lines ka code line-by-line theek karna pada —"
+    },
+    {
+     "s": 45.7,
+     "e": 51.154,
+     "text": "kaam bada boring tha, par usi ek crisis ne TCS, Infosys aur Wipro ko billion-dollar global companies bana diya!"
+    },
+    {
+     "s": 51.427,
+     "e": 55.554,
+     "text": "Aaj Post-Quantum Migration India ke liye exact wahi mini-Y2K moment hai!"
+    },
+    {
+     "s": 56.1,
+     "e": 58.7,
+     "text": "Aur teesri baat — agar aap ek entrepreneur ya founder ho,"
+    },
+    {
+     "s": 58.809,
+     "e": 60.263,
+     "text": "toh ye bahut dhyaan se sunna."
+    },
+    {
+     "s": 60.582,
+     "e": 68.445,
+     "text": "India ki cyber agency CERT-In ne India ke banks, companies aur sarkari offices ko bol diya hai ki apne system mein lage har ek purane taale ki"
+    },
+    {
+     "s": 68.491,
+     "e": 71.545,
+     "text": "list banao aur naye locks par shift hone ka plan ready karo."
+    },
+    {
+     "s": 72.045,
+     "e": 75.9,
+     "text": "Aur sach bataun? Is desh ke kuch sabse bade banks khud is khatre ke saamne kamzor hain —"
+    },
+    {
+     "s": 76.036,
+     "e": 79.218,
+     "text": "main naam nahi lunga, aap thoda sa Google karoge toh turant mil jayega."
+    },
+    {
+     "s": 79.672,
+     "e": 85.036,
+     "text": "Toh tech founders ke liye — in purane locks ko dhoondhna, map karna aur replace karna ek massive business opportunity ban sakti hai!"
+    },
+    {
+     "s": 85.263,
+     "e": 89.118,
+     "text": "America mein startups sirf yahi kaam karne ke liye abhi millions of dollars raise kar rahe hain."
+    },
+    {
+     "s": 89.663,
+     "e": 93.863,
+     "text": "Mujhe lagta hai aane wale time mein Cryptography chupchaap market ka agla sabse bada sector banne wala hai —"
+    },
+    {
+     "s": 94.0,
+     "e": 97.891,
+     "text": "kyunki AI jitna tez aage badhega, duniya ko utne hi mazboot naye taale chahiye honge."
+    },
+    {
+     "s": 98.436,
+     "e": 100.891,
+     "text": "Aur jaisa kaha jaata hai — jab duniya mein bada chaos aata hai,"
+    },
+    {
+     "s": 101.0,
+     "e": 102.127,
+     "text": "aam log usse darte hain,"
+    },
+    {
+     "s": 102.263,
+     "e": 106.045,
+     "text": "par smart investors aur founders usi chaos ko agle bade empire ki seedhi bana lete hain."
+    }
+   ]
+  }
+ },
+ "missing": []
+}

@@ -1,0 +1,10 @@
+BP={
+'h1':[(12913,0.5,None,None),(34235,0.5,'formula',None)],'h2':[(46445,0.5,None,None),(18303,0.5,'₹1.2',None)],'h3':[(5433,0.5,None,None)],'h4':[(5697,0.5,None,None)],
+'c1':[(4733,0.5,None,None),(30544,0.5,'businessman',None),(4747,0.5,'neend',None)],
+'s1':[(46820,0.5,None,None)],'s2':[(46820,3.0,None,None)],'s3':[(47602,0.5,None,None)],'s4':[(5769,0.5,None,None)],'s5':[(4719,0.5,None,None)],
+'s6':[(4786,0.5,None,None),(46748,0.5,'chemical',None)],'s7':[(4730,0.5,None,None)],
+'p1':[(30544,3.0,None,None),(48202,0.5,'HIV',None)],'p2':[(18303,3.0,None,None)],'p3':[(4767,0.5,None,None)],'p4':[(4750,0.5,None,None)],'p5':[(30703,0.5,None,None)],'p6':[(30703,2.5,None,None)],'p7':[(46365,0.5,None,None)],
+'r1':[(47602,3.0,None,None)],'r2':[(5640,0.5,None,None),(17540,0.5,'20-saal',None)],'r3':[(46820,6.0,None,None),(46792,0.5,'Novartis',None)],'r4':[(47016,0.5,None,None)],
+'g1':[(5765,0.5,None,None)],'g2':[(5407,0.5,None,None)],'g3':[(5603,0.5,None,None)],'g4':[(5770,0.5,None,None)],
+'e1':[(2856,0.5,None,None)],'e2':[(1776,0.5,None,None),(17540,3.0,'doctor',None)],'e3':[(47602,5.0,None,None)],'e4':[(48288,0.5,None,None)],'#END':[(35887,0.5,None,None)],
+}

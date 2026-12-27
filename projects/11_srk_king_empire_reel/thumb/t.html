@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Anton}
+.a{position:absolute}.c{left:0;right:0;text-align:center}.mk{font-family:Marker}
+.chip{display:inline-block;padding:14px 40px;border-radius:20px;font-family:Mont;font-weight:900}
+</style></head><body><div id="root"></div>
+<script>
+const CR=c=>`<svg viewBox="0 0 300 200" width="100%" height="100%"><path d="M20 170 L40 50 L100 110 L150 20 L200 110 L260 50 L280 170 Z" fill="${c}" stroke="#7a5a00" stroke-width="6"/><rect x="20" y="165" width="260" height="28" rx="8" fill="#e0a800"/><circle cx="150" cy="20" r="14" fill="#fff6c8"/><circle cx="40" cy="50" r="11" fill="#fff6c8"/><circle cx="260" cy="50" r="11" fill="#fff6c8"/><circle cx="100" cy="140" r="10" fill="#d71920"/><circle cx="150" cy="140" r="12" fill="#2fe08a"/><circle cx="200" cy="140" r="10" fill="#4da3ff"/></svg>`;
+const v=new URLSearchParams(location.search).get('v')||'1',R=document.getElementById('root');
+if(v==='1'){R.innerHTML=`
+<div class="a" style="inset:0;background:#ffd21f"></div>
+<div class="a" style="inset:0;background:repeating-linear-gradient(135deg,rgba(0,0,0,.05) 0 30px,transparent 30px 60px)"></div>
+<div class="a c" style="top:150px"><span class="chip" style="font-size:56px;background:#111;color:#ffd21f">SHAH RUKH KHAN</span></div>
+<div class="a" style="left:330px;top:300px;width:420px;height:280px;filter:drop-shadow(0 20px 20px rgba(0,0,0,.35))">${CR('#fff3b0')}</div>
+<div class="a c" style="top:560px;font-size:330px;line-height:1;color:#111;letter-spacing:10px">₹7,300</div>
+<div class="a c" style="top:900px;font-size:170px;line-height:1;color:#111">CRORE</div>
+<div class="a" style="left:120px;top:1120px;width:840px;height:200px;background:#fff;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:104px;color:#222;box-shadow:0 30px 60px rgba(0,0,0,.25)">ACTING FEES</div>
+<svg class="a" style="left:110px;top:1100px" width="860" height="240"><path d="M20 30 L840 210 M840 30 L20 210" stroke="#e0001b" stroke-width="14" opacity=".9" stroke-linecap="round"/></svg>
+<div class="a c" style="top:1380px;font-size:120px;line-height:1.05;color:#e0001b">SE NAHI BANE!</div>
+<div class="a c mk" style="top:1560px;font-size:76px;color:#111">3 secret engines 👇</div>`}
+else if(v==='3'){R.innerHTML=`
+<div class="a" style="inset:0;background:url(bg3.jpg) center/cover;filter:blur(8px) brightness(.3) saturate(.5) sepia(.6)"></div>
+<div class="a" style="inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(243,190,70,.45),rgba(0,0,0,.95) 68%)"></div>
+${[...Array(30)].map((_,i)=>`<div class="a" style="left:${(i*397)%1080}px;top:${(i*733)%1700+60}px;width:${4+i%5*3}px;height:${4+i%5*3}px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 ${10+i%4*8}px #ffd36b;opacity:${.3+(i%3)*.2}"></div>`).join('')}
+<img class="a" src="srk_cut.png" style="left:199px;top:730px;width:1000px;filter:drop-shadow(0 0 50px rgba(243,198,70,.55));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%),linear-gradient(#000 60%,transparent 88%);-webkit-mask-composite:source-in">
+<div class="a" style="left:330px;top:560px;width:330px;height:220px;transform:rotate(-10deg);filter:drop-shadow(0 0 60px rgba(255,200,80,.9))">${CR('#f6cf5a')}</div>
+<div class="a c" style="top:70px;font-family:Mont;font-weight:900;font-size:46px;letter-spacing:14px;color:#e9c87a">SHAH RUKH KHAN</div>
+<div class="a c" style="top:130px;font-size:330px;line-height:1;letter-spacing:6px;background:linear-gradient(180deg,#fff6d0 0%,#f3c646 40%,#a8781c 62%,#f8dd86 80%,#c08a20 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 12px 0 #3a2600) drop-shadow(0 0 60px rgba(243,198,70,.5))">₹7,300</div>
+<div class="a c" style="top:450px;font-size:120px;line-height:1;color:#fff;letter-spacing:34px;text-shadow:0 0 40px #000">CRORE</div>
+<div class="a c" style="top:1430px"><span style="display:inline-block;padding:18px 54px;background:#e0001b;color:#fff;font-size:104px;transform:rotate(-3deg);box-shadow:0 20px 50px rgba(224,0,27,.6)">ACTING SE NAHI!</span></div>
+<div class="a c" style="top:1640px;font-size:92px;color:#fff;line-height:1.1;text-shadow:0 0 30px #000">TOH <span style="color:#f3c646">AAYA KAHAN SE?</span></div>`}
+else{R.innerHTML=`
+<div class="a" style="inset:0;background:url(bg2.jpg) center/cover;filter:blur(3px) brightness(.35) saturate(1.3)"></div>
+<div class="a" style="inset:0;background:radial-gradient(circle at 50% 40%,rgba(91,42,134,.55),rgba(0,0,0,.85) 75%)"></div>
+<div class="a" style="left:360px;top:160px;width:360px;height:240px;filter:drop-shadow(0 0 50px rgba(243,198,70,.8))">${CR('#f3c646')}</div>
+<div class="a c" style="top:400px;font-size:300px;line-height:1;color:#f3c646;letter-spacing:16px;text-shadow:0 0 80px rgba(243,198,70,.6),0 10px 0 #7a5a00">KING</div>
+<div class="a c" style="top:730px;font-size:84px;color:#fff">KA ASLI PAISA</div>
+<div class="a" style="left:90px;top:900px;width:900px;display:flex;flex-direction:column;gap:30px">
+${[['1','RED CHILLIES · IP','#ff3b3b'],['2','RED CHILLIES VFX','#4da3ff'],['3','KKR + 4 TEAMS','#f3c646']].map(([n,t,c])=>`<div style="height:170px;border-radius:26px;border:5px solid ${c};background:rgba(12,13,16,.85);display:flex;align-items:center;gap:36px;padding:0 44px;box-shadow:0 0 60px ${c}55"><span style="font-size:120px;color:${c}">${n}</span><span style="font-size:80px;color:#fff">${t}</span></div>`).join('')}
+</div>
+<div class="a c" style="top:1560px"><span class="chip" style="font-size:60px;background:#e0001b;color:#fff">SALARY ❌ &nbsp; EQUITY ✅</span></div>`}
+</script></body></html>

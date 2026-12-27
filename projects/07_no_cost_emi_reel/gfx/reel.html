@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:Serif;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Serif;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#08070b}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1a1722 0%,#0b0a0f 60%,#050407 100%)}
+#bgglow{position:absolute;width:70%;height:70%;left:15%;top:10%;border-radius:50%;filter:blur(160px);opacity:.28}
+#brl{position:absolute;inset:-3%;}
+#br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.88) brightness(.92)}
+#grade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,90,110,.55),rgba(0,0,0,0) 45%,rgba(255,140,50,.45));mix-blend-mode:soft-light;opacity:.7}
+#dim{position:absolute;inset:0;background:#05040a}
+#gfx{position:absolute;inset:0}
+.scene{position:absolute;inset:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.anton{font-family:Anton;text-transform:uppercase;line-height:1;letter-spacing:.5px}
+.mont{font-family:Mont;font-weight:900}
+.inter{font-family:Inter;font-weight:700}
+.hand{font-family:Hand;font-weight:700;line-height:1}
+.marker{font-family:Marker;line-height:1.05}
+.serif{font-family:Serif;font-weight:900;line-height:1.05}
+.mono{font-family:Mono;font-weight:700}
+.ico svg{width:100%;height:100%;display:block}
+.sh{text-shadow:0 4px 24px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.6)}
+.paper{position:absolute;background-color:#efe9dc;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .18 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),linear-gradient(170deg,rgba(255,255,255,.35),rgba(0,0,0,.06));box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35);color:#1d1b18}
+.chip{display:inline-block;padding:.35em .8em .3em;border-radius:.35em;font-family:Inter;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tape{position:absolute;width:150px;height:44px;background:rgba(240,230,200,.62);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pol{position:absolute;background:#fbfaf6;padding:16px 16px 0;box-shadow:0 25px 60px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.4)}
+.pol img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.05) saturate(.9) sepia(.08)}
+.pol .cap{font-family:Hand;font-weight:700;color:#222;text-align:center;padding:10px 0 14px;line-height:1}
+.sticky{position:absolute;background:linear-gradient(160deg,#ffe866,#f7d42c);box-shadow:0 22px 40px rgba(0,0,0,.5),inset 0 -12px 20px rgba(0,0,0,.06);color:#1a1a1a;font-family:Marker;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.stamp{position:absolute;font-family:Anton;text-transform:uppercase;letter-spacing:3px;padding:10px 26px 4px;border:8px solid;border-radius:12px;line-height:1;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.08' numOctaves='3'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 0 1 1'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)' fill='black'/></svg>");white-space:nowrap}
+.cut{position:absolute;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+#bars{position:absolute;inset:0;pointer-events:none}
+#barT,#barB{position:absolute;left:0;right:0;background:#000;height:0}
+#barT{top:0}#barB{bottom:0}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(0,0,0,.62) 100%)}
+#grain{position:absolute;left:-100px;top:-100px;opacity:.07;mix-blend-mode:overlay}
+#flick{position:absolute;inset:0;background:#000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#caps{position:absolute;left:0;right:0;text-align:center}
+.capL{bottom:58px;font-family:Inter;font-weight:700;font-size:42px;color:#fff;letter-spacing:.2px;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.8)}
+.capL span{background:rgba(0,0,0,.38);padding:4px 16px 6px;border-radius:8px;-webkit-box-decoration-break:clone}
+.capP{top:1390px;padding:0 60px;font-family:Mont;font-weight:900;font-size:76px;line-height:1.12;color:#fff;text-transform:uppercase;text-shadow:0 6px 0 rgba(0,0,0,.65),0 0 30px rgba(0,0,0,.85);-webkit-text-stroke:3px rgba(0,0,0,.45);paint-order:stroke fill}
+.capP span{display:inline-block;margin:0 14px}
+#hook{position:absolute;left:0;right:0;top:120px;text-align:center}
+</style></head>
+<body><div id="stage">
+ <div id="world">
+  <div id="bg"><div id="bgglow"></div></div>
+  <div id="brl"><img id="br"></div>
+  <div id="grade"></div>
+  <div id="dim"></div>
+  <div id="gfx"></div>
+ </div>
+ <div id="leak"></div>
+ <div id="vig"></div>
+ <div id="bars"><div id="barT"></div><div id="barB"></div></div>
+ <div id="caps"></div>
+ <div id="hook"></div>
+ <canvas id="grain"></canvas>
+ <div id="flick"></div>
+ <div id="flash"></div>
+</div>
+<script>
+const CFG={"W":1080,"H":1920,"O":"P","name":"reel","hook":"\"NO-COST EMI\" <span style=\"color:#ff3b3b\">EXIST HI NAHI KARTI</span>","hookDur":3.4};const LOGOS={};const ICONS={"smartphone":"<svg\n  class=\"lucide lucide-smartphone\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" />\n  <path d=\"M12 18h.01\" />\n</svg>","credit-card":"<svg\n  class=\"lucide lucide-credit-card\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" />\n  <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" />\n  <path d=\"M6 14h2\" />\n</svg>","percent":"<svg\n  class=\"lucide lucide-percent\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" />\n  <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" />\n  <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />\n</svg>","landmark":"<svg\n  class=\"lucide lucide-landmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 18v-7\" />\n  <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" />\n  <path d=\"M14 18v-7\" />\n  <path d=\"M18 18v-7\" />\n  <path d=\"M3 22h18\" />\n  <path d=\"M6 18v-7\" />\n</svg>","ban":"<svg\n  class=\"lucide lucide-ban\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" />\n</svg>","circle-x":"<svg\n  class=\"lucide lucide-circle-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m15 9-6 6\" />\n  <path d=\"m9 9 6 6\" />\n</svg>","circle-check":"<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>","calculator":"<svg\n  class=\"lucide lucide-calculator\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" />\n  <line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\" />\n  <line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\" />\n  <path d=\"M16 10h.01\" />\n  <path d=\"M12 10h.01\" />\n  <path d=\"M8 10h.01\" />\n  <path d=\"M12 14h.01\" />\n  <path d=\"M8 14h.01\" />\n  <path d=\"M12 18h.01\" />\n  <path d=\"M8 18h.01\" />\n</svg>","receipt":"<svg\n  class=\"lucide lucide-receipt\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 17V7\" />\n  <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" />\n  <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />\n</svg>","tag":"<svg\n  class=\"lucide lucide-tag\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" />\n  <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />\n</svg>","gift":"<svg\n  class=\"lucide lucide-gift\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 7v14\" />\n  <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" />\n  <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" />\n  <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />\n</svg>","plane":"<svg\n  class=\"lucide lucide-plane\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2\" />\n</svg>","sofa":"<svg\n  class=\"lucide lucide-sofa\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3\" />\n  <path d=\"M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\" />\n  <path d=\"M4 18v2\" />\n  <path d=\"M20 18v2\" />\n  <path d=\"M12 4v9\" />\n</svg>","trending-up":"<svg\n  class=\"lucide lucide-trending-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 7h6v6\" />\n  <path d=\"m22 7-8.5 8.5-5-5L2 17\" />\n</svg>","trending-down":"<svg\n  class=\"lucide lucide-trending-down\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 17h6v-6\" />\n  <path d=\"m22 17-8.5-8.5-5 5L2 7\" />\n</svg>","triangle-alert":"<svg\n  class=\"lucide lucide-triangle-alert\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" />\n</svg>","siren":"<svg\n  class=\"lucide lucide-siren\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" />\n  <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" />\n  <path d=\"M21 12h1\" />\n  <path d=\"M18.5 4.5 18 5\" />\n  <path d=\"M2 12h1\" />\n  <path d=\"M12 2v1\" />\n  <path d=\"m4.929 4.929.707.707\" />\n  <path d=\"M12 12v6\" />\n</svg>","clock":"<svg\n  class=\"lucide lucide-clock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6l4 2\" />\n</svg>","hourglass":"<svg\n  class=\"lucide lucide-hourglass\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 22h14\" />\n  <path d=\"M5 2h14\" />\n  <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" />\n  <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />\n</svg>","wallet":"<svg\n  class=\"lucide lucide-wallet\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />\n</svg>","piggy-bank":"<svg\n  class=\"lucide lucide-piggy-bank\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z\" />\n  <path d=\"M16 10h.01\" />\n  <path d=\"M2 8v1a2 2 0 0 0 2 2h1\" />\n</svg>","badge-percent":"<svg\n  class=\"lucide lucide-badge-percent\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" />\n  <path d=\"m15 9-6 6\" />\n  <path d=\"M9 9h.01\" />\n  <path d=\"M15 15h.01\" />\n</svg>","shopping-bag":"<svg\n  class=\"lucide lucide-shopping-bag\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 10a4 4 0 0 1-8 0\" />\n  <path d=\"M3.103 6.034h17.794\" />\n  <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />\n</svg>","shopping-cart":"<svg\n  class=\"lucide lucide-shopping-cart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\" />\n  <path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\" />\n  <circle cx=\"18\" cy=\"20\" r=\"2\" />\n  <circle cx=\"8\" cy=\"20\" r=\"2\" />\n</svg>","handshake":"<svg\n  class=\"lucide lucide-handshake\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" />\n  <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" />\n  <path d=\"m21 3 1 11h-2\" />\n  <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" />\n  <path d=\"M3 4h8\" />\n</svg>","eye":"<svg\n  class=\"lucide lucide-eye\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>","eye-off":"<svg\n  class=\"lucide lucide-eye-off\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\" />\n  <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" />\n  <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" />\n  <path d=\"m2 2 20 20\" />\n</svg>","file-text":"<svg\n  class=\"lucide lucide-file-text\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />\n  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" />\n</svg>","check":"<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>","x":"<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>","user":"<svg\n  class=\"lucide lucide-user\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" />\n</svg>","users":"<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>","lock":"<svg\n  class=\"lucide lucide-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />\n</svg>","lock-open":"<svg\n  class=\"lucide lucide-lock-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />\n</svg>","flame":"<svg\n  class=\"lucide lucide-flame\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />\n</svg>","zap":"<svg\n  class=\"lucide lucide-zap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />\n</svg>","sparkles":"<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>","crown":"<svg\n  class=\"lucide lucide-crown\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" />\n  <path d=\"M5 21h14\" />\n</svg>","coins":"<svg\n  class=\"lucide lucide-coins\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\" />\n  <path d=\"M15 6h1v4\" />\n  <path d=\"m6.134 14.768.866-.5 2 3.464\" />\n  <circle cx=\"16\" cy=\"8\" r=\"6\" />\n</svg>","banknote":"<svg\n  class=\"lucide lucide-banknote\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <path d=\"M6 12h.01M18 12h.01\" />\n</svg>"};const TL={
+"duration": 89.39,
+"segs": [
+{
+"id": "h1",
+"start": 0.038,
+"end": 3.371,
+"text": "India mein \"No-Cost EMI\" naam ki koi cheez legally exist hi nahi karti —"
+},
+{
+"id": "h2",
+"start": 3.6,
+"end": 7.086,
+"text": "RBI ne 2013 mein hi 0% interest schemes ban kar di thi."
+},
+{
+"id": "h3",
+"start": 7.552,
+"end": 10.371,
+"text": "Phir har sale mein aapko \"No-Cost EMI\" kaise dikhta hai?"
+},
+{
+"id": "c1",
+"start": 11.029,
+"end": 15.457,
+"text": "Jab aap ₹60,000 ka phone 6-month No-Cost EMI par lete ho, toh aapko lagta hai"
+},
+{
+"id": "c2",
+"start": 15.667,
+"end": 17.048,
+"text": "aap ₹0 interest de rahe ho."
+},
+{
+"id": "c3",
+"start": 17.467,
+"end": 20.733,
+"text": "Par peeche bank aur seller milkar ek smart accounting trick chalate hain."
+},
+{
+"id": "m1",
+"start": 21.295,
+"end": 23.924,
+"text": "Simple math dekho. Bank us EMI par real"
+},
+{
+"id": "m2",
+"start": 24.133,
+"end": 27.743,
+"text": "16% p.a. interest charge karta hai — jo 6 mahine mein lagbhag"
+},
+{
+"id": "m3",
+"start": 27.952,
+"end": 29.571,
+"text": "₹2,703 banta hai."
+},
+{
+"id": "m4",
+"start": 30.038,
+"end": 31.2,
+"text": "Seller aapko phone par"
+},
+{
+"id": "m5",
+"start": 31.39,
+"end": 34.886,
+"text": "wahi ₹2,703 ka upfront discount de deta hai, taaki Principal"
+},
+{
+"id": "m6",
+"start": 35.076,
+"end": 37.371,
+"text": "plus Interest milkar wapas ₹60,000 ban jaaye!"
+},
+{
+"id": "m7",
+"start": 37.981,
+"end": 40.343,
+"text": "Par yahan teen hidden costs aapki jeb se jaati hain:"
+},
+{
+"id": "m8",
+"start": 40.81,
+"end": 45.876,
+"text": "Pehla — us ₹2,703 interest par aapko 18% GST alag se dena padta hai."
+},
+{
+"id": "m9",
+"start": 46.248,
+"end": 48.295,
+"text": "Doosra — bank ki processing fee plus GST."
+},
+{
+"id": "m10",
+"start": 48.667,
+"end": 53.857,
+"text": "Teesra — wo ₹2,703 ka cash discount aapko milne ke bajaye seedha bank ki jeb mein chala gaya."
+},
+{
+"id": "r1",
+"start": 54.514,
+"end": 58.114,
+"text": "Aur yahi nahi — credit card banks ka asli jackpot hai \"Minimum Amount Due.\""
+},
+{
+"id": "r2",
+"start": 58.533,
+"end": 61.99,
+"text": "Agar aap bill poora na bharkar sirf 5% minimum due bhar do,"
+},
+{
+"id": "r3",
+"start": 62.219,
+"end": 66.41,
+"text": "toh bank bache hue paise par 36% se 45% saalana interest thokta hai —"
+},
+{
+"id": "r4",
+"start": 66.619,
+"end": 69.771,
+"text": "aur aapka 45-day interest-free period turant khatam ho jaata hai!"
+},
+{
+"id": "e1",
+"start": 70.476,
+"end": 72.01,
+"text": "Isi tarah jo log galti karte hain,"
+},
+{
+"id": "e2",
+"start": 72.238,
+"end": 76.457,
+"text": "unka interest aur merchants ki 2% fee milkar aapka \"free\" airport lounge"
+},
+{
+"id": "e3",
+"start": 76.648,
+"end": 78.695,
+"text": "aur 5% cashback fund karti hai."
+},
+{
+"id": "e4",
+"start": 79.4,
+"end": 86.724,
+"text": "Credit card free paisa nahi hai — ye ek smart financial tool hai, jo sirf tab free rehta hai jab aap har mahine 100% bill time par bharte ho."
+},
+{
+"id": "#END",
+"start": 87.105,
+"end": 89.39,
+"silent": true
+}
+],
+"words": [
+{
+"w": "India",
+"s": 0.038,
+"e": 0.33,
+"seg": "h1"
+},
+{
+"w": "mein",
+"s": 0.33,
+"e": 0.565,
+"seg": "h1"
+},
+{
+"w": "\"No-Cost",
+"s": 0.565,
+"e": 0.915,
+"seg": "h1"
+},
+{
+"w": "EMI\"",
+"s": 0.915,
+"e": 1.09,
+"seg": "h1"
+},
+{
+"w": "naam",
+"s": 1.09,
+"e": 1.325,
+"seg": "h1"
+},
+{
+"w": "ki",
+"s": 1.325,
+"e": 1.442,
+"seg": "h1"
+},
+{
+"w": "koi",
+"s": 1.442,
+"e": 1.617,
+"seg": "h1"
+},
+{
+"w": "cheez",
+"s": 1.617,
+"e": 1.91,
+"seg": "h1"
+},
+{
+"w": "legally",
+"s": 1.91,
+"e": 2.319,
+"seg": "h1"
+},
+{
+"w": "exist",
+"s": 2.319,
+"e": 2.611,
+"seg": "h1"
+},
+{
+"w": "hi",
+"s": 2.611,
+"e": 2.729,
+"seg": "h1"
+},
+{
+"w": "nahi",
+"s": 2.729,
+"e": 2.962,
+"seg": "h1"
+},
+{
+"w": "karti",
+"s": 2.962,
+"e": 3.254,
+"seg": "h1"
+},
+{
+"w": "—",
+"s": 3.254,
+"e": 3.371,
+"seg": "h1"
+},
+{
+"w": "RBI",
+"s": 3.6,
+"e": 3.813,
+"seg": "h2"
+},
+{
+"w": "ne",
+"s": 3.813,
+"e": 3.955,
+"seg": "h2"
+},
+{
+"w": "2013",
+"s": 3.955,
+"e": 4.453,
+"seg": "h2"
+},
+{
+"w": "mein",
+"s": 4.453,
+"e": 4.738,
+"seg": "h2"
+},
+{
+"w": "hi",
+"s": 4.738,
+"e": 4.881,
+"seg": "h2"
+},
+{
+"w": "0%",
+"s": 4.881,
+"e": 5.236,
+"seg": "h2"
+},
+{
+"w": "interest",
+"s": 5.236,
+"e": 5.806,
+"seg": "h2"
+},
+{
+"w": "schemes",
+"s": 5.806,
+"e": 6.303,
+"seg": "h2"
+},
+{
+"w": "ban",
+"s": 6.303,
+"e": 6.516,
+"seg": "h2"
+},
+{
+"w": "kar",
+"s": 6.516,
+"e": 6.73,
+"seg": "h2"
+},
+{
+"w": "di",
+"s": 6.73,
+"e": 6.872,
+"seg": "h2"
+},
+{
+"w": "thi.",
+"s": 6.872,
+"e": 7.086,
+"seg": "h2"
+},
+{
+"w": "Phir",
+"s": 7.552,
+"e": 7.814,
+"seg": "h3"
+},
+{
+"w": "har",
+"s": 7.814,
+"e": 8.011,
+"seg": "h3"
+},
+{
+"w": "sale",
+"s": 8.011,
+"e": 8.273,
+"seg": "h3"
+},
+{
+"w": "mein",
+"s": 8.273,
+"e": 8.536,
+"seg": "h3"
+},
+{
+"w": "aapko",
+"s": 8.536,
+"e": 8.864,
+"seg": "h3"
+},
+{
+"w": "\"No-Cost",
+"s": 8.864,
+"e": 9.257,
+"seg": "h3"
+},
+{
+"w": "EMI\"",
+"s": 9.257,
+"e": 9.453,
+"seg": "h3"
+},
+{
+"w": "kaise",
+"s": 9.453,
+"e": 9.781,
+"seg": "h3"
+},
+{
+"w": "dikhta",
+"s": 9.781,
+"e": 10.175,
+"seg": "h3"
+},
+{
+"w": "hai?",
+"s": 10.175,
+"e": 10.371,
+"seg": "h3"
+},
+{
+"w": "Jab",
+"s": 11.029,
+"e": 11.233,
+"seg": "c1"
+},
+{
+"w": "aap",
+"s": 11.233,
+"e": 11.437,
+"seg": "c1"
+},
+{
+"w": "₹60,000",
+"s": 11.437,
+"e": 12.05,
+"seg": "c1"
+},
+{
+"w": "ka",
+"s": 12.05,
+"e": 12.187,
+"seg": "c1"
+},
+{
+"w": "phone",
+"s": 12.187,
+"e": 12.528,
+"seg": "c1"
+},
+{
+"w": "6-month",
+"s": 12.528,
+"e": 13.141,
+"seg": "c1"
+},
+{
+"w": "No-Cost",
+"s": 13.141,
+"e": 13.55,
+"seg": "c1"
+},
+{
+"w": "EMI",
+"s": 13.55,
+"e": 13.754,
+"seg": "c1"
+},
+{
+"w": "par",
+"s": 13.754,
+"e": 13.958,
+"seg": "c1"
+},
+{
+"w": "lete",
+"s": 13.958,
+"e": 14.23,
+"seg": "c1"
+},
+{
+"w": "ho,",
+"s": 14.23,
+"e": 14.367,
+"seg": "c1"
+},
+{
+"w": "toh",
+"s": 14.367,
+"e": 14.571,
+"seg": "c1"
+},
+{
+"w": "aapko",
+"s": 14.571,
+"e": 14.912,
+"seg": "c1"
+},
+{
+"w": "lagta",
+"s": 14.912,
+"e": 15.252,
+"seg": "c1"
+},
+{
+"w": "hai",
+"s": 15.252,
+"e": 15.457,
+"seg": "c1"
+},
+{
+"w": "aap",
+"s": 15.667,
+"e": 15.839,
+"seg": "c2"
+},
+{
+"w": "₹0",
+"s": 15.839,
+"e": 16.127,
+"seg": "c2"
+},
+{
+"w": "interest",
+"s": 16.127,
+"e": 16.588,
+"seg": "c2"
+},
+{
+"w": "de",
+"s": 16.588,
+"e": 16.703,
+"seg": "c2"
+},
+{
+"w": "rahe",
+"s": 16.703,
+"e": 16.932,
+"seg": "c2"
+},
+{
+"w": "ho.",
+"s": 16.932,
+"e": 17.048,
+"seg": "c2"
+},
+{
+"w": "Par",
+"s": 17.467,
+"e": 17.628,
+"seg": "c3"
+},
+{
+"w": "peeche",
+"s": 17.628,
+"e": 17.949,
+"seg": "c3"
+},
+{
+"w": "bank",
+"s": 17.949,
+"e": 18.163,
+"seg": "c3"
+},
+{
+"w": "aur",
+"s": 18.163,
+"e": 18.324,
+"seg": "c3"
+},
+{
+"w": "seller",
+"s": 18.324,
+"e": 18.645,
+"seg": "c3"
+},
+{
+"w": "milkar",
+"s": 18.645,
+"e": 18.966,
+"seg": "c3"
+},
+{
+"w": "ek",
+"s": 18.966,
+"e": 19.073,
+"seg": "c3"
+},
+{
+"w": "smart",
+"s": 19.073,
+"e": 19.341,
+"seg": "c3"
+},
+{
+"w": "accounting",
+"s": 19.341,
+"e": 19.876,
+"seg": "c3"
+},
+{
+"w": "trick",
+"s": 19.876,
+"e": 20.144,
+"seg": "c3"
+},
+{
+"w": "chalate",
+"s": 20.144,
+"e": 20.519,
+"seg": "c3"
+},
+{
+"w": "hain.",
+"s": 20.519,
+"e": 20.733,
+"seg": "c3"
+},
+{
+"w": "Simple",
+"s": 21.295,
+"e": 21.804,
+"seg": "m1"
+},
+{
+"w": "math",
+"s": 21.804,
+"e": 22.143,
+"seg": "m1"
+},
+{
+"w": "dekho.",
+"s": 22.143,
+"e": 22.568,
+"seg": "m1"
+},
+{
+"w": "Bank",
+"s": 22.568,
+"e": 22.907,
+"seg": "m1"
+},
+{
+"w": "us",
+"s": 22.907,
+"e": 23.076,
+"seg": "m1"
+},
+{
+"w": "EMI",
+"s": 23.076,
+"e": 23.33,
+"seg": "m1"
+},
+{
+"w": "par",
+"s": 23.33,
+"e": 23.585,
+"seg": "m1"
+},
+{
+"w": "real",
+"s": 23.585,
+"e": 23.924,
+"seg": "m1"
+},
+{
+"w": "16%",
+"s": 24.133,
+"e": 24.52,
+"seg": "m2"
+},
+{
+"w": "p.a.",
+"s": 24.52,
+"e": 24.649,
+"seg": "m2"
+},
+{
+"w": "interest",
+"s": 24.649,
+"e": 25.165,
+"seg": "m2"
+},
+{
+"w": "charge",
+"s": 25.165,
+"e": 25.551,
+"seg": "m2"
+},
+{
+"w": "karta",
+"s": 25.551,
+"e": 25.873,
+"seg": "m2"
+},
+{
+"w": "hai",
+"s": 25.873,
+"e": 26.067,
+"seg": "m2"
+},
+{
+"w": "—",
+"s": 26.067,
+"e": 26.196,
+"seg": "m2"
+},
+{
+"w": "jo",
+"s": 26.196,
+"e": 26.325,
+"seg": "m2"
+},
+{
+"w": "6",
+"s": 26.325,
+"e": 26.647,
+"seg": "m2"
+},
+{
+"w": "mahine",
+"s": 26.647,
+"e": 27.034,
+"seg": "m2"
+},
+{
+"w": "mein",
+"s": 27.034,
+"e": 27.291,
+"seg": "m2"
+},
+{
+"w": "lagbhag",
+"s": 27.291,
+"e": 27.743,
+"seg": "m2"
+},
+{
+"w": "₹2,703",
+"s": 27.952,
+"e": 28.762,
+"seg": "m3"
+},
+{
+"w": "banta",
+"s": 28.762,
+"e": 29.268,
+"seg": "m3"
+},
+{
+"w": "hai.",
+"s": 29.268,
+"e": 29.571,
+"seg": "m3"
+},
+{
+"w": "Seller",
+"s": 30.038,
+"e": 30.405,
+"seg": "m4"
+},
+{
+"w": "aapko",
+"s": 30.405,
+"e": 30.71,
+"seg": "m4"
+},
+{
+"w": "phone",
+"s": 30.71,
+"e": 31.016,
+"seg": "m4"
+},
+{
+"w": "par",
+"s": 31.016,
+"e": 31.2,
+"seg": "m4"
+},
+{
+"w": "wahi",
+"s": 31.39,
+"e": 31.659,
+"seg": "m5"
+},
+{
+"w": "₹2,703",
+"s": 31.659,
+"e": 32.197,
+"seg": "m5"
+},
+{
+"w": "ka",
+"s": 32.197,
+"e": 32.331,
+"seg": "m5"
+},
+{
+"w": "upfront",
+"s": 32.331,
+"e": 32.802,
+"seg": "m5"
+},
+{
+"w": "discount",
+"s": 32.802,
+"e": 33.34,
+"seg": "m5"
+},
+{
+"w": "de",
+"s": 33.34,
+"e": 33.474,
+"seg": "m5"
+},
+{
+"w": "deta",
+"s": 33.474,
+"e": 33.743,
+"seg": "m5"
+},
+{
+"w": "hai,",
+"s": 33.743,
+"e": 33.945,
+"seg": "m5"
+},
+{
+"w": "taaki",
+"s": 33.945,
+"e": 34.281,
+"seg": "m5"
+},
+{
+"w": "Principal",
+"s": 34.281,
+"e": 34.886,
+"seg": "m5"
+},
+{
+"w": "plus",
+"s": 35.076,
+"e": 35.306,
+"seg": "m6"
+},
+{
+"w": "Interest",
+"s": 35.306,
+"e": 35.765,
+"seg": "m6"
+},
+{
+"w": "milkar",
+"s": 35.765,
+"e": 36.11,
+"seg": "m6"
+},
+{
+"w": "wapas",
+"s": 36.11,
+"e": 36.396,
+"seg": "m6"
+},
+{
+"w": "₹60,000",
+"s": 36.396,
+"e": 36.912,
+"seg": "m6"
+},
+{
+"w": "ban",
+"s": 36.912,
+"e": 37.085,
+"seg": "m6"
+},
+{
+"w": "jaaye!",
+"s": 37.085,
+"e": 37.371,
+"seg": "m6"
+},
+{
+"w": "Par",
+"s": 37.981,
+"e": 38.15,
+"seg": "m7"
+},
+{
+"w": "yahan",
+"s": 38.15,
+"e": 38.43,
+"seg": "m7"
+},
+{
+"w": "teen",
+"s": 38.43,
+"e": 38.656,
+"seg": "m7"
+},
+{
+"w": "hidden",
+"s": 38.656,
+"e": 38.993,
+"seg": "m7"
+},
+{
+"w": "costs",
+"s": 38.993,
+"e": 39.274,
+"seg": "m7"
+},
+{
+"w": "aapki",
+"s": 39.274,
+"e": 39.555,
+"seg": "m7"
+},
+{
+"w": "jeb",
+"s": 39.555,
+"e": 39.724,
+"seg": "m7"
+},
+{
+"w": "se",
+"s": 39.724,
+"e": 39.837,
+"seg": "m7"
+},
+{
+"w": "jaati",
+"s": 39.837,
+"e": 40.118,
+"seg": "m7"
+},
+{
+"w": "hain:",
+"s": 40.118,
+"e": 40.343,
+"seg": "m7"
+},
+{
+"w": "Pehla",
+"s": 40.81,
+"e": 41.257,
+"seg": "m8"
+},
+{
+"w": "—",
+"s": 41.257,
+"e": 41.436,
+"seg": "m8"
+},
+{
+"w": "us",
+"s": 41.436,
+"e": 41.615,
+"seg": "m8"
+},
+{
+"w": "₹2,703",
+"s": 41.615,
+"e": 42.332,
+"seg": "m8"
+},
+{
+"w": "interest",
+"s": 42.332,
+"e": 43.049,
+"seg": "m8"
+},
+{
+"w": "par",
+"s": 43.049,
+"e": 43.317,
+"seg": "m8"
+},
+{
+"w": "aapko",
+"s": 43.317,
+"e": 43.766,
+"seg": "m8"
+},
+{
+"w": "18%",
+"s": 43.766,
+"e": 44.303,
+"seg": "m8"
+},
+{
+"w": "GST",
+"s": 44.303,
+"e": 44.571,
+"seg": "m8"
+},
+{
+"w": "alag",
+"s": 44.895,
+"e": 45.113,
+"seg": "m8"
+},
+{
+"w": "se",
+"s": 45.113,
+"e": 45.222,
+"seg": "m8"
+},
+{
+"w": "dena",
+"s": 45.222,
+"e": 45.44,
+"seg": "m8"
+},
+{
+"w": "padta",
+"s": 45.44,
+"e": 45.712,
+"seg": "m8"
+},
+{
+"w": "hai.",
+"s": 45.712,
+"e": 45.876,
+"seg": "m8"
+},
+{
+"w": "Doosra",
+"s": 46.248,
+"e": 46.609,
+"seg": "m9"
+},
+{
+"w": "—",
+"s": 46.609,
+"e": 46.73,
+"seg": "m9"
+},
+{
+"w": "bank",
+"s": 46.73,
+"e": 46.97,
+"seg": "m9"
+},
+{
+"w": "ki",
+"s": 46.97,
+"e": 47.09,
+"seg": "m9"
+},
+{
+"w": "processing",
+"s": 47.09,
+"e": 47.693,
+"seg": "m9"
+},
+{
+"w": "fee",
+"s": 47.693,
+"e": 47.873,
+"seg": "m9"
+},
+{
+"w": "plus",
+"s": 47.873,
+"e": 48.114,
+"seg": "m9"
+},
+{
+"w": "GST.",
+"s": 48.114,
+"e": 48.295,
+"seg": "m9"
+},
+{
+"w": "Teesra",
+"s": 48.667,
+"e": 49.066,
+"seg": "m10"
+},
+{
+"w": "—",
+"s": 49.066,
+"e": 49.199,
+"seg": "m10"
+},
+{
+"w": "wo",
+"s": 49.199,
+"e": 49.332,
+"seg": "m10"
+},
+{
+"w": "₹2,703",
+"s": 49.332,
+"e": 49.865,
+"seg": "m10"
+},
+{
+"w": "ka",
+"s": 49.865,
+"e": 49.997,
+"seg": "m10"
+},
+{
+"w": "cash",
+"s": 49.997,
+"e": 50.264,
+"seg": "m10"
+},
+{
+"w": "discount",
+"s": 50.264,
+"e": 50.796,
+"seg": "m10"
+},
+{
+"w": "aapko",
+"s": 50.796,
+"e": 51.129,
+"seg": "m10"
+},
+{
+"w": "milne",
+"s": 51.129,
+"e": 51.462,
+"seg": "m10"
+},
+{
+"w": "ke",
+"s": 51.462,
+"e": 51.594,
+"seg": "m10"
+},
+{
+"w": "bajaye",
+"s": 51.594,
+"e": 51.994,
+"seg": "m10"
+},
+{
+"w": "seedha",
+"s": 51.994,
+"e": 52.393,
+"seg": "m10"
+},
+{
+"w": "bank",
+"s": 52.393,
+"e": 52.659,
+"seg": "m10"
+},
+{
+"w": "ki",
+"s": 52.659,
+"e": 52.792,
+"seg": "m10"
+},
+{
+"w": "jeb",
+"s": 52.792,
+"e": 52.992,
+"seg": "m10"
+},
+{
+"w": "mein",
+"s": 52.992,
+"e": 53.258,
+"seg": "m10"
+},
+{
+"w": "chala",
+"s": 53.258,
+"e": 53.591,
+"seg": "m10"
+},
+{
+"w": "gaya.",
+"s": 53.591,
+"e": 53.857,
+"seg": "m10"
+},
+{
+"w": "Aur",
+"s": 54.514,
+"e": 54.694,
+"seg": "r1"
+},
+{
+"w": "yahi",
+"s": 54.694,
+"e": 54.934,
+"seg": "r1"
+},
+{
+"w": "nahi",
+"s": 54.934,
+"e": 55.174,
+"seg": "r1"
+},
+{
+"w": "—",
+"s": 55.174,
+"e": 55.294,
+"seg": "r1"
+},
+{
+"w": "credit",
+"s": 55.294,
+"e": 55.654,
+"seg": "r1"
+},
+{
+"w": "card",
+"s": 55.654,
+"e": 55.894,
+"seg": "r1"
+},
+{
+"w": "banks",
+"s": 55.894,
+"e": 56.194,
+"seg": "r1"
+},
+{
+"w": "ka",
+"s": 56.194,
+"e": 56.314,
+"seg": "r1"
+},
+{
+"w": "asli",
+"s": 56.314,
+"e": 56.554,
+"seg": "r1"
+},
+{
+"w": "jackpot",
+"s": 56.554,
+"e": 56.974,
+"seg": "r1"
+},
+{
+"w": "hai",
+"s": 56.974,
+"e": 57.154,
+"seg": "r1"
+},
+{
+"w": "\"Minimum",
+"s": 57.154,
+"e": 57.574,
+"seg": "r1"
+},
+{
+"w": "Amount",
+"s": 57.574,
+"e": 57.934,
+"seg": "r1"
+},
+{
+"w": "Due.\"",
+"s": 57.934,
+"e": 58.114,
+"seg": "r1"
+},
+{
+"w": "Agar",
+"s": 58.533,
+"e": 58.81,
+"seg": "r2"
+},
+{
+"w": "aap",
+"s": 58.81,
+"e": 59.017,
+"seg": "r2"
+},
+{
+"w": "bill",
+"s": 59.017,
+"e": 59.294,
+"seg": "r2"
+},
+{
+"w": "poora",
+"s": 59.294,
+"e": 59.64,
+"seg": "r2"
+},
+{
+"w": "na",
+"s": 59.64,
+"e": 59.778,
+"seg": "r2"
+},
+{
+"w": "bharkar",
+"s": 59.778,
+"e": 60.262,
+"seg": "r2"
+},
+{
+"w": "sirf",
+"s": 60.262,
+"e": 60.538,
+"seg": "r2"
+},
+{
+"w": "5%",
+"s": 60.538,
+"e": 60.884,
+"seg": "r2"
+},
+{
+"w": "minimum",
+"s": 60.884,
+"e": 61.369,
+"seg": "r2"
+},
+{
+"w": "due",
+"s": 61.369,
+"e": 61.575,
+"seg": "r2"
+},
+{
+"w": "bhar",
+"s": 61.575,
+"e": 61.852,
+"seg": "r2"
+},
+{
+"w": "do,",
+"s": 61.852,
+"e": 61.99,
+"seg": "r2"
+},
+{
+"w": "toh",
+"s": 62.219,
+"e": 62.419,
+"seg": "r3"
+},
+{
+"w": "bank",
+"s": 62.419,
+"e": 62.685,
+"seg": "r3"
+},
+{
+"w": "bache",
+"s": 62.685,
+"e": 63.017,
+"seg": "r3"
+},
+{
+"w": "hue",
+"s": 63.017,
+"e": 63.217,
+"seg": "r3"
+},
+{
+"w": "paise",
+"s": 63.217,
+"e": 63.55,
+"seg": "r3"
+},
+{
+"w": "par",
+"s": 63.55,
+"e": 63.749,
+"seg": "r3"
+},
+{
+"w": "36%",
+"s": 63.749,
+"e": 64.148,
+"seg": "r3"
+},
+{
+"w": "se",
+"s": 64.148,
+"e": 64.281,
+"seg": "r3"
+},
+{
+"w": "45%",
+"s": 64.281,
+"e": 64.68,
+"seg": "r3"
+},
+{
+"w": "saalana",
+"s": 64.68,
+"e": 65.146,
+"seg": "r3"
+},
+{
+"w": "interest",
+"s": 65.146,
+"e": 65.678,
+"seg": "r3"
+},
+{
+"w": "thokta",
+"s": 65.678,
+"e": 66.077,
+"seg": "r3"
+},
+{
+"w": "hai",
+"s": 66.077,
+"e": 66.276,
+"seg": "r3"
+},
+{
+"w": "—",
+"s": 66.276,
+"e": 66.41,
+"seg": "r3"
+},
+{
+"w": "aur",
+"s": 66.619,
+"e": 66.788,
+"seg": "r4"
+},
+{
+"w": "aapka",
+"s": 66.788,
+"e": 67.07,
+"seg": "r4"
+},
+{
+"w": "45-day",
+"s": 67.07,
+"e": 67.52,
+"seg": "r4"
+},
+{
+"w": "interest-free",
+"s": 67.52,
+"e": 68.195,
+"seg": "r4"
+},
+{
+"w": "period",
+"s": 68.195,
+"e": 68.533,
+"seg": "r4"
+},
+{
+"w": "turant",
+"s": 68.533,
+"e": 68.87,
+"seg": "r4"
+},
+{
+"w": "khatam",
+"s": 68.87,
+"e": 69.209,
+"seg": "r4"
+},
+{
+"w": "ho",
+"s": 69.209,
+"e": 69.321,
+"seg": "r4"
+},
+{
+"w": "jaata",
+"s": 69.321,
+"e": 69.603,
+"seg": "r4"
+},
+{
+"w": "hai!",
+"s": 69.603,
+"e": 69.771,
+"seg": "r4"
+},
+{
+"w": "Isi",
+"s": 70.476,
+"e": 70.647,
+"seg": "e1"
+},
+{
+"w": "tarah",
+"s": 70.647,
+"e": 70.93,
+"seg": "e1"
+},
+{
+"w": "jo",
+"s": 70.93,
+"e": 71.044,
+"seg": "e1"
+},
+{
+"w": "log",
+"s": 71.044,
+"e": 71.214,
+"seg": "e1"
+},
+{
+"w": "galti",
+"s": 71.214,
+"e": 71.498,
+"seg": "e1"
+},
+{
+"w": "karte",
+"s": 71.498,
+"e": 71.782,
+"seg": "e1"
+},
+{
+"w": "hain,",
+"s": 71.782,
+"e": 72.01,
+"seg": "e1"
+},
+{
+"w": "unka",
+"s": 72.238,
+"e": 72.51,
+"seg": "e2"
+},
+{
+"w": "interest",
+"s": 72.51,
+"e": 73.054,
+"seg": "e2"
+},
+{
+"w": "aur",
+"s": 73.054,
+"e": 73.259,
+"seg": "e2"
+},
+{
+"w": "merchants",
+"s": 73.259,
+"e": 73.871,
+"seg": "e2"
+},
+{
+"w": "ki",
+"s": 73.871,
+"e": 74.008,
+"seg": "e2"
+},
+{
+"w": "2%",
+"s": 74.008,
+"e": 74.348,
+"seg": "e2"
+},
+{
+"w": "fee",
+"s": 74.348,
+"e": 74.551,
+"seg": "e2"
+},
+{
+"w": "milkar",
+"s": 74.551,
+"e": 74.96,
+"seg": "e2"
+},
+{
+"w": "aapka",
+"s": 74.96,
+"e": 75.3,
+"seg": "e2"
+},
+{
+"w": "\"free\"",
+"s": 75.3,
+"e": 75.572,
+"seg": "e2"
+},
+{
+"w": "airport",
+"s": 75.572,
+"e": 76.049,
+"seg": "e2"
+},
+{
+"w": "lounge",
+"s": 76.049,
+"e": 76.457,
+"seg": "e2"
+},
+{
+"w": "aur",
+"s": 76.648,
+"e": 76.867,
+"seg": "e3"
+},
+{
+"w": "5%",
+"s": 76.867,
+"e": 77.232,
+"seg": "e3"
+},
+{
+"w": "cashback",
+"s": 77.232,
+"e": 77.818,
+"seg": "e3"
+},
+{
+"w": "fund",
+"s": 77.818,
+"e": 78.11,
+"seg": "e3"
+},
+{
+"w": "karti",
+"s": 78.11,
+"e": 78.476,
+"seg": "e3"
+},
+{
+"w": "hai.",
+"s": 78.476,
+"e": 78.695,
+"seg": "e3"
+},
+{
+"w": "Credit",
+"s": 79.4,
+"e": 79.782,
+"seg": "e4"
+},
+{
+"w": "card",
+"s": 79.782,
+"e": 80.037,
+"seg": "e4"
+},
+{
+"w": "free",
+"s": 80.037,
+"e": 80.291,
+"seg": "e4"
+},
+{
+"w": "paisa",
+"s": 80.291,
+"e": 80.61,
+"seg": "e4"
+},
+{
+"w": "nahi",
+"s": 80.61,
+"e": 80.865,
+"seg": "e4"
+},
+{
+"w": "hai",
+"s": 80.865,
+"e": 81.056,
+"seg": "e4"
+},
+{
+"w": "—",
+"s": 81.056,
+"e": 81.183,
+"seg": "e4"
+},
+{
+"w": "ye",
+"s": 81.183,
+"e": 81.31,
+"seg": "e4"
+},
+{
+"w": "ek",
+"s": 81.31,
+"e": 81.438,
+"seg": "e4"
+},
+{
+"w": "smart",
+"s": 81.438,
+"e": 81.756,
+"seg": "e4"
+},
+{
+"w": "financial",
+"s": 81.756,
+"e": 82.33,
+"seg": "e4"
+},
+{
+"w": "tool",
+"s": 82.33,
+"e": 82.584,
+"seg": "e4"
+},
+{
+"w": "hai,",
+"s": 82.584,
+"e": 82.775,
+"seg": "e4"
+},
+{
+"w": "jo",
+"s": 82.775,
+"e": 82.903,
+"seg": "e4"
+},
+{
+"w": "sirf",
+"s": 82.903,
+"e": 83.157,
+"seg": "e4"
+},
+{
+"w": "tab",
+"s": 83.157,
+"e": 83.349,
+"seg": "e4"
+},
+{
+"w": "free",
+"s": 83.349,
+"e": 83.603,
+"seg": "e4"
+},
+{
+"w": "rehta",
+"s": 83.603,
+"e": 83.922,
+"seg": "e4"
+},
+{
+"w": "hai",
+"s": 83.922,
+"e": 84.112,
+"seg": "e4"
+},
+{
+"w": "jab",
+"s": 84.112,
+"e": 84.304,
+"seg": "e4"
+},
+{
+"w": "aap",
+"s": 84.304,
+"e": 84.495,
+"seg": "e4"
+},
+{
+"w": "har",
+"s": 84.495,
+"e": 84.686,
+"seg": "e4"
+},
+{
+"w": "mahine",
+"s": 84.686,
+"e": 85.068,
+"seg": "e4"
+},
+{
+"w": "100%",
+"s": 85.068,
+"e": 85.513,
+"seg": "e4"
+},
+{
+"w": "bill",
+"s": 85.513,
+"e": 85.769,
+"seg": "e4"
+},
+{
+"w": "time",
+"s": 85.769,
+"e": 86.023,
+"seg": "e4"
+},
+{
+"w": "par",
+"s": 86.023,
+"e": 86.214,
+"seg": "e4"
+},
+{
+"w": "bharte",
+"s": 86.214,
+"e": 86.596,
+"seg": "e4"
+},
+{
+"w": "ho.",
+"s": 86.596,
+"e": 86.724,
+"seg": "e4"
+}
+]
+};const BR=[{"t0":0,"t1":3.6,"c":42123,"o":0.5,"cx":null,"n":"00_42123","frames":111},{"t0":3.6,"t1":7.552,"c":46980,"o":3,"cx":null,"n":"01_46980","frames":122},{"t0":7.552,"t1":11.029,"c":42136,"o":0.5,"cx":null,"n":"02_42136","frames":107},{"t0":11.029,"t1":15.667,"c":23475,"o":0.5,"cx":null,"n":"03_23475","frames":142},{"t0":15.667,"t1":17.467,"c":18264,"o":0.5,"cx":null,"n":"04_18264","frames":57},{"t0":17.467,"t1":21.295,"c":34247,"o":0.5,"cx":null,"n":"05_34247","frames":117},{"t0":21.295,"t1":24.133,"c":34125,"o":0.5,"cx":null,"n":"06_34125","frames":88},{"t0":24.133,"t1":27.952,"c":47007,"o":0.5,"cx":null,"n":"07_47007","frames":117},{"t0":27.952,"t1":30.038,"c":47007,"o":4,"cx":null,"n":"08_47007","frames":66},{"t0":30.038,"t1":31.39,"c":15914,"o":0.5,"cx":null,"n":"09_15914","frames":43},{"t0":31.39,"t1":35.076,"c":21780,"o":0.5,"cx":null,"n":"10_21780","frames":114},{"t0":35.076,"t1":37.981,"c":47416,"o":0.5,"cx":null,"n":"11_47416","frames":90},{"t0":37.981,"t1":40.81,"c":23075,"o":0.5,"cx":null,"n":"12_23075","frames":87},{"t0":40.81,"t1":46.248,"c":46505,"o":0.5,"cx":null,"n":"13_46505","frames":166},{"t0":46.248,"t1":48.667,"c":38481,"o":0.5,"cx":null,"n":"14_38481","frames":75},{"t0":48.667,"t1":54.514,"c":45702,"o":0.5,"cx":null,"n":"15_45702","frames":178},{"t0":54.514,"t1":58.533,"c":21992,"o":0.5,"cx":null,"n":"16_21992","frames":124},{"t0":58.533,"t1":62.219,"c":23075,"o":3,"cx":null,"n":"17_23075","frames":114},{"t0":62.219,"t1":66.619,"c":5601,"o":0.5,"cx":null,"n":"18_5601","frames":135},{"t0":66.619,"t1":70.476,"c":4701,"o":0.5,"cx":null,"n":"19_4701","frames":118},{"t0":70.476,"t1":72.238,"c":45922,"o":0.5,"cx":null,"n":"20_45922","frames":56},{"t0":72.238,"t1":75.522,"c":23976,"o":0.5,"cx":null,"n":"21_23976","frames":101},{"t0":75.522,"t1":76.648,"c":27461,"o":0.5,"cx":null,"n":"22_27461","frames":37},{"t0":76.648,"t1":79.4,"c":9086,"o":0.5,"cx":null,"n":"23_9086","frames":86},{"t0":79.4,"t1":82.28,"c":6093,"o":0.5,"cx":null,"n":"24_6093","frames":89},{"t0":82.28,"t1":87.105,"c":47413,"o":0.5,"cx":null,"n":"25_47413","frames":147},{"t0":87.105,"t1":89.39,"c":null}];
+const W=CFG.W,H=CFG.H,LS=CFG.O==='L',DUR=TL.duration;const LP=(a,b)=>LS?a:b;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const P=(t,a,d)=>cl((t-a)/d);const lerp=(a,b,p)=>a+(b-a)*p;
+const Ez={out:p=>1-Math.pow(1-p,3),in:p=>p*p*p,io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+ back:p=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},
+ expo:p=>p===1?1:1-Math.pow(2,-10*p),sine:p=>-(Math.cos(Math.PI*p)-1)/2};
+function rnd(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function noise(t,s){const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return lerp(rnd(i+s*13.7),rnd(i+1+s*13.7),u)*2-1}
+function h(parent,cls,style,html){const e=document.createElement('div');if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!==undefined)e.innerHTML=html;parent.appendChild(e);return e}
+function icon(parent,name,size,color,style='',sw=2){return h(parent,'abs ico',`width:${size}px;height:${size}px;color:${color};${style}`,ICONS[name].replace(/stroke-width="2"/,`stroke-width="${sw}"`))}
+function im(parent,src,cls,style){const e=document.createElement('img');e.src=src;if(cls)e.className=cls;e.style.cssText=style;parent.appendChild(e);return e}
+function S(el,{x=0,y=0,s=1,r=0,o=1,b=0,sx=1,sy=1}={}){el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s*sx},${s*sy})`;el.style.opacity=o;el.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:''}
+function ent(el,t,t0,kind='up',d=.45,extra={}){
+ const p=P(t,t0,d);let st={o:t<t0?0:Ez.out(cl(p*2.2))};const r0=extra.r||0;
+ if(kind==='pop')st.s=lerp(.5,1,Ez.back(p));
+ else if(kind==='up'){st.y=lerp(70,0,Ez.out(p))}
+ else if(kind==='down'){st.y=lerp(-70,0,Ez.out(p))}
+ else if(kind==='left'){st.x=lerp(-140,0,Ez.out(p))}
+ else if(kind==='right'){st.x=lerp(140,0,Ez.out(p))}
+ else if(kind==='zoom'){st.s=lerp(1.35,1,Ez.expo(p))}
+ else if(kind==='slam'){st.s=lerp(2.4,1,Ez.expo(cl(p*1.3)));st.o=t<t0?0:cl(p*6)}
+ else if(kind==='drop'){st.y=lerp(-260,0,Ez.back(p));st.r=lerp(r0-10,r0,Ez.out(p))}
+ else if(kind==='rise'){st.y=lerp(H*.6,0,Ez.expo(p));st.o=t<t0?0:cl(p*4)}
+ else if(kind==='toss'){st.y=lerp(220,0,Ez.out(p));st.x=lerp(-60,0,Ez.out(p));st.r=lerp(r0-14,r0,Ez.back(p));st.s=lerp(1.15,1,Ez.out(p))}
+ Object.assign(st,extra);if(kind==='drop'||kind==='toss')st.r=lerp(r0-(kind==='drop'?10:14),r0,Ez.out(p));S(el,st);return p}
+function out(el,t,t1,d=.25,kind='fade'){if(t>t1){const p=Ez.in(P(t,t1,d));el.style.opacity=String(parseFloat(el.style.opacity||1)*(1-p));
+ if(kind==='down')el.style.transform+=` translateY(${p*260}px)`;if(kind==='up')el.style.transform+=` translateY(${-p*260}px)`;
+ if(kind==='left')el.style.transform+=` translateX(${-p*W*.6}px)`;if(kind==='right')el.style.transform+=` translateX(${p*W*.6}px)`;if(kind==='shrink')el.style.transform+=` scale(${1-p*.4})`}}
+const fmtIN=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const PINK='#fc2779',GREEN='#2fe08a',RED='#ff3b3b',GOLD='#ffd21f',CREAM='#efe9dc',INK='#1d1b18',TEAL='#59e0d0';
+// ---------- timeline helpers ----------
+const SEGS=TL.segs;const ST={};SEGS.forEach((s,i)=>{ST[s.id]={s:i===0?0:s.start,a:s.start,e:s.end,n:SEGS[i+1]?SEGS[i+1].start:DUR,i}});
+const has=id=>id in ST;
+const norm=w=>w.toLowerCase().replace(/[^\w₹°%#+.\-$]/g,'').replace(/[.\-]+$/,'');
+function WT(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].s}
+function WE(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].e}
+const SHAKES=[],FLASHES=[],SFX=[],PUNCH=[],WHIPS=[],LEAKS=[],BARS=[];
+function shakeAt(t0,amp=14,d=.3){SHAKES.push([t0,amp,d])}function flashAt(t0,a=.4,d=.16){FLASHES.push([t0,a,d])}function sfx(t0,name,vol=1){SFX.push([+t0.toFixed(3),name,vol])}
+let CUR_E=null;function punch(t0,z=1.08,t1=null){PUNCH.push([t0,z,t1??CUR_E??t0+2])}function whip(t0,dir=1){WHIPS.push([t0,dir]);sfx(t0-.08,'whoosh2',.45)}function leak(t0,d=.9,hue=0){LEAKS.push([t0,d,hue])}
+function bars(t0,t1){BARS.push([t0,t1])}
+const gfx=document.getElementById('gfx');const SC=[];
+function G(ids,build,opts={}){ids=[].concat(ids).filter(has);if(!ids.length)return;
+ const s=ST[ids[0]].s,e=ST[ids[ids.length-1]].n;const el=h(gfx,'scene','');el.style.display='none';
+ const K={A:[],ids,s,e,in(el,t0,kind,d,extra){this.A.push(t=>ent(el,t,t0,kind,d,extra));return el},out(el,t1,d,kind){this.A.push(t=>out(el,t,t1,d,kind));return el},fn(f){this.A.push(f)}};
+ CUR_E=e;build(el,K,s,e);CUR_E=null;SC.push({s,e,el,K,caps:opts.caps!==false,dim:opts.dim??.25,tint:opts.tint||'#3a2f5a'});}
+// ---------- components ----------
+function T(parent,cls,css,html){return h(parent,'abs '+cls,css,html)}
+function paper(parent,css,torn=false){const e=h(parent,'paper',css);if(torn){let pts=[];for(let i=0;i<=40;i++)pts.push(`${i*2.5}% ${100-rnd(i+7)*2.2}%`);e.style.clipPath=`polygon(0 0,100% 0,${pts.reverse().join(',')})`}return e}
+function polaroid(parent,src,cap,x,y,w,r){const e=h(parent,'pol',`left:${x}px;top:${y}px;width:${w}px`);if(src)im(e,src,'',`aspect-ratio:1/1`);else h(e,'',`width:100%;aspect-ratio:1/1;background:#222`);
+ h(e,'cap',`font-size:${Math.round(w*.11)}px`,cap);h(e,'tape',`left:${w/2-75}px;top:-22px;transform:rotate(${(rnd(x)-.5)*14}deg)`);e._r=r;return e}
+function sticky(parent,html,x,y,w,fs){return h(parent,'sticky',`left:${x}px;top:${y}px;width:${w}px;height:${w}px;font-size:${fs}px;padding:30px`,html)}
+function stamp(parent,text,color,css){return h(parent,'stamp',`color:${color};border-color:${color};${css}`,text)}
+// hand-drawn strokes. returns {el,set(p)}
+function scrib(parent,kind,x,y,w,hh,color=RED,sw=8,seed=1){
+ let d='',d2='';const J=(i,a)=>(rnd(i*3.1+seed)-.5)*a;
+ if(kind==='circle'){const n=42;for(let i=0;i<=n;i++){const a=-0.5+i/n*(Math.PI*2+0.7);const rx=w/2*(1+J(i,.06)+i/n*.05),ry=hh/2*(1+J(i+50,.08)+i/n*.04);d+=(i?'L':'M')+(w/2+Math.cos(a)*rx).toFixed(1)+' '+(hh/2+Math.sin(a)*ry).toFixed(1)}}
+ else if(kind==='under'){const n=16;for(let i=0;i<=n;i++){d+=(i?'L':'M')+(i/n*w).toFixed(1)+' '+(hh/2+Math.sin(i*.9+seed)*hh*.18+J(i,hh*.1)).toFixed(1)}}
+ else if(kind==='strike'){d=`M0 ${hh*.62} Q ${w*.5} ${hh*.38} ${w} ${hh*.48}`}
+ else if(kind==='cross'){d=`M0 0 L${w} ${hh}`;d2=`M${w} 0 L0 ${hh}`}
+ else if(kind==='check'){d=`M0 ${hh*.55} L${w*.36} ${hh} L${w} 0`}
+ else if(kind==='arrowR'){d=`M0 ${hh*.8} Q ${w*.45} ${-hh*.2} ${w} ${hh*.35}`;d2=`M${w-hh*.45} ${hh*.05} L${w} ${hh*.35} L${w-hh*.5} ${hh*.6}`}
+ else if(kind==='arrowD'){d=`M${w*.3} 0 Q ${w*1.0} ${hh*.45} ${w*.5} ${hh}`;d2=`M${w*.5-w*.35} ${hh-w*.25} L${w*.5} ${hh} L${w*.5+w*.12} ${hh-w*.42}`}
+ else if(kind==='box'){d=`M${J(1,8)} ${J(2,8)} L${w+J(3,8)} ${J(4,8)} L${w+J(5,8)} ${hh+J(6,8)} L${J(7,8)} ${hh+J(8,8)} Z`}
+ const e=h(parent,'abs',`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;overflow:visible`,`<svg width="${w}" height="${hh}" style="overflow:visible"><path d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>${d2?`<path d="${d2}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>`:''}</svg>`);
+ const ps=e.querySelectorAll('path');return {el:e,set(p){if(ps.length===1)ps[0].style.strokeDashoffset=1-p;else{ps[0].style.strokeDashoffset=1-cl(p*1.6);ps[1].style.strokeDashoffset=1-cl(p*2.6-1.6)}}}}
+function draw(K,sc,t0,d=.45){K.fn(t=>sc.set(Ez.io(P(t,t0,d))))}
+function write(K,el,t0,d=.6){K.fn(t=>{const p=P(t,t0,d);el.style.clipPath=`inset(-20% ${100-Ez.sine(p)*100}% -30% -5%)`;el.style.opacity=t<t0?0:1})}
+function typeOn(K,el,text,t0,cps=26){el.textContent='';K.fn(t=>{const n=t<t0?0:Math.min(text.length,Math.floor((t-t0)*cps)+1);el.textContent=text.slice(0,n)})}
+function count(K,el,a,b,t0,d,f){K.fn(t=>{el.innerHTML=f(lerp(a,b,Ez.out(P(t,t0,d))))})}
+function hiliter(parent,css,color='rgba(255,214,0,.85)'){return h(parent,'abs',`background:${color};transform-origin:0 50%;mix-blend-mode:multiply;border-radius:4px;${css}`)}
+function swing(K,el,t0,amp=14){K.fn(t=>{if(t<t0)return;const k=t-t0;el.style.transform+=` rotate(${amp*Math.exp(-k*2.2)*Math.sin(k*7)}deg)`})}
+function logo(parent,name,hh,color,css=''){const L=LOGOS[name];if(!L)return null;
+ if(L.png)return im(parent,L.png,'abs',`height:${hh}px;${css}`);
+ let s=L.svg.replace('<svg',`<svg style="width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;display:block;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);
+ return h(parent,'abs',`width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;${css}`,s)}
+function logoInline(name,hh,color,va='-0.12em'){const L=LOGOS[name];if(!L)return name;let s=L.svg.replace('<svg',`<svg style="display:inline-block;vertical-align:${va};width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);return s}
+function cutout(parent,src,css){return im(parent,src,'cut',css)}
+const DEE='../assets/deepika_cannes_cut.png',KAT='../assets/katrina_bharat_cut.png',RIH='../assets/rihanna_sq.jpg',HAI='../assets/hailey_sq.jpg',SEL=CFG.selena?'../assets/selena_sq.jpg':null;
+function srcNote(parent,text){if(!LS)return;return T(parent,'inter',`right:44px;top:36px;font-size:20px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.5px`,text)}
+
+// ====================== NO-COST EMI REEL (9:16) ======================
+const CX=W/2;const BLUE='#4da3ff';
+function chipEl(r,text,bg,fg,css,fs=36){const w=T(r,'',css,'');h(w,'chip',`font-size:${fs}px;background:${bg};color:${fg}`,text);return w}
+function LG(parent,f,hh,css=''){return im(parent,'../assets/'+f,'abs',`height:${hh}px;${css}`)}
+function plate(parent,css){return h(parent,'abs',`border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6);${css}`)}
+function card(r,css){return T(r,'',`border-radius:26px;background:rgba(12,13,16,.88);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.6);${css}`,'')}
+function ccard(r,x,y,w,label,grad){const c=T(r,'',`left:${x}px;top:${y}px;width:${w}px;height:${w*.63}px;border-radius:${w*.05}px;background:${grad};box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3);overflow:hidden`,'');
+ h(c,'abs',`left:0;top:0;right:0;bottom:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%)`);
+ h(c,'abs',`left:${w*.08}px;top:${w*.2}px;width:${w*.14}px;height:${w*.1}px;border-radius:8px;background:linear-gradient(135deg,#e8c66a,#a8842c)`);
+ h(c,'abs mono',`left:${w*.08}px;top:${w*.36}px;font-size:${w*.06}px;color:rgba(255,255,255,.9);letter-spacing:4px`,'•••• •••• •••• 2026');
+ h(c,'abs inter',`left:${w*.08}px;top:${w*.07}px;font-size:${w*.045}px;color:#fff;font-weight:800;letter-spacing:3px`,label);
+ const m=h(c,'abs',`right:${w*.07}px;bottom:${w*.07}px;width:${w*.2}px;height:${w*.12}px`);h(m,'abs',`left:0;top:0;width:${w*.12}px;height:${w*.12}px;border-radius:50%;background:#eb001b;opacity:.9`);h(m,'abs',`left:${w*.07}px;top:0;width:${w*.12}px;height:${w*.12}px;border-radius:50%;background:#f79e1b;opacity:.9`);
+ return c}
+function lcd(r,css){const p=T(r,'',`border-radius:26px;background:linear-gradient(180deg,#1b1d22,#0c0d10);border:3px solid #3a3d45;box-shadow:0 30px 70px rgba(0,0,0,.7);padding:30px 36px;${css}`,'');
+ const sc=h(p,'',`border-radius:14px;background:#b9c9a4;box-shadow:inset 0 4px 14px rgba(0,0,0,.35);padding:22px 28px;font-family:Mono;font-weight:700;color:#1d2a18;text-align:right`);return {p,sc}}
+
+// ---------- HOOK ----------
+G('h1',(r,K,s,e)=>{
+ const tN=WT('No-Cost','h1'),tL=WT('legally','h1'),tE=WT('exist','h1');
+ // phone with sale banner
+ const ph=T(r,'',`left:${CX-230}px;top:320px;width:460px;height:860px;border-radius:60px;background:#0d0e12;border:12px solid #2a2c33;box-shadow:0 40px 90px rgba(0,0,0,.75);overflow:hidden`,'');
+ const scr=h(ph,'abs',`left:0;top:0;right:0;bottom:0;background:linear-gradient(180deg,#ffdd00,#ff9f1a)`);
+ h(scr,'abs anton',`left:0;right:0;top:60px;text-align:center;font-size:84px;color:#c4001a;line-height:.95`,'BIG<br>SALE');
+ const pr=h(scr,'abs',`left:40px;right:40px;top:290px;height:300px;border-radius:24px;background:#fff;text-align:center;padding-top:20px`);icon(pr,'smartphone',120,'#222','left:150px;top:18px',1.6);
+ h(pr,'abs anton',`left:0;right:0;top:150px;font-size:64px;color:#111`,'₹60,000');h(pr,'abs inter',`left:0;right:0;top:232px;font-size:26px;color:#666;font-weight:700`,'Latest phone');
+ const bd=h(scr,'abs',`left:30px;right:30px;top:620px;height:150px;border-radius:24px;background:#0a7c3a;text-align:center`);h(bd,'abs anton',`left:0;right:0;top:12px;font-size:62px;color:#fff`,'NO-COST EMI');h(bd,'abs inter',`left:0;right:0;top:92px;font-size:34px;color:#d6ffe6;font-weight:800`,'0% INTEREST*');
+ K.in(ph,s,'rise',.45);sfx(s,'whoosh2',.45);K.fn(t=>{ph.style.transform+=` rotate(${Math.sin(t*1.4)*1.2}deg)`;bd.style.transform=`scale(${1+.05*Math.sin(t*8)})`});
+ K.fn(t=>{const p=P(t,tL,.4);scr.style.filter=t>tL?`grayscale(${p}) brightness(${1-p*.4})`:''});
+ const st=stamp(r,'LEGALLY EXIST NAHI',RED,`left:130px;top:720px;font-size:84px;transform:rotate(-8deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);
+ K.in(st,tE-.05,'slam',.28,{r:-8});sfx(tE,'bigimpact',.6);sfx(tE,'glitch',.4);shakeAt(tE+.03,20,.4);flashAt(tE,.3);
+ sfx(tN,'pop',.35);
+},{dim:.6,tint:'#5a1a1a'});
+
+G('h2',(r,K,s,e)=>{
+ const tR=WT('RBI','h2'),t13=WT('2013','h2'),tB=WT('ban','h2');
+ const sp=plate(r,`left:${CX-170}px;top:310px;width:340px;height:340px;border-radius:50%;display:flex;align-items:center;justify-content:center`);LG(sp,'Seal_of_the_Reserve_Bank_of_India.svg',300,'position:relative');
+ K.in(sp,tR-.12,'zoom',.4);sfx(tR,'impact',.45);
+ const rb=T(r,'inter c',`top:675px;font-size:38px;color:#fff;font-weight:800;letter-spacing:5px`,'RESERVE BANK OF INDIA');K.in(rb,tR+.1,'up',.3);
+ const y=T(r,'anton c',`top:740px;font-size:180px;color:${GOLD};line-height:1`,'2013');K.in(y,t13-.12,'slam',.3);sfx(t13,'impact',.45);
+ const zc=chipEl(r,'0% INTEREST SCHEMES','#fff','#000','left:0;right:0;top:960px;text-align:center',50);K.in(zc,WT('0%','h2')-.1,'up',.3);
+ const x=icon(r,'ban',300,RED,`left:${CX-150}px;top:830px`,2.4);K.in(x,tB-.08,'slam',.3);sfx(tB,'bigimpact',.55);shakeAt(tB+.03,16,.3);
+ const bn=T(r,'anton c',`top:1120px;font-size:110px;color:${RED}`,'BANNED');K.in(bn,tB+.1,'up',.3);
+},{dim:.66,tint:'#2a3d6a'});
+
+G('h3',(r,K,s,e)=>{
+ const tS=WT('sale','h3'),tK=WT('kaise','h3');
+ const tg=[];['NO-COST EMI','0% INTEREST','NO-COST EMI*','EMI @ ₹0'].forEach((l,i)=>{const c=T(r,'anton',`left:${[90,560,120,600][i]}px;top:${[330,420,640,720][i]}px;padding:14px 28px;border-radius:14px;background:${['#0a7c3a','#ffdd00','#c4001a','#0a7c3a'][i]};color:${i==1?'#111':'#fff'};font-size:56px;transform:rotate(${[-6,5,4,-4][i]}deg)`,l);K.in(c,tS-.2+i*.12,'pop',.3,{r:[-6,5,4,-4][i]});sfx(tS-.2+i*.12,'pop2',.3);tg.push(c)});
+ const q=T(r,'anton c',`top:900px;font-size:200px;color:#fff;text-shadow:0 10px 50px #000`,'KAISE?');K.in(q,tK-.1,'slam',.28);sfx(tK,'impact',.5);punch(tK,1.06);
+},{dim:.7,tint:'#3a2f5a'});
+
+// ---------- CONTEXT ----------
+G(['c1','c2'],(r,K,s,e)=>{
+ const t60=WT('₹60,000','c1'),t6=WT('6-month','c1'),tL=WT('lagta','c1'),t0=WT('₹0','c2');
+ const pr=card(r,`left:110px;top:310px;width:860px;padding:34px 40px;text-align:center`);h(pr,'inter',`font-size:34px;color:rgba(255,255,255,.65);font-weight:800;letter-spacing:4px`,'PHONE PRICE');
+ const pv=h(pr,'anton',`font-size:150px;color:#fff;line-height:1.05`,'');count(K,pv,0,60000,t60-.15,.7,v=>'₹'+fmtIN(Math.round(v/100)*100));K.in(pr,t60-.3,'up',.35);sfx(t60,'impact',.45);
+ const row=T(r,'',`left:110px;top:640px;width:860px;display:flex;gap:12px`,'');
+ for(let i=0;i<6;i++){const b=h(row,'',`flex:1;height:170px;border-radius:18px;background:#1d2b44;border:3px solid ${BLUE};text-align:center;padding-top:22px`);h(b,'mono',`font-size:24px;color:${BLUE}`,'M'+(i+1));h(b,'anton',`font-size:44px;color:#fff;margin-top:10px`,'₹10K');K.in(b,t6+i*.08,'drop',.3);}
+ sfx(t6,'type',.35);
+ const eq=T(r,'inter c',`top:840px;font-size:40px;color:#fff;font-weight:800`,'6 × ₹10,000 = ₹60,000');K.in(eq,t6+.6,'up',.3);
+ const th=T(r,'',`left:0;right:0;top:940px;text-align:center`,'');const bub=h(th,'',`display:inline-block;position:relative;padding:26px 44px;border-radius:60px;background:#fff;color:#000;font-family:Anton;font-size:90px`,'INTEREST = ₹0 😇'.replace(' 😇',''));
+ h(bub,'abs',`left:120px;bottom:-30px;width:40px;height:40px;border-radius:50%;background:#fff`);h(bub,'abs',`left:90px;bottom:-60px;width:22px;height:22px;border-radius:50%;background:#fff`);
+ K.in(th,tL-.1,'pop',.35);sfx(tL,'pop2',.4);
+ const q=T(r,'anton',`left:800px;top:900px;font-size:140px;color:${RED};transform:rotate(12deg)`,'?');K.in(q,t0+.1,'slam',.3,{r:12});sfx(t0+.1,'buzzer',.3);
+},{dim:.7,tint:'#1f3a5a'});
+
+G('c3',(r,K,s,e)=>{
+ const tB=WT('bank','c3'),tS=WT('seller','c3'),tT=WT('trick','c3');
+ const mk=(x,ic,lab,col,t0,dir)=>{const n=T(r,'',`left:${x}px;top:400px;width:340px;text-align:center`,'');const b=h(n,'',`position:relative;display:inline-block;width:240px;height:240px;border-radius:50%;background:#101114;border:6px solid ${col};box-shadow:0 0 50px ${col}55`);icon(b,ic,130,col,'left:49px;top:49px',1.8);
+  h(n,'anton',`font-size:70px;color:#fff;margin-top:14px`,lab);K.in(n,t0-.12,dir,.35);sfx(t0,'pop',.45);return n};
+ mk(90,'landmark','BANK',BLUE,tB,'left');mk(650,'shopping-bag','SELLER',GOLD,tS,'right');
+ const hs=icon(r,'handshake',150,'#fff',`left:${CX-75}px;top:450px`,1.8);K.in(hs,WT('milkar','c3')-.1,'pop',.35);sfx(WT('milkar','c3'),'ding',.4);
+ const tr=T(r,'',`left:0;right:0;top:800px;text-align:center`,'');const tc=h(tr,'chip',`font-size:52px;background:${RED};color:#fff`,'');typeOn(K,tc,'SMART ACCOUNTING TRICK',WT('smart','c3')-.1,30);K.in(tr,WT('smart','c3')-.15,'up',.3);sfx(tT,'impact',.45);
+ const ey=icon(r,'eye-off',110,'rgba(255,255,255,.75)',`left:${CX-55}px;top:930px`,2);K.in(ey,tT+.15,'pop',.3);
+ const lb=T(r,'hand c',`top:1060px;font-size:64px;color:${GOLD}`,'aapko dikhta nahi');write(K,lb,tT+.3,.5);
+},{dim:.7,tint:'#2a3d6a'});
+
+// ---------- MATH ----------
+G(['m1','m2','m3'],(r,K,s,e)=>{
+ const t16=WT('16%','m2'),t6=WT('6','m2'),tL=WT('lagbhag','m2'),tN=WT('₹2,703','m3');
+ const hd=T(r,'anton c',`top:300px;font-size:110px;color:#fff`,'SIMPLE MATH');K.in(hd,s,'zoom',.35);sfx(s,'whoosh2',.4);
+ const {p,sc}=lcd(r,`left:110px;top:460px;width:860px`);K.in(p,s+.2,'rise',.45);
+ const l1=h(sc,'',`font-size:50px;opacity:.8`,'');const l2=h(sc,'',`font-size:50px;opacity:.8;margin-top:6px`,'');const l3=h(sc,'',`font-size:130px;line-height:1.1;margin-top:10px`,'&nbsp;');
+ typeOn(K,l1,'Loan ₹60,000 @ 16% p.a.',t16-.25,26);typeOn(K,l2,'× 6 mahine (EMI)',t6-.1,26);sfx(t16,'type',.4);
+ count(K,l3,0,2703,tL-.05,tN-tL+.4,v=>'≈ ₹'+fmtIN(Math.round(v)));K.fn(t=>{if(t<tL-.05)l3.innerHTML='&nbsp;'});
+ const ib=T(r,'',`left:0;right:0;top:850px;text-align:center`,'');h(ib,'chip',`font-size:56px;background:${RED};color:#fff`,'BANK KA INTEREST');K.in(ib,tN-.05,'slam',.3);sfx(tN,'bigimpact',.5);shakeAt(tN+.03,12,.3);
+ const pc=icon(r,'percent',120,RED,`left:820px;top:290px`,2.4);K.in(pc,t16-.1,'pop',.3);
+},{dim:.68,tint:'#2a3d6a'});
+
+G(['m4','m5','m6'],(r,K,s,e)=>{
+ const tW=WT('wahi','m5'),tD=WT('discount','m5'),tPr=WT('Principal','m5'),tI=WT('Interest','m6'),t60=WT('₹60,000','m6');
+ const X=110,Wd=860,Y=420;
+ const top=card(r,`left:${X}px;top:300px;width:${Wd}px;padding:22px 34px;display:flex;justify-content:space-between;align-items:center`);h(top,'inter',`font-size:36px;color:#fff;font-weight:800`,'Phone (MRP)');h(top,'anton',`font-size:70px;color:#fff`,'₹60,000');K.in(top,s,'down',.35);
+ const dc=card(r,`left:${X}px;top:${Y+20}px;width:${Wd}px;padding:22px 34px;display:flex;justify-content:space-between;align-items:center;border-color:${GREEN}88`);h(dc,'inter',`font-size:36px;color:${GREEN};font-weight:800`,'Seller discount');h(dc,'anton',`font-size:70px;color:${GREEN}`,'− ₹2,703');K.in(dc,tD-.12,'left',.35);sfx(tD,'pop',.45);
+ // stacked bar
+ const by=640;const bw=Wd;const pw=bw*57297/60000;
+ const lab=T(r,'inter',`left:${X}px;top:${by-56}px;font-size:34px;color:rgba(255,255,255,.75);font-weight:800;letter-spacing:3px`,'BANK KO JAATA HAI:');K.in(lab,tPr-.2,'fade',.3);
+ const pb=T(r,'',`left:${X}px;top:${by}px;width:${pw}px;height:150px;border-radius:20px 0 0 20px;background:linear-gradient(180deg,#5aa9ff,#2a6fd0);transform-origin:0 50%;overflow:hidden`,'');h(pb,'abs anton',`left:30px;top:16px;font-size:44px;color:#fff;line-height:1.1`,'PRINCIPAL<br><span style="font-size:60px">₹57,297</span>');
+ const ib=T(r,'',`left:${X+pw}px;top:${by}px;width:${bw-pw}px;height:150px;border-radius:0 20px 20px 0;background:${RED};transform-origin:0 50%`,'');
+ const il=T(r,'anton',`left:${X+Wd-330}px;top:${by+170}px;width:330px;text-align:right;font-size:46px;color:${RED};line-height:1.1`,'+ INTEREST<br><span style="font-size:62px">₹2,703</span>');
+ K.fn(t=>{pb.style.transform=`scaleX(${Ez.out(P(t,tPr-.1,.5))})`;pb.style.opacity=t<tPr-.1?0:1;ib.style.transform=`scaleX(${Ez.out(P(t,tI-.1,.4))})`;ib.style.opacity=t<tI-.1?0:1;il.style.opacity=cl(P(t,tI,.2))});sfx(tPr,'whoosh',.35);sfx(tI,'pop2',.45);
+ const ar=scrib(r,'arrowD',X+Wd-200,by-260,120,240,GREEN,7,3);draw(K,ar,tI-.05,.35);
+ const tot=T(r,'',`left:0;right:0;top:${by+330}px;text-align:center`,'');h(tot,'chip',`font-size:60px;background:#fff;color:#000`,'= WAPAS ₹60,000 ✓'.replace(' ✓',''));K.in(tot,t60-.1,'slam',.3);sfx(t60,'ding',.5);
+ const nt=T(r,'hand c',`top:${by+450}px;font-size:60px;color:${GOLD}`,'discount = interest. Smart, na?');write(K,nt,t60+.4,.5);
+},{dim:.7,tint:'#1f3a5a'});
+
+G(['m7','m8','m9','m10'],(r,K,s,e)=>{
+ const t3=WT('teen','m7'),tH=WT('hidden','m7');
+ const hd=T(r,'anton c',`top:290px;font-size:130px;color:#fff;line-height:1`,'3 <span style="color:'+RED+'">HIDDEN</span> COSTS');K.in(hd,t3-.1,'slam',.3);sfx(t3,'impact',.5);shakeAt(t3+.03,10,.25);
+ const wl=icon(r,'wallet',90,RED,`left:${CX-45}px;top:430px`,2);K.in(wl,tH+.1,'pop',.3);
+ const rows=[['m8','Pehla','18% GST on interest','≈ ₹487','receipt'],['m9','Doosra','Processing fee + GST','₹ ↑','file-text'],['m10','Teesra','₹2,703 discount → bank','₹2,703','landmark']];
+ rows.forEach(([sg,w,lab,val,ic],i)=>{const t0=WT(w,sg);const y=550+i*200;
+  const c=card(r,`left:110px;top:${y}px;width:860px;height:170px;display:flex;align-items:center;gap:26px;padding:0 30px;border-color:${RED}66`);
+  const n=h(c,'anton',`width:90px;height:90px;flex:none;border-radius:50%;background:${RED};color:#fff;font-size:60px;text-align:center;line-height:96px`,String(i+1));
+  const ib=h(c,'',`position:relative;width:70px;height:70px;flex:none`);icon(ib,ic,70,'#fff','left:0;top:0',2);
+  h(c,'inter',`flex:1;font-size:40px;color:#fff;font-weight:800;line-height:1.15`,lab);const v=h(c,'anton',`font-size:66px;color:${RED}`,val);
+  K.in(c,t0-.15,'left',.35);sfx(t0-.1,'whoosh',.35);K.fn(t=>{v.style.opacity=cl(P(t,t0+.5,.25))});sfx(t0+.5,'pop',.4)});
+ const tJ=WT('jeb','m10');const fly=icon(r,'banknote',90,GREEN,'left:0;top:0',2);
+ K.fn(t=>{const p=Ez.io(P(t,tJ-.4,.7));fly.style.opacity=(t>tJ-.4&&t<tJ+.4)?1:0;fly.style.transform=`translate(${lerp(500,880,p)}px,${lerp(980,1000,p)-Math.sin(p*Math.PI)*160}px) rotate(${p*30}deg)`});sfx(tJ-.3,'swoosh',.4);
+ const st=stamp(r,'BANK KI JEB',RED,`left:250px;top:1170px;font-size:80px;transform:rotate(-5deg);background:rgba(20,0,0,.9);-webkit-mask:none;mask:none`);K.in(st,tJ,'slam',.3,{r:-5});sfx(tJ,'impact',.5);
+},{dim:.72,tint:'#5a1a1a'});
+
+// ---------- REVELATION ----------
+G('r1',(r,K,s,e)=>{
+ const tJ=WT('jackpot','r1'),tM=WT('Minimum','r1');
+ const cc=ccard(r,CX-330,330,660,'CREDIT CARD','linear-gradient(135deg,#1a1a2e,#3a2a6a 60%,#7a3aa0)');K.in(cc,s,'toss',.45,{r:-4});sfx(s,'whoosh2',.4);
+ const jp=T(r,'anton c',`top:780px;font-size:170px;color:${GOLD};text-shadow:0 0 60px rgba(255,210,31,.5)`,'JACKPOT');K.in(jp,tJ-.1,'slam',.3);sfx(tJ,'bigimpact',.55);flashAt(tJ,.25);
+ K.fn(t=>{jp.style.transform+=` scale(${1+.04*Math.sin(t*10)})`});
+ const cs=[];for(let i=0;i<8;i++){const c=icon(r,'coins',70,GOLD,`left:${120+rnd(i+2)*780}px;top:300px`,2);K.fn(t=>{const p=P(t,tJ,1.4);c.style.opacity=t<tJ?0:1-p*.3;c.style.transform=`translateY(${p*p*900+rnd(i)*100}px) rotate(${p*360*(i%2?1:-1)}deg)`});cs.push(c)}
+ const md=T(r,'',`left:0;right:0;top:990px;text-align:center`,'');h(md,'chip',`font-size:62px;background:#fff;color:#000`,'"MINIMUM AMOUNT DUE"');K.in(md,tM-.1,'up',.3);sfx(tM,'ding',.45);
+},{dim:.7,tint:'#3a2f5a'});
+
+G(['r2','r3','r4'],(r,K,s,e)=>{
+ const t5=WT('5%','r2'),tB=WT('bache','r3'),t36=WT('36%','r3'),t45=WT('45-day','r4'),tK=WT('khatam','r4');
+ const st=card(r,`left:110px;top:300px;width:860px;padding:30px 36px`);h(st,'mono',`font-size:28px;letter-spacing:4px;color:rgba(255,255,255,.6)`,'CARD STATEMENT');
+ const tr=h(st,'',`position:relative;margin-top:18px;height:110px;border-radius:16px;overflow:hidden;background:#2a2d34`);
+ const pd=h(tr,'abs',`left:0;top:0;height:100%;width:5%;background:${GREEN};transform-origin:0 50%`);const rm=h(tr,'abs',`left:5%;top:0;height:100%;right:0;background:repeating-linear-gradient(45deg,${RED} 0 18px,#b0202c 18px 36px);transform-origin:0 50%`);
+ const lg=h(st,'',`display:flex;justify-content:space-between;margin-top:14px;font-family:Anton;font-size:46px`,`<span style="color:${GREEN}">PAID 5%</span><span style="color:${RED}">BAAKI 95%</span>`);
+ K.in(st,s-.05,'up',.35);K.fn(t=>{pd.style.transform=`scaleX(${Ez.out(P(t,t5-.1,.35))})`;rm.style.transform=`scaleX(${Ez.out(P(t,tB-.1,.5))})`;rm.style.opacity=t<tB-.1?0:1;lg.style.opacity=cl(P(t,t5,.2))});sfx(t5,'pop',.4);
+ const n=T(r,'anton c',`top:620px;font-size:200px;color:${RED};line-height:1;text-shadow:0 0 60px rgba(255,59,59,.5)`,'');count(K,n,0,45,t36-.1,.9,v=>v<36?Math.round(v)+'%':'36–'+Math.round(v)+'%');K.in(n,t36-.15,'zoom',.35);sfx(t36,'bigimpact',.55);shakeAt(t36+.03,16,.35);
+ const sl=T(r,'inter c',`top:830px;font-size:44px;color:#fff;font-weight:800;letter-spacing:5px`,'SAALANA INTEREST');K.in(sl,t36+.2,'up',.3);
+ const fl=icon(r,'flame',110,'#ff8a3c',`left:820px;top:640px`,2);K.in(fl,t36+.1,'pop',.3);K.fn(t=>{fl.style.transform+=` scale(${1+.08*Math.sin(t*14)})`});
+ // 45-day timer
+ const tb=card(r,`left:110px;top:930px;width:860px;padding:26px 34px`);const tl=h(tb,'',`display:flex;align-items:center;gap:20px`);const ib=h(tl,'',`position:relative;width:70px;height:70px;flex:none`);icon(ib,'clock',70,GREEN,'left:0;top:0',2);
+ h(tl,'anton',`font-size:52px;color:#fff`,'45-DAY INTEREST-FREE');const tr2=h(tb,'',`position:relative;margin-top:16px;height:60px;border-radius:30px;background:#2a2d34;overflow:hidden`);const fill=h(tr2,'abs',`left:0;top:0;height:100%;width:100%;background:${GREEN};transform-origin:0 50%`);
+ K.in(tb,t45-.15,'up',.35);K.fn(t=>{fill.style.transform=`scaleX(${1-Ez.in(P(t,tK-.15,.35))})`});
+ const kh=stamp(r,'KHATAM',RED,`left:600px;top:1060px;font-size:84px;transform:rotate(-8deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(kh,tK+.15,'slam',.3,{r:-8});sfx(tK+.15,'impact',.55);shakeAt(tK+.2,14,.3);
+ [st,n,sl,fl].forEach(x=>K.out(x,t45-.25,.25));
+ K.fn(t=>{const p=Ez.io(P(t,t45-.2,.4));tb.style.transform+=` translateY(${-480*p}px)`;kh.style.transform+=` translateY(${-480*p}px)`});
+},{dim:.72,tint:'#5a1a1a'});
+
+// ---------- ENDING ----------
+G(['e1','e2','e3'],(r,K,s,e)=>{
+ const tG=WT('galti','e1'),tI=WT('interest','e2'),tM=WT('merchants','e2'),t2=WT('2%','e2'),tA=WT('airport','e2'),tC=WT('5%','e3'),tF=WT('fund','e3');
+ const src=(x,y,ic,lab,col,t0)=>{const c=card(r,`left:${x}px;top:${y}px;width:410px;height:220px;text-align:center;padding-top:22px;border-color:${col}88`);const ib=h(c,'',`position:relative;display:inline-block;width:90px;height:90px`);icon(ib,ic,90,col,'left:0;top:0',2);h(c,'anton',`font-size:44px;color:#fff;line-height:1.05;margin-top:8px`,lab);K.in(c,t0-.12,'pop',.35);sfx(t0,'pop',.4);return c};
+ src(110,320,'triangle-alert','GALTI WALON KA<br>INTEREST',RED,tG);src(560,320,'shopping-bag','MERCHANT KI<br>2% FEE',GOLD,tM);
+ const pool=T(r,'',`left:${CX-170}px;top:640px;width:340px;height:150px;border-radius:75px;background:linear-gradient(180deg,#ffd21f,#e0a800);text-align:center;box-shadow:0 0 60px rgba(255,210,31,.45)`,'');const pi=h(pool,'',`position:relative;display:inline-block;width:80px;height:80px;margin-top:10px`);icon(pi,'piggy-bank',80,'#3a2a00','left:0;top:0',2);h(pool,'anton',`font-size:40px;color:#3a2a00`,'BANK KA POOL');
+ K.in(pool,t2+.1,'zoom',.35);sfx(t2+.1,'ding',.45);
+ const a1=scrib(r,'arrowD',300,560,180,110,'#fff',6,2),a2=scrib(r,'arrowD',620,560,180,110,'#fff',6,3);draw(K,a1,t2,.3);draw(K,a2,t2+.05,.3);
+ const dst=(x,ic,lab,t0)=>{const c=card(r,`left:${x}px;top:900px;width:410px;height:230px;text-align:center;padding-top:22px;border-color:${GREEN}88`);const ib=h(c,'',`position:relative;display:inline-block;width:100px;height:100px`);icon(ib,ic,100,GREEN,'left:0;top:0',2);h(c,'anton',`font-size:50px;color:#fff;line-height:1.05;margin-top:8px`,lab);K.in(c,t0-.12,'up',.35);sfx(t0,'pop2',.45);return c};
+ dst(110,'plane','"FREE" AIRPORT<br>LOUNGE',tA);dst(560,'badge-percent','5% CASHBACK',tC);
+ const a3=scrib(r,'arrowD',360,790,140,110,GREEN,6,4),a4=scrib(r,'arrowD',580,790,140,110,GREEN,6,5);draw(K,a3,tA-.15,.3);draw(K,a4,tC-.15,.3);
+ const fd=T(r,'hand c',`top:1170px;font-size:66px;color:${GOLD}`,'aapka "free" = kisi aur ki galti');write(K,fd,tF,.6);sfx(tF,'whoosh2',.35);
+},{dim:.72,tint:'#3a2f5a'});
+
+G('e4',(r,K,s,e)=>{
+ const tN=WT('nahi','e4'),tT=WT('tool','e4'),t100=WT('100%','e4'),tTm=WT('time','e4');
+ const cc=ccard(r,CX-330,320,660,'SMART TOOL','linear-gradient(135deg,#0b3d2a,#127a50 60%,#2fe08a)');K.in(cc,s,'toss',.45,{r:3});sfx(s,'whoosh2',.4);
+ const fp=T(r,'anton c',`top:760px;font-size:110px;color:#fff`,'FREE PAISA?');K.in(fp,s+.2,'up',.3);const x=scrib(r,'cross',CX-320,760,640,140,RED,14,3);draw(K,x,tN-.05,.3);sfx(tN,'buzzer',.35);
+ K.out(fp,tT-.3,.2);K.fn(t=>{x.el.style.opacity=t>tT-.3?1-P(t,tT-.3,.2):1});
+ const tl=T(r,'',`left:0;right:0;top:770px;text-align:center`,'');h(tl,'chip',`font-size:56px;background:${GREEN};color:#03301a`,'SMART FINANCIAL TOOL');K.in(tl,tT-.1,'slam',.3);sfx(tT,'impact',.45);
+ const ck=card(r,`left:110px;top:900px;width:860px;padding:30px 40px;display:flex;align-items:center;gap:26px;border-color:${GREEN}`);const ib=h(ck,'',`position:relative;width:110px;height:110px;flex:none;border-radius:50%;background:${GREEN}`);icon(ib,'check',80,'#03301a','left:15px;top:15px',3);
+ h(ck,'anton',`font-size:62px;color:#fff;line-height:1.05`,'HAR MAHINE <span style="color:'+GREEN+'">100% BILL</span><br>TIME PAR');K.in(ck,t100-.15,'up',.35);sfx(t100,'ding',.5);
+ punch(tTm,1.05);
+},{dim:.68,tint:'#1a4a30'});
+
+G('#END',(r,K,s,e)=>{
+ leak(s-.15,1.0,.12);
+ const a=T(r,'anton c',`top:460px;font-size:120px;color:#fff;line-height:1.05`,'NO-COST EMI<br><span style="color:'+RED+'">≠ FREE</span>');K.in(a,s,'zoom',.4);sfx(s,'impact',.45);
+ const q=T(r,'',`left:0;right:0;top:760px;text-align:center`,'');h(q,'chip',`font-size:46px;background:#fff;color:#000`,'Aap minimum due bharte ho? 👇'.replace(' 👇',''));K.in(q,s+.4,'up',.35);sfx(s+.4,'pop',.4);
+ const n=T(r,'hand c',`top:880px;font-size:64px;color:${GOLD}`,'comment karo · save karo · share karo');write(K,n,s+.8,.7);
+ K.fn(t=>{r.style.opacity=1-P(t,e-.4,.4)});
+},{caps:false,tint:'#3a2f5a'});
+
+
+// ---------- captions ----------
+const caps=document.getElementById('caps');caps.className=LS?'capL':'capP';
+const words=[];TL.words.forEach(w=>{if(/^[—–-]+$/.test(w.w)&&words.length){words[words.length-1].e=w.e;return}words.push({...w})});
+const groups=[];let g=[];
+if(LS){words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.?!:]$/.test(w.w)||(/[,—]$/.test(w.w)&&chars>18)||g.length>=8||chars>40||nx.s-w.e>.45||nx.seg!==w.seg){groups.push(g);g=[]}})}
+else{words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.,?:!—]$/.test(w.w)||g.length>=3||chars>14||nx.s-w.e>.3||nx.seg!==w.seg){groups.push(g);g=[]}})}
+groups.forEach((gr,i)=>{gr.s0=gr[0].s-.05;const nx=groups[i+1];gr.e0=Math.min(nx?nx[0].s-.05:gr[gr.length-1].e+.5,gr[gr.length-1].e+(LS?.6:.45))});
+let lastG=null,spans=[];
+const KEY=/^(₹|\$|\d|no-cost|emi|rbi|ban|interest|bank|seller|discount|gst|fee|hidden|jackpot|minimum|due|free|cashback|lounge|tool|principal|trick)/i;
+function capRender(t,show){const gr=show?groups.find(x=>t>=x.s0&&t<x.e0):null;
+ if(gr!==lastG){caps.innerHTML='';spans=[];if(gr){if(LS){const s=document.createElement('span');s.textContent=gr.map(w=>w.w).join(' ').replace(/\s*—\s*$/,'').replace(/[—]+$/,'');caps.appendChild(s);spans.push(s)}
+   else gr.forEach(w=>{const s=document.createElement('span');s.textContent=w.w.replace(/[.,—:]+$/,'');caps.appendChild(s);spans.push(s)})}lastG=gr}
+ if(!gr){caps.style.opacity=0;return}
+ if(LS){caps.style.opacity=cl(P(t,gr.s0,.08)*1);caps.style.transform='';return}
+ const p=P(t,gr.s0,.13);caps.style.transform=`scale(${lerp(.86,1,Ez.back(p))}) translateY(${lerp(18,0,Ez.out(p))}px)`;caps.style.opacity=cl(p*3);
+ gr.forEach((w,i)=>{const on=t>=w.s-.03;const cur=on&&(i===gr.length-1||t<gr[i+1].s-.03);const key=KEY.test(w.w);
+  spans[i].style.color=cur?GOLD:(on?(key?'#a6ffd2':'#fff'):'rgba(255,255,255,.6)');spans[i].style.transform=`scale(${cur?1.08:1})`})}
+// ---------- hook (shorts) ----------
+const hook=document.getElementById('hook');if(CFG.hook){h(hook,'anton',`display:inline-block;font-size:66px;color:#fff;background:#0b0b0b;padding:16px 30px 10px;border-radius:10px;box-shadow:0 0 0 4px ${GOLD},0 20px 50px rgba(0,0,0,.6);transform:rotate(-1.5deg)`,CFG.hook)}
+// ---------- globals ----------
+const gc=document.getElementById('grain');gc.width=W+200;gc.height=H+200;const gx=gc.getContext('2d');const gim=gx.createImageData(gc.width,gc.height);for(let i=0;i<gim.data.length;i+=4){const v=Math.random()*255;gim.data[i]=gim.data[i+1]=gim.data[i+2]=v;gim.data[i+3]=255}gx.putImageData(gim,0,0);
+const world=document.getElementById('world'),brl=document.getElementById('brl'),br=document.getElementById('br'),dimEl=document.getElementById('dim'),flash=document.getElementById('flash'),flick=document.getElementById('flick'),leakEl=document.getElementById('leak'),bgglow=document.getElementById('bgglow');
+const barT=document.getElementById('barT'),barB=document.getElementById('barB');
+const pad=n=>String(n).padStart(4,'0');
+function setSrc(el,src,proms){if(el.dataset.s!==src){el.dataset.s=src;el.src=src;proms.push(el.decode().catch(()=>{}))}}
+BR.forEach((b,i)=>{b.i=i});
+window.render=async function(t){
+ const proms=[];let cur=null;
+ SC.forEach(sc=>{const on=t>=sc.s&&t<sc.e;sc.el.style.display=on?'block':'none';if(on){cur=sc;sc.K.A.forEach(f=>f(t))}});
+ // broll
+ const b=BR.find(x=>t>=x.t0&&t<x.t1);
+ if(b&&b.c){const f=Math.min(b.frames,1+Math.floor((t-b.t0)*30));setSrc(br,`../frames/${CFG.name}/${b.n}/${pad(f)}.jpg`,proms);brl.style.display='block';
+  const len=b.t1-b.t0,p=P(t,b.t0,len);const dir=b.i%2?1:-1;const z=1.0+.05*p;const dx=dir*20*(p-.5);
+  brl.style.transform=`translate(${dx+noise(t*.7,1)*5}px,${noise(t*.6,2)*4}px) rotate(${noise(t*.5,3)*.25}deg) scale(${z})`;
+ }else brl.style.display='none';
+ dimEl.style.opacity=b&&b.c?(cur?cur.dim:.2):0;
+ bgglow.style.background=cur?cur.tint:'#3a2f5a';bgglow.style.transform=`translate(${noise(t*.2,5)*120}px,${noise(t*.17,6)*90}px)`;
+ // camera: punch-ins, whips, shakes
+ let z=1;PUNCH.forEach(([t0,zz,t1])=>{const end=t1;if(t>=t0-.001&&t<end)z*=lerp(1,zz,Ez.expo(P(t,t0,.18)))});
+ let wx=0,wb=0;WHIPS.forEach(([t0,dir])=>{const k=(t-t0)/.12;if(k>-1&&k<1){const A=W*.12;wx+=dir*(k<0?-A*(1+k):A*(1-k));wb=Math.max(wb,(1-Math.abs(k))*28)}});
+ let sx=0,sy=0,rz=0;SHAKES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d){const k=1-(t-t0)/d;const fr=Math.floor(t*60);sx+=(rnd(fr+t0)-.5)*2*a*k;sy+=(rnd(fr+t0+5)-.5)*2*a*k;rz+=(rnd(fr+9)-.5)*a*.04*k}});
+ world.style.transform=`translate(${sx+wx}px,${sy}px) rotate(${rz}deg) scale(${z})`;world.style.filter=wb>1?`blur(${wb.toFixed(1)}px)`:'';
+ let fa=0;FLASHES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d)fa=Math.max(fa,a*(1-(t-t0)/d))});flash.style.opacity=fa;
+ let lo=0,lx=0,lh=0;LEAKS.forEach(([t0,d,hue])=>{if(t>=t0&&t<t0+d){const p=(t-t0)/d;lo=Math.max(lo,Math.sin(p*Math.PI));lx=p;lh=hue}});
+ leakEl.style.opacity=lo*.85;if(lo>0)leakEl.style.background=`radial-gradient(ellipse 60% 90% at ${lerp(-10,110,lx)}% ${40+lh*10}%,rgba(255,${150-lh*60},60,.95),rgba(255,${70-lh*30},30,.45) 35%,rgba(0,0,0,0) 70%)`;
+ let bh=0;BARS.forEach(([t0,t1])=>{if(t>=t0&&t<t1+.4)bh=Math.max(bh,Ez.io(P(t,t0,.5))*(1-Ez.io(P(t,t1,.4))))});const bpx=bh*(LS?H*.1:H*.07);barT.style.height=bpx+'px';barB.style.height=bpx+'px';
+ flick.style.opacity=rnd(Math.floor(t*30)*1.3)*.035;
+ gc.style.transform=`translate(${-Math.floor(rnd(Math.floor(t*30))*100)}px,${-Math.floor(rnd(Math.floor(t*30)+3)*100)}px)`;
+ if(CFG.hook){const hd=CFG.hookDur||3.2;hook.style.display=t<hd?'block':'none';if(t<hd){const p=P(t,.0,.35);hook.style.transform=`translateY(${lerp(-40,0,Ez.out(p))}px)`;hook.style.opacity=(t<.05?1:cl(p*3))*(1-P(t,hd-.25,.25))}}
+ capRender(t,cur?cur.caps:true);
+ await Promise.all(proms);
+};
+window.CUES={sfx:SFX,shakes:SHAKES};
+</script></body></html>

@@ -1,0 +1,13 @@
+import {spring,interpolate,Easing} from 'remotion';import tl from './data/short1_timeline.json';import cues from './data/cues.json';
+export const FPS=30;export const L=tl.lines;export const W=tl.words;export const CUES=cues;
+export const cl=(v:number,a=0,b=1)=>Math.min(b,Math.max(a,v));
+export const P=(t:number,t0:number,d:number)=>cl((t-t0)/d);
+export const eo=(x:number)=>1-Math.pow(1-x,3);export const eio=(x:number)=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+export const norm=(s:string)=>s.toLowerCase().replace(/[^a-z0-9.%+]/g,'');
+export const wt=(i:number,w:string,n=0)=>{const c=W.filter(x=>x.line===i&&norm(x.w).startsWith(w.toLowerCase()));return c[n]?c[n].s:L[i].s;};
+export const sp=(t:number,t0:number,cfg:any={})=>t<t0?0:spring({frame:(t-t0)*FPS,fps:FPS,config:{damping:14,stiffness:180,mass:1,...cfg}});
+export const shot=(n:string)=>cues.shots.find(s=>s.n===n)!;
+export const lerp=(a:number,b:number,p:number)=>a+(b-a)*p;
+export const rnd=(i:number)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+export const count=(t:number,t0:number,d:number,to:number,from=0)=>from+(to-from)*eo(P(t,t0,d));
+export {interpolate,Easing};

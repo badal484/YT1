@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:Serif;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Serif;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#08070b}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1a1722 0%,#0b0a0f 60%,#050407 100%)}
+#bgglow{position:absolute;width:70%;height:70%;left:15%;top:10%;border-radius:50%;filter:blur(160px);opacity:.28}
+#brl{position:absolute;inset:-3%;}
+#br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.88) brightness(.92)}
+#grade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,90,110,.55),rgba(0,0,0,0) 45%,rgba(255,140,50,.45));mix-blend-mode:soft-light;opacity:.7}
+#dim{position:absolute;inset:0;background:#05040a}
+#gfx{position:absolute;inset:0}
+.scene{position:absolute;inset:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.anton{font-family:Anton;text-transform:uppercase;line-height:1;letter-spacing:.5px}
+.mont{font-family:Mont;font-weight:900}
+.inter{font-family:Inter;font-weight:700}
+.hand{font-family:Hand;font-weight:700;line-height:1}
+.marker{font-family:Marker;line-height:1.05}
+.serif{font-family:Serif;font-weight:900;line-height:1.05}
+.mono{font-family:Mono;font-weight:700}
+.ico svg{width:100%;height:100%;display:block}
+.sh{text-shadow:0 4px 24px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.6)}
+.paper{position:absolute;background-color:#efe9dc;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .18 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),linear-gradient(170deg,rgba(255,255,255,.35),rgba(0,0,0,.06));box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35);color:#1d1b18}
+.chip{display:inline-block;padding:.35em .8em .3em;border-radius:.35em;font-family:Inter;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tape{position:absolute;width:150px;height:44px;background:rgba(240,230,200,.62);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pol{position:absolute;background:#fbfaf6;padding:16px 16px 0;box-shadow:0 25px 60px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.4)}
+.pol img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.05) saturate(.9) sepia(.08)}
+.pol .cap{font-family:Hand;font-weight:700;color:#222;text-align:center;padding:10px 0 14px;line-height:1}
+.sticky{position:absolute;background:linear-gradient(160deg,#ffe866,#f7d42c);box-shadow:0 22px 40px rgba(0,0,0,.5),inset 0 -12px 20px rgba(0,0,0,.06);color:#1a1a1a;font-family:Marker;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.stamp{position:absolute;font-family:Anton;text-transform:uppercase;letter-spacing:3px;padding:10px 26px 4px;border:8px solid;border-radius:12px;line-height:1;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.08' numOctaves='3'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 0 1 1'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)' fill='black'/></svg>");white-space:nowrap}
+.cut{position:absolute;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+#bars{position:absolute;inset:0;pointer-events:none}
+#barT,#barB{position:absolute;left:0;right:0;background:#000;height:0}
+#barT{top:0}#barB{bottom:0}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(0,0,0,.62) 100%)}
+#grain{position:absolute;left:-100px;top:-100px;opacity:.07;mix-blend-mode:overlay}
+#flick{position:absolute;inset:0;background:#000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#caps{position:absolute;left:0;right:0;text-align:center}
+.capL{bottom:58px;font-family:Inter;font-weight:700;font-size:42px;color:#fff;letter-spacing:.2px;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.8)}
+.capL span{background:rgba(0,0,0,.38);padding:4px 16px 6px;border-radius:8px;-webkit-box-decoration-break:clone}
+.capP{top:1390px;padding:0 60px;font-family:Mont;font-weight:900;font-size:76px;line-height:1.12;color:#fff;text-transform:uppercase;text-shadow:0 6px 0 rgba(0,0,0,.65),0 0 30px rgba(0,0,0,.85);-webkit-text-stroke:3px rgba(0,0,0,.45);paint-order:stroke fill}
+.capP span{display:inline-block;margin:0 14px}
+#hook{position:absolute;left:0;right:0;top:120px;text-align:center}
+</style></head>
+<body><div id="stage">
+ <div id="world">
+  <div id="bg"><div id="bgglow"></div></div>
+  <div id="brl"><img id="br"></div>
+  <div id="grade"></div>
+  <div id="dim"></div>
+  <div id="gfx"></div>
+ </div>
+ <div id="leak"></div>
+ <div id="vig"></div>
+ <div id="bars"><div id="barT"></div><div id="barB"></div></div>
+ <div id="caps"></div>
+ <div id="hook"></div>
+ <canvas id="grain"></canvas>
+ <div id="flick"></div>
+ <div id="flash"></div>
+</div>
+<script>
+const CFG={"W":1080,"H":1920,"O":"P","name":"reel","raju":false,"satyamLogo":false,"hook":"INDIA KA <span style=\"color:#ff3b3b\">₹7,136 CR</span> SCAM","hookDur":3.4};const LOGOS={};const ICONS={"user":"<svg\n  class=\"lucide lucide-user\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" />\n</svg>","building-2":"<svg\n  class=\"lucide lucide-building-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 12h4\" />\n  <path d=\"M10 8h4\" />\n  <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" />\n  <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" />\n  <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />\n</svg>","gavel":"<svg\n  class=\"lucide lucide-gavel\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381\" />\n  <path d=\"m16 16 6-6\" />\n  <path d=\"m21.5 10.5-8-8\" />\n  <path d=\"m8 8 6-6\" />\n  <path d=\"m8.5 7.5 8 8\" />\n</svg>","scale":"<svg\n  class=\"lucide lucide-scale\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v18\" />\n  <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" />\n  <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M7 21h10\" />\n</svg>","landmark":"<svg\n  class=\"lucide lucide-landmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 18v-7\" />\n  <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" />\n  <path d=\"M14 18v-7\" />\n  <path d=\"M18 18v-7\" />\n  <path d=\"M3 22h18\" />\n  <path d=\"M6 18v-7\" />\n</svg>","award":"<svg\n  class=\"lucide lucide-award\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" />\n  <circle cx=\"12\" cy=\"8\" r=\"6\" />\n</svg>","lock":"<svg\n  class=\"lucide lucide-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />\n</svg>","search":"<svg\n  class=\"lucide lucide-search\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />\n</svg>","file-text":"<svg\n  class=\"lucide lucide-file-text\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />\n  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" />\n</svg>","trending-down":"<svg\n  class=\"lucide lucide-trending-down\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 17h6v-6\" />\n  <path d=\"m22 17-8.5-8.5-5 5L2 7\" />\n</svg>","siren":"<svg\n  class=\"lucide lucide-siren\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" />\n  <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" />\n  <path d=\"M21 12h1\" />\n  <path d=\"M18.5 4.5 18 5\" />\n  <path d=\"M2 12h1\" />\n  <path d=\"M12 2v1\" />\n  <path d=\"m4.929 4.929.707.707\" />\n  <path d=\"M12 12v6\" />\n</svg>","users":"<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>","receipt":"<svg\n  class=\"lucide lucide-receipt\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 17V7\" />\n  <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" />\n  <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />\n</svg>","ban":"<svg\n  class=\"lucide lucide-ban\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" />\n</svg>","circle-x":"<svg\n  class=\"lucide lucide-circle-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m15 9-6 6\" />\n  <path d=\"m9 9 6 6\" />\n</svg>","circle-check":"<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>","chess-king":"<svg\n  class=\"lucide lucide-chess-king\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 20a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z\" />\n  <path d=\"m6.7 18-1-1C4.35 15.682 3 14.09 3 12a5 5 0 0 1 4.95-5c1.584 0 2.7.455 4.05 1.818C13.35 7.455 14.466 7 16.05 7A5 5 0 0 1 21 12c0 2.082-1.359 3.673-2.7 5l-1 1\" />\n  <path d=\"M10 4h4\" />\n  <path d=\"M12 2v6.818\" />\n</svg>","flame":"<svg\n  class=\"lucide lucide-flame\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />\n</svg>","trophy":"<svg\n  class=\"lucide lucide-trophy\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" />\n  <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" />\n  <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" />\n  <path d=\"M4 22h16\" />\n  <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" />\n  <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />\n</svg>","sparkles":"<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>","indian-rupee":"<svg\n  class=\"lucide lucide-indian-rupee\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m14 20-8-8h4c5.333 0 5.333-8 0-8\" />\n  <path d=\"M6 4h12\" />\n  <path d=\"M6 8h12\" />\n</svg>","trending-up":"<svg\n  class=\"lucide lucide-trending-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 7h6v6\" />\n  <path d=\"m22 7-8.5 8.5-5-5L2 17\" />\n</svg>"};const TL={
+"duration": 102.55,
+"segs": [
+{
+"id": "h1",
+"start": 0.04,
+"end": 1.3,
+"text": "Aapne Satyam naam suna hai?"
+},
+{
+"id": "h2",
+"start": 1.69,
+"end": 3.9,
+"text": "Ab uski spelling ulta padho —"
+},
+{
+"id": "#MAYTAS",
+"start": 4.1,
+"end": 6.2,
+"silent": true
+},
+{
+"id": "h3",
+"start": 6.24,
+"end": 11.59,
+"text": "Isi ek ulte naam ne India ka ₹7,136 crore ka sabse bada corporate fraud pakadwa diya."
+},
+{
+"id": "c1",
+"start": 12.18,
+"end": 16.99,
+"text": "2008 mein Satyam Computer Services India ki 4th sabse badi IT company thi."
+},
+{
+"id": "c2",
+"start": 17.33,
+"end": 19.01,
+"text": "New York Stock Exchange par listed."
+},
+{
+"id": "c3",
+"start": 19.4,
+"end": 20.62,
+"text": "September 2008 mein"
+},
+{
+"id": "c4",
+"start": 20.81,
+"end": 23.41,
+"text": "Golden Peacock Corporate Governance Award bhi mila."
+},
+{
+"id": "c5",
+"start": 23.85,
+"end": 26.9,
+"text": "Par teen mahine baad, poori company raaton-raat toot gayi."
+},
+{
+"id": "s1",
+"start": 27.54,
+"end": 41.85,
+"text": "16 December 2008 ko Satyam ke founder Ramalinga Raju ne announce kiya ki Satyam $1.6 billion cash dekar do real estate companies kharidegi — Maytas Properties aur Maytas Infra — jo unhi ke parivaar ki thi."
+},
+{
+"id": "s2",
+"start": 42.29,
+"end": 44.06,
+"text": "Global investors bhadak gaye."
+},
+{
+"id": "s3",
+"start": 44.4,
+"end": 49.92,
+"text": "Ek hi din mein NYSE par share 55% toot gaya, aur deal cancel karni padi."
+},
+{
+"id": "r1",
+"start": 50.61,
+"end": 52.28,
+"text": "Par Raju wo deal kar kyun rahe the?"
+},
+{
+"id": "r2",
+"start": 52.72,
+"end": 53.94,
+"text": "7 January 2009 ko"
+},
+{
+"id": "r3",
+"start": 54.18,
+"end": 57.23,
+"text": "unhone ek 5-page confession letter mein sach likh diya."
+},
+{
+"id": "r4",
+"start": 57.72,
+"end": 60.55,
+"text": "Satyam ki balance sheet par jo ₹5,361 crore"
+},
+{
+"id": "r5",
+"start": 60.74,
+"end": 64.52,
+"text": "cash dikhaya gaya tha — usmein se ₹5,040 crore exist hi nahi karta tha."
+},
+{
+"id": "r6",
+"start": 64.96,
+"end": 67.15,
+"text": "Saalon se fake invoices aur forged"
+},
+{
+"id": "r7",
+"start": 67.34,
+"end": 73.43,
+"text": "bank Fixed Deposit receipts dikhakar 3% actual margin ko 24% dikhaya ja raha tha."
+},
+{
+"id": "m1",
+"start": 74.07,
+"end": 76.0,
+"text": "Aur Maytas deal unka aakhri daav tha —"
+},
+{
+"id": "m2",
+"start": 76.29,
+"end": 80.97,
+"text": "company ke fake cash ko apne parivaar ki real zameen aur projects se replace karne ka."
+},
+{
+"id": "e1",
+"start": 81.66,
+"end": 86.41,
+"text": "2015 mein CBI court ne Raju aur 9 aur logon ko 7 saal ki saza sunayi,"
+},
+{
+"id": "e2",
+"start": 86.8,
+"end": 90.71,
+"text": "aur isi scam ke baad India ka Companies Act 2013 badla gaya."
+},
+{
+"id": "e3",
+"start": 91.45,
+"end": 95.11,
+"text": "Stock market mein kabhi sirf company ke awards aur profit mat dekho —"
+},
+{
+"id": "e4",
+"start": 95.45,
+"end": 99.75,
+"text": "ye dekho ki us cash par bank interest actual mein aa raha hai ya nahi."
+},
+{
+"id": "#END",
+"start": 100.15,
+"end": 102.55,
+"silent": true
+}
+],
+"words": [
+{
+"w": "Aapne",
+"s": 0.04,
+"e": 0.326,
+"seg": "h1"
+},
+{
+"w": "Satyam",
+"s": 0.326,
+"e": 0.67,
+"seg": "h1"
+},
+{
+"w": "naam",
+"s": 0.67,
+"e": 0.899,
+"seg": "h1"
+},
+{
+"w": "suna",
+"s": 0.899,
+"e": 1.128,
+"seg": "h1"
+},
+{
+"w": "hai?",
+"s": 1.128,
+"e": 1.3,
+"seg": "h1"
+},
+{
+"w": "Ab",
+"s": 1.69,
+"e": 1.867,
+"seg": "h2"
+},
+{
+"w": "uski",
+"s": 1.867,
+"e": 2.22,
+"seg": "h2"
+},
+{
+"w": "spelling",
+"s": 2.22,
+"e": 2.928,
+"seg": "h2"
+},
+{
+"w": "ulta",
+"s": 2.928,
+"e": 3.281,
+"seg": "h2"
+},
+{
+"w": "padho",
+"s": 3.281,
+"e": 3.723,
+"seg": "h2"
+},
+{
+"w": "—",
+"s": 3.723,
+"e": 3.9,
+"seg": "h2"
+},
+{
+"w": "Isi",
+"s": 6.24,
+"e": 6.49,
+"seg": "h3"
+},
+{
+"w": "ek",
+"s": 6.49,
+"e": 6.656,
+"seg": "h3"
+},
+{
+"w": "ulte",
+"s": 6.656,
+"e": 6.989,
+"seg": "h3"
+},
+{
+"w": "naam",
+"s": 6.989,
+"e": 7.322,
+"seg": "h3"
+},
+{
+"w": "ne",
+"s": 7.322,
+"e": 7.489,
+"seg": "h3"
+},
+{
+"w": "India",
+"s": 7.489,
+"e": 7.905,
+"seg": "h3"
+},
+{
+"w": "ka",
+"s": 7.905,
+"e": 8.071,
+"seg": "h3"
+},
+{
+"w": "₹7,136",
+"s": 8.071,
+"e": 8.737,
+"seg": "h3"
+},
+{
+"w": "crore",
+"s": 8.737,
+"e": 9.154,
+"seg": "h3"
+},
+{
+"w": "ka",
+"s": 9.154,
+"e": 9.32,
+"seg": "h3"
+},
+{
+"w": "sabse",
+"s": 9.69,
+"e": 9.969,
+"seg": "h3"
+},
+{
+"w": "bada",
+"s": 9.969,
+"e": 10.193,
+"seg": "h3"
+},
+{
+"w": "corporate",
+"s": 10.193,
+"e": 10.696,
+"seg": "h3"
+},
+{
+"w": "fraud",
+"s": 10.696,
+"e": 10.975,
+"seg": "h3"
+},
+{
+"w": "pakadwa",
+"s": 10.975,
+"e": 11.366,
+"seg": "h3"
+},
+{
+"w": "diya.",
+"s": 11.366,
+"e": 11.59,
+"seg": "h3"
+},
+{
+"w": "2008",
+"s": 12.18,
+"e": 12.67,
+"seg": "c1"
+},
+{
+"w": "mein",
+"s": 12.67,
+"e": 12.95,
+"seg": "c1"
+},
+{
+"w": "Satyam",
+"s": 12.95,
+"e": 13.37,
+"seg": "c1"
+},
+{
+"w": "Computer",
+"s": 13.37,
+"e": 13.93,
+"seg": "c1"
+},
+{
+"w": "Services",
+"s": 13.93,
+"e": 14.49,
+"seg": "c1"
+},
+{
+"w": "India",
+"s": 14.87,
+"e": 15.182,
+"seg": "c1"
+},
+{
+"w": "ki",
+"s": 15.182,
+"e": 15.306,
+"seg": "c1"
+},
+{
+"w": "4th",
+"s": 15.306,
+"e": 15.681,
+"seg": "c1"
+},
+{
+"w": "sabse",
+"s": 15.681,
+"e": 15.992,
+"seg": "c1"
+},
+{
+"w": "badi",
+"s": 15.992,
+"e": 16.242,
+"seg": "c1"
+},
+{
+"w": "IT",
+"s": 16.242,
+"e": 16.366,
+"seg": "c1"
+},
+{
+"w": "company",
+"s": 16.366,
+"e": 16.803,
+"seg": "c1"
+},
+{
+"w": "thi.",
+"s": 16.803,
+"e": 16.99,
+"seg": "c1"
+},
+{
+"w": "New",
+"s": 17.33,
+"e": 17.504,
+"seg": "c2"
+},
+{
+"w": "York",
+"s": 17.504,
+"e": 17.736,
+"seg": "c2"
+},
+{
+"w": "Stock",
+"s": 17.736,
+"e": 18.025,
+"seg": "c2"
+},
+{
+"w": "Exchange",
+"s": 18.025,
+"e": 18.489,
+"seg": "c2"
+},
+{
+"w": "par",
+"s": 18.489,
+"e": 18.662,
+"seg": "c2"
+},
+{
+"w": "listed.",
+"s": 18.662,
+"e": 19.01,
+"seg": "c2"
+},
+{
+"w": "September",
+"s": 19.4,
+"e": 19.949,
+"seg": "c3"
+},
+{
+"w": "2008",
+"s": 19.949,
+"e": 20.376,
+"seg": "c3"
+},
+{
+"w": "mein",
+"s": 20.376,
+"e": 20.62,
+"seg": "c3"
+},
+{
+"w": "Golden",
+"s": 20.81,
+"e": 21.165,
+"seg": "c4"
+},
+{
+"w": "Peacock",
+"s": 21.165,
+"e": 21.578,
+"seg": "c4"
+},
+{
+"w": "Corporate",
+"s": 21.578,
+"e": 22.11,
+"seg": "c4"
+},
+{
+"w": "Governance",
+"s": 22.11,
+"e": 22.701,
+"seg": "c4"
+},
+{
+"w": "Award",
+"s": 22.701,
+"e": 22.996,
+"seg": "c4"
+},
+{
+"w": "bhi",
+"s": 22.996,
+"e": 23.174,
+"seg": "c4"
+},
+{
+"w": "mila.",
+"s": 23.174,
+"e": 23.41,
+"seg": "c4"
+},
+{
+"w": "Par",
+"s": 23.85,
+"e": 23.998,
+"seg": "c5"
+},
+{
+"w": "teen",
+"s": 23.998,
+"e": 24.196,
+"seg": "c5"
+},
+{
+"w": "mahine",
+"s": 24.196,
+"e": 24.492,
+"seg": "c5"
+},
+{
+"w": "baad,",
+"s": 24.492,
+"e": 24.69,
+"seg": "c5"
+},
+{
+"w": "poori",
+"s": 25.13,
+"e": 25.425,
+"seg": "c5"
+},
+{
+"w": "company",
+"s": 25.425,
+"e": 25.838,
+"seg": "c5"
+},
+{
+"w": "raaton-raat",
+"s": 25.838,
+"e": 26.428,
+"seg": "c5"
+},
+{
+"w": "toot",
+"s": 26.428,
+"e": 26.664,
+"seg": "c5"
+},
+{
+"w": "gayi.",
+"s": 26.664,
+"e": 26.9,
+"seg": "c5"
+},
+{
+"w": "16",
+"s": 27.54,
+"e": 27.878,
+"seg": "s1"
+},
+{
+"w": "December",
+"s": 27.878,
+"e": 28.418,
+"seg": "s1"
+},
+{
+"w": "2008",
+"s": 28.418,
+"e": 28.891,
+"seg": "s1"
+},
+{
+"w": "ko",
+"s": 28.891,
+"e": 29.026,
+"seg": "s1"
+},
+{
+"w": "Satyam",
+"s": 29.026,
+"e": 29.432,
+"seg": "s1"
+},
+{
+"w": "ke",
+"s": 29.432,
+"e": 29.567,
+"seg": "s1"
+},
+{
+"w": "founder",
+"s": 29.567,
+"e": 30.04,
+"seg": "s1"
+},
+{
+"w": "Ramalinga",
+"s": 30.38,
+"e": 31.044,
+"seg": "s1"
+},
+{
+"w": "Raju",
+"s": 31.044,
+"e": 31.34,
+"seg": "s1"
+},
+{
+"w": "ne",
+"s": 31.34,
+"e": 31.487,
+"seg": "s1"
+},
+{
+"w": "announce",
+"s": 31.487,
+"e": 32.078,
+"seg": "s1"
+},
+{
+"w": "kiya",
+"s": 32.078,
+"e": 32.373,
+"seg": "s1"
+},
+{
+"w": "ki",
+"s": 32.373,
+"e": 32.521,
+"seg": "s1"
+},
+{
+"w": "Satyam",
+"s": 32.521,
+"e": 32.964,
+"seg": "s1"
+},
+{
+"w": "$1.6",
+"s": 32.964,
+"e": 33.407,
+"seg": "s1"
+},
+{
+"w": "billion",
+"s": 33.407,
+"e": 33.923,
+"seg": "s1"
+},
+{
+"w": "cash",
+"s": 33.923,
+"e": 34.219,
+"seg": "s1"
+},
+{
+"w": "dekar",
+"s": 34.219,
+"e": 34.588,
+"seg": "s1"
+},
+{
+"w": "do",
+"s": 34.588,
+"e": 34.735,
+"seg": "s1"
+},
+{
+"w": "real",
+"s": 34.735,
+"e": 35.031,
+"seg": "s1"
+},
+{
+"w": "estate",
+"s": 35.031,
+"e": 35.474,
+"seg": "s1"
+},
+{
+"w": "companies",
+"s": 35.474,
+"e": 36.138,
+"seg": "s1"
+},
+{
+"w": "kharidegi",
+"s": 36.138,
+"e": 36.802,
+"seg": "s1"
+},
+{
+"w": "—",
+"s": 36.802,
+"e": 36.95,
+"seg": "s1"
+},
+{
+"w": "Maytas",
+"s": 37.36,
+"e": 37.776,
+"seg": "s1"
+},
+{
+"w": "Properties",
+"s": 37.776,
+"e": 38.47,
+"seg": "s1"
+},
+{
+"w": "aur",
+"s": 38.47,
+"e": 38.678,
+"seg": "s1"
+},
+{
+"w": "Maytas",
+"s": 38.678,
+"e": 39.094,
+"seg": "s1"
+},
+{
+"w": "Infra",
+"s": 39.094,
+"e": 39.441,
+"seg": "s1"
+},
+{
+"w": "—",
+"s": 39.441,
+"e": 39.58,
+"seg": "s1"
+},
+{
+"w": "jo",
+"s": 39.95,
+"e": 40.131,
+"seg": "s1"
+},
+{
+"w": "unhi",
+"s": 40.131,
+"e": 40.493,
+"seg": "s1"
+},
+{
+"w": "ke",
+"s": 40.493,
+"e": 40.674,
+"seg": "s1"
+},
+{
+"w": "parivaar",
+"s": 40.674,
+"e": 41.398,
+"seg": "s1"
+},
+{
+"w": "ki",
+"s": 41.398,
+"e": 41.579,
+"seg": "s1"
+},
+{
+"w": "thi.",
+"s": 41.579,
+"e": 41.85,
+"seg": "s1"
+},
+{
+"w": "Global",
+"s": 42.29,
+"e": 42.715,
+"seg": "s2"
+},
+{
+"w": "investors",
+"s": 42.715,
+"e": 43.352,
+"seg": "s2"
+},
+{
+"w": "bhadak",
+"s": 43.352,
+"e": 43.777,
+"seg": "s2"
+},
+{
+"w": "gaye.",
+"s": 43.777,
+"e": 44.06,
+"seg": "s2"
+},
+{
+"w": "Ek",
+"s": 44.4,
+"e": 44.597,
+"seg": "s3"
+},
+{
+"w": "hi",
+"s": 44.597,
+"e": 44.793,
+"seg": "s3"
+},
+{
+"w": "din",
+"s": 44.793,
+"e": 45.088,
+"seg": "s3"
+},
+{
+"w": "mein",
+"s": 45.088,
+"e": 45.482,
+"seg": "s3"
+},
+{
+"w": "NYSE",
+"s": 45.482,
+"e": 45.875,
+"seg": "s3"
+},
+{
+"w": "par",
+"s": 45.875,
+"e": 46.17,
+"seg": "s3"
+},
+{
+"w": "share",
+"s": 46.71,
+"e": 47.101,
+"seg": "s3"
+},
+{
+"w": "55%",
+"s": 47.101,
+"e": 47.571,
+"seg": "s3"
+},
+{
+"w": "toot",
+"s": 47.571,
+"e": 47.884,
+"seg": "s3"
+},
+{
+"w": "gaya,",
+"s": 47.884,
+"e": 48.198,
+"seg": "s3"
+},
+{
+"w": "aur",
+"s": 48.198,
+"e": 48.432,
+"seg": "s3"
+},
+{
+"w": "deal",
+"s": 48.432,
+"e": 48.746,
+"seg": "s3"
+},
+{
+"w": "cancel",
+"s": 48.746,
+"e": 49.215,
+"seg": "s3"
+},
+{
+"w": "karni",
+"s": 49.215,
+"e": 49.607,
+"seg": "s3"
+},
+{
+"w": "padi.",
+"s": 49.607,
+"e": 49.92,
+"seg": "s3"
+},
+{
+"w": "Par",
+"s": 50.61,
+"e": 50.796,
+"seg": "r1"
+},
+{
+"w": "Raju",
+"s": 50.796,
+"e": 51.043,
+"seg": "r1"
+},
+{
+"w": "wo",
+"s": 51.043,
+"e": 51.167,
+"seg": "r1"
+},
+{
+"w": "deal",
+"s": 51.167,
+"e": 51.414,
+"seg": "r1"
+},
+{
+"w": "kar",
+"s": 51.414,
+"e": 51.6,
+"seg": "r1"
+},
+{
+"w": "kyun",
+"s": 51.6,
+"e": 51.847,
+"seg": "r1"
+},
+{
+"w": "rahe",
+"s": 51.847,
+"e": 52.094,
+"seg": "r1"
+},
+{
+"w": "the?",
+"s": 52.094,
+"e": 52.28,
+"seg": "r1"
+},
+{
+"w": "7",
+"s": 52.72,
+"e": 53.01,
+"seg": "r2"
+},
+{
+"w": "January",
+"s": 53.01,
+"e": 53.417,
+"seg": "r2"
+},
+{
+"w": "2009",
+"s": 53.417,
+"e": 53.824,
+"seg": "r2"
+},
+{
+"w": "ko",
+"s": 53.824,
+"e": 53.94,
+"seg": "r2"
+},
+{
+"w": "unhone",
+"s": 54.18,
+"e": 54.561,
+"seg": "r3"
+},
+{
+"w": "ek",
+"s": 54.561,
+"e": 54.688,
+"seg": "r3"
+},
+{
+"w": "5-page",
+"s": 54.688,
+"e": 55.197,
+"seg": "r3"
+},
+{
+"w": "confession",
+"s": 55.197,
+"e": 55.832,
+"seg": "r3"
+},
+{
+"w": "letter",
+"s": 55.832,
+"e": 56.213,
+"seg": "r3"
+},
+{
+"w": "mein",
+"s": 56.213,
+"e": 56.468,
+"seg": "r3"
+},
+{
+"w": "sach",
+"s": 56.468,
+"e": 56.722,
+"seg": "r3"
+},
+{
+"w": "likh",
+"s": 56.722,
+"e": 56.976,
+"seg": "r3"
+},
+{
+"w": "diya.",
+"s": 56.976,
+"e": 57.23,
+"seg": "r3"
+},
+{
+"w": "Satyam",
+"s": 57.72,
+"e": 58.167,
+"seg": "r4"
+},
+{
+"w": "ki",
+"s": 58.167,
+"e": 58.316,
+"seg": "r4"
+},
+{
+"w": "balance",
+"s": 58.316,
+"e": 58.837,
+"seg": "r4"
+},
+{
+"w": "sheet",
+"s": 58.837,
+"e": 59.209,
+"seg": "r4"
+},
+{
+"w": "par",
+"s": 59.209,
+"e": 59.433,
+"seg": "r4"
+},
+{
+"w": "jo",
+"s": 59.433,
+"e": 59.582,
+"seg": "r4"
+},
+{
+"w": "₹5,361",
+"s": 59.582,
+"e": 60.178,
+"seg": "r4"
+},
+{
+"w": "crore",
+"s": 60.178,
+"e": 60.55,
+"seg": "r4"
+},
+{
+"w": "cash",
+"s": 60.74,
+"e": 60.992,
+"seg": "r5"
+},
+{
+"w": "dikhaya",
+"s": 60.992,
+"e": 61.433,
+"seg": "r5"
+},
+{
+"w": "gaya",
+"s": 61.433,
+"e": 61.685,
+"seg": "r5"
+},
+{
+"w": "tha",
+"s": 61.685,
+"e": 61.874,
+"seg": "r5"
+},
+{
+"w": "—",
+"s": 61.874,
+"e": 62.0,
+"seg": "r5"
+},
+{
+"w": "usmein",
+"s": 62.0,
+"e": 62.378,
+"seg": "r5"
+},
+{
+"w": "se",
+"s": 62.378,
+"e": 62.504,
+"seg": "r5"
+},
+{
+"w": "₹5,040",
+"s": 62.504,
+"e": 63.008,
+"seg": "r5"
+},
+{
+"w": "crore",
+"s": 63.008,
+"e": 63.323,
+"seg": "r5"
+},
+{
+"w": "exist",
+"s": 63.323,
+"e": 63.638,
+"seg": "r5"
+},
+{
+"w": "hi",
+"s": 63.638,
+"e": 63.764,
+"seg": "r5"
+},
+{
+"w": "nahi",
+"s": 63.764,
+"e": 64.016,
+"seg": "r5"
+},
+{
+"w": "karta",
+"s": 64.016,
+"e": 64.331,
+"seg": "r5"
+},
+{
+"w": "tha.",
+"s": 64.331,
+"e": 64.52,
+"seg": "r5"
+},
+{
+"w": "Saalon",
+"s": 64.96,
+"e": 65.413,
+"seg": "r6"
+},
+{
+"w": "se",
+"s": 65.413,
+"e": 65.564,
+"seg": "r6"
+},
+{
+"w": "fake",
+"s": 65.564,
+"e": 65.866,
+"seg": "r6"
+},
+{
+"w": "invoices",
+"s": 65.866,
+"e": 66.47,
+"seg": "r6"
+},
+{
+"w": "aur",
+"s": 66.47,
+"e": 66.697,
+"seg": "r6"
+},
+{
+"w": "forged",
+"s": 66.697,
+"e": 67.15,
+"seg": "r6"
+},
+{
+"w": "bank",
+"s": 67.34,
+"e": 67.674,
+"seg": "r7"
+},
+{
+"w": "Fixed",
+"s": 67.674,
+"e": 68.091,
+"seg": "r7"
+},
+{
+"w": "Deposit",
+"s": 68.091,
+"e": 68.675,
+"seg": "r7"
+},
+{
+"w": "receipts",
+"s": 68.675,
+"e": 69.342,
+"seg": "r7"
+},
+{
+"w": "dikhakar",
+"s": 69.342,
+"e": 70.01,
+"seg": "r7"
+},
+{
+"w": "3%",
+"s": 70.01,
+"e": 70.427,
+"seg": "r7"
+},
+{
+"w": "actual",
+"s": 70.427,
+"e": 70.927,
+"seg": "r7"
+},
+{
+"w": "margin",
+"s": 70.927,
+"e": 71.428,
+"seg": "r7"
+},
+{
+"w": "ko",
+"s": 71.428,
+"e": 71.595,
+"seg": "r7"
+},
+{
+"w": "24%",
+"s": 71.595,
+"e": 72.095,
+"seg": "r7"
+},
+{
+"w": "dikhaya",
+"s": 72.095,
+"e": 72.679,
+"seg": "r7"
+},
+{
+"w": "ja",
+"s": 72.679,
+"e": 72.846,
+"seg": "r7"
+},
+{
+"w": "raha",
+"s": 72.846,
+"e": 73.18,
+"seg": "r7"
+},
+{
+"w": "tha.",
+"s": 73.18,
+"e": 73.43,
+"seg": "r7"
+},
+{
+"w": "Aur",
+"s": 74.07,
+"e": 74.251,
+"seg": "m1"
+},
+{
+"w": "Maytas",
+"s": 74.251,
+"e": 74.613,
+"seg": "m1"
+},
+{
+"w": "deal",
+"s": 74.613,
+"e": 74.854,
+"seg": "m1"
+},
+{
+"w": "unka",
+"s": 74.854,
+"e": 75.095,
+"seg": "m1"
+},
+{
+"w": "aakhri",
+"s": 75.095,
+"e": 75.457,
+"seg": "m1"
+},
+{
+"w": "daav",
+"s": 75.457,
+"e": 75.698,
+"seg": "m1"
+},
+{
+"w": "tha",
+"s": 75.698,
+"e": 75.879,
+"seg": "m1"
+},
+{
+"w": "—",
+"s": 75.879,
+"e": 76.0,
+"seg": "m1"
+},
+{
+"w": "company",
+"s": 76.29,
+"e": 76.758,
+"seg": "m2"
+},
+{
+"w": "ke",
+"s": 76.758,
+"e": 76.892,
+"seg": "m2"
+},
+{
+"w": "fake",
+"s": 76.892,
+"e": 77.159,
+"seg": "m2"
+},
+{
+"w": "cash",
+"s": 77.159,
+"e": 77.427,
+"seg": "m2"
+},
+{
+"w": "ko",
+"s": 77.427,
+"e": 77.56,
+"seg": "m2"
+},
+{
+"w": "apne",
+"s": 77.56,
+"e": 77.828,
+"seg": "m2"
+},
+{
+"w": "parivaar",
+"s": 77.828,
+"e": 78.363,
+"seg": "m2"
+},
+{
+"w": "ki",
+"s": 78.363,
+"e": 78.496,
+"seg": "m2"
+},
+{
+"w": "real",
+"s": 78.496,
+"e": 78.764,
+"seg": "m2"
+},
+{
+"w": "zameen",
+"s": 78.764,
+"e": 79.165,
+"seg": "m2"
+},
+{
+"w": "aur",
+"s": 79.165,
+"e": 79.365,
+"seg": "m2"
+},
+{
+"w": "projects",
+"s": 79.365,
+"e": 79.9,
+"seg": "m2"
+},
+{
+"w": "se",
+"s": 79.9,
+"e": 80.034,
+"seg": "m2"
+},
+{
+"w": "replace",
+"s": 80.034,
+"e": 80.502,
+"seg": "m2"
+},
+{
+"w": "karne",
+"s": 80.502,
+"e": 80.836,
+"seg": "m2"
+},
+{
+"w": "ka.",
+"s": 80.836,
+"e": 80.97,
+"seg": "m2"
+},
+{
+"w": "2015",
+"s": 81.66,
+"e": 82.179,
+"seg": "e1"
+},
+{
+"w": "mein",
+"s": 82.179,
+"e": 82.476,
+"seg": "e1"
+},
+{
+"w": "CBI",
+"s": 82.476,
+"e": 82.699,
+"seg": "e1"
+},
+{
+"w": "court",
+"s": 82.699,
+"e": 83.07,
+"seg": "e1"
+},
+{
+"w": "ne",
+"s": 83.07,
+"e": 83.219,
+"seg": "e1"
+},
+{
+"w": "Raju",
+"s": 83.219,
+"e": 83.515,
+"seg": "e1"
+},
+{
+"w": "aur",
+"s": 83.515,
+"e": 83.738,
+"seg": "e1"
+},
+{
+"w": "9",
+"s": 83.738,
+"e": 84.109,
+"seg": "e1"
+},
+{
+"w": "aur",
+"s": 84.109,
+"e": 84.332,
+"seg": "e1"
+},
+{
+"w": "logon",
+"s": 84.332,
+"e": 84.703,
+"seg": "e1"
+},
+{
+"w": "ko",
+"s": 84.703,
+"e": 84.851,
+"seg": "e1"
+},
+{
+"w": "7",
+"s": 84.851,
+"e": 85.222,
+"seg": "e1"
+},
+{
+"w": "saal",
+"s": 85.222,
+"e": 85.519,
+"seg": "e1"
+},
+{
+"w": "ki",
+"s": 85.519,
+"e": 85.668,
+"seg": "e1"
+},
+{
+"w": "saza",
+"s": 85.668,
+"e": 85.965,
+"seg": "e1"
+},
+{
+"w": "sunayi,",
+"s": 85.965,
+"e": 86.41,
+"seg": "e1"
+},
+{
+"w": "aur",
+"s": 86.8,
+"e": 87.03,
+"seg": "e2"
+},
+{
+"w": "isi",
+"s": 87.03,
+"e": 87.26,
+"seg": "e2"
+},
+{
+"w": "scam",
+"s": 87.26,
+"e": 87.567,
+"seg": "e2"
+},
+{
+"w": "ke",
+"s": 87.567,
+"e": 87.72,
+"seg": "e2"
+},
+{
+"w": "baad",
+"s": 87.72,
+"e": 88.027,
+"seg": "e2"
+},
+{
+"w": "India",
+"s": 88.027,
+"e": 88.41,
+"seg": "e2"
+},
+{
+"w": "ka",
+"s": 88.41,
+"e": 88.563,
+"seg": "e2"
+},
+{
+"w": "Companies",
+"s": 88.563,
+"e": 89.253,
+"seg": "e2"
+},
+{
+"w": "Act",
+"s": 89.253,
+"e": 89.483,
+"seg": "e2"
+},
+{
+"w": "2013",
+"s": 89.483,
+"e": 90.02,
+"seg": "e2"
+},
+{
+"w": "badla",
+"s": 90.02,
+"e": 90.403,
+"seg": "e2"
+},
+{
+"w": "gaya.",
+"s": 90.403,
+"e": 90.71,
+"seg": "e2"
+},
+{
+"w": "Stock",
+"s": 91.45,
+"e": 91.765,
+"seg": "e3"
+},
+{
+"w": "market",
+"s": 91.765,
+"e": 92.144,
+"seg": "e3"
+},
+{
+"w": "mein",
+"s": 92.144,
+"e": 92.396,
+"seg": "e3"
+},
+{
+"w": "kabhi",
+"s": 92.396,
+"e": 92.712,
+"seg": "e3"
+},
+{
+"w": "sirf",
+"s": 92.712,
+"e": 92.964,
+"seg": "e3"
+},
+{
+"w": "company",
+"s": 92.964,
+"e": 93.406,
+"seg": "e3"
+},
+{
+"w": "ke",
+"s": 93.406,
+"e": 93.532,
+"seg": "e3"
+},
+{
+"w": "awards",
+"s": 93.532,
+"e": 93.911,
+"seg": "e3"
+},
+{
+"w": "aur",
+"s": 93.911,
+"e": 94.1,
+"seg": "e3"
+},
+{
+"w": "profit",
+"s": 94.1,
+"e": 94.479,
+"seg": "e3"
+},
+{
+"w": "mat",
+"s": 94.479,
+"e": 94.668,
+"seg": "e3"
+},
+{
+"w": "dekho",
+"s": 94.668,
+"e": 94.984,
+"seg": "e3"
+},
+{
+"w": "—",
+"s": 94.984,
+"e": 95.11,
+"seg": "e3"
+},
+{
+"w": "ye",
+"s": 95.45,
+"e": 95.589,
+"seg": "e4"
+},
+{
+"w": "dekho",
+"s": 95.589,
+"e": 95.938,
+"seg": "e4"
+},
+{
+"w": "ki",
+"s": 95.938,
+"e": 96.078,
+"seg": "e4"
+},
+{
+"w": "us",
+"s": 96.078,
+"e": 96.217,
+"seg": "e4"
+},
+{
+"w": "cash",
+"s": 96.217,
+"e": 96.496,
+"seg": "e4"
+},
+{
+"w": "par",
+"s": 96.496,
+"e": 96.705,
+"seg": "e4"
+},
+{
+"w": "bank",
+"s": 96.705,
+"e": 96.984,
+"seg": "e4"
+},
+{
+"w": "interest",
+"s": 96.984,
+"e": 97.542,
+"seg": "e4"
+},
+{
+"w": "actual",
+"s": 97.542,
+"e": 97.961,
+"seg": "e4"
+},
+{
+"w": "mein",
+"s": 97.961,
+"e": 98.24,
+"seg": "e4"
+},
+{
+"w": "aa",
+"s": 98.61,
+"e": 98.762,
+"seg": "e4"
+},
+{
+"w": "raha",
+"s": 98.762,
+"e": 99.066,
+"seg": "e4"
+},
+{
+"w": "hai",
+"s": 99.066,
+"e": 99.294,
+"seg": "e4"
+},
+{
+"w": "ya",
+"s": 99.294,
+"e": 99.446,
+"seg": "e4"
+},
+{
+"w": "nahi.",
+"s": 99.446,
+"e": 99.75,
+"seg": "e4"
+}
+]
+};const BR=[{"t0":0,"t1":1.69,"c":23219,"o":0.5,"cx":null,"n":"00_23219","frames":53},{"t0":1.69,"t1":6.24,"c":null},{"t0":6.24,"t1":9.64,"c":45701,"o":0.5,"cx":null,"n":"02_45701","frames":104},{"t0":9.64,"t1":12.18,"c":47802,"o":0.5,"cx":null,"n":"03_47802","frames":79},{"t0":12.18,"t1":14.82,"c":23380,"o":0.5,"cx":null,"n":"04_23380","frames":82},{"t0":14.82,"t1":17.33,"c":23219,"o":4,"cx":null,"n":"05_23219","frames":78},{"t0":17.33,"t1":19.4,"c":30386,"o":0.5,"cx":null,"n":"06_30386","frames":65},{"t0":19.4,"t1":23.85,"c":26782,"o":0.5,"cx":null,"n":"07_26782","frames":136},{"t0":23.85,"t1":27.54,"c":22806,"o":0.5,"cx":null,"n":"08_22806","frames":114},{"t0":27.54,"t1":30.33,"c":22856,"o":0.5,"cx":null,"n":"09_22856","frames":87},{"t0":30.33,"t1":32.914,"c":null},{"t0":32.914,"t1":37.31,"c":45701,"o":4,"cx":null,"n":"11_45701","frames":134},{"t0":37.31,"t1":39.9,"c":31450,"o":0.5,"cx":null,"n":"12_31450","frames":81},{"t0":39.9,"t1":42.29,"c":25270,"o":0.5,"cx":null,"n":"13_25270","frames":74},{"t0":42.29,"t1":44.4,"c":47214,"o":0.5,"cx":null,"n":"14_47214","frames":66},{"t0":44.4,"t1":48.382,"c":9607,"o":0.5,"cx":null,"n":"15_9607","frames":122},{"t0":48.382,"t1":50.61,"c":47016,"o":0.5,"cx":null,"n":"16_47016","frames":70},{"t0":50.61,"t1":52.72,"c":47732,"o":0.5,"cx":null,"n":"17_47732","frames":66},{"t0":52.72,"t1":57.72,"c":49557,"o":0.5,"cx":null,"n":"18_49557","frames":152},{"t0":57.72,"t1":61.95,"c":45703,"o":0.5,"cx":null,"n":"19_45703","frames":129},{"t0":61.95,"t1":64.96,"c":45702,"o":0.5,"cx":null,"n":"20_45702","frames":93},{"t0":64.96,"t1":67.34,"c":10396,"o":0.5,"cx":null,"n":"21_10396","frames":74},{"t0":67.34,"t1":74.07,"c":22827,"o":0.5,"cx":null,"n":"22_22827","frames":205},{"t0":74.07,"t1":76.29,"c":31450,"o":6,"cx":null,"n":"23_31450","frames":70},{"t0":76.29,"t1":81.66,"c":25270,"o":6,"cx":null,"n":"24_25270","frames":164},{"t0":81.66,"t1":84.801,"c":46820,"o":0.5,"cx":null,"n":"25_46820","frames":97},{"t0":84.801,"t1":86.8,"c":47803,"o":0.5,"cx":null,"n":"26_47803","frames":62},{"t0":86.8,"t1":91.45,"c":24632,"o":0.5,"cx":null,"n":"27_24632","frames":142},{"t0":91.45,"t1":95.45,"c":46990,"o":0.5,"cx":null,"n":"28_46990","frames":122},{"t0":95.45,"t1":100.15,"c":45702,"o":4,"cx":null,"n":"29_45702","frames":144},{"t0":100.15,"t1":102.55,"c":null}];
+const W=CFG.W,H=CFG.H,LS=CFG.O==='L',DUR=TL.duration;const LP=(a,b)=>LS?a:b;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const P=(t,a,d)=>cl((t-a)/d);const lerp=(a,b,p)=>a+(b-a)*p;
+const Ez={out:p=>1-Math.pow(1-p,3),in:p=>p*p*p,io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+ back:p=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},
+ expo:p=>p===1?1:1-Math.pow(2,-10*p),sine:p=>-(Math.cos(Math.PI*p)-1)/2};
+function rnd(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function noise(t,s){const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return lerp(rnd(i+s*13.7),rnd(i+1+s*13.7),u)*2-1}
+function h(parent,cls,style,html){const e=document.createElement('div');if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!==undefined)e.innerHTML=html;parent.appendChild(e);return e}
+function icon(parent,name,size,color,style='',sw=2){return h(parent,'abs ico',`width:${size}px;height:${size}px;color:${color};${style}`,ICONS[name].replace(/stroke-width="2"/,`stroke-width="${sw}"`))}
+function im(parent,src,cls,style){const e=document.createElement('img');e.src=src;if(cls)e.className=cls;e.style.cssText=style;parent.appendChild(e);return e}
+function S(el,{x=0,y=0,s=1,r=0,o=1,b=0,sx=1,sy=1}={}){el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s*sx},${s*sy})`;el.style.opacity=o;el.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:''}
+function ent(el,t,t0,kind='up',d=.45,extra={}){
+ const p=P(t,t0,d);let st={o:t<t0?0:Ez.out(cl(p*2.2))};const r0=extra.r||0;
+ if(kind==='pop')st.s=lerp(.5,1,Ez.back(p));
+ else if(kind==='up'){st.y=lerp(70,0,Ez.out(p))}
+ else if(kind==='down'){st.y=lerp(-70,0,Ez.out(p))}
+ else if(kind==='left'){st.x=lerp(-140,0,Ez.out(p))}
+ else if(kind==='right'){st.x=lerp(140,0,Ez.out(p))}
+ else if(kind==='zoom'){st.s=lerp(1.35,1,Ez.expo(p))}
+ else if(kind==='slam'){st.s=lerp(2.4,1,Ez.expo(cl(p*1.3)));st.o=t<t0?0:cl(p*6)}
+ else if(kind==='drop'){st.y=lerp(-260,0,Ez.back(p));st.r=lerp(r0-10,r0,Ez.out(p))}
+ else if(kind==='rise'){st.y=lerp(H*.6,0,Ez.expo(p));st.o=t<t0?0:cl(p*4)}
+ else if(kind==='toss'){st.y=lerp(220,0,Ez.out(p));st.x=lerp(-60,0,Ez.out(p));st.r=lerp(r0-14,r0,Ez.back(p));st.s=lerp(1.15,1,Ez.out(p))}
+ Object.assign(st,extra);if(kind==='drop'||kind==='toss')st.r=lerp(r0-(kind==='drop'?10:14),r0,Ez.out(p));S(el,st);return p}
+function out(el,t,t1,d=.25,kind='fade'){if(t>t1){const p=Ez.in(P(t,t1,d));el.style.opacity=String(parseFloat(el.style.opacity||1)*(1-p));
+ if(kind==='down')el.style.transform+=` translateY(${p*260}px)`;if(kind==='up')el.style.transform+=` translateY(${-p*260}px)`;
+ if(kind==='left')el.style.transform+=` translateX(${-p*W*.6}px)`;if(kind==='right')el.style.transform+=` translateX(${p*W*.6}px)`;if(kind==='shrink')el.style.transform+=` scale(${1-p*.4})`}}
+const fmtIN=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const PINK='#fc2779',GREEN='#2fe08a',RED='#ff3b3b',GOLD='#ffd21f',CREAM='#efe9dc',INK='#1d1b18',TEAL='#59e0d0';
+// ---------- timeline helpers ----------
+const SEGS=TL.segs;const ST={};SEGS.forEach((s,i)=>{ST[s.id]={s:i===0?0:s.start,a:s.start,e:s.end,n:SEGS[i+1]?SEGS[i+1].start:DUR,i}});
+const has=id=>id in ST;
+const norm=w=>w.toLowerCase().replace(/[^\w₹°%#+.\-$]/g,'').replace(/[.\-]+$/,'');
+function WT(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].s}
+function WE(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].e}
+const SHAKES=[],FLASHES=[],SFX=[],PUNCH=[],WHIPS=[],LEAKS=[],BARS=[];
+function shakeAt(t0,amp=14,d=.3){SHAKES.push([t0,amp,d])}function flashAt(t0,a=.4,d=.16){FLASHES.push([t0,a,d])}function sfx(t0,name,vol=1){SFX.push([+t0.toFixed(3),name,vol])}
+let CUR_E=null;function punch(t0,z=1.08,t1=null){PUNCH.push([t0,z,t1??CUR_E??t0+2])}function whip(t0,dir=1){WHIPS.push([t0,dir]);sfx(t0-.08,'whoosh2',.45)}function leak(t0,d=.9,hue=0){LEAKS.push([t0,d,hue])}
+function bars(t0,t1){BARS.push([t0,t1])}
+const gfx=document.getElementById('gfx');const SC=[];
+function G(ids,build,opts={}){ids=[].concat(ids).filter(has);if(!ids.length)return;
+ const s=ST[ids[0]].s,e=ST[ids[ids.length-1]].n;const el=h(gfx,'scene','');el.style.display='none';
+ const K={A:[],ids,s,e,in(el,t0,kind,d,extra){this.A.push(t=>ent(el,t,t0,kind,d,extra));return el},out(el,t1,d,kind){this.A.push(t=>out(el,t,t1,d,kind));return el},fn(f){this.A.push(f)}};
+ CUR_E=e;build(el,K,s,e);CUR_E=null;SC.push({s,e,el,K,caps:opts.caps!==false,dim:opts.dim??.25,tint:opts.tint||'#3a2f5a'});}
+// ---------- components ----------
+function T(parent,cls,css,html){return h(parent,'abs '+cls,css,html)}
+function paper(parent,css,torn=false){const e=h(parent,'paper',css);if(torn){let pts=[];for(let i=0;i<=40;i++)pts.push(`${i*2.5}% ${100-rnd(i+7)*2.2}%`);e.style.clipPath=`polygon(0 0,100% 0,${pts.reverse().join(',')})`}return e}
+function polaroid(parent,src,cap,x,y,w,r){const e=h(parent,'pol',`left:${x}px;top:${y}px;width:${w}px`);if(src)im(e,src,'',`aspect-ratio:1/1`);else h(e,'',`width:100%;aspect-ratio:1/1;background:#222`);
+ h(e,'cap',`font-size:${Math.round(w*.11)}px`,cap);h(e,'tape',`left:${w/2-75}px;top:-22px;transform:rotate(${(rnd(x)-.5)*14}deg)`);e._r=r;return e}
+function sticky(parent,html,x,y,w,fs){return h(parent,'sticky',`left:${x}px;top:${y}px;width:${w}px;height:${w}px;font-size:${fs}px;padding:30px`,html)}
+function stamp(parent,text,color,css){return h(parent,'stamp',`color:${color};border-color:${color};${css}`,text)}
+// hand-drawn strokes. returns {el,set(p)}
+function scrib(parent,kind,x,y,w,hh,color=RED,sw=8,seed=1){
+ let d='',d2='';const J=(i,a)=>(rnd(i*3.1+seed)-.5)*a;
+ if(kind==='circle'){const n=42;for(let i=0;i<=n;i++){const a=-0.5+i/n*(Math.PI*2+0.7);const rx=w/2*(1+J(i,.06)+i/n*.05),ry=hh/2*(1+J(i+50,.08)+i/n*.04);d+=(i?'L':'M')+(w/2+Math.cos(a)*rx).toFixed(1)+' '+(hh/2+Math.sin(a)*ry).toFixed(1)}}
+ else if(kind==='under'){const n=16;for(let i=0;i<=n;i++){d+=(i?'L':'M')+(i/n*w).toFixed(1)+' '+(hh/2+Math.sin(i*.9+seed)*hh*.18+J(i,hh*.1)).toFixed(1)}}
+ else if(kind==='strike'){d=`M0 ${hh*.62} Q ${w*.5} ${hh*.38} ${w} ${hh*.48}`}
+ else if(kind==='cross'){d=`M0 0 L${w} ${hh}`;d2=`M${w} 0 L0 ${hh}`}
+ else if(kind==='check'){d=`M0 ${hh*.55} L${w*.36} ${hh} L${w} 0`}
+ else if(kind==='arrowR'){d=`M0 ${hh*.8} Q ${w*.45} ${-hh*.2} ${w} ${hh*.35}`;d2=`M${w-hh*.45} ${hh*.05} L${w} ${hh*.35} L${w-hh*.5} ${hh*.6}`}
+ else if(kind==='arrowD'){d=`M${w*.3} 0 Q ${w*1.0} ${hh*.45} ${w*.5} ${hh}`;d2=`M${w*.5-w*.35} ${hh-w*.25} L${w*.5} ${hh} L${w*.5+w*.12} ${hh-w*.42}`}
+ else if(kind==='box'){d=`M${J(1,8)} ${J(2,8)} L${w+J(3,8)} ${J(4,8)} L${w+J(5,8)} ${hh+J(6,8)} L${J(7,8)} ${hh+J(8,8)} Z`}
+ const e=h(parent,'abs',`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;overflow:visible`,`<svg width="${w}" height="${hh}" style="overflow:visible"><path d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>${d2?`<path d="${d2}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>`:''}</svg>`);
+ const ps=e.querySelectorAll('path');return {el:e,set(p){if(ps.length===1)ps[0].style.strokeDashoffset=1-p;else{ps[0].style.strokeDashoffset=1-cl(p*1.6);ps[1].style.strokeDashoffset=1-cl(p*2.6-1.6)}}}}
+function draw(K,sc,t0,d=.45){K.fn(t=>sc.set(Ez.io(P(t,t0,d))))}
+function write(K,el,t0,d=.6){K.fn(t=>{const p=P(t,t0,d);el.style.clipPath=`inset(-20% ${100-Ez.sine(p)*100}% -30% -5%)`;el.style.opacity=t<t0?0:1})}
+function typeOn(K,el,text,t0,cps=26){el.textContent='';K.fn(t=>{const n=t<t0?0:Math.min(text.length,Math.floor((t-t0)*cps)+1);el.textContent=text.slice(0,n)})}
+function count(K,el,a,b,t0,d,f){K.fn(t=>{el.innerHTML=f(lerp(a,b,Ez.out(P(t,t0,d))))})}
+function hiliter(parent,css,color='rgba(255,214,0,.85)'){return h(parent,'abs',`background:${color};transform-origin:0 50%;mix-blend-mode:multiply;border-radius:4px;${css}`)}
+function swing(K,el,t0,amp=14){K.fn(t=>{if(t<t0)return;const k=t-t0;el.style.transform+=` rotate(${amp*Math.exp(-k*2.2)*Math.sin(k*7)}deg)`})}
+function logo(parent,name,hh,color,css=''){const L=LOGOS[name];if(!L)return null;
+ if(L.png)return im(parent,L.png,'abs',`height:${hh}px;${css}`);
+ let s=L.svg.replace('<svg',`<svg style="width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;display:block;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);
+ return h(parent,'abs',`width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;${css}`,s)}
+function logoInline(name,hh,color,va='-0.12em'){const L=LOGOS[name];if(!L)return name;let s=L.svg.replace('<svg',`<svg style="display:inline-block;vertical-align:${va};width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);return s}
+function cutout(parent,src,css){return im(parent,src,'cut',css)}
+const DEE='../assets/deepika_cannes_cut.png',KAT='../assets/katrina_bharat_cut.png',RIH='../assets/rihanna_sq.jpg',HAI='../assets/hailey_sq.jpg',SEL=CFG.selena?'../assets/selena_sq.jpg':null;
+function srcNote(parent,text){if(!LS)return;return T(parent,'inter',`right:44px;top:36px;font-size:20px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.5px`,text)}
+
+// ====================== SATYAM REEL (9:16) ======================
+const CX=W/2;
+function chipEl(r,text,bg,fg,css,fs=36){const w=T(r,'',css,'');h(w,'chip',`font-size:${fs}px;background:${bg};color:${fg}`,text);return w}
+function tagCard(r,title,sub,x,y,w,col='#fff'){const c=T(r,'',`left:${x}px;top:${y}px;width:${w}px;padding:26px 30px;border-radius:18px;background:rgba(10,10,14,.82);border:3px solid ${col}55;box-shadow:0 20px 50px rgba(0,0,0,.6)`,'');
+ h(c,'anton',`font-size:58px;color:${col}`,title);if(sub)h(c,'inter',`margin-top:10px;font-size:28px;color:rgba(255,255,255,.75);font-weight:700`,sub);return c}
+
+// ---- HOOK: Satyam nameplate ----
+G('h1',(r,K,s,e)=>{
+ const pl=T(r,'c',`top:640px`,'');
+ if(CFG.satyamLogo)im(pl,'../assets/satyam_logo.png','',`height:170px;display:inline-block;filter:drop-shadow(0 10px 30px #000)`);
+ else{h(pl,'serif',`font-size:190px;color:#fff;letter-spacing:6px;text-shadow:0 10px 40px rgba(0,0,0,.8)`,'Satyam');h(pl,'mono',`margin-top:10px;font-size:34px;letter-spacing:10px;color:${GOLD}`,'COMPUTER SERVICES LTD.')}
+ K.in(pl,s,'zoom',.5);sfx(WT('Satyam','h1'),'impact',.35);
+ const q=T(r,'hand c',`top:1060px;font-size:80px;color:#fff`,'naam suna hai?');write(K,q,WT('naam','h1'),.4);
+},{dim:.55,caps:false,tint:'#1f3a5a'});
+
+// ---- SATYAM -> MAYTAS tiles ----
+G(['h2','#MAYTAS'],(r,K,s,e)=>{
+ const L='SATYAM'.split(''),tw=150,gap=14,x0=CX-(6*tw+5*gap)/2,y0=760;
+ const tU=WT('ulta','h2'),tF=ST['#MAYTAS'].a;
+ const sub=T(r,'inter c',`top:560px;font-size:40px;letter-spacing:10px;color:rgba(255,255,255,.8);font-weight:800`,'ULTA PADHO');K.in(sub,tU,'up',.35);
+ const tiles=L.map((ch,i)=>{const t=T(r,'anton',`left:${x0+i*(tw+gap)}px;top:${y0}px;width:${tw}px;height:${tw*1.15}px;border-radius:14px;background:linear-gradient(170deg,#f6efe0,#d9ceb4);color:${INK};font-size:120px;text-align:center;line-height:${tw*1.2}px;box-shadow:0 14px 0 #9c8f72,0 30px 50px rgba(0,0,0,.6)`,ch);
+  K.in(t,s+.05+i*.07,'drop',.35);sfx(s+.05+i*.07,'click',.4);return t});
+ // reverse: tile i -> position 5-i with arc
+ tiles.forEach((t,i)=>{const dx=((5-i)-i)*(tw+gap);const t0=tF+.1+Math.abs(2.5-i)*.05;
+  K.fn(tt=>{const p=Ez.io(P(tt,t0,.9));t.style.transform+=` translate(${dx*p}px,${-Math.sin(p*Math.PI)*(140+i*12)*(i%2?1:-1)}px) rotate(${Math.sin(p*Math.PI)*(i%2?14:-14)}deg)`;
+   const on=tt>t0+.9;t.style.background=on?`linear-gradient(170deg,#ff4a4a,#b80f1f)`:`linear-gradient(170deg,#f6efe0,#d9ceb4)`;t.style.color=on?'#fff':INK;t.style.boxShadow=on?'0 14px 0 #6e0712,0 30px 60px rgba(255,40,40,.45)':'0 14px 0 #9c8f72,0 30px 50px rgba(0,0,0,.6)'})});
+ sfx(tF+.05,'whoosh2',.55);const tR=tF+1.1;sfx(tR,'bigimpact',.6);shakeAt(tR,16,.35);flashAt(tR,.3);punch(tR,1.06);
+ const c=scrib(r,'circle',x0-30,y0-40,6*tw+5*gap+60,tw*1.15+110,'#fff',8,4);draw(K,c,tR+.25,.45);
+ const lab=T(r,'hand c',`top:1060px;font-size:76px;color:${GOLD}`,'= Raju family ki company');write(K,lab,tR+.5,.6);
+ K.fn(t=>{if(t>e-.2)r.style.opacity=1-P(t,e-.2,.2)});
+},{caps:true,tint:'#5a1a1a'});
+
+G('h3',(r,K,s,e)=>{
+ const n=T(r,'anton c sh',`top:520px;font-size:230px;color:${GOLD}`,'');const t7=WT('₹7,136','h3');
+ K.in(n,t7-.1,'zoom',.4);count(K,n,0,7136,t7-.1,.9,v=>'₹'+fmtIN(Math.round(v))+'<span style="font-size:.5em"> CR</span>');sfx(t7,'impact',.5);
+ const tS=WT('sabse','h3');K.out(n,tS-.15,.15);
+ const f1=T(r,'anton c sh',`top:430px;font-size:110px;color:#fff;line-height:1`,'INDIA KA<br>SABSE BADA');K.in(f1,tS-.05,'up',.35);
+ const st=stamp(r,'CORPORATE FRAUD',RED,`left:90px;top:700px;font-size:110px;transform:rotate(-7deg);background:rgba(20,0,0,.6)`);const tf=WT('fraud','h3');
+ K.in(st,tf-.05,'slam',.3,{r:-7});sfx(tf,'bigimpact',.55);sfx(tf,'glitch',.4);shakeAt(tf+.03,18,.4);flashAt(tf,.25);
+},{dim:.55,tint:'#5a1a1a'});
+
+// ---- CONTEXT ----
+G('c1',(r,K,s,e)=>{
+ const y=T(r,'anton c sh',`top:300px;font-size:200px;color:#fff`,'2008');K.in(y,s-.05,'zoom',.4);
+ const nm=chipEl(r,'Satyam Computer Services','#fff','#000','left:0;right:0;top:530px;text-align:center',40);K.in(nm,WT('Satyam','c1'),'up',.35);
+ const t4=WT('4th','c1');K.out(y,t4-.25,.2);K.out(nm,t4-.25,.2);
+ const hd=T(r,'inter c',`top:330px;font-size:38px;letter-spacing:8px;color:#fff;font-weight:800`,"INDIA'S TOP IT COMPANIES");K.in(hd,t4-.2,'down',.35);
+ const L=[['1','TCS'],['2','Infosys'],['3','Wipro'],['4','SATYAM']];
+ L.forEach((x,i)=>{const hl=i===3;const row=T(r,'',`left:140px;top:${420+i*170}px;width:800px;height:140px;border-radius:18px;background:${hl?GOLD:'rgba(10,10,14,.78)'};border:2px solid rgba(255,255,255,${hl?0:.15})`,'');
+  h(row,'abs anton',`left:34px;top:22px;font-size:96px;color:${hl?'#000':'rgba(255,255,255,.45)'}`,'#'+x[0]);h(row,'abs anton',`left:190px;top:26px;font-size:90px;color:${hl?'#000':'#fff'}`,x[1]);
+  const t0=t4-.15+i*.12;K.in(row,t0,'left',.35);sfx(t0,'pop2',.3);if(hl){K.fn(t=>{if(t>t0+.4)row.style.transform+=` scale(${1+.03*Math.sin((t-t0)*8)})`})}});
+ const ar=T(r,'hand',`left:690px;top:1000px;font-size:64px;color:#fff;transform:rotate(-6deg)`,'← yahi wali');write(K,ar,t4+.7,.4);
+},{dim:.6,tint:'#1f3a5a'});
+
+G('c2',(r,K,s,e)=>{
+ const nyse=T(r,'',`left:${CX-340}px;top:420px;width:680px;padding:36px 0 30px;border-radius:20px;background:#0b1f44;border:4px solid #fff;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.6)`,'');
+ icon(nyse,'landmark',110,'#fff','position:relative;display:inline-block;left:0',2);h(nyse,'anton',`font-size:100px;color:#fff;margin-top:6px;letter-spacing:4px`,'NYSE');h(nyse,'inter',`font-size:30px;color:rgba(255,255,255,.8);letter-spacing:5px;font-weight:700`,'NEW YORK STOCK EXCHANGE');
+ K.in(nyse,s,'pop',.45);sfx(s,'ding',.45);
+ const tk=chipEl(r,'Ticker: SAY',GREEN,'#00170b','left:0;right:0;top:880px;text-align:center',44);const tl=WT('listed','c2');K.in(tk,tl-.1,'up',.35);sfx(tl,'pop',.4);
+},{dim:.55,tint:'#1f3a5a'});
+
+G(['c3','c4'],(r,K,s,e)=>{
+ const d=T(r,'anton c sh',`top:300px;font-size:150px;color:#fff`,'SEP 2008');K.in(d,s,'left',.4);
+ const aw=T(r,'',`left:${CX-380}px;top:520px;width:760px;padding:40px 30px 44px;border-radius:26px;text-align:center;background:radial-gradient(circle at 50% 0%,#5a4300,#1a1200 70%);border:4px solid ${GOLD};box-shadow:0 0 80px rgba(255,200,40,.35)`,'');
+ icon(aw,'trophy',150,GOLD,'position:relative;display:inline-block;left:0',1.8);h(aw,'serif',`font-size:74px;color:${GOLD};font-style:italic;margin-top:8px`,'Golden Peacock');h(aw,'inter',`font-size:34px;color:#fff;letter-spacing:4px;font-weight:800;margin-top:10px`,'CORPORATE GOVERNANCE AWARD');
+ const tG=WT('Golden','c4');K.in(aw,tG-.1,'zoom',.45);sfx(tG,'ding',.5);flashAt(tG,.2,.12);
+ const n=T(r,'hand c',`top:1110px;font-size:76px;color:#fff`,'"best governance" 🙂'.replace(' 🙂',' ?!'));write(K,n,WT('mila','c4')-.1,.5);
+},{dim:.45,tint:'#5a4a10'});
+
+G('c5',(r,K,s,e)=>{
+ const a=T(r,'anton c sh',`top:330px;font-size:150px;color:#fff`,'3 MAHINE BAAD');K.in(a,s,'up',.4);
+ const tT=WT('toot','c5');
+ const mk=(clip,dy)=>{const w=T(r,'',`left:0;right:0;top:560px;text-align:center;clip-path:${clip}`,'');h(w,'anton',`display:inline-block;font-size:190px;color:${RED};text-shadow:0 10px 40px rgba(0,0,0,.7)`,'RAATON-RAAT');
+  K.in(w,WT('raaton-raat','c5')-.1,'zoom',.35);K.fn(t=>{if(t>tT){const p=Ez.out(P(t,tT,.35));w.style.transform+=` translate(${dy*28*p}px,${dy*10*p}px) rotate(${dy*2*p}deg)`}});return w};
+ mk('polygon(0 0,100% 0,100% 44%,60% 52%,40% 46%,0 55%)',-1);mk('polygon(0 55%,40% 46%,60% 52%,100% 44%,100% 100%,0 100%)',1);
+ const tg=T(r,'anton c',`top:860px;font-size:120px;color:#fff`,'TOOT GAYI');K.in(tg,tT,'slam',.3);
+ sfx(tT,'bigimpact',.6);sfx(tT,'glitch2',.4);shakeAt(tT+.02,20,.45);flashAt(tT,.3);
+},{dim:.6,tint:'#5a1a1a'});
+
+// ---- STORY ----
+G('s1',(r,K,s,e)=>{
+ const dt=chipEl(r,'16 Dec 2008',RED,'#fff','left:0;right:0;top:300px;text-align:center',44);K.in(dt,s,'down',.35);sfx(s,'type',.3);
+ const tR=WT('Ramalinga','s1'),t16=WT('$1.6','s1'),tM=WT('Maytas','s1'),tJ=WT('jo','s1');
+ // founder dossier
+ const dos=T(r,'',`left:${CX-330}px;top:410px;width:660px`,'');
+ const ph=h(dos,'',`width:660px;height:560px;border-radius:18px;overflow:hidden;background:#1a1a20;border:4px solid #fff;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.6)`);
+ if(CFG.raju){const p=im(ph,'../assets/raju.jpg','',`width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:contrast(1.08) saturate(.85)`);}
+ else{const sil=icon(ph,'user',380,'rgba(255,255,255,.22)','left:140px;top:70px',1.2);h(ph,'abs mono',`left:0;right:0;bottom:24px;text-align:center;font-size:26px;letter-spacing:6px;color:rgba(255,255,255,.55)`,'FILE: CHAIRMAN')}
+ const nm=h(dos,'',`margin-top:-40px;position:relative;text-align:center`);h(nm,'chip',`font-size:46px;background:${GOLD};color:#000`,'B. Ramalinga Raju');
+ h(dos,'hand',`text-align:center;margin-top:16px;font-size:58px;color:#fff`,'founder & chairman, Satyam');
+ K.in(dos,tR-.15,'toss',.5,{r:-2});sfx(tR-.1,'shutter',.6);flashAt(tR-.05,.25,.1);K.out(dos,t16-.2,.2,'left');K.out(dt,t16-.2,.2);
+ // $1.6B
+ const n=T(r,'anton c sh',`top:430px;font-size:230px;color:${GREEN}`,'');K.in(n,t16-.1,'zoom',.4);count(K,n,0,1.6,t16-.1,.7,v=>'$'+v.toFixed(1)+'<span style="font-size:.55em"> BN</span>');sfx(t16,'impact',.45);
+ const cs=chipEl(r,'Cash deal · 2 real estate cos','#fff','#000','left:0;right:0;top:700px;text-align:center',38);K.in(cs,WT('real','s1'),'up',.35);
+ K.out(n,tM-.2,.2);K.out(cs,tM-.2,.2);
+ // Maytas cards
+ const m1=tagCard(r,'MAYTAS PROPERTIES','real estate',90,380,900,'#ff8a3c'),m2=tagCard(r,'MAYTAS INFRA','infrastructure',90,620,900,'#ff8a3c');
+ icon(m1,'building-2',90,'#ff8a3c','right:30px;top:40px',2);icon(m2,'building-2',90,'#ff8a3c','right:30px;top:40px',2);
+ K.in(m1,tM-.1,'left',.4);K.in(m2,WT('Maytas','s1',1)-.1,'right',.4);sfx(tM,'pop',.45);sfx(WT('Maytas','s1',1),'pop',.45);
+ const fam=T(r,'',`left:90px;top:880px;width:900px;text-align:center`,'');h(fam,'chip',`font-size:44px;background:${RED};color:#fff`,'Owned by Raju family');
+ K.in(fam,tJ+.1,'pop',.4);sfx(tJ+.1,'impact',.4);shakeAt(tJ+.15,10,.25);
+ const c=scrib(r,'circle',60,350,960,520,RED,8,7);draw(K,c,WT('parivaar','s1'),.45);
+},{dim:.6,tint:'#3a2f5a'});
+
+G('s2',(r,K,s,e)=>{
+ const g=T(r,'inter c',`top:430px;font-size:46px;letter-spacing:10px;color:#fff;font-weight:800`,'GLOBAL INVESTORS');K.in(g,s,'up',.35);
+ const b=T(r,'anton c',`top:510px;font-size:200px;color:${RED};text-shadow:0 0 60px rgba(255,40,40,.5)`,'BHADAK<br>GAYE');const tb=WT('bhadak','s2');K.in(b,tb-.05,'slam',.3);sfx(tb,'impact',.5);shakeAt(tb+.03,16,.3);
+ const sr=icon(r,'siren',120,RED,`left:${CX-60}px;top:290px`,2);K.in(sr,s+.1,'pop',.35);K.fn(t=>{sr.style.opacity=String(parseFloat(sr.style.opacity||1)*(Math.floor(t*6)%2?1:.35))});
+},{dim:.55,tint:'#5a1a1a'});
+
+G('s3',(r,K,s,e)=>{
+ const hd=chipEl(r,'NYSE · 1 din','#0b1f44','#fff','left:0;right:0;top:290px;text-align:center',40);K.in(hd,s,'down',.35);
+ const cw=900,chh=520,x0=90,y0=400;let d='';for(let i=0;i<=24;i++){const p=i/24;const y=p<.45?120+noise(i*1.3,2)*30:120+Ez.in((p-.45)/.55)*360+noise(i*1.3,2)*20;d+=(i?'L':'M')+(p*cw).toFixed(0)+' '+y.toFixed(0)}
+ const sv=T(r,'',`left:${x0}px;top:${y0}px;width:${cw}px;height:${chh}px`,`<svg width="${cw}" height="${chh}" style="overflow:visible"><path d="${d}" pathLength="1" fill="none" stroke="${RED}" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 2" stroke-dashoffset="1" style="filter:drop-shadow(0 0 16px ${RED})"/></svg>`);
+ const pth=sv.querySelector('path');K.fn(t=>{pth.style.strokeDashoffset=1-Ez.io(P(t,s+.1,1.6))});
+ const t55=WT('55%','s3');const n=T(r,'anton sh',`right:90px;top:560px;font-size:220px;color:${RED}`,'');K.in(n,t55-.1,'zoom',.35);count(K,n,0,55,t55-.1,.6,v=>'-'+Math.round(v)+'%');sfx(t55,'bigimpact',.55);shakeAt(t55+.05,16,.35);
+ const tD=WT('deal','s3');const st=stamp(r,'DEAL CANCELLED',RED,`left:110px;top:880px;font-size:96px;transform:rotate(-8deg);background:rgba(20,0,0,.65)`);K.in(st,WT('cancel','s3')-.05,'slam',.3,{r:-8});sfx(WT('cancel','s3'),'impact',.5);
+ K.out(sv,tD-.2,.25);K.out(n,tD-.2,.25);
+},{dim:.55,tint:'#5a1a1a'});
+
+// ---- REVELATION ----
+G('r1',(r,K,s,e)=>{
+ const q=T(r,'anton c',`top:420px;font-size:330px;color:#fff;text-shadow:0 10px 60px rgba(0,0,0,.7)`,'KYUN?');const tk=WT('kyun','r1');K.in(q,tk-.1,'slam',.3);sfx(tk,'impact',.45);punch(tk,1.07);
+ const a=T(r,'hand c',`top:330px;font-size:70px;color:${GOLD}`,'Raju ye deal kyun kar rahe the');write(K,a,s,.6);
+},{dim:.6,caps:false,tint:'#3a2f5a'});
+
+G(['r2','r3'],(r,K,s,e)=>{
+ const cal=T(r,'',`left:${CX-200}px;top:300px;width:400px;border-radius:18px;overflow:hidden;background:#fbfaf6;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.6)`,'');
+ h(cal,'inter',`background:${RED};color:#fff;font-size:50px;letter-spacing:6px;padding:14px 0 10px;font-weight:800`,'JAN');h(cal,'anton',`font-size:220px;color:${INK};padding-top:10px`,'07');h(cal,'inter',`font-size:48px;color:#555;padding-bottom:20px;letter-spacing:6px;font-weight:800`,'2009');
+ K.in(cal,s,'drop',.45,{r:-3});const tC=WT('confession','r3');K.out(cal,tC-.5,.25,'up');
+ const pp=paper(r,`left:110px;top:330px;width:860px;height:900px;padding:56px 60px`);
+ h(pp,'mono',`font-size:24px;color:#6a645a;letter-spacing:2px`,'7 JANUARY 2009 · TO THE BOARD OF DIRECTORS');
+ const body=h(pp,'hand',`margin-top:30px;font-size:52px;line-height:1.25;color:#1d2a6b`,'');
+ typeOn(K,body,'"It was like riding a tiger, not knowing how to get off without being eaten."',tC-.2,30);
+ h(pp,'mono',`position:absolute;right:50px;bottom:40px;font-size:26px;color:#6a645a`,'page 1 of 5');
+ h(pp,'hand',`position:absolute;left:60px;bottom:110px;font-size:56px;color:#1d2a6b`,'— B. Ramalinga Raju');
+ K.in(pp,tC-.35,'rise',.5,{r:-1.5});sfx(tC-.3,'swoosh',.45);sfx(tC,'type',.4);
+ const lb=chipEl(r,'5-page confession letter',GOLD,'#000','left:0;right:0;top:1250px;text-align:center',40);K.in(lb,tC+.1,'pop',.35);
+},{dim:.5,tint:'#2a3d6a'});
+
+G(['r4','r5'],(r,K,s,e)=>{
+ const pp=paper(r,`left:90px;top:300px;width:900px;padding:44px 50px 50px`);
+ h(pp,'mono',`font-size:26px;color:#6a645a;letter-spacing:3px`,'SATYAM · BALANCE SHEET (SEP 2008)');h(pp,'',`margin:16px 0 26px;height:3px;background:${INK}`);
+ h(pp,'mono',`font-size:40px;color:${INK}`,'Cash & bank balances');
+ const v=h(pp,'anton',`font-size:150px;color:${INK};margin-top:6px`,'');const t5=WT('₹5,361','r4');count(K,v,0,5361,Math.min(t5-.1,s+.4),.8,x=>'₹'+fmtIN(Math.round(x))+' CR');
+ const bw=800,bar=h(pp,'',`position:relative;margin-top:30px;width:${bw}px;height:90px`);
+ const real=h(bar,'abs',`left:0;top:0;height:90px;width:${bw*321/5361}px;background:${GREEN}`);
+ const fake=h(bar,'abs',`left:${bw*321/5361}px;top:0;height:90px;width:${bw*5040/5361}px;background:${INK};transform-origin:0 50%`);
+ K.in(pp,s-.05,'rise',.5,{r:1});sfx(s,'swoosh',.4);
+ K.fn(t=>{const p=Ez.out(P(t,t5,.7));bar.style.transform=`scaleX(${p})`;bar.style.transformOrigin='0 50%'});
+ const tU=WT('usmein','r5'),tE=WT('exist','r5');
+ K.fn(t=>{const on=t>tU,p=P(t,tU,.5);fake.style.background=on?`repeating-linear-gradient(45deg,${RED} 0 14px,transparent 14px 28px)`:INK;fake.style.opacity=String(1-p*.35);fake.style.outline=on?`4px dashed ${RED}`:'none'});
+ const lab=h(pp,'',`margin-top:24px;display:flex;justify-content:space-between;font-family:Mono;font-weight:700;font-size:34px`,`<span style="color:#1a7a44">ASLI ₹321 CR</span><span style="color:${RED}">₹5,040 CR = FAKE</span>`);
+ K.fn(t=>{lab.style.opacity=cl(P(t,tU+.2,.3))});
+ const st=stamp(r,'EXIST HI NAHI KARTA',RED,`left:110px;top:1000px;font-size:80px;transform:rotate(-7deg);background:rgba(20,0,0,.7)`);K.in(st,tE-.05,'slam',.3,{r:-7});sfx(tE,'bigimpact',.55);shakeAt(tE+.05,16,.35);flashAt(tE,.2);
+},{dim:.55,tint:'#5a1a1a'});
+
+G(['r6','r7'],(r,K,s,e)=>{
+ const tFk=WT('fake','r6'),tFo=WT('forged','r6'),tB=WT('bank','r7'),t3=WT('3%','r7'),t24=WT('24%','r7');
+ for(let i=0;i<4;i++){const p=paper(r,`left:${120+i*40}px;top:${330+i*60}px;width:640px;height:420px;padding:36px 40px`);h(p,'mono',`font-size:40px;color:${INK}`,'INVOICE #'+(4021+i*37));
+  for(let k=0;k<5;k++)h(p,'',`margin-top:22px;height:12px;border-radius:6px;background:#cfc8b8;width:${90-rnd(k+i)*30}%`);
+  const st=stamp(p,'FAKE',RED,`right:40px;bottom:40px;font-size:80px;transform:rotate(-12deg)`);const t0=tFk-.1+i*.12;K.in(p,t0,'toss',.35,{r:(i-1.5)*4});K.in(st,t0+.15,'slam',.25,{r:-12});sfx(t0+.15,'impact',.2);K.out(p,tB-.2,.25,'left')}
+ const fd=paper(r,`left:100px;top:330px;width:880px;padding:40px 46px;border:3px solid #8a7a52`);
+ h(fd,'serif',`font-size:56px;color:${INK}`,'Fixed Deposit Receipt');h(fd,'mono',`margin-top:14px;font-size:30px;color:#555`,'Amount: ₹ ██████ Cr · Interest: ██%');
+ for(let k=0;k<3;k++)h(fd,'',`margin-top:18px;height:12px;border-radius:6px;background:#cfc8b8;width:${85-k*15}%`);
+ const fs=stamp(fd,'FORGED',RED,`right:40px;top:40px;font-size:90px;transform:rotate(-10deg)`);
+ K.in(fd,tFo-.1,'rise',.45,{r:-1});K.in(fs,tB+.2,'slam',.3,{r:-10});sfx(tB+.2,'impact',.45);K.out(fd,t3-.3,.25,'up');
+ // margin bars
+ const base=1180;const mk=(x,val,lab,col,t0,top)=>{const b=T(r,'',`left:${x}px;top:${base}px;width:300px;height:0;background:${col};border-radius:14px 14px 4px 4px`,'');
+  const v=T(r,'anton c',`left:${x-60}px;width:420px;font-size:130px;color:${col};text-shadow:0 4px 20px #000`,val);const l=T(r,'inter',`left:${x-60}px;width:420px;text-align:center;top:${base+20}px;font-size:36px;letter-spacing:4px;color:#fff;font-weight:800`,lab);
+  K.fn(t=>{const p=Ez.out(P(t,t0,.6));b.style.height=(top*p)+'px';b.style.top=(base-top*p)+'px';b.style.opacity=t<t0?0:1;v.style.top=(base-top*p-150)+'px';v.style.opacity=cl(P(t,t0+.2,.2));l.style.opacity=t<t0?0:1})};
+ mk(160,'3%','ACTUAL',GREEN,t3-.1,90);mk(620,'24%','DIKHAYA',RED,t24-.1,620);sfx(t3,'pop',.4);sfx(t24,'impact',.5);
+ const ar=scrib(r,'arrowR',420,620,220,120,GOLD,8,3);draw(K,ar,t24+.2,.35);
+},{dim:.55,tint:'#3a2f5a'});
+
+G(['m1','m2'],(r,K,s,e)=>{
+ const a=T(r,'anton c sh',`top:320px;font-size:170px;color:#fff;line-height:.95`,'AAKHRI<br><span style="color:'+GOLD+'">DAAV</span>');const ta=WT('aakhri','m1');K.in(a,ta-.1,'zoom',.4);sfx(ta,'impact',.45);
+ const ck=icon(r,'chess-king',140,GOLD,`left:${CX-70}px;top:680px`,1.8);K.in(ck,ta+.2,'pop',.35);
+ const tF=WT('fake','m2');K.out(a,tF-.25,.2);K.out(ck,tF-.25,.2);
+ const fk=T(r,'',`left:90px;top:360px;width:900px;height:300px;border-radius:24px;border:6px dashed ${RED};background:rgba(255,40,40,.08);text-align:center;padding-top:60px`,'');h(fk,'anton',`font-size:120px;color:${RED}`,'FAKE CASH');h(fk,'inter',`font-size:36px;color:#fff;font-weight:700`,'₹5,040 Cr on paper');
+ K.in(fk,tF-.1,'pop',.4);sfx(tF,'pop',.4);
+ const sw=T(r,'anton c',`top:690px;font-size:140px;color:#fff`,'⇅');
+ const tR=WT('real','m2');K.in(sw,tR-.3,'pop',.3);K.fn(t=>{sw.style.transform+=` rotate(${Math.max(0,t-tR+.3)*360}deg)`});
+ const rl=T(r,'',`left:90px;top:860px;width:900px;height:320px;border-radius:24px;border:6px solid ${GREEN};background:rgba(47,224,138,.12);text-align:center;padding-top:50px`,'');icon(rl,'building-2',90,GREEN,`left:${450-45}px;top:-60px;background:#0b1a12;border-radius:50%;padding:10px`,2);
+ h(rl,'anton',`font-size:110px;color:${GREEN}`,'REAL ZAMEEN');h(rl,'inter',`font-size:36px;color:#fff;font-weight:700`,'Maytas land + projects');
+ K.in(rl,tR-.1,'up',.4);sfx(tR,'impact',.45);
+ const tRp=WT('replace','m2');const st=stamp(r,'REPLACE',GOLD,`left:560px;top:620px;font-size:70px;transform:rotate(-10deg);background:rgba(0,0,0,.6)`);K.in(st,tRp-.05,'slam',.3,{r:-10});sfx(tRp,'pop2',.5);
+},{dim:.6,tint:'#3a2f5a'});
+
+// ---- ENDING ----
+G('e1',(r,K,s,e)=>{
+ const y=T(r,'anton c sh',`top:300px;font-size:170px;color:#fff`,'2015');K.in(y,s-.05,'zoom',.4);
+ const cb=T(r,'',`left:0;right:0;top:490px;text-align:center`,'');icon(cb,'gavel',80,'#fff','position:relative;display:inline-block;left:0;vertical-align:middle;margin-right:16px',2);h(cb,'chip',`font-size:44px;background:#fff;color:#000;vertical-align:middle`,'CBI Special Court');
+ const tc=WT('CBI','e1');K.in(cb,tc-.1,'up',.35);sfx(tc+.3,'impact',.45);
+ const row=T(r,'',`left:90px;top:640px;width:900px;text-align:center`,'');const ppl=[];
+ for(let i=0;i<10;i++){const p=h(row,'',`display:inline-block;margin:0 6px;position:relative`);icon(p,'user',72,i===0?GOLD:'#fff','position:relative;left:0',2);ppl.push(p)}
+ const t9=WT('9','e1');ppl.forEach((p,i)=>K.in(p,(i?t9:WT('Raju','e1'))-.1+i*.05,'pop',.3));
+ const n=T(r,'anton c',`top:780px;font-size:170px;color:${RED};text-shadow:0 0 50px rgba(255,40,40,.4)`,'7 SAAL');const t7=WT('7','e1');K.in(n,t7-.1,'slam',.3);sfx(t7,'bigimpact',.55);shakeAt(t7+.05,14,.3);
+ const sz=T(r,'anton c',`top:960px;font-size:100px;color:#fff`,'KI SAZA');K.in(sz,WT('saza','e1')-.1,'up',.3);
+ const lb=T(r,'hand c',`top:740px;font-size:46px;color:${GOLD}`,'');
+},{dim:.6,tint:'#5a1a1a'});
+
+G('e2',(r,K,s,e)=>{
+ const bk=paper(r,`left:${CX-330}px;top:330px;width:660px;height:820px;padding:70px 56px;background-color:#f3eee2;text-align:center`);
+ h(bk,'abs',`left:0;top:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent)`);
+ icon(bk,'scale',130,INK,'position:relative;display:inline-block;left:0',1.8);h(bk,'mono',`margin-top:24px;font-size:28px;letter-spacing:6px;color:#6a645a`,'THE');
+ h(bk,'serif',`font-size:96px;color:${INK};line-height:1`,'Companies<br>Act');h(bk,'anton',`margin-top:20px;font-size:170px;color:${RED}`,'2013');
+ K.in(bk,WT('Companies','e2')-.2,'rise',.5,{r:-2});sfx(WT('Companies','e2')-.15,'swoosh',.45);
+ const n=T(r,'hand',`left:620px;top:1130px;font-size:64px;color:#fff;transform:rotate(-6deg)`,'naya kanoon');write(K,n,WT('badla','e2'),.45);
+},{dim:.55,tint:'#2a3d6a'});
+
+G('e3',(r,K,s,e)=>{
+ const hd=T(r,'inter c',`top:320px;font-size:44px;letter-spacing:8px;color:#fff;font-weight:800`,'STOCK MARKET RULE');K.in(hd,s,'down',.35);
+ const A=[['awards','AWARDS','trophy'],['profit','PROFIT','trending-up']];
+ A.forEach((x,i)=>{const c=T(r,'',`left:${120+i*460}px;top:440px;width:380px;height:380px;border-radius:28px;background:rgba(10,10,14,.8);border:3px solid rgba(255,255,255,.2);text-align:center;padding-top:60px`,'');
+  icon(c,x[2],130,GOLD,'position:relative;display:inline-block;left:0',1.8);h(c,'anton',`font-size:80px;color:#fff;margin-top:20px`,x[1]);
+  const t0=WT(x[0],'e3')-.1;K.in(c,t0,'pop',.35);sfx(t0,'pop',.4);
+  const xx=scrib(c,'cross',70,70,240,240,RED,16,i+3);draw(K,xx,WT('mat','e3')+i*.1,.3)});
+ sfx(WT('mat','e3'),'buzzer',.3);
+ const sir=T(r,'anton c',`top:880px;font-size:110px;color:#fff`,'SIRF YE MAT DEKHO');K.in(sir,WT('mat','e3')-.05,'up',.35);
+},{dim:.6,tint:'#3a2f5a'});
+
+G('e4',(r,K,s,e)=>{
+ const pp=paper(r,`left:90px;top:330px;width:900px;padding:46px 50px`);
+ h(pp,'mono',`font-size:28px;letter-spacing:3px;color:#6a645a`,'CHECK KARO');h(pp,'',`margin:14px 0 26px;height:3px;background:${INK}`);
+ const row=(t,y,txt,val,ok)=>{const w=h(pp,'',`display:flex;justify-content:space-between;align-items:center;margin-top:${y}px;font-family:Mono;font-weight:700;font-size:42px;color:${INK}`,`<span>${txt}</span><span style="color:${ok?'#1a7a44':RED}">${val}</span>`);K.fn(tt=>{w.style.opacity=cl(P(tt,t,.25));w.style.transform=`translateX(${(1-Ez.out(P(tt,t,.35)))*-40}px)`});return w};
+ const tC=WT('cash','e4'),tI=WT('interest','e4'),tN=WT('nahi','e4');
+ row(tC-.1,0,'Cash in bank','₹5,361 Cr',true);row(tI-.1,24,'Interest income','<span style="font-size:70px">₹ ?</span>',false);
+ const q=h(pp,'hand',`margin-top:34px;font-size:64px;color:#1d2a6b;line-height:1.1`,'Itna cash hai toh interest kahan hai?');K.fn(t=>{q.style.opacity=cl(P(t,tI+.6,.3))});
+ K.in(pp,s-.05,'rise',.5,{r:1});sfx(s,'swoosh',.4);sfx(tI,'pop',.45);
+ const c=scrib(r,'circle',600,470,380,150,RED,7,5);draw(K,c,tN-.1,.4);sfx(tN,'impact',.45);
+},{dim:.55,tint:'#1a4a30'});
+
+G('#END',(r,K,s,e)=>{
+ leak(s-.15,1.0,.1);
+ const t=T(r,'c',`top:560px`,'');
+ const a=h(t,'anton',`font-size:160px;color:#fff;letter-spacing:8px`,'SATYAM');const b=h(t,'anton',`font-size:160px;color:${RED};letter-spacing:8px;margin-top:10px`,'MAYTAS');
+ K.in(a,s,'up',.4);K.in(b,s+.35,'up',.4);sfx(s+.35,'impact',.45);
+ const n=T(r,'hand c',`top:1000px;font-size:72px;color:${GOLD}`,'naam ulta, sach seedha.');write(K,n,s+.8,.6);
+ const f=T(r,'inter c',`top:1130px;font-size:38px;letter-spacing:6px;color:rgba(255,255,255,.8);font-weight:800`,'FOLLOW FOR MORE SCAM STORIES');K.in(f,s+1.3,'fade',.4);
+ K.fn(t=>{r.style.opacity=1-P(t,e-.4,.4)});
+},{caps:false,tint:'#5a1a1a'});
+
+
+// ---------- captions ----------
+const caps=document.getElementById('caps');caps.className=LS?'capL':'capP';
+const words=[];TL.words.forEach(w=>{if(/^[—–-]+$/.test(w.w)&&words.length){words[words.length-1].e=w.e;return}words.push({...w})});
+const groups=[];let g=[];
+if(LS){words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.?!:]$/.test(w.w)||(/[,—]$/.test(w.w)&&chars>18)||g.length>=8||chars>40||nx.s-w.e>.45||nx.seg!==w.seg){groups.push(g);g=[]}})}
+else{words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.,?:!—]$/.test(w.w)||g.length>=3||chars>14||nx.s-w.e>.3||nx.seg!==w.seg){groups.push(g);g=[]}})}
+groups.forEach((gr,i)=>{gr.s0=gr[0].s-.05;const nx=groups[i+1];gr.e0=Math.min(nx?nx[0].s-.05:gr[gr.length-1].e+.5,gr[gr.length-1].e+(LS?.6:.45))});
+let lastG=null,spans=[];
+const KEY=/^(₹|\$|\d|satyam|maytas|raju|fraud|nyse|fake|forged|cash|crore|billion|confession|cbi|saza|award|interest|toot|ulta)/i;
+function capRender(t,show){const gr=show?groups.find(x=>t>=x.s0&&t<x.e0):null;
+ if(gr!==lastG){caps.innerHTML='';spans=[];if(gr){if(LS){const s=document.createElement('span');s.textContent=gr.map(w=>w.w).join(' ').replace(/\s*—\s*$/,'').replace(/[—]+$/,'');caps.appendChild(s);spans.push(s)}
+   else gr.forEach(w=>{const s=document.createElement('span');s.textContent=w.w.replace(/[.,—:]+$/,'');caps.appendChild(s);spans.push(s)})}lastG=gr}
+ if(!gr){caps.style.opacity=0;return}
+ if(LS){caps.style.opacity=cl(P(t,gr.s0,.08)*1);caps.style.transform='';return}
+ const p=P(t,gr.s0,.13);caps.style.transform=`scale(${lerp(.86,1,Ez.back(p))}) translateY(${lerp(18,0,Ez.out(p))}px)`;caps.style.opacity=cl(p*3);
+ gr.forEach((w,i)=>{const on=t>=w.s-.03;const cur=on&&(i===gr.length-1||t<gr[i+1].s-.03);const key=KEY.test(w.w);
+  spans[i].style.color=cur?GOLD:(on?(key?'#a6ffd2':'#fff'):'rgba(255,255,255,.6)');spans[i].style.transform=`scale(${cur?1.08:1})`})}
+// ---------- hook (shorts) ----------
+const hook=document.getElementById('hook');if(CFG.hook){h(hook,'anton',`display:inline-block;font-size:66px;color:#fff;background:#0b0b0b;padding:16px 30px 10px;border-radius:10px;box-shadow:0 0 0 4px ${GOLD},0 20px 50px rgba(0,0,0,.6);transform:rotate(-1.5deg)`,CFG.hook)}
+// ---------- globals ----------
+const gc=document.getElementById('grain');gc.width=W+200;gc.height=H+200;const gx=gc.getContext('2d');const gim=gx.createImageData(gc.width,gc.height);for(let i=0;i<gim.data.length;i+=4){const v=Math.random()*255;gim.data[i]=gim.data[i+1]=gim.data[i+2]=v;gim.data[i+3]=255}gx.putImageData(gim,0,0);
+const world=document.getElementById('world'),brl=document.getElementById('brl'),br=document.getElementById('br'),dimEl=document.getElementById('dim'),flash=document.getElementById('flash'),flick=document.getElementById('flick'),leakEl=document.getElementById('leak'),bgglow=document.getElementById('bgglow');
+const barT=document.getElementById('barT'),barB=document.getElementById('barB');
+const pad=n=>String(n).padStart(4,'0');
+function setSrc(el,src,proms){if(el.dataset.s!==src){el.dataset.s=src;el.src=src;proms.push(el.decode().catch(()=>{}))}}
+BR.forEach((b,i)=>{b.i=i});
+window.render=async function(t){
+ const proms=[];let cur=null;
+ SC.forEach(sc=>{const on=t>=sc.s&&t<sc.e;sc.el.style.display=on?'block':'none';if(on){cur=sc;sc.K.A.forEach(f=>f(t))}});
+ // broll
+ const b=BR.find(x=>t>=x.t0&&t<x.t1);
+ if(b&&b.c){const f=Math.min(b.frames,1+Math.floor((t-b.t0)*30));setSrc(br,`../frames/${CFG.name}/${b.n}/${pad(f)}.jpg`,proms);brl.style.display='block';
+  const len=b.t1-b.t0,p=P(t,b.t0,len);const dir=b.i%2?1:-1;const z=1.0+.05*p;const dx=dir*20*(p-.5);
+  brl.style.transform=`translate(${dx+noise(t*.7,1)*5}px,${noise(t*.6,2)*4}px) rotate(${noise(t*.5,3)*.25}deg) scale(${z})`;
+ }else brl.style.display='none';
+ dimEl.style.opacity=b&&b.c?(cur?cur.dim:.2):0;
+ bgglow.style.background=cur?cur.tint:'#3a2f5a';bgglow.style.transform=`translate(${noise(t*.2,5)*120}px,${noise(t*.17,6)*90}px)`;
+ // camera: punch-ins, whips, shakes
+ let z=1;PUNCH.forEach(([t0,zz,t1])=>{const end=t1;if(t>=t0-.001&&t<end)z*=lerp(1,zz,Ez.expo(P(t,t0,.18)))});
+ let wx=0,wb=0;WHIPS.forEach(([t0,dir])=>{const k=(t-t0)/.12;if(k>-1&&k<1){const A=W*.12;wx+=dir*(k<0?-A*(1+k):A*(1-k));wb=Math.max(wb,(1-Math.abs(k))*28)}});
+ let sx=0,sy=0,rz=0;SHAKES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d){const k=1-(t-t0)/d;const fr=Math.floor(t*60);sx+=(rnd(fr+t0)-.5)*2*a*k;sy+=(rnd(fr+t0+5)-.5)*2*a*k;rz+=(rnd(fr+9)-.5)*a*.04*k}});
+ world.style.transform=`translate(${sx+wx}px,${sy}px) rotate(${rz}deg) scale(${z})`;world.style.filter=wb>1?`blur(${wb.toFixed(1)}px)`:'';
+ let fa=0;FLASHES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d)fa=Math.max(fa,a*(1-(t-t0)/d))});flash.style.opacity=fa;
+ let lo=0,lx=0,lh=0;LEAKS.forEach(([t0,d,hue])=>{if(t>=t0&&t<t0+d){const p=(t-t0)/d;lo=Math.max(lo,Math.sin(p*Math.PI));lx=p;lh=hue}});
+ leakEl.style.opacity=lo*.85;if(lo>0)leakEl.style.background=`radial-gradient(ellipse 60% 90% at ${lerp(-10,110,lx)}% ${40+lh*10}%,rgba(255,${150-lh*60},60,.95),rgba(255,${70-lh*30},30,.45) 35%,rgba(0,0,0,0) 70%)`;
+ let bh=0;BARS.forEach(([t0,t1])=>{if(t>=t0&&t<t1+.4)bh=Math.max(bh,Ez.io(P(t,t0,.5))*(1-Ez.io(P(t,t1,.4))))});const bpx=bh*(LS?H*.1:H*.07);barT.style.height=bpx+'px';barB.style.height=bpx+'px';
+ flick.style.opacity=rnd(Math.floor(t*30)*1.3)*.035;
+ gc.style.transform=`translate(${-Math.floor(rnd(Math.floor(t*30))*100)}px,${-Math.floor(rnd(Math.floor(t*30)+3)*100)}px)`;
+ if(CFG.hook){const hd=CFG.hookDur||3.2;hook.style.display=t<hd?'block':'none';if(t<hd){const p=P(t,.0,.35);hook.style.transform=`translateY(${lerp(-40,0,Ez.out(p))}px)`;hook.style.opacity=(t<.05?1:cl(p*3))*(1-P(t,hd-.25,.25))}}
+ capRender(t,cur?cur.caps:true);
+ await Promise.all(proms);
+};
+window.CUES={sfx:SFX,shakes:SHAKES};
+</script></body></html>

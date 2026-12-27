@@ -1,0 +1,9 @@
+BP={
+'h1':[(45773,0.5,None,None),(16184,0.5,'late',None)],'h2':[(6204,0.5,None,None)],'h3':[(6102,0.5,'aur',None)],
+'c1':[(48129,0.5,None,None)],'c2':[(31969,0.5,None,None)],'c3':[(25897,0.5,None,None)],'c4':[(6102,4.0,None,None)],'c6':[(48129,4.0,None,None)],'c7':[(15914,0.5,None,None)],'#KAISE':[(None,0,None,None)],
+'s1':[(45848,0.5,None,None)],'s2':[(23011,0.5,None,None)],'s3':[(38501,0.5,None,None)],'s4':[(2847,0.5,None,None)],'s5':[(15914,2.0,None,None)],
+'s6':[(6029,0.5,None,None)],'s7':[(14991,0.5,None,None)],'s8':[(25438,0.5,None,None)],
+'m1':[(None,0,None,None)],'m2':[(31086,0.5,None,None)],'m3':[(14529,0.5,None,None)],'m4':[(9253,0.5,None,None)],'m5':[(3873,0.5,None,None),(21949,0.5,'building',None)],
+'m6':[(17412,0.5,None,None)],'m7':[(35903,0.5,None,None)],'m8':[(10250,0.5,None,None)],
+'e1':[(31155,0.5,None,None),(8875,0.5,'delivery',None)],'e2':[(23318,0.5,None,None)],'e4':[(23669,0.5,None,None)],'e5':[(14991,3.0,None,None)],'#END':[(None,0,None,None)],
+}

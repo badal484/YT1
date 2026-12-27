@@ -1,0 +1,12 @@
+BP={
+'h1':[(33312,0.5,None,None),(40676,0.5,'King',None)],'h2':[(25478,0.5,None,None)],'h3':[(23000,0.5,None,None)],'h4':[(18303,0.5,None,None)],'h5':[(23335,0.5,None,None)],
+'c1':[(4813,0.5,None,None)],'c2':[(4813,2.0,None,None)],'c3':[(30544,0.5,None,None),(26787,0.5,'crore',None)],'c4':[(26787,2.5,None,None)],
+'c5':[(49326,0.5,None,None),(18303,3.0,'salary',None)],'c6':[(31786,0.5,None,None)],
+'a1':[(2860,0.5,None,None)],'a2':[(23000,3.0,None,None)],'a3':[(46351,0.5,None,None)],'a4':[(46445,0.5,None,None)],'a5':[(25478,3.0,None,None),(40676,3.0,'King',None)],
+'a6':[(50610,0.5,None,None),(2453,0.5,'satellite',None),(28418,0.5,'permanent',None),(47016,0.5,'20',None)],
+'b1':[(44069,0.5,None,None)],'b2':[(13241,0.5,None,None),(48288,0.5,'waste',None)],'b3':[(23145,0.5,None,None)],'b4':[(23145,2.5,None,None),(47208,0.5,'B2B',None),(50610,3.0,'doosre',None)],
+'k1':[(30326,0.5,None,None),(9585,0.5,'Kolkata',None)],'k2':[(12233,0.5,None,None),(46445,3.0,'Mehta',None),(18303,4.0,'$75',None)],
+'k3':[(4262,0.5,None,None),(2453,3.0,'media',None)],'k4':[(46148,0.5,None,None),(45037,0.5,'India',None)],'k5':[(49878,0.5,None,None)],
+'e1':[(13241,3.0,None,None)],'e2':[(16160,0.5,None,None)],'e3':[(40654,0.5,None,None)],'e4':[(4813,3.0,None,None)],'e5':[(46445,5.0,None,None)],
+'e6':[(18303,5.0,None,None),(47016,3.0,'Equity',None),(45739,0.5,'King',None)],'#END':[(48291,1.0,None,None)],
+}

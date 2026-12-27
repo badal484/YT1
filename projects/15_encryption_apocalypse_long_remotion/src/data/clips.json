@@ -1,0 +1,58 @@
+[
+ {
+  "file": "clip_01",
+  "src_start": 0.0,
+  "src_end": 6.54,
+  "video_start": 0.0,
+  "dur": 6.54,
+  "label": "Bill Gates \u2022 Interview"
+ },
+ {
+  "file": "clip_02",
+  "src_start": 23.42,
+  "src_end": 38.0,
+  "video_start": 23.42,
+  "dur": 14.58,
+  "label": "Australia / Canada \u2022 News"
+ },
+ {
+  "file": "clip_03",
+  "src_start": 71.4,
+  "src_end": 83.2,
+  "video_start": 72.9,
+  "dur": 11.8,
+  "label": "US Financial News \u2022 NSA"
+ },
+ {
+  "file": "clip_04",
+  "src_start": 110.95,
+  "src_end": 115.45,
+  "video_start": 110.95,
+  "dur": 4.5,
+  "label": "Henna Virkkunen \u2022 EVP, European Commission"
+ },
+ {
+  "file": "clip_05",
+  "src_start": 138.7,
+  "src_end": 163.1,
+  "video_start": 138.7,
+  "dur": 24.4,
+  "label": "WION \u2022 Business Today \u2022 Dr. Pavan Duggal"
+ },
+ {
+  "file": "clip_06",
+  "src_start": 634.02,
+  "src_end": 645.9,
+  "video_start": 634.02,
+  "dur": 11.88,
+  "label": "WION \u2022 News"
+ },
+ {
+  "file": "clip_07",
+  "src_start": 715.02,
+  "src_end": 735.12,
+  "video_start": 715.02,
+  "dur": 20.1,
+  "label": "Dario Amodei \u2022 Elon Musk \u2022 Jensen Huang"
+ }
+]

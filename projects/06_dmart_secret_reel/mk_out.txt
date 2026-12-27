@@ -1,0 +1,143 @@
+## supermarket 24
+   49137 Young woman looking for discounts at the supermarket.
+   49349 Girl chooses products from the supermarket refrigerators.
+   25438 Browsing items in a supermarket.
+   49350 Man chooses products from supermarket refrigerators.
+   48129 Overview of the variety of vegetables in a supermarket.
+   14991 Adding food to a shopping cart.
+   40176 Woman picking up groceries after shopping .
+   33476 Woman buying tomatoes in the market.
+   49289 Young dad choosing and buying diapers at the supermmarket.
+   32465 Fruit store in a market.
+   4452 Tokyo's busy outdoor market.
+   40186 Person picking groceries from a car.
+   40175 Woman taking her shopping bags from a car.
+   40174 Woman picking groceries from her car.
+   4178 Big bazaar timelapse .
+   40177 Woman with face mask walking with groceries.
+   48128 variety of vegetables and fruits on a supermarket shelves.
+   31969 Fruits with price tags in the supermarket trays.
+   5154 Person disinfecting a bridge.
+   32472 Raw fresh meat in a supermarket.
+   49343 Young man is looking for ping pong equipment at the supermarket.
+   33513 Pregnant woman buying fresh oranges at the market.
+   49358 Girl looking for a bread toaster in the supermarket.
+   31959 Chopped pieces of cheese in the counter.
+## grocery 24
+   5890 Man grocery shopping.
+   6102 Grocery store products on shelves.
+   22545 Browsing frozen foods.
+   5903 Smiling grocery store staff.
+   22705 Apples on display.
+   6204 Woman pushing a shopping cart.
+   8898 Man gathers vegetables in greenhouse.
+   21818 Opening a store refrigerator door.
+   9358 Preparing vegetable and pasta soup.
+   8875 Woman buying groceries with mobile phone.
+   6273 Stacking fresh produce in the store.
+   8830 Timelapse of man putting groceries in fridge.
+   9420 Slicing cabbage, close up.
+   22676 Browsing a small grocery store.
+   9421 Grating cheese, close up.
+   6029 Grocery workers stocking shelves.
+   9409 Chef cutting onion with gloves.
+   9290 Ginger slices falling on the table.
+   26336 Camera in a shopping cart.
+   9549 Ripe broccoli texture.
+   5983 Grocery store worker carrying food.
+   9378 Making a strawberry smoothie.
+   9347 Mushrooms and vegetables.
+   9316 Cutting mango on a board, close up.
+## shopping-cart 8
+   14991 Adding food to a shopping cart.
+   6204 Woman pushing a shopping cart.
+   26336 Camera in a shopping cart.
+   25897 Shopping cart left abandoned.
+   6333 Woman walking with a shopping cart.
+   21989 Boy pulling a shopping cart.
+   36135 Homeless man with a shopping cart under a bridge.
+   4463 Informal economy in Istanbul.
+## warehouse 24
+   4705 Young worker doing inventory.
+   39462 Warehouse port for cargo ships.
+   23406 An engineer with blueprint walking on a warehouse.
+   45848 View of a forklift driver operating in a warehouse.
+   23010 An engineer working through the warehouse.
+   47940 View of multiple freight trains parked near a warehouse.
+   23124 Worker man walking in a warehouse.
+   23237 Business people walking in the warehouse.
+   23011 Freight truck arriving at the warehouse.
+   23550 Business people walking through the warehouse.
+   21946 Industrial warehouse facility.
+   24127 A worker driving through the warehouse.
+   45847 A large warehouse stored with wheat ready for shipment .
+   21950 Wood processing plant.
+   30453 Trailers parked outside a warehouse.
+   22994 Crew working on a film at warehouse.
+   21949 Two large warehouses.
+   47939 View of a freight train passing near warehouses and grasslands.
+   23037 Engineer holding a blueprint in a warehouse.
+   23789 Loading vehicle operator smiling to the camera.
+   23551 Man walking through the warehouse .
+   47951 Man in gas mask finds a teddy bear in a destroyed warehouse.
+   23303 Businessman talking to lifting vehicle operator.
+   23172 Cameraman walking with a camera stabilizer.
+## delivery 24
+   31155 Delivering a package to the door of a house.
+   42137 Hands of two people sealing a package with tape.
+   31136 Delivery man looking for an address on the street.
+   31297 Woman at the door of her house receives a parcel by mail.
+   42130 Delivering a package to a woman at home.
+   31346 Courier worker preparing boxes on a loading truck.
+   42119 Boy and girl packing things in a box.
+   23852 Working giving directions to freight truck.
+   4011 Cargo ship full of containers.
+   31267 Parcel clerk placing boxes on a loading dolly.
+   42131 Closing a box with duct tape.
+   31218 Man in his living room finishes packing a box to ship.
+   42135 Young woman pouring packing filler into a box.
+   26091 Man eats watching television on a rainy night.
+   31998 Man loading packages on dolly.
+   26092 Young man eating while watching television.
+   42122 Couple opening a package with an alarm clock.
+   4209 Empty cargo ship waiting at the port.
+   42164 Postman delivering a package to a girl.
+   42127 Couple arranging moving boxes.
+   31137 Postman delivering envelopes to a person at home.
+   42134 Couple taking clothes out of a box.
+   31274 Mother and daughter opening a package received in the mail.
+   42132 Young man filling a stuffing box for packing.
+## mall 24
+   31086 Busy shopping mall time lapse.
+   25516 Shoppers walking through a mall.
+   8869 Smiling woman walks outside shopping mall.
+   6749 Busy mall escalator timelapse .
+   23437 Young woman smelling perfume on the mall.
+   30954 The inside of a Tokyo shopping center time lapse.
+   23249 Man shopping and clothing store.
+   9060 Women walking through fashion mall shopping.
+   46551 Window shopping with a Christmas tree.
+   14529 Escalators of a shopping center.
+   46530 A couple Christmas window shopping.
+   23889 A woman choosing a dress in a clothing store.
+   31421 People taking the escalator down.
+   23185 A couple of girl friends buying a dress in the mall.
+   23845 Women entering the clothing store in the mall.
+   9215 Mujer mirando la ropa en el centro comercial.
+   23412 Two young women shopping in a clothing store.
+   14030 Escalators seen from the top.
+   48002 Escalator in airport on a mild day.
+   31451 People walking into the escalator in the mall.
+   23874 Welcoming customers in clothing shop.
+   9253 Woman walking through the corridors of a mall.
+   32317 People boarding the escalator.
+   9165 Woman holds up shirt in shopping mall mirror.
+## cashier 6
+   5407 Pharmacy worker accepts payment at checkout.
+   15914 Woman pays cashier with credit card in shop.
+   15901 Cashier hands customer bag in clothing store.
+   5433 Woman visits pharmacy to pay for prescription .
+   15718 Cashiers smile at customer paying in fashion store.
+   5603 Paying with cash for drug at pharmacy counter.
+## textbook 1
+   45773 Close up of the pages of a new textbook.

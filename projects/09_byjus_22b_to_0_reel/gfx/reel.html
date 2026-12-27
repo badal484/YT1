@@ -1,0 +1,2406 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:Serif;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Serif;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#08070b}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1a1722 0%,#0b0a0f 60%,#050407 100%)}
+#bgglow{position:absolute;width:70%;height:70%;left:15%;top:10%;border-radius:50%;filter:blur(160px);opacity:.28}
+#brl{position:absolute;inset:-3%;}
+#br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.88) brightness(.92)}
+#grade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,90,110,.55),rgba(0,0,0,0) 45%,rgba(255,140,50,.45));mix-blend-mode:soft-light;opacity:.7}
+#dim{position:absolute;inset:0;background:#05040a}
+#gfx{position:absolute;inset:0}
+.scene{position:absolute;inset:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.anton{font-family:Anton;text-transform:uppercase;line-height:1;letter-spacing:.5px}
+.mont{font-family:Mont;font-weight:900}
+.inter{font-family:Inter;font-weight:700}
+.hand{font-family:Hand;font-weight:700;line-height:1}
+.marker{font-family:Marker;line-height:1.05}
+.serif{font-family:Serif;font-weight:900;line-height:1.05}
+.mono{font-family:Mono;font-weight:700}
+.ico svg{width:100%;height:100%;display:block}
+.sh{text-shadow:0 4px 24px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.6)}
+.paper{position:absolute;background-color:#efe9dc;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .18 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),linear-gradient(170deg,rgba(255,255,255,.35),rgba(0,0,0,.06));box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35);color:#1d1b18}
+.chip{display:inline-block;padding:.35em .8em .3em;border-radius:.35em;font-family:Inter;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tape{position:absolute;width:150px;height:44px;background:rgba(240,230,200,.62);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pol{position:absolute;background:#fbfaf6;padding:16px 16px 0;box-shadow:0 25px 60px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.4)}
+.pol img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.05) saturate(.9) sepia(.08)}
+.pol .cap{font-family:Hand;font-weight:700;color:#222;text-align:center;padding:10px 0 14px;line-height:1}
+.sticky{position:absolute;background:linear-gradient(160deg,#ffe866,#f7d42c);box-shadow:0 22px 40px rgba(0,0,0,.5),inset 0 -12px 20px rgba(0,0,0,.06);color:#1a1a1a;font-family:Marker;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.stamp{position:absolute;font-family:Anton;text-transform:uppercase;letter-spacing:3px;padding:10px 26px 4px;border:8px solid;border-radius:12px;line-height:1;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.08' numOctaves='3'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 0 1 1'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)' fill='black'/></svg>");white-space:nowrap}
+.cut{position:absolute;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+#bars{position:absolute;inset:0;pointer-events:none}
+#barT,#barB{position:absolute;left:0;right:0;background:#000;height:0}
+#barT{top:0}#barB{bottom:0}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(0,0,0,.62) 100%)}
+#grain{position:absolute;left:-100px;top:-100px;opacity:.07;mix-blend-mode:overlay}
+#flick{position:absolute;inset:0;background:#000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#caps{position:absolute;left:0;right:0;text-align:center}
+.capL{bottom:58px;font-family:Inter;font-weight:700;font-size:42px;color:#fff;letter-spacing:.2px;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.8)}
+.capL span{background:rgba(0,0,0,.38);padding:4px 16px 6px;border-radius:8px;-webkit-box-decoration-break:clone}
+.capP{top:1390px;padding:0 60px;font-family:Mont;font-weight:900;font-size:76px;line-height:1.12;color:#fff;text-transform:uppercase;text-shadow:0 6px 0 rgba(0,0,0,.65),0 0 30px rgba(0,0,0,.85);-webkit-text-stroke:3px rgba(0,0,0,.45);paint-order:stroke fill}
+.capP span{display:inline-block;margin:0 14px}
+#hook{position:absolute;left:0;right:0;top:120px;text-align:center}
+</style></head>
+<body><div id="stage">
+ <div id="world">
+  <div id="bg"><div id="bgglow"></div></div>
+  <div id="brl"><img id="br"></div>
+  <div id="grade"></div>
+  <div id="dim"></div>
+  <div id="gfx"></div>
+ </div>
+ <div id="leak"></div>
+ <div id="vig"></div>
+ <div id="bars"><div id="barT"></div><div id="barB"></div></div>
+ <div id="caps"></div>
+ <div id="hook"></div>
+ <canvas id="grain"></canvas>
+ <div id="flick"></div>
+ <div id="flash"></div>
+</div>
+<script>
+const CFG={"W":1080,"H":1920,"O":"P","name":"reel","hook":"<span style=\"color:#2fe08a\">$22B</span> SE <span style=\"color:#ff3b3b\">$0</span> — KYA HUA?","hookDur":3.4};const LOGOS={};const ICONS={"bomb":"<svg\n  class=\"lucide lucide-bomb\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"11\" cy=\"13\" r=\"9\" />\n  <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\" />\n  <path d=\"m22 2-1.5 1.5\" />\n</svg>","landmark":"<svg\n  class=\"lucide lucide-landmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 18v-7\" />\n  <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" />\n  <path d=\"M14 18v-7\" />\n  <path d=\"M18 18v-7\" />\n  <path d=\"M3 22h18\" />\n  <path d=\"M6 18v-7\" />\n</svg>","users":"<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>","user":"<svg\n  class=\"lucide lucide-user\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" />\n</svg>","receipt":"<svg\n  class=\"lucide lucide-receipt\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 17V7\" />\n  <path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\" />\n  <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />\n</svg>","calendar":"<svg\n  class=\"lucide lucide-calendar\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n</svg>","check":"<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>","x":"<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>","circle-x":"<svg\n  class=\"lucide lucide-circle-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m15 9-6 6\" />\n  <path d=\"m9 9 6 6\" />\n</svg>","circle-check":"<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>","file-text":"<svg\n  class=\"lucide lucide-file-text\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />\n  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" />\n</svg>","gavel":"<svg\n  class=\"lucide lucide-gavel\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381\" />\n  <path d=\"m16 16 6-6\" />\n  <path d=\"m21.5 10.5-8-8\" />\n  <path d=\"m8 8 6-6\" />\n  <path d=\"m8.5 7.5 8 8\" />\n</svg>","scale":"<svg\n  class=\"lucide lucide-scale\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v18\" />\n  <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" />\n  <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M7 21h10\" />\n</svg>","flame":"<svg\n  class=\"lucide lucide-flame\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />\n</svg>","zap":"<svg\n  class=\"lucide lucide-zap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />\n</svg>","trending-down":"<svg\n  class=\"lucide lucide-trending-down\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 17h6v-6\" />\n  <path d=\"m22 17-8.5-8.5-5 5L2 7\" />\n</svg>","trending-up":"<svg\n  class=\"lucide lucide-trending-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 7h6v6\" />\n  <path d=\"m22 7-8.5 8.5-5-5L2 17\" />\n</svg>","banknote":"<svg\n  class=\"lucide lucide-banknote\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <path d=\"M6 12h.01M18 12h.01\" />\n</svg>","gauge":"<svg\n  class=\"lucide lucide-gauge\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m12 14 4-4\" />\n  <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />\n</svg>","school":"<svg\n  class=\"lucide lucide-school\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" />\n  <path d=\"M18 4.933V21\" />\n  <path d=\"m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6\" />\n  <path d=\"m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11\" />\n  <path d=\"M6 4.933V21\" />\n  <circle cx=\"12\" cy=\"9\" r=\"2\" />\n</svg>","graduation-cap":"<svg\n  class=\"lucide lucide-graduation-cap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" />\n  <path d=\"M22 10v6\" />\n  <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />\n</svg>","shirt":"<svg\n  class=\"lucide lucide-shirt\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23\" />\n</svg>","trophy":"<svg\n  class=\"lucide lucide-trophy\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" />\n  <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" />\n  <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" />\n  <path d=\"M4 22h16\" />\n  <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" />\n  <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />\n</svg>","ban":"<svg\n  class=\"lucide lucide-ban\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" />\n</svg>","triangle-alert":"<svg\n  class=\"lucide lucide-triangle-alert\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" />\n</svg>","building-2":"<svg\n  class=\"lucide lucide-building-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 12h4\" />\n  <path d=\"M10 8h4\" />\n  <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" />\n  <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" />\n  <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />\n</svg>","handshake":"<svg\n  class=\"lucide lucide-handshake\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" />\n  <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" />\n  <path d=\"m21 3 1 11h-2\" />\n  <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" />\n  <path d=\"M3 4h8\" />\n</svg>","user-x":"<svg\n  class=\"lucide lucide-user-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n  <line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" />\n  <line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" />\n</svg>","crown":"<svg\n  class=\"lucide lucide-crown\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" />\n  <path d=\"M5 21h14\" />\n</svg>","sparkles":"<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>","clock":"<svg\n  class=\"lucide lucide-clock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6l4 2\" />\n</svg>","hourglass":"<svg\n  class=\"lucide lucide-hourglass\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 22h14\" />\n  <path d=\"M5 2h14\" />\n  <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" />\n  <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />\n</svg>"};const TL={
+"duration": 102.99,
+"segs": [
+{
+"id": "h1",
+"start": 0.038,
+"end": 1.686,
+"text": "2022 mein jis Indian startup"
+},
+{
+"id": "h2",
+"start": 1.857,
+"end": 3.105,
+"text": "ka naam Lionel Messi,"
+},
+{
+"id": "h3",
+"start": 3.295,
+"end": 6.162,
+"text": "FIFA World Cup aur Indian Cricket Team ki jersey par chamak raha tha —"
+},
+{
+"id": "h4",
+"start": 6.39,
+"end": 9.762,
+"text": "2024 mein uske sabse bade investor ne uski value ZERO likh di."
+},
+{
+"id": "h5",
+"start": 10.419,
+"end": 13.6,
+"text": "$22 billion se $0 — aakhir Byju's ke saath hua kya?"
+},
+{
+"id": "c1",
+"start": 14.257,
+"end": 19.724,
+"text": "Zyadaatar log kehte hain COVID khatam ho gaya aur bacche school chale gaye. Par asli kahani usse kahin zyada brutal hai —"
+},
+{
+"id": "c2",
+"start": 20.143,
+"end": 22.924,
+"text": "ye teen fatal financial galtiyon ka classic case study hai."
+},
+{
+"id": "t1",
+"start": 23.581,
+"end": 24.114,
+"text": "Pehli galti —"
+},
+{
+"id": "t2",
+"start": 24.343,
+"end": 26.0,
+"text": "Upfront Loan Revenue Illusion."
+},
+{
+"id": "t3",
+"start": 26.562,
+"end": 30.838,
+"text": "Byju's ke salesmen middle-class parents ko 3-saal ke courses NBFC loans par bechte the."
+},
+{
+"id": "t4",
+"start": 31.257,
+"end": 34.067,
+"text": "Company ko laga 3 saal ka paisa Day-1 par revenue hai!"
+},
+{
+"id": "t5",
+"start": 34.581,
+"end": 37.39,
+"text": "Par jab Deloitte ne FY21 ke accounts audit kiye,"
+},
+{
+"id": "t6",
+"start": 37.638,
+"end": 39.086,
+"text": "toh accounting rules ke hisaab se"
+},
+{
+"id": "t7",
+"start": 39.267,
+"end": 40.695,
+"text": "revenue teen saal mein baantna pada —"
+},
+{
+"id": "t8",
+"start": 40.924,
+"end": 43.362,
+"text": "aur achanak ₹2,280 crore revenue par"
+},
+{
+"id": "t9",
+"start": 43.571,
+"end": 46.286,
+"text": "₹4,588 crore ka massive loss saamne aa gaya!"
+},
+{
+"id": "d1",
+"start": 46.99,
+"end": 50.076,
+"text": "Doosri galti — The $1.2 Billion Debt Bomb."
+},
+{
+"id": "d2",
+"start": 50.638,
+"end": 55.438,
+"text": "November 2021 mein Byju's ne America se $1.2 billion ka floating-rate dollar loan uthaya —"
+},
+{
+"id": "d3",
+"start": 55.686,
+"end": 60.543,
+"text": "aur $2.5 billion+ se zyada Aakash, WhiteHat Jr aur Great Learning"
+},
+{
+"id": "d4",
+"start": 60.79,
+"end": 61.714,
+"text": "kharidne mein uda diye."
+},
+{
+"id": "d5",
+"start": 62.181,
+"end": 66.457,
+"text": "Jaise hi America mein interest rates badhe aur funding ruki, interest ka meter fat gaya!"
+},
+{
+"id": "x1",
+"start": 67.162,
+"end": 69.362,
+"text": "June 2023 mein auditor"
+},
+{
+"id": "x2",
+"start": 69.552,
+"end": 72.638,
+"text": "Deloitte aur teen bade VC board members ek saath resign kar gaye."
+},
+{
+"id": "x3",
+"start": 73.2,
+"end": 76.648,
+"text": "June 2024 mein Prosus ne apni $500M+"
+},
+{
+"id": "x4",
+"start": 76.829,
+"end": 78.562,
+"text": "investment ko $0 mark kar diya."
+},
+{
+"id": "x5",
+"start": 79.076,
+"end": 81.2,
+"text": "Aur October 2024 mein Supreme Court ne"
+},
+{
+"id": "x6",
+"start": 81.381,
+"end": 83.971,
+"text": "BCCI ke ₹158.9 crore default"
+},
+{
+"id": "x7",
+"start": 84.143,
+"end": 85.867,
+"text": "case mein insolvency restore kar di."
+},
+{
+"id": "e1",
+"start": 86.571,
+"end": 89.981,
+"text": "Byju's ka crash sirf ek founder ki galti nahi thi — un VCs ki bhi thi"
+},
+{
+"id": "e2",
+"start": 90.171,
+"end": 91.895,
+"text": "jinhone hype mein governance bhula di."
+},
+{
+"id": "e3",
+"start": 92.695,
+"end": 100.324,
+"text": "Business ka sabse bada rule yaad rakhna: Equity investors aapki galti maaf kar sakte hain — par dollar debt aur audit rules kabhi kisi ko maaf nahi karte."
+},
+{
+"id": "#END",
+"start": 100.705,
+"end": 102.99,
+"silent": true
+}
+],
+"words": [
+{
+"w": "2022",
+"s": 0.038,
+"e": 0.466,
+"seg": "h1"
+},
+{
+"w": "mein",
+"s": 0.466,
+"e": 0.71,
+"seg": "h1"
+},
+{
+"w": "jis",
+"s": 0.71,
+"e": 0.892,
+"seg": "h1"
+},
+{
+"w": "Indian",
+"s": 0.892,
+"e": 1.258,
+"seg": "h1"
+},
+{
+"w": "startup",
+"s": 1.258,
+"e": 1.686,
+"seg": "h1"
+},
+{
+"w": "ka",
+"s": 1.857,
+"e": 2.004,
+"seg": "h2"
+},
+{
+"w": "naam",
+"s": 2.004,
+"e": 2.297,
+"seg": "h2"
+},
+{
+"w": "Lionel",
+"s": 2.297,
+"e": 2.738,
+"seg": "h2"
+},
+{
+"w": "Messi,",
+"s": 2.738,
+"e": 3.105,
+"seg": "h2"
+},
+{
+"w": "FIFA",
+"s": 3.295,
+"e": 3.493,
+"seg": "h3"
+},
+{
+"w": "World",
+"s": 3.493,
+"e": 3.74,
+"seg": "h3"
+},
+{
+"w": "Cup",
+"s": 3.74,
+"e": 3.889,
+"seg": "h3"
+},
+{
+"w": "aur",
+"s": 3.889,
+"e": 4.036,
+"seg": "h3"
+},
+{
+"w": "Indian",
+"s": 4.036,
+"e": 4.333,
+"seg": "h3"
+},
+{
+"w": "Cricket",
+"s": 4.333,
+"e": 4.679,
+"seg": "h3"
+},
+{
+"w": "Team",
+"s": 4.679,
+"e": 4.877,
+"seg": "h3"
+},
+{
+"w": "ki",
+"s": 4.877,
+"e": 4.976,
+"seg": "h3"
+},
+{
+"w": "jersey",
+"s": 4.976,
+"e": 5.272,
+"seg": "h3"
+},
+{
+"w": "par",
+"s": 5.272,
+"e": 5.421,
+"seg": "h3"
+},
+{
+"w": "chamak",
+"s": 5.421,
+"e": 5.717,
+"seg": "h3"
+},
+{
+"w": "raha",
+"s": 5.717,
+"e": 5.915,
+"seg": "h3"
+},
+{
+"w": "tha",
+"s": 5.915,
+"e": 6.063,
+"seg": "h3"
+},
+{
+"w": "—",
+"s": 6.063,
+"e": 6.162,
+"seg": "h3"
+},
+{
+"w": "2024",
+"s": 6.39,
+"e": 6.836,
+"seg": "h4"
+},
+{
+"w": "mein",
+"s": 6.836,
+"e": 7.09,
+"seg": "h4"
+},
+{
+"w": "uske",
+"s": 7.09,
+"e": 7.345,
+"seg": "h4"
+},
+{
+"w": "sabse",
+"s": 7.345,
+"e": 7.663,
+"seg": "h4"
+},
+{
+"w": "bade",
+"s": 7.663,
+"e": 7.917,
+"seg": "h4"
+},
+{
+"w": "investor",
+"s": 7.917,
+"e": 8.426,
+"seg": "h4"
+},
+{
+"w": "ne",
+"s": 8.426,
+"e": 8.553,
+"seg": "h4"
+},
+{
+"w": "uski",
+"s": 8.553,
+"e": 8.808,
+"seg": "h4"
+},
+{
+"w": "value",
+"s": 8.808,
+"e": 9.126,
+"seg": "h4"
+},
+{
+"w": "ZERO",
+"s": 9.126,
+"e": 9.38,
+"seg": "h4"
+},
+{
+"w": "likh",
+"s": 9.38,
+"e": 9.634,
+"seg": "h4"
+},
+{
+"w": "di.",
+"s": 9.634,
+"e": 9.762,
+"seg": "h4"
+},
+{
+"w": "$22",
+"s": 10.419,
+"e": 10.834,
+"seg": "h5"
+},
+{
+"w": "billion",
+"s": 10.834,
+"e": 11.318,
+"seg": "h5"
+},
+{
+"w": "se",
+"s": 11.318,
+"e": 11.456,
+"seg": "h5"
+},
+{
+"w": "$0",
+"s": 11.456,
+"e": 11.802,
+"seg": "h5"
+},
+{
+"w": "—",
+"s": 11.802,
+"e": 11.94,
+"seg": "h5"
+},
+{
+"w": "aakhir",
+"s": 11.94,
+"e": 12.355,
+"seg": "h5"
+},
+{
+"w": "Byju's",
+"s": 12.355,
+"e": 12.701,
+"seg": "h5"
+},
+{
+"w": "ke",
+"s": 12.701,
+"e": 12.839,
+"seg": "h5"
+},
+{
+"w": "saath",
+"s": 12.839,
+"e": 13.185,
+"seg": "h5"
+},
+{
+"w": "hua",
+"s": 13.185,
+"e": 13.392,
+"seg": "h5"
+},
+{
+"w": "kya?",
+"s": 13.392,
+"e": 13.6,
+"seg": "h5"
+},
+{
+"w": "Zyadaatar",
+"s": 14.257,
+"e": 14.601,
+"seg": "c1"
+},
+{
+"w": "log",
+"s": 14.601,
+"e": 14.716,
+"seg": "c1"
+},
+{
+"w": "kehte",
+"s": 14.716,
+"e": 14.908,
+"seg": "c1"
+},
+{
+"w": "hain",
+"s": 14.908,
+"e": 15.06,
+"seg": "c1"
+},
+{
+"w": "COVID",
+"s": 15.06,
+"e": 15.251,
+"seg": "c1"
+},
+{
+"w": "khatam",
+"s": 15.251,
+"e": 15.481,
+"seg": "c1"
+},
+{
+"w": "ho",
+"s": 15.481,
+"e": 15.558,
+"seg": "c1"
+},
+{
+"w": "gaya",
+"s": 15.558,
+"e": 15.71,
+"seg": "c1"
+},
+{
+"w": "aur",
+"s": 15.71,
+"e": 15.826,
+"seg": "c1"
+},
+{
+"w": "bacche",
+"s": 15.826,
+"e": 16.055,
+"seg": "c1"
+},
+{
+"w": "school",
+"s": 16.055,
+"e": 16.285,
+"seg": "c1"
+},
+{
+"w": "chale",
+"s": 16.285,
+"e": 16.475,
+"seg": "c1"
+},
+{
+"w": "gaye.",
+"s": 16.475,
+"e": 16.629,
+"seg": "c1"
+},
+{
+"w": "Par",
+"s": 16.629,
+"e": 16.873,
+"seg": "c1"
+},
+{
+"w": "asli",
+"s": 16.873,
+"e": 17.199,
+"seg": "c1"
+},
+{
+"w": "kahani",
+"s": 17.199,
+"e": 17.688,
+"seg": "c1"
+},
+{
+"w": "usse",
+"s": 17.688,
+"e": 18.013,
+"seg": "c1"
+},
+{
+"w": "kahin",
+"s": 18.013,
+"e": 18.421,
+"seg": "c1"
+},
+{
+"w": "zyada",
+"s": 18.421,
+"e": 18.828,
+"seg": "c1"
+},
+{
+"w": "brutal",
+"s": 18.828,
+"e": 19.316,
+"seg": "c1"
+},
+{
+"w": "hai",
+"s": 19.316,
+"e": 19.561,
+"seg": "c1"
+},
+{
+"w": "—",
+"s": 19.561,
+"e": 19.724,
+"seg": "c1"
+},
+{
+"w": "ye",
+"s": 20.143,
+"e": 20.256,
+"seg": "c2"
+},
+{
+"w": "teen",
+"s": 20.256,
+"e": 20.484,
+"seg": "c2"
+},
+{
+"w": "fatal",
+"s": 20.484,
+"e": 20.768,
+"seg": "c2"
+},
+{
+"w": "financial",
+"s": 20.768,
+"e": 21.278,
+"seg": "c2"
+},
+{
+"w": "galtiyon",
+"s": 21.278,
+"e": 21.732,
+"seg": "c2"
+},
+{
+"w": "ka",
+"s": 21.732,
+"e": 21.846,
+"seg": "c2"
+},
+{
+"w": "classic",
+"s": 21.846,
+"e": 22.243,
+"seg": "c2"
+},
+{
+"w": "case",
+"s": 22.243,
+"e": 22.47,
+"seg": "c2"
+},
+{
+"w": "study",
+"s": 22.47,
+"e": 22.753,
+"seg": "c2"
+},
+{
+"w": "hai.",
+"s": 22.753,
+"e": 22.924,
+"seg": "c2"
+},
+{
+"w": "Pehli",
+"s": 23.581,
+"e": 23.803,
+"seg": "t1"
+},
+{
+"w": "galti",
+"s": 23.803,
+"e": 24.026,
+"seg": "t1"
+},
+{
+"w": "—",
+"s": 24.026,
+"e": 24.114,
+"seg": "t1"
+},
+{
+"w": "Upfront",
+"s": 24.343,
+"e": 24.789,
+"seg": "t2"
+},
+{
+"w": "Loan",
+"s": 24.789,
+"e": 25.044,
+"seg": "t2"
+},
+{
+"w": "Revenue",
+"s": 25.044,
+"e": 25.49,
+"seg": "t2"
+},
+{
+"w": "Illusion.",
+"s": 25.49,
+"e": 26.0,
+"seg": "t2"
+},
+{
+"w": "Byju's",
+"s": 26.562,
+"e": 26.855,
+"seg": "t3"
+},
+{
+"w": "ke",
+"s": 26.855,
+"e": 26.972,
+"seg": "t3"
+},
+{
+"w": "salesmen",
+"s": 26.972,
+"e": 27.441,
+"seg": "t3"
+},
+{
+"w": "middle-class",
+"s": 27.441,
+"e": 28.085,
+"seg": "t3"
+},
+{
+"w": "parents",
+"s": 28.085,
+"e": 28.495,
+"seg": "t3"
+},
+{
+"w": "ko",
+"s": 28.495,
+"e": 28.612,
+"seg": "t3"
+},
+{
+"w": "3-saal",
+"s": 28.612,
+"e": 29.081,
+"seg": "t3"
+},
+{
+"w": "ke",
+"s": 29.081,
+"e": 29.198,
+"seg": "t3"
+},
+{
+"w": "courses",
+"s": 29.198,
+"e": 29.608,
+"seg": "t3"
+},
+{
+"w": "NBFC",
+"s": 29.608,
+"e": 29.842,
+"seg": "t3"
+},
+{
+"w": "loans",
+"s": 29.842,
+"e": 30.135,
+"seg": "t3"
+},
+{
+"w": "par",
+"s": 30.135,
+"e": 30.31,
+"seg": "t3"
+},
+{
+"w": "bechte",
+"s": 30.31,
+"e": 30.663,
+"seg": "t3"
+},
+{
+"w": "the.",
+"s": 30.663,
+"e": 30.838,
+"seg": "t3"
+},
+{
+"w": "Company",
+"s": 31.257,
+"e": 31.658,
+"seg": "t4"
+},
+{
+"w": "ko",
+"s": 31.658,
+"e": 31.773,
+"seg": "t4"
+},
+{
+"w": "laga",
+"s": 31.773,
+"e": 32.003,
+"seg": "t4"
+},
+{
+"w": "3",
+"s": 32.003,
+"e": 32.29,
+"seg": "t4"
+},
+{
+"w": "saal",
+"s": 32.29,
+"e": 32.518,
+"seg": "t4"
+},
+{
+"w": "ka",
+"s": 32.518,
+"e": 32.633,
+"seg": "t4"
+},
+{
+"w": "paisa",
+"s": 32.633,
+"e": 32.92,
+"seg": "t4"
+},
+{
+"w": "Day-1",
+"s": 32.92,
+"e": 33.321,
+"seg": "t4"
+},
+{
+"w": "par",
+"s": 33.321,
+"e": 33.493,
+"seg": "t4"
+},
+{
+"w": "revenue",
+"s": 33.493,
+"e": 33.894,
+"seg": "t4"
+},
+{
+"w": "hai!",
+"s": 33.894,
+"e": 34.067,
+"seg": "t4"
+},
+{
+"w": "Par",
+"s": 34.581,
+"e": 34.782,
+"seg": "t5"
+},
+{
+"w": "jab",
+"s": 34.782,
+"e": 34.982,
+"seg": "t5"
+},
+{
+"w": "Deloitte",
+"s": 34.982,
+"e": 35.517,
+"seg": "t5"
+},
+{
+"w": "ne",
+"s": 35.517,
+"e": 35.651,
+"seg": "t5"
+},
+{
+"w": "FY21",
+"s": 35.651,
+"e": 36.119,
+"seg": "t5"
+},
+{
+"w": "ke",
+"s": 36.119,
+"e": 36.253,
+"seg": "t5"
+},
+{
+"w": "accounts",
+"s": 36.253,
+"e": 36.789,
+"seg": "t5"
+},
+{
+"w": "audit",
+"s": 36.789,
+"e": 37.123,
+"seg": "t5"
+},
+{
+"w": "kiye,",
+"s": 37.123,
+"e": 37.39,
+"seg": "t5"
+},
+{
+"w": "toh",
+"s": 37.638,
+"e": 37.793,
+"seg": "t6"
+},
+{
+"w": "accounting",
+"s": 37.793,
+"e": 38.31,
+"seg": "t6"
+},
+{
+"w": "rules",
+"s": 38.31,
+"e": 38.569,
+"seg": "t6"
+},
+{
+"w": "ke",
+"s": 38.569,
+"e": 38.672,
+"seg": "t6"
+},
+{
+"w": "hisaab",
+"s": 38.672,
+"e": 38.982,
+"seg": "t6"
+},
+{
+"w": "se",
+"s": 38.982,
+"e": 39.086,
+"seg": "t6"
+},
+{
+"w": "revenue",
+"s": 39.267,
+"e": 39.579,
+"seg": "t7"
+},
+{
+"w": "teen",
+"s": 39.579,
+"e": 39.758,
+"seg": "t7"
+},
+{
+"w": "saal",
+"s": 39.758,
+"e": 39.936,
+"seg": "t7"
+},
+{
+"w": "mein",
+"s": 39.936,
+"e": 40.115,
+"seg": "t7"
+},
+{
+"w": "baantna",
+"s": 40.115,
+"e": 40.428,
+"seg": "t7"
+},
+{
+"w": "pada",
+"s": 40.428,
+"e": 40.606,
+"seg": "t7"
+},
+{
+"w": "—",
+"s": 40.606,
+"e": 40.695,
+"seg": "t7"
+},
+{
+"w": "aur",
+"s": 40.924,
+"e": 41.146,
+"seg": "t8"
+},
+{
+"w": "achanak",
+"s": 41.146,
+"e": 41.663,
+"seg": "t8"
+},
+{
+"w": "₹2,280",
+"s": 41.663,
+"e": 42.253,
+"seg": "t8"
+},
+{
+"w": "crore",
+"s": 42.253,
+"e": 42.623,
+"seg": "t8"
+},
+{
+"w": "revenue",
+"s": 42.623,
+"e": 43.14,
+"seg": "t8"
+},
+{
+"w": "par",
+"s": 43.14,
+"e": 43.362,
+"seg": "t8"
+},
+{
+"w": "₹4,588",
+"s": 43.571,
+"e": 44.143,
+"seg": "t9"
+},
+{
+"w": "crore",
+"s": 44.143,
+"e": 44.5,
+"seg": "t9"
+},
+{
+"w": "ka",
+"s": 44.5,
+"e": 44.643,
+"seg": "t9"
+},
+{
+"w": "massive",
+"s": 44.643,
+"e": 45.143,
+"seg": "t9"
+},
+{
+"w": "loss",
+"s": 45.143,
+"e": 45.429,
+"seg": "t9"
+},
+{
+"w": "saamne",
+"s": 45.429,
+"e": 45.857,
+"seg": "t9"
+},
+{
+"w": "aa",
+"s": 45.857,
+"e": 46.0,
+"seg": "t9"
+},
+{
+"w": "gaya!",
+"s": 46.0,
+"e": 46.286,
+"seg": "t9"
+},
+{
+"w": "Doosri",
+"s": 46.99,
+"e": 47.49,
+"seg": "d1"
+},
+{
+"w": "galti",
+"s": 47.49,
+"e": 47.908,
+"seg": "d1"
+},
+{
+"w": "—",
+"s": 47.908,
+"e": 48.074,
+"seg": "d1"
+},
+{
+"w": "The",
+"s": 48.074,
+"e": 48.325,
+"seg": "d1"
+},
+{
+"w": "$1.2",
+"s": 48.325,
+"e": 48.826,
+"seg": "d1"
+},
+{
+"w": "Billion",
+"s": 48.826,
+"e": 49.409,
+"seg": "d1"
+},
+{
+"w": "Debt",
+"s": 49.409,
+"e": 49.743,
+"seg": "d1"
+},
+{
+"w": "Bomb.",
+"s": 49.743,
+"e": 50.076,
+"seg": "d1"
+},
+{
+"w": "November",
+"s": 50.638,
+"e": 51.118,
+"seg": "d2"
+},
+{
+"w": "2021",
+"s": 51.118,
+"e": 51.538,
+"seg": "d2"
+},
+{
+"w": "mein",
+"s": 51.538,
+"e": 51.778,
+"seg": "d2"
+},
+{
+"w": "Byju's",
+"s": 51.778,
+"e": 52.078,
+"seg": "d2"
+},
+{
+"w": "ne",
+"s": 52.078,
+"e": 52.198,
+"seg": "d2"
+},
+{
+"w": "America",
+"s": 52.198,
+"e": 52.618,
+"seg": "d2"
+},
+{
+"w": "se",
+"s": 52.618,
+"e": 52.738,
+"seg": "d2"
+},
+{
+"w": "$1.2",
+"s": 52.738,
+"e": 53.098,
+"seg": "d2"
+},
+{
+"w": "billion",
+"s": 53.098,
+"e": 53.518,
+"seg": "d2"
+},
+{
+"w": "ka",
+"s": 53.518,
+"e": 53.638,
+"seg": "d2"
+},
+{
+"w": "floating-rate",
+"s": 53.638,
+"e": 54.358,
+"seg": "d2"
+},
+{
+"w": "dollar",
+"s": 54.358,
+"e": 54.718,
+"seg": "d2"
+},
+{
+"w": "loan",
+"s": 54.718,
+"e": 54.958,
+"seg": "d2"
+},
+{
+"w": "uthaya",
+"s": 54.958,
+"e": 55.318,
+"seg": "d2"
+},
+{
+"w": "—",
+"s": 55.318,
+"e": 55.438,
+"seg": "d2"
+},
+{
+"w": "aur",
+"s": 55.686,
+"e": 55.95,
+"seg": "d3"
+},
+{
+"w": "$2.5",
+"s": 55.95,
+"e": 56.481,
+"seg": "d3"
+},
+{
+"w": "billion+",
+"s": 56.481,
+"e": 57.099,
+"seg": "d3"
+},
+{
+"w": "se",
+"s": 57.099,
+"e": 57.275,
+"seg": "d3"
+},
+{
+"w": "zyada",
+"s": 57.275,
+"e": 57.717,
+"seg": "d3"
+},
+{
+"w": "Aakash,",
+"s": 57.717,
+"e": 58.247,
+"seg": "d3"
+},
+{
+"w": "WhiteHat",
+"s": 58.247,
+"e": 58.953,
+"seg": "d3"
+},
+{
+"w": "Jr",
+"s": 58.953,
+"e": 59.13,
+"seg": "d3"
+},
+{
+"w": "aur",
+"s": 59.13,
+"e": 59.395,
+"seg": "d3"
+},
+{
+"w": "Great",
+"s": 59.395,
+"e": 59.836,
+"seg": "d3"
+},
+{
+"w": "Learning",
+"s": 59.836,
+"e": 60.543,
+"seg": "d3"
+},
+{
+"w": "kharidne",
+"s": 60.79,
+"e": 61.179,
+"seg": "d4"
+},
+{
+"w": "mein",
+"s": 61.179,
+"e": 61.374,
+"seg": "d4"
+},
+{
+"w": "uda",
+"s": 61.374,
+"e": 61.52,
+"seg": "d4"
+},
+{
+"w": "diye.",
+"s": 61.52,
+"e": 61.714,
+"seg": "d4"
+},
+{
+"w": "Jaise",
+"s": 62.181,
+"e": 62.478,
+"seg": "d5"
+},
+{
+"w": "hi",
+"s": 62.478,
+"e": 62.597,
+"seg": "d5"
+},
+{
+"w": "America",
+"s": 62.597,
+"e": 63.012,
+"seg": "d5"
+},
+{
+"w": "mein",
+"s": 63.012,
+"e": 63.25,
+"seg": "d5"
+},
+{
+"w": "interest",
+"s": 63.25,
+"e": 63.725,
+"seg": "d5"
+},
+{
+"w": "rates",
+"s": 63.725,
+"e": 64.022,
+"seg": "d5"
+},
+{
+"w": "badhe",
+"s": 64.022,
+"e": 64.319,
+"seg": "d5"
+},
+{
+"w": "aur",
+"s": 64.319,
+"e": 64.497,
+"seg": "d5"
+},
+{
+"w": "funding",
+"s": 64.497,
+"e": 64.913,
+"seg": "d5"
+},
+{
+"w": "ruki,",
+"s": 64.913,
+"e": 65.15,
+"seg": "d5"
+},
+{
+"w": "interest",
+"s": 65.15,
+"e": 65.626,
+"seg": "d5"
+},
+{
+"w": "ka",
+"s": 65.626,
+"e": 65.745,
+"seg": "d5"
+},
+{
+"w": "meter",
+"s": 65.745,
+"e": 66.042,
+"seg": "d5"
+},
+{
+"w": "fat",
+"s": 66.042,
+"e": 66.22,
+"seg": "d5"
+},
+{
+"w": "gaya!",
+"s": 66.22,
+"e": 66.457,
+"seg": "d5"
+},
+{
+"w": "June",
+"s": 67.162,
+"e": 67.562,
+"seg": "x1"
+},
+{
+"w": "2023",
+"s": 67.562,
+"e": 68.262,
+"seg": "x1"
+},
+{
+"w": "mein",
+"s": 68.262,
+"e": 68.662,
+"seg": "x1"
+},
+{
+"w": "auditor",
+"s": 68.662,
+"e": 69.362,
+"seg": "x1"
+},
+{
+"w": "Deloitte",
+"s": 69.552,
+"e": 70.018,
+"seg": "x2"
+},
+{
+"w": "aur",
+"s": 70.018,
+"e": 70.192,
+"seg": "x2"
+},
+{
+"w": "teen",
+"s": 70.192,
+"e": 70.426,
+"seg": "x2"
+},
+{
+"w": "bade",
+"s": 70.426,
+"e": 70.659,
+"seg": "x2"
+},
+{
+"w": "VC",
+"s": 70.659,
+"e": 70.775,
+"seg": "x2"
+},
+{
+"w": "board",
+"s": 70.775,
+"e": 71.066,
+"seg": "x2"
+},
+{
+"w": "members",
+"s": 71.066,
+"e": 71.473,
+"seg": "x2"
+},
+{
+"w": "ek",
+"s": 71.473,
+"e": 71.59,
+"seg": "x2"
+},
+{
+"w": "saath",
+"s": 71.59,
+"e": 71.881,
+"seg": "x2"
+},
+{
+"w": "resign",
+"s": 71.881,
+"e": 72.23,
+"seg": "x2"
+},
+{
+"w": "kar",
+"s": 72.23,
+"e": 72.406,
+"seg": "x2"
+},
+{
+"w": "gaye.",
+"s": 72.406,
+"e": 72.638,
+"seg": "x2"
+},
+{
+"w": "June",
+"s": 73.2,
+"e": 73.594,
+"seg": "x3"
+},
+{
+"w": "2024",
+"s": 73.594,
+"e": 74.284,
+"seg": "x3"
+},
+{
+"w": "mein",
+"s": 74.284,
+"e": 74.677,
+"seg": "x3"
+},
+{
+"w": "Prosus",
+"s": 74.677,
+"e": 75.269,
+"seg": "x3"
+},
+{
+"w": "ne",
+"s": 75.269,
+"e": 75.466,
+"seg": "x3"
+},
+{
+"w": "apni",
+"s": 75.466,
+"e": 75.86,
+"seg": "x3"
+},
+{
+"w": "$500M+",
+"s": 75.86,
+"e": 76.648,
+"seg": "x3"
+},
+{
+"w": "investment",
+"s": 76.829,
+"e": 77.448,
+"seg": "x4"
+},
+{
+"w": "ko",
+"s": 77.448,
+"e": 77.571,
+"seg": "x4"
+},
+{
+"w": "$0",
+"s": 77.571,
+"e": 77.881,
+"seg": "x4"
+},
+{
+"w": "mark",
+"s": 77.881,
+"e": 78.129,
+"seg": "x4"
+},
+{
+"w": "kar",
+"s": 78.129,
+"e": 78.314,
+"seg": "x4"
+},
+{
+"w": "diya.",
+"s": 78.314,
+"e": 78.562,
+"seg": "x4"
+},
+{
+"w": "Aur",
+"s": 79.076,
+"e": 79.258,
+"seg": "x5"
+},
+{
+"w": "October",
+"s": 79.258,
+"e": 79.683,
+"seg": "x5"
+},
+{
+"w": "2024",
+"s": 79.683,
+"e": 80.108,
+"seg": "x5"
+},
+{
+"w": "mein",
+"s": 80.108,
+"e": 80.35,
+"seg": "x5"
+},
+{
+"w": "Supreme",
+"s": 80.35,
+"e": 80.775,
+"seg": "x5"
+},
+{
+"w": "Court",
+"s": 80.775,
+"e": 81.079,
+"seg": "x5"
+},
+{
+"w": "ne",
+"s": 81.079,
+"e": 81.2,
+"seg": "x5"
+},
+{
+"w": "BCCI",
+"s": 81.381,
+"e": 81.779,
+"seg": "x6"
+},
+{
+"w": "ke",
+"s": 81.779,
+"e": 81.979,
+"seg": "x6"
+},
+{
+"w": "₹158.9",
+"s": 81.979,
+"e": 82.776,
+"seg": "x6"
+},
+{
+"w": "crore",
+"s": 82.776,
+"e": 83.274,
+"seg": "x6"
+},
+{
+"w": "default",
+"s": 83.274,
+"e": 83.971,
+"seg": "x6"
+},
+{
+"w": "case",
+"s": 84.143,
+"e": 84.372,
+"seg": "x7"
+},
+{
+"w": "mein",
+"s": 84.372,
+"e": 84.603,
+"seg": "x7"
+},
+{
+"w": "insolvency",
+"s": 84.603,
+"e": 85.177,
+"seg": "x7"
+},
+{
+"w": "restore",
+"s": 85.177,
+"e": 85.579,
+"seg": "x7"
+},
+{
+"w": "kar",
+"s": 85.579,
+"e": 85.751,
+"seg": "x7"
+},
+{
+"w": "di.",
+"s": 85.751,
+"e": 85.867,
+"seg": "x7"
+},
+{
+"w": "Byju's",
+"s": 86.571,
+"e": 86.887,
+"seg": "e1"
+},
+{
+"w": "ka",
+"s": 86.887,
+"e": 87.013,
+"seg": "e1"
+},
+{
+"w": "crash",
+"s": 87.013,
+"e": 87.33,
+"seg": "e1"
+},
+{
+"w": "sirf",
+"s": 87.33,
+"e": 87.582,
+"seg": "e1"
+},
+{
+"w": "ek",
+"s": 87.582,
+"e": 87.708,
+"seg": "e1"
+},
+{
+"w": "founder",
+"s": 87.708,
+"e": 88.15,
+"seg": "e1"
+},
+{
+"w": "ki",
+"s": 88.15,
+"e": 88.276,
+"seg": "e1"
+},
+{
+"w": "galti",
+"s": 88.276,
+"e": 88.591,
+"seg": "e1"
+},
+{
+"w": "nahi",
+"s": 88.591,
+"e": 88.845,
+"seg": "e1"
+},
+{
+"w": "thi",
+"s": 88.845,
+"e": 89.034,
+"seg": "e1"
+},
+{
+"w": "—",
+"s": 89.034,
+"e": 89.16,
+"seg": "e1"
+},
+{
+"w": "un",
+"s": 89.16,
+"e": 89.287,
+"seg": "e1"
+},
+{
+"w": "VCs",
+"s": 89.287,
+"e": 89.476,
+"seg": "e1"
+},
+{
+"w": "ki",
+"s": 89.476,
+"e": 89.602,
+"seg": "e1"
+},
+{
+"w": "bhi",
+"s": 89.602,
+"e": 89.791,
+"seg": "e1"
+},
+{
+"w": "thi",
+"s": 89.791,
+"e": 89.981,
+"seg": "e1"
+},
+{
+"w": "jinhone",
+"s": 90.171,
+"e": 90.549,
+"seg": "e2"
+},
+{
+"w": "hype",
+"s": 90.549,
+"e": 90.764,
+"seg": "e2"
+},
+{
+"w": "mein",
+"s": 90.764,
+"e": 90.979,
+"seg": "e2"
+},
+{
+"w": "governance",
+"s": 90.979,
+"e": 91.518,
+"seg": "e2"
+},
+{
+"w": "bhula",
+"s": 91.518,
+"e": 91.788,
+"seg": "e2"
+},
+{
+"w": "di.",
+"s": 91.788,
+"e": 91.895,
+"seg": "e2"
+},
+{
+"w": "Business",
+"s": 92.695,
+"e": 93.18,
+"seg": "e3"
+},
+{
+"w": "ka",
+"s": 93.18,
+"e": 93.301,
+"seg": "e3"
+},
+{
+"w": "sabse",
+"s": 93.301,
+"e": 93.604,
+"seg": "e3"
+},
+{
+"w": "bada",
+"s": 93.604,
+"e": 93.846,
+"seg": "e3"
+},
+{
+"w": "rule",
+"s": 93.846,
+"e": 94.088,
+"seg": "e3"
+},
+{
+"w": "yaad",
+"s": 94.088,
+"e": 94.33,
+"seg": "e3"
+},
+{
+"w": "rakhna:",
+"s": 94.33,
+"e": 94.693,
+"seg": "e3"
+},
+{
+"w": "Equity",
+"s": 94.693,
+"e": 95.056,
+"seg": "e3"
+},
+{
+"w": "investors",
+"s": 95.056,
+"e": 95.601,
+"seg": "e3"
+},
+{
+"w": "aapki",
+"s": 95.601,
+"e": 95.904,
+"seg": "e3"
+},
+{
+"w": "galti",
+"s": 95.904,
+"e": 96.207,
+"seg": "e3"
+},
+{
+"w": "maaf",
+"s": 96.207,
+"e": 96.449,
+"seg": "e3"
+},
+{
+"w": "kar",
+"s": 96.449,
+"e": 96.63,
+"seg": "e3"
+},
+{
+"w": "sakte",
+"s": 96.63,
+"e": 96.933,
+"seg": "e3"
+},
+{
+"w": "hain",
+"s": 96.933,
+"e": 97.175,
+"seg": "e3"
+},
+{
+"w": "—",
+"s": 97.175,
+"e": 97.296,
+"seg": "e3"
+},
+{
+"w": "par",
+"s": 97.296,
+"e": 97.478,
+"seg": "e3"
+},
+{
+"w": "dollar",
+"s": 97.478,
+"e": 97.842,
+"seg": "e3"
+},
+{
+"w": "debt",
+"s": 97.842,
+"e": 98.084,
+"seg": "e3"
+},
+{
+"w": "aur",
+"s": 98.084,
+"e": 98.266,
+"seg": "e3"
+},
+{
+"w": "audit",
+"s": 98.266,
+"e": 98.568,
+"seg": "e3"
+},
+{
+"w": "rules",
+"s": 98.568,
+"e": 98.87,
+"seg": "e3"
+},
+{
+"w": "kabhi",
+"s": 98.87,
+"e": 99.173,
+"seg": "e3"
+},
+{
+"w": "kisi",
+"s": 99.173,
+"e": 99.415,
+"seg": "e3"
+},
+{
+"w": "ko",
+"s": 99.415,
+"e": 99.537,
+"seg": "e3"
+},
+{
+"w": "maaf",
+"s": 99.537,
+"e": 99.779,
+"seg": "e3"
+},
+{
+"w": "nahi",
+"s": 99.779,
+"e": 100.021,
+"seg": "e3"
+},
+{
+"w": "karte.",
+"s": 100.021,
+"e": 100.324,
+"seg": "e3"
+}
+]
+};const BR=[{"t0":0,"t1":1.857,"c":47186,"o":0.5,"cx":null,"n":"00_47186","frames":59},{"t0":1.857,"t1":3.295,"c":17399,"o":0.5,"cx":null,"n":"01_17399","frames":46},{"t0":3.295,"t1":4.283,"c":30326,"o":0.5,"cx":null,"n":"02_30326","frames":32},{"t0":4.283,"t1":6.39,"c":12233,"o":0.5,"cx":null,"n":"03_12233","frames":66},{"t0":6.39,"t1":10.419,"c":47012,"o":0.5,"cx":null,"n":"04_47012","frames":123},{"t0":10.419,"t1":14.257,"c":18303,"o":0.5,"cx":null,"n":"05_18303","frames":118},{"t0":14.257,"t1":16.005,"c":48860,"o":0.5,"cx":null,"n":"06_48860","frames":55},{"t0":16.005,"t1":16.823,"c":5886,"o":0.5,"cx":null,"n":"07_5886","frames":28},{"t0":16.823,"t1":20.143,"c":4328,"o":0.5,"cx":null,"n":"08_4328","frames":103},{"t0":20.143,"t1":23.581,"c":4328,"o":3,"cx":null,"n":"09_4328","frames":106},{"t0":23.581,"t1":24.343,"c":32026,"o":0.5,"cx":null,"n":"10_32026","frames":26},{"t0":24.343,"t1":26.562,"c":32026,"o":2,"cx":null,"n":"11_32026","frames":70},{"t0":26.562,"t1":28.035,"c":36114,"o":0.5,"cx":null,"n":"12_36114","frames":47},{"t0":28.035,"t1":29.558,"c":32034,"o":0.5,"cx":null,"n":"13_32034","frames":49},{"t0":29.558,"t1":31.257,"c":28360,"o":0.5,"cx":null,"n":"14_28360","frames":53},{"t0":31.257,"t1":34.581,"c":39858,"o":0.5,"cx":null,"n":"15_39858","frames":103},{"t0":34.581,"t1":37.638,"c":34096,"o":0.5,"cx":null,"n":"16_34096","frames":108},{"t0":37.638,"t1":39.267,"c":46504,"o":0.5,"cx":null,"n":"17_46504","frames":51},{"t0":39.267,"t1":40.924,"c":46504,"o":2,"cx":null,"n":"18_46504","frames":53},{"t0":40.924,"t1":43.571,"c":50111,"o":0.5,"cx":null,"n":"19_50111","frames":82},{"t0":43.571,"t1":46.99,"c":47012,"o":3,"cx":null,"n":"20_47012","frames":106},{"t0":46.99,"t1":50.638,"c":48288,"o":0.5,"cx":null,"n":"21_48288","frames":112},{"t0":50.638,"t1":53.588,"c":30544,"o":0.5,"cx":null,"n":"22_30544","frames":92},{"t0":53.588,"t1":55.686,"c":4442,"o":0.5,"cx":null,"n":"23_4442","frames":66},{"t0":55.686,"t1":57.667,"c":23112,"o":0.5,"cx":null,"n":"24_23112","frames":77},{"t0":57.667,"t1":60.79,"c":24229,"o":0.5,"cx":null,"n":"25_24229","frames":115},{"t0":60.79,"t1":62.181,"c":18305,"o":0.5,"cx":null,"n":"26_18305","frames":45},{"t0":62.181,"t1":65.695,"c":47016,"o":0.5,"cx":null,"n":"27_47016","frames":108},{"t0":65.695,"t1":67.162,"c":38818,"o":0.5,"cx":null,"n":"28_38818","frames":47},{"t0":67.162,"t1":69.552,"c":15478,"o":0.5,"cx":null,"n":"29_15478","frames":75},{"t0":69.552,"t1":73.2,"c":15478,"o":2,"cx":null,"n":"30_15478","frames":112},{"t0":73.2,"t1":76.829,"c":47006,"o":0.5,"cx":null,"n":"31_47006","frames":112},{"t0":76.829,"t1":79.076,"c":47006,"o":3,"cx":null,"n":"32_47006","frames":70},{"t0":79.076,"t1":81.381,"c":46820,"o":0.5,"cx":null,"n":"33_46820","frames":72},{"t0":81.381,"t1":84.143,"c":47602,"o":0.5,"cx":null,"n":"34_47602","frames":85},{"t0":84.143,"t1":86.571,"c":46820,"o":3,"cx":null,"n":"35_46820","frames":76},{"t0":86.571,"t1":90.171,"c":16160,"o":0.5,"cx":null,"n":"36_16160","frames":110},{"t0":90.171,"t1":92.695,"c":46445,"o":0.5,"cx":null,"n":"37_46445","frames":78},{"t0":92.695,"t1":97.428,"c":4813,"o":0.5,"cx":null,"n":"38_4813","frames":145},{"t0":97.428,"t1":100.705,"c":28362,"o":0.5,"cx":null,"n":"39_28362","frames":101},{"t0":100.705,"t1":102.99,"c":18303,"o":3,"cx":null,"n":"40_18303","frames":72}];
+const W=CFG.W,H=CFG.H,LS=CFG.O==='L',DUR=TL.duration;const LP=(a,b)=>LS?a:b;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const P=(t,a,d)=>cl((t-a)/d);const lerp=(a,b,p)=>a+(b-a)*p;
+const Ez={out:p=>1-Math.pow(1-p,3),in:p=>p*p*p,io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+ back:p=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},
+ expo:p=>p===1?1:1-Math.pow(2,-10*p),sine:p=>-(Math.cos(Math.PI*p)-1)/2};
+function rnd(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function noise(t,s){const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return lerp(rnd(i+s*13.7),rnd(i+1+s*13.7),u)*2-1}
+function h(parent,cls,style,html){const e=document.createElement('div');if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!==undefined)e.innerHTML=html;parent.appendChild(e);return e}
+function icon(parent,name,size,color,style='',sw=2){return h(parent,'abs ico',`width:${size}px;height:${size}px;color:${color};${style}`,ICONS[name].replace(/stroke-width="2"/,`stroke-width="${sw}"`))}
+function im(parent,src,cls,style){const e=document.createElement('img');e.src=src;if(cls)e.className=cls;e.style.cssText=style;parent.appendChild(e);return e}
+function S(el,{x=0,y=0,s=1,r=0,o=1,b=0,sx=1,sy=1}={}){el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s*sx},${s*sy})`;el.style.opacity=o;el.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:''}
+function ent(el,t,t0,kind='up',d=.45,extra={}){
+ const p=P(t,t0,d);let st={o:t<t0?0:Ez.out(cl(p*2.2))};const r0=extra.r||0;
+ if(kind==='pop')st.s=lerp(.5,1,Ez.back(p));
+ else if(kind==='up'){st.y=lerp(70,0,Ez.out(p))}
+ else if(kind==='down'){st.y=lerp(-70,0,Ez.out(p))}
+ else if(kind==='left'){st.x=lerp(-140,0,Ez.out(p))}
+ else if(kind==='right'){st.x=lerp(140,0,Ez.out(p))}
+ else if(kind==='zoom'){st.s=lerp(1.35,1,Ez.expo(p))}
+ else if(kind==='slam'){st.s=lerp(2.4,1,Ez.expo(cl(p*1.3)));st.o=t<t0?0:cl(p*6)}
+ else if(kind==='drop'){st.y=lerp(-260,0,Ez.back(p));st.r=lerp(r0-10,r0,Ez.out(p))}
+ else if(kind==='rise'){st.y=lerp(H*.6,0,Ez.expo(p));st.o=t<t0?0:cl(p*4)}
+ else if(kind==='toss'){st.y=lerp(220,0,Ez.out(p));st.x=lerp(-60,0,Ez.out(p));st.r=lerp(r0-14,r0,Ez.back(p));st.s=lerp(1.15,1,Ez.out(p))}
+ Object.assign(st,extra);if(kind==='drop'||kind==='toss')st.r=lerp(r0-(kind==='drop'?10:14),r0,Ez.out(p));S(el,st);return p}
+function out(el,t,t1,d=.25,kind='fade'){if(t>t1){const p=Ez.in(P(t,t1,d));el.style.opacity=String(parseFloat(el.style.opacity||1)*(1-p));
+ if(kind==='down')el.style.transform+=` translateY(${p*260}px)`;if(kind==='up')el.style.transform+=` translateY(${-p*260}px)`;
+ if(kind==='left')el.style.transform+=` translateX(${-p*W*.6}px)`;if(kind==='right')el.style.transform+=` translateX(${p*W*.6}px)`;if(kind==='shrink')el.style.transform+=` scale(${1-p*.4})`}}
+const fmtIN=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const PINK='#fc2779',GREEN='#2fe08a',RED='#ff3b3b',GOLD='#ffd21f',CREAM='#efe9dc',INK='#1d1b18',TEAL='#59e0d0';
+// ---------- timeline helpers ----------
+const SEGS=TL.segs;const ST={};SEGS.forEach((s,i)=>{ST[s.id]={s:i===0?0:s.start,a:s.start,e:s.end,n:SEGS[i+1]?SEGS[i+1].start:DUR,i}});
+const has=id=>id in ST;
+const norm=w=>w.toLowerCase().replace(/[^\w₹°%#+.\-$]/g,'').replace(/[.\-]+$/,'');
+function WT(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].s}
+function WE(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].e}
+const SHAKES=[],FLASHES=[],SFX=[],PUNCH=[],WHIPS=[],LEAKS=[],BARS=[];
+function shakeAt(t0,amp=14,d=.3){SHAKES.push([t0,amp,d])}function flashAt(t0,a=.4,d=.16){FLASHES.push([t0,a,d])}function sfx(t0,name,vol=1){SFX.push([+t0.toFixed(3),name,vol])}
+let CUR_E=null;function punch(t0,z=1.08,t1=null){PUNCH.push([t0,z,t1??CUR_E??t0+2])}function whip(t0,dir=1){WHIPS.push([t0,dir]);sfx(t0-.08,'whoosh2',.45)}function leak(t0,d=.9,hue=0){LEAKS.push([t0,d,hue])}
+function bars(t0,t1){BARS.push([t0,t1])}
+const gfx=document.getElementById('gfx');const SC=[];
+function G(ids,build,opts={}){ids=[].concat(ids).filter(has);if(!ids.length)return;
+ const s=ST[ids[0]].s,e=ST[ids[ids.length-1]].n;const el=h(gfx,'scene','');el.style.display='none';
+ const K={A:[],ids,s,e,in(el,t0,kind,d,extra){this.A.push(t=>ent(el,t,t0,kind,d,extra));return el},out(el,t1,d,kind){this.A.push(t=>out(el,t,t1,d,kind));return el},fn(f){this.A.push(f)}};
+ CUR_E=e;build(el,K,s,e);CUR_E=null;SC.push({s,e,el,K,caps:opts.caps!==false,dim:opts.dim??.25,tint:opts.tint||'#3a2f5a'});}
+// ---------- components ----------
+function T(parent,cls,css,html){return h(parent,'abs '+cls,css,html)}
+function paper(parent,css,torn=false){const e=h(parent,'paper',css);if(torn){let pts=[];for(let i=0;i<=40;i++)pts.push(`${i*2.5}% ${100-rnd(i+7)*2.2}%`);e.style.clipPath=`polygon(0 0,100% 0,${pts.reverse().join(',')})`}return e}
+function polaroid(parent,src,cap,x,y,w,r){const e=h(parent,'pol',`left:${x}px;top:${y}px;width:${w}px`);if(src)im(e,src,'',`aspect-ratio:1/1`);else h(e,'',`width:100%;aspect-ratio:1/1;background:#222`);
+ h(e,'cap',`font-size:${Math.round(w*.11)}px`,cap);h(e,'tape',`left:${w/2-75}px;top:-22px;transform:rotate(${(rnd(x)-.5)*14}deg)`);e._r=r;return e}
+function sticky(parent,html,x,y,w,fs){return h(parent,'sticky',`left:${x}px;top:${y}px;width:${w}px;height:${w}px;font-size:${fs}px;padding:30px`,html)}
+function stamp(parent,text,color,css){return h(parent,'stamp',`color:${color};border-color:${color};${css}`,text)}
+// hand-drawn strokes. returns {el,set(p)}
+function scrib(parent,kind,x,y,w,hh,color=RED,sw=8,seed=1){
+ let d='',d2='';const J=(i,a)=>(rnd(i*3.1+seed)-.5)*a;
+ if(kind==='circle'){const n=42;for(let i=0;i<=n;i++){const a=-0.5+i/n*(Math.PI*2+0.7);const rx=w/2*(1+J(i,.06)+i/n*.05),ry=hh/2*(1+J(i+50,.08)+i/n*.04);d+=(i?'L':'M')+(w/2+Math.cos(a)*rx).toFixed(1)+' '+(hh/2+Math.sin(a)*ry).toFixed(1)}}
+ else if(kind==='under'){const n=16;for(let i=0;i<=n;i++){d+=(i?'L':'M')+(i/n*w).toFixed(1)+' '+(hh/2+Math.sin(i*.9+seed)*hh*.18+J(i,hh*.1)).toFixed(1)}}
+ else if(kind==='strike'){d=`M0 ${hh*.62} Q ${w*.5} ${hh*.38} ${w} ${hh*.48}`}
+ else if(kind==='cross'){d=`M0 0 L${w} ${hh}`;d2=`M${w} 0 L0 ${hh}`}
+ else if(kind==='check'){d=`M0 ${hh*.55} L${w*.36} ${hh} L${w} 0`}
+ else if(kind==='arrowR'){d=`M0 ${hh*.8} Q ${w*.45} ${-hh*.2} ${w} ${hh*.35}`;d2=`M${w-hh*.45} ${hh*.05} L${w} ${hh*.35} L${w-hh*.5} ${hh*.6}`}
+ else if(kind==='arrowD'){d=`M${w*.3} 0 Q ${w*1.0} ${hh*.45} ${w*.5} ${hh}`;d2=`M${w*.5-w*.35} ${hh-w*.25} L${w*.5} ${hh} L${w*.5+w*.12} ${hh-w*.42}`}
+ else if(kind==='box'){d=`M${J(1,8)} ${J(2,8)} L${w+J(3,8)} ${J(4,8)} L${w+J(5,8)} ${hh+J(6,8)} L${J(7,8)} ${hh+J(8,8)} Z`}
+ const e=h(parent,'abs',`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;overflow:visible`,`<svg width="${w}" height="${hh}" style="overflow:visible"><path d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>${d2?`<path d="${d2}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>`:''}</svg>`);
+ const ps=e.querySelectorAll('path');return {el:e,set(p){if(ps.length===1)ps[0].style.strokeDashoffset=1-p;else{ps[0].style.strokeDashoffset=1-cl(p*1.6);ps[1].style.strokeDashoffset=1-cl(p*2.6-1.6)}}}}
+function draw(K,sc,t0,d=.45){K.fn(t=>sc.set(Ez.io(P(t,t0,d))))}
+function write(K,el,t0,d=.6){K.fn(t=>{const p=P(t,t0,d);el.style.clipPath=`inset(-20% ${100-Ez.sine(p)*100}% -30% -5%)`;el.style.opacity=t<t0?0:1})}
+function typeOn(K,el,text,t0,cps=26){el.textContent='';K.fn(t=>{const n=t<t0?0:Math.min(text.length,Math.floor((t-t0)*cps)+1);el.textContent=text.slice(0,n)})}
+function count(K,el,a,b,t0,d,f){K.fn(t=>{el.innerHTML=f(lerp(a,b,Ez.out(P(t,t0,d))))})}
+function hiliter(parent,css,color='rgba(255,214,0,.85)'){return h(parent,'abs',`background:${color};transform-origin:0 50%;mix-blend-mode:multiply;border-radius:4px;${css}`)}
+function swing(K,el,t0,amp=14){K.fn(t=>{if(t<t0)return;const k=t-t0;el.style.transform+=` rotate(${amp*Math.exp(-k*2.2)*Math.sin(k*7)}deg)`})}
+function logo(parent,name,hh,color,css=''){const L=LOGOS[name];if(!L)return null;
+ if(L.png)return im(parent,L.png,'abs',`height:${hh}px;${css}`);
+ let s=L.svg.replace('<svg',`<svg style="width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;display:block;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);
+ return h(parent,'abs',`width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;${css}`,s)}
+function logoInline(name,hh,color,va='-0.12em'){const L=LOGOS[name];if(!L)return name;let s=L.svg.replace('<svg',`<svg style="display:inline-block;vertical-align:${va};width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);return s}
+function cutout(parent,src,css){return im(parent,src,'cut',css)}
+const DEE='../assets/deepika_cannes_cut.png',KAT='../assets/katrina_bharat_cut.png',RIH='../assets/rihanna_sq.jpg',HAI='../assets/hailey_sq.jpg',SEL=CFG.selena?'../assets/selena_sq.jpg':null;
+function srcNote(parent,text){if(!LS)return;return T(parent,'inter',`right:44px;top:36px;font-size:20px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.5px`,text)}
+
+// ====================== BYJU'S REEL (9:16) ======================
+const CX=W/2;const PUR='#8b3fd1';const BLUE='#4da3ff';
+function LG(parent,f,hh,css=''){return im(parent,'../assets/'+f,'abs',`height:${hh}px;${css}`)}
+function plate(parent,css){return h(parent,'abs',`border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6);${css}`)}
+function card(r,css){return T(r,'',`border-radius:26px;background:rgba(12,13,16,.88);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.6);${css}`,'')}
+function byju(parent,css,fs=120){return h(parent,'abs',`padding:10px 44px;border-radius:26px;background:linear-gradient(135deg,#9d4edd,#6a1fb0);color:#fff;font-family:Mont;font-weight:900;font-size:${fs}px;letter-spacing:2px;box-shadow:0 30px 70px rgba(106,31,176,.55);white-space:nowrap;${css}`,"BYJU'S")}
+function txtPlate(parent,text,css,fs=56,bg='#fff',fg='#111'){return h(parent,'abs',`padding:14px 30px;border-radius:18px;background:${bg};color:${fg};font-family:Mont;font-weight:900;font-size:${fs}px;white-space:nowrap;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.55);${css}`,text)}
+function chap(r,K,n,title,t0,col){const c=T(r,'',`left:40px;top:150px;display:flex;align-items:center;gap:14px`,'');h(c,'chip',`font-size:40px;background:${col};color:#fff`,'GALTI #'+n+'/3');h(c,'inter',`font-size:32px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:3px;text-shadow:0 2px 10px #000`,title);K.in(c,t0,'left',.3);return c}
+function bigCard(r,K,n,title,sub,col,t0,ic){const c=card(r,`left:90px;top:420px;width:900px;height:520px;text-align:center;padding-top:40px;border:4px solid ${col};box-shadow:0 0 90px ${col}66`);
+ h(c,'anton',`font-size:70px;color:${col};letter-spacing:6px`,'GALTI #'+n);const ib=h(c,'',`position:relative;display:inline-block;width:150px;height:150px;margin:10px 0`);const i=icon(ib,ic,150,'#fff','left:0;top:0',2);
+ h(c,'anton',`font-size:${title.length>22?68:84}px;color:#fff;line-height:1.05`,title);if(sub)h(c,'inter',`font-size:34px;color:rgba(255,255,255,.7);font-weight:700;margin-top:10px`,sub);
+ K.in(c,t0-.1,'slam',.32);sfx(t0,'bigimpact',.55);shakeAt(t0+.04,16,.3);flashAt(t0,.25);return {c,i}}
+function jersey(parent,css,col,txt){return h(parent,'abs',css,`<svg viewBox="0 0 400 420" width="100%" height="100%"><path d="M120 20 L160 10 Q200 50 240 10 L280 20 L390 80 L350 170 L310 150 L310 410 L90 410 L90 150 L50 170 L10 80 Z" fill="${col}" stroke="rgba(0,0,0,.35)" stroke-width="6"/><path d="M160 10 Q200 50 240 10" fill="none" stroke="#ffd21f" stroke-width="8"/><text x="200" y="215" text-anchor="middle" font-family="Mont" font-weight="900" font-size="58" fill="#fff">${txt}</text></svg>`)}
+
+// ---------- HOOK ----------
+G(['h1','h2','h3'],(r,K,s,e)=>{
+ const t22=WT('2022','h1'),tSt=WT('startup','h1'),tM=WT('Messi','h2'),tF=WT('FIFA','h3'),tC=WT('Cricket','h3'),tJ=WT('jersey','h3'),tCh=WT('chamak','h3');
+ const yr=T(r,'',`left:0;right:0;top:230px;text-align:center`,'');h(yr,'chip',`font-size:46px;background:#fff;color:#111`,'2022');K.in(yr,t22,'down',.3);sfx(t22,'whoosh2',.4);
+ const b=byju(r,`left:${CX-230}px;top:330px`,110);K.in(b,tSt-.1,'zoom',.38);sfx(tSt,'impact',.45);
+ const sp=T(r,'inter c',`top:500px;font-size:30px;color:#fff;font-weight:800;letter-spacing:5px;text-shadow:0 3px 12px #000`,'INDIA KA MOST VALUABLE STARTUP');K.in(sp,tSt+.2,'up',.3);
+ // Messi jersey (football)
+ const j1=jersey(r,`left:110px;top:600px;width:400px;height:420px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))`,'#75aadb',"BYJU'S");K.in(j1,tM-.15,'toss',.4,{r:-6});sfx(tM,'whoosh',.45);
+ const l1=T(r,'',`left:110px;top:1030px;width:400px;text-align:center`,'');h(l1,'chip',`font-size:36px;background:${GOLD};color:#221a00`,'MESSI');K.in(l1,tM+.05,'pop',.3);
+ const fw=T(r,'',`left:110px;top:1100px;width:400px;text-align:center`,'');h(fw,'chip',`font-size:32px;background:#8a1538;color:#fff`,'FIFA WORLD CUP 2022');K.in(fw,tF-.1,'drop',.3);sfx(tF,'pop',.4);
+ // cricket jersey
+ const j2=jersey(r,`left:570px;top:600px;width:400px;height:420px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))`,'#1e4fa8',"BYJU'S");K.in(j2,tC-.15,'toss',.4,{r:6});sfx(tC,'whoosh',.45);
+ const bc=plate(r,`left:690px;top:520px;width:160px;height:160px;border-radius:50%;display:flex;align-items:center;justify-content:center`);LG(bc,'BCCI.svg',140,'position:relative');K.in(bc,tC,'pop',.3);
+ const l2=T(r,'',`left:570px;top:1030px;width:400px;text-align:center`,'');h(l2,'chip',`font-size:36px;background:${BLUE};color:#06213f`,'TEAM INDIA');K.in(l2,tJ-.1,'pop',.3);sfx(tJ,'pop2',.4);
+ K.fn(t=>{if(t>tCh){const g=.5+.5*Math.sin((t-tCh)*10);[j1,j2].forEach(j=>j.style.filter=`drop-shadow(0 0 ${30+30*g}px rgba(255,210,31,.7))`)}});sfx(tCh,'ding',.45);leak(tCh-.1,.8,.12);
+},{dim:.62,tint:'#2a1240'});
+
+G(['h4','h5'],(r,K,s,e)=>{
+ const t24=WT('2024','h4'),tI=WT('investor','h4'),tZ=WT('ZERO','h4'),t22=WT('$22','h5'),t0=WT('$0','h5'),tK=WT('kya','h5');
+ const yr=T(r,'',`left:0;right:0;top:250px;text-align:center`,'');h(yr,'chip',`font-size:46px;background:${RED};color:#fff`,'2024');K.in(yr,t24-.1,'down',.3);sfx(t24,'whoosh2',.4);
+ const b=byju(r,`left:${CX-170}px;top:340px`,80);K.in(b,t24,'pop',.3);
+ const vc=card(r,`left:140px;top:500px;width:800px;height:380px;text-align:center;padding-top:30px`);h(vc,'inter',`font-size:34px;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:6px`,'VALUATION');
+ const n=h(vc,'anton',`font-size:220px;line-height:1.05;color:${GREEN}`,'$22B');K.in(vc,tI-.15,'up',.35);sfx(tI,'pop',.4);
+ K.fn(t=>{if(t<tZ-.25){n.innerHTML='$22B';n.style.color=GREEN}else{const p=Ez.in(P(t,tZ-.25,.3));const v=22*(1-p);n.innerHTML=p>=1?'$0':'$'+v.toFixed(v<10?1:0)+'B';n.style.color=p>.5?RED:GOLD}});
+ const st=stamp(r,'WRITTEN OFF',RED,`left:180px;top:780px;font-size:100px;transform:rotate(-8deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(st,tZ+.05,'slam',.28,{r:-8});sfx(tZ,'bigimpact',.6);shakeAt(tZ+.05,22,.4);flashAt(tZ,.35);sfx(tZ,'glitch',.35);
+ [yr,b,vc,st].forEach(x=>K.out(x,t22-.25,.2));
+ const big=T(r,'anton c',`top:420px;font-size:200px;line-height:1;color:#fff`,'');const a1=h(big,'',`display:inline-block;color:${GREEN}`,'$22B');const ar=h(big,'',`display:inline-block;margin:0 24px;color:#fff`,'→');const a2=h(big,'',`display:inline-block;color:${RED}`,'$0');
+ K.in(a1,t22-.1,'left',.3);K.in(ar,t0-.25,'pop',.2);K.in(a2,t0-.1,'slam',.28);sfx(t22,'impact',.45);sfx(t0,'bigimpact',.55);shakeAt(t0+.04,16,.3);
+ const q=T(r,'anton c',`top:700px;font-size:150px;color:${GOLD};text-shadow:0 0 60px rgba(255,210,31,.5)`,'KYA HUA?');K.in(q,tK-.15,'zoom',.3);sfx(tK,'whoosh',.4);
+},{dim:.7,tint:'#3a0a14'});
+
+// ---------- CONTEXT ----------
+G(['c1','c2'],(r,K,s,e)=>{
+ const tCo=WT('COVID','c1'),tSc=WT('school','c1'),tA=WT('asli','c1'),tBr=WT('brutal','c1'),t3=WT('teen','c2'),tFa=WT('fatal','c2'),tCs=WT('case','c2');
+ const m=T(r,'',`left:0;right:0;top:330px;text-align:center`,'');h(m,'chip',`font-size:36px;background:rgba(255,255,255,.92);color:#111`,'"COVID KHATAM, BACCHE SCHOOL WAPAS"');K.in(m,tCo-.1,'up',.3);sfx(tCo,'pop',.4);
+ const ic=icon(r,'school',220,'#fff',`left:${CX-110}px;top:440px`,2);K.in(ic,tSc-.1,'pop',.3);sfx(tSc,'pop2',.35);
+ const x=scrib(r,'cross',140,320,800,120,RED,12,3);draw(K,x,tA-.1,.3);sfx(tA,'buzzer',.3);
+ K.fn(t=>{if(t>tA+.4){const p=P(t,tA+.4,.2);[m,ic].forEach(el=>el.style.opacity=String(parseFloat(el.style.opacity||1)*(1-p)));x.el.style.opacity=String(1-p)}});
+ const ak=T(r,'anton c',`top:420px;font-size:130px;color:#fff;line-height:1`,'ASLI KAHANI<br><span style="color:'+RED+'">ZYADA BRUTAL</span>');K.in(ak,tA+.45,'zoom',.35);sfx(tBr,'impact',.5);shakeAt(tBr+.03,12,.3);
+ K.out(ak,t3-.25,.2);
+ const ttl=T(r,'anton c',`top:320px;font-size:120px;color:#fff;line-height:1`,'3 <span style="color:'+RED+'">FATAL</span> GALTIYAN');K.in(ttl,t3-.1,'slam',.3);sfx(t3,'bigimpact',.5);
+ [['receipt','ACCOUNTING ILLUSION',GOLD],['bomb','$1.2B DEBT BOMB',RED],['users','GOVERNANCE FAIL',PUR]].forEach(([ic2,lab,col],i)=>{const c=card(r,`left:110px;top:${500+i*200}px;width:860px;height:170px;display:flex;align-items:center;gap:30px;padding:0 40px;border-color:${col}`);
+  h(c,'anton',`font-size:90px;color:${col};width:70px`,String(i+1));const ib=h(c,'',`position:relative;width:90px;height:90px;flex:none`);icon(ib,ic2,90,col,'left:0;top:0',2.2);h(c,'anton',`font-size:62px;color:#fff`,lab);K.in(c,tFa-.1+i*.22,'left',.3);sfx(tFa+i*.22,'pop',.42)});
+ const cs=T(r,'hand c',`top:1130px;font-size:66px;color:${GOLD}`,'classic case study');write(K,cs,tCs,.5);
+},{dim:.7,tint:'#1e1a3a'});
+
+// ---------- GALTI #1 ----------
+G(['t1','t2'],(r,K,s,e)=>{
+ const tP=WT('Pehli','t1'),tU=WT('Upfront','t2');
+ const bc=bigCard(r,K,1,'UPFRONT LOAN<br>REVENUE ILLUSION','',GOLD,tP+.1,'receipt');sfx(tU,'impact',.45);K.in(T(r,'',``,''),tP,'fade',.1);sfx(tP,'whoosh2',.4);
+ K.fn(t=>{bc.i.style.transform=`rotate(${Math.sin(t*6)*6}deg)`});
+},{dim:.74,tint:'#3a2a0a'});
+
+G(['t3','t4'],(r,K,s,e)=>{
+ const tSa=WT('salesmen','t3'),tPa=WT('parents','t3'),t3s=WT('3-saal','t3'),tN=WT('NBFC','t3'),tC=WT('Company','t4'),tD=WT('Day-1','t4'),tR=WT('revenue','t4');
+ chap(r,K,1,'ACCOUNTING ILLUSION',s,GOLD);
+ const node=(x,y,ic,lab,col,t0)=>{const c=card(r,`left:${x}px;top:${y}px;width:280px;height:250px;text-align:center;padding-top:26px;border-color:${col}`);const ib=h(c,'',`position:relative;display:inline-block;width:100px;height:100px`);icon(ib,ic,100,col,'left:0;top:0',2);h(c,'anton',`font-size:44px;color:#fff;line-height:1.05;margin-top:10px`,lab);K.in(c,t0-.12,'pop',.32);sfx(t0,'pop',.42);return c};
+ const n1=node(70,300,'user','SALESMAN',GOLD,tSa),n2=node(400,300,'users','PARENTS',BLUE,tPa),n3=node(730,300,'landmark','NBFC LOAN',GREEN,tN);
+ const a1=scrib(r,'arrowR',340,400,70,50,'#fff',6,2),a2=scrib(r,'arrowR',670,400,70,50,'#fff',6,3);draw(K,a1,tPa-.15,.2);draw(K,a2,tN-.15,.2);
+ const cr=T(r,'',`left:0;right:0;top:590px;text-align:center`,'');h(cr,'chip',`font-size:46px;background:#fff;color:#111`,'3-SAAL KA COURSE');K.in(cr,t3s-.1,'up',.3);sfx(t3s,'pop2',.35);
+ // Day-1 box: 3 years collapsing in
+ const yrs=[0,1,2].map(i=>{const b=h(r,'abs',`left:${130+i*290}px;top:720px;width:260px;height:150px;border-radius:20px;background:rgba(77,163,255,.18);border:3px solid ${BLUE};text-align:center;font-family:Anton;font-size:56px;color:#fff;line-height:150px`,'SAAL '+(i+1));K.in(b,tC-.1+i*.1,'up',.3);return b});sfx(tC,'whoosh2',.35);
+ K.fn(t=>{const p=Ez.io(P(t,tD-.1,.45));yrs.forEach((b,i)=>{b.style.transform+=` translateX(${(1-i)*290*p}px) scale(${1-.25*p})`;b.style.opacity=String(parseFloat(b.style.opacity||1)*(i===1?1:1-p*.9))})});
+ const d1=T(r,'',`left:${CX-190}px;top:700px;width:380px;height:190px;border-radius:26px;background:${GREEN};text-align:center;box-shadow:0 0 70px rgba(47,224,138,.6)`,'');h(d1,'anton',`font-size:96px;color:#03301a;line-height:1.1;margin-top:14px`,'DAY 1');h(d1,'inter',`font-size:32px;font-weight:900;color:#03301a`,'= SAARA REVENUE ✓'.replace(' ✓',''));
+ K.in(d1,tD+.3,'slam',.3);sfx(tD+.3,'impact',.5);
+ const cs=T(r,'hand c',`top:930px;font-size:64px;color:${GOLD}`,'company ko laga...');write(K,cs,tR,.5);
+},{dim:.72,tint:'#3a2a0a'});
+
+G(['t5','t6','t7'],(r,K,s,e)=>{
+ const tDe=WT('Deloitte','t5'),tFY=WT('FY21','t5'),tAu=WT('audit','t5'),tAc=WT('accounting','t6'),tRv=WT('revenue','t7'),tTe=WT('teen','t7'),tBa=WT('baantna','t7');
+ chap(r,K,1,'ACCOUNTING ILLUSION',s,GOLD);
+ const pl=plate(r,`left:${CX-280}px;top:300px;width:560px;height:170px;display:flex;align-items:center;justify-content:center`);LG(pl,'Logo_of_Deloitte.svg',100,'position:relative');K.in(pl,tDe-.1,'zoom',.35);sfx(tDe,'whoosh',.45);
+ const au=stamp(r,'AUDIT · FY21',BLUE,`left:290px;top:500px;font-size:84px;transform:rotate(-5deg);background:rgba(0,10,30,.9);-webkit-mask:none;mask:none`);K.in(au,tAu-.05,'slam',.28,{r:-5});sfx(tAu,'impact',.45);
+ const rl=T(r,'',`left:0;right:0;top:680px;text-align:center`,'');h(rl,'chip',`font-size:42px;background:#fff;color:#111`,'ACCOUNTING RULES');K.in(rl,tAc-.1,'up',.3);sfx(tAc,'pop',.35);
+ const bar=card(r,`left:110px;top:790px;width:860px;height:200px;padding:30px`);const inner=h(bar,'',`position:relative;height:140px`);
+ const one=h(inner,'abs',`left:0;top:0;width:100%;height:100%;border-radius:16px;background:${GREEN};display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:60px;color:#03301a`,'DAY 1: 100% REVENUE');
+ const parts=[0,1,2].map(i=>h(inner,'abs',`left:${i*33.6}%;top:0;width:32%;height:100%;border-radius:16px;background:${[GREEN,GOLD,BLUE][i]};display:flex;align-items:center;justify-content:center;font-family:Anton;font-size:52px;color:#111;opacity:0`,'SAAL '+(i+1)));
+ K.in(bar,tRv-.15,'up',.3);K.fn(t=>{const p=P(t,tBa-.1,.35);one.style.opacity=String(1-p);parts.forEach((x,i)=>{const q=Ez.back(P(t,tBa-.1+i*.08,.35));x.style.opacity=String(q>0?1:0);x.style.transform=`translateY(${(1-q)*40}px)`})});sfx(tBa,'swoosh',.45);
+ const tt=T(r,'anton c',`top:1020px;font-size:80px;color:#fff`,'÷ 3 SAAL');K.in(tt,tTe,'pop',.3);
+},{dim:.72,tint:'#0a1a3a'});
+
+G(['t8','t9'],(r,K,s,e)=>{
+ const t2280=WT('₹2,280','t8'),t4588=WT('₹4,588','t9'),tMa=WT('massive','t9'),tLo=WT('loss','t9');
+ chap(r,K,1,'ACCOUNTING ILLUSION',s,GOLD);
+ const hd=T(r,'',`left:0;right:0;top:290px;text-align:center`,'');h(hd,'chip',`font-size:44px;background:#fff;color:#111`,"BYJU'S · FY21");K.in(hd,s,'down',.3);
+ const col=(x,lab,val,clr,maxH,t0,txt)=>{const wrap=T(r,'',`left:${x}px;top:390px;width:380px;height:760px`,'');const b=h(wrap,'abs',`left:40px;bottom:120px;width:300px;height:${maxH}px;border-radius:20px 20px 6px 6px;background:${clr};transform-origin:50% 100%;box-shadow:0 0 50px ${clr}77`);
+  const v=h(wrap,'abs anton',`left:0;right:0;bottom:${maxH+140}px;text-align:center;font-size:84px;color:${clr}`,'');h(wrap,'abs anton',`left:0;right:0;bottom:30px;text-align:center;font-size:52px;color:#fff`,lab);
+  K.fn(t=>{const p=Ez.out(P(t,t0-.1,.7));b.style.transform=`scaleY(${p})`;v.innerHTML=p>0?'₹'+fmtIN(Math.round(val*p))+' Cr':'';v.style.bottom=(120+maxH*p+20)+'px'});K.in(wrap,t0-.15,'fade',.2);return wrap};
+ col(110,'REVENUE',2280,BLUE,250,t2280,'');col(590,'LOSS',4588,RED,500,t4588,'');sfx(t2280,'pop2',.45);sfx(t4588,'bigimpact',.6);shakeAt(t4588+.3,22,.45);flashAt(t4588+.3,.3);
+ const x2=T(r,'anton c',`top:1180px;font-size:84px;color:${GOLD}`,'LOSS = 2X REVENUE');K.in(x2,tLo,'slam',.3);sfx(tLo,'impact',.5);
+},{dim:.76,tint:'#3a0a0a'});
+
+// ---------- GALTI #2 ----------
+G('d1',(r,K,s,e)=>{
+ const tD=WT('Doosri','d1'),tB=WT('$1.2','d1'),tBo=WT('Bomb','d1');
+ const bc=bigCard(r,K,2,'THE $1.2 BILLION<br>DEBT BOMB','',RED,tD+.1,'bomb');sfx(tD,'whoosh2',.4);
+ // fuse sparkle
+ const sp=icon(r,'sparkles',64,GOLD,`left:${CX+28}px;top:538px`,2);K.in(sp,tB,'pop',.2);K.fn(t=>{sp.style.transform+=` scale(${.8+.3*Math.abs(Math.sin(t*18))})`;bc.i.style.transform=`translate(${Math.sin(t*40)*(t>tBo?4:1)}px,0)`});sfx(tBo,'impact',.5);
+},{dim:.76,tint:'#3a0a0a'});
+
+G(['d2','d3','d4'],(r,K,s,e)=>{
+ const tN=WT('November','d2'),tAm=WT('America','d2'),t12=WT('$1.2','d2'),tFl=WT('floating-rate','d2'),t25=WT('$2.5','d3'),tAa=WT('Aakash','d3'),tWh=WT('WhiteHat','d3'),tGr=WT('Great','d3'),tKh=WT('kharidne','d4'),tUd=WT('uda','d4');
+ chap(r,K,2,'DEBT BOMB',s,RED);
+ const dt=T(r,'',`left:0;right:0;top:250px;text-align:center`,'');h(dt,'chip',`font-size:44px;background:#fff;color:#111`,'NOV 2021 · USA');K.in(dt,tN-.1,'down',.3);sfx(tN,'whoosh2',.35);
+ const ln=card(r,`left:140px;top:350px;width:800px;height:300px;text-align:center;padding-top:26px;border-color:${RED}`);h(ln,'inter',`font-size:32px;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:6px`,'DOLLAR LOAN (TERM LOAN B)');
+ const lv=h(ln,'anton',`font-size:160px;color:${RED};line-height:1.05`,'');count(K,lv,0,1.2,t12-.1,.6,v=>'$'+v.toFixed(1)+'B');h(ln,'',`display:inline-block`,'');
+ const fr=h(ln,'chip',`font-size:36px;background:${GOLD};color:#221a00`,'FLOATING RATE ⚠'.replace(' ⚠',''));fr.style.opacity=0;K.fn(t=>{fr.style.opacity=String(P(t,tFl,.2))});sfx(tFl,'pop',.4);
+ K.in(ln,tAm-.1,'up',.35);sfx(t12,'impact',.45);
+ const spend=T(r,'anton c',`top:690px;font-size:90px;color:#fff`,'');count(K,spend,0,2.5,t25-.1,.6,v=>'<span style="color:'+GOLD+'">$'+v.toFixed(1)+'B+</span> ACQUISITIONS');K.in(spend,t25-.15,'up',.3);sfx(t25,'impact',.45);
+ [['AAKASH',tAa,'#0d4ea6'],['WHITEHAT JR',tWh,'#e8462b'],['GREAT LEARNING',tGr,'#0aa2c0']].forEach(([n,t0,c],i)=>{const p=txtPlate(r,n,`left:${[110,560,300][i]}px;top:${[830,830,960][i]}px;transform:rotate(${[-3,3,-2][i]}deg)`,48,c,'#fff');K.in(p,t0-.1,'pop',.3,{r:[-3,3,-2][i]});sfx(t0,'pop2',.42)});
+ const ud=T(r,'anton c',`top:1110px;font-size:110px;color:${RED};text-shadow:0 0 40px rgba(255,59,59,.5)`,'UDA DIYE! 💸'.replace(' 💸',''));K.in(ud,tUd-.1,'slam',.28);sfx(tUd,'bigimpact',.5);shakeAt(tUd+.03,14,.3);
+ for(let i=0;i<10;i++){const bn=icon(r,'banknote',90,GREEN,`left:${80+rnd(i+1)*900}px;top:900px`,2);K.fn(t=>{const k=t-(tKh+i*.06);if(k<0){bn.style.opacity=0;return}bn.style.opacity=String(1-cl(k/1.4));bn.style.transform=`translate(${(rnd(i+9)-.5)*300*k}px,${-500*k+300*k*k}px) rotate(${k*360*(rnd(i+3)-.5)}deg)`})}
+ sfx(tKh,'swoosh',.4);
+},{dim:.74,tint:'#3a0a0a'});
+
+G('d5',(r,K,s,e)=>{
+ const tAm=WT('America','d5'),tIn=WT('interest','d5'),tBa=WT('badhe','d5'),tFu=WT('funding','d5'),tRu=WT('ruki','d5'),tMe=WT('meter','d5'),tFa=WT('fat','d5');
+ chap(r,K,2,'DEBT BOMB',s,RED);
+ const lb=T(r,'',`left:0;right:0;top:280px;text-align:center`,'');h(lb,'chip',`font-size:44px;background:#fff;color:#111`,'US INTEREST RATES ↑');K.in(lb,tIn-.1,'down',.3);sfx(tIn,'pop',.4);
+ // gauge
+ const g=T(r,'',`left:${CX-330}px;top:380px;width:660px;height:400px`,`<svg viewBox="0 0 660 400" width="100%" height="100%"><path d="M60 360 A270 270 0 0 1 600 360" fill="none" stroke="#2a2d34" stroke-width="60"/><path d="M60 360 A270 270 0 0 1 240 110" fill="none" stroke="${GREEN}" stroke-width="60"/><path d="M240 110 A270 270 0 0 1 420 110" fill="none" stroke="${GOLD}" stroke-width="60"/><path d="M420 110 A270 270 0 0 1 600 360" fill="none" stroke="${RED}" stroke-width="60"/><g id="nd"><line x1="330" y1="360" x2="330" y2="130" stroke="#fff" stroke-width="16" stroke-linecap="round"/><circle cx="330" cy="360" r="30" fill="#fff"/></g></svg>`);
+ const nd=g.querySelector('#nd');K.in(g,tAm-.1,'pop',.35);K.fn(t=>{const p=Ez.io(P(t,tBa-.2,1.4));const a=-80+170*p+(t>tFa?Math.sin(t*50)*6:0);nd.setAttribute('transform',`rotate(${a} 330 360)`)});sfx(tBa,'swoosh',.4);
+ const it=T(r,'anton c',`top:800px;font-size:70px;color:#fff`,'INTEREST KA METER');K.in(it,tMe-.25,'up',.3);
+ const fn=T(r,'',`left:0;right:0;top:900px;text-align:center`,'');h(fn,'chip',`font-size:42px;background:${GOLD};color:#221a00`,'FUNDING RUKI ⛔'.replace(' ⛔',''));K.in(fn,tFu,'pop',.3);sfx(tRu,'buzzer',.35);
+ const fg=T(r,'anton c',`top:1000px;font-size:170px;color:${RED};text-shadow:0 0 60px rgba(255,59,59,.6)`,'FAT GAYA!');K.in(fg,tFa-.05,'slam',.28);sfx(tFa,'bigimpact',.65);shakeAt(tFa+.03,26,.5);flashAt(tFa,.45);
+},{dim:.72,tint:'#3a0a0a'});
+
+// ---------- GALTI #3 (GOVERNANCE) ----------
+G(['x1','x2'],(r,K,s,e)=>{
+ const tJ=WT('June','x1'),tAu=WT('auditor','x1'),tDe=WT('Deloitte','x2'),tVC=WT('VC','x2'),tBo=WT('board','x2'),tRe=WT('resign','x2');
+ chap(r,K,3,'GOVERNANCE FAIL',s,PUR);
+ const dt=T(r,'',`left:0;right:0;top:250px;text-align:center`,'');h(dt,'chip',`font-size:46px;background:#fff;color:#111`,'JUNE 2023');K.in(dt,tJ-.1,'down',.3);sfx(tJ,'whoosh2',.35);
+ const pl=plate(r,`left:${CX-250}px;top:360px;width:500px;height:150px;display:flex;align-items:center;justify-content:center`);LG(pl,'Logo_of_Deloitte.svg',86,'position:relative');K.in(pl,tAu-.1,'zoom',.35);sfx(tAu,'pop',.4);
+ const al=T(r,'inter c',`top:530px;font-size:34px;color:#fff;font-weight:800;letter-spacing:6px`,'AUDITOR');K.in(al,tAu+.1,'up',.3);
+ const seats=[0,1,2].map(i=>{const c=card(r,`left:${110+i*300}px;top:620px;width:260px;height:300px;text-align:center;padding-top:30px;border-color:${PUR}`);const ib=h(c,'',`position:relative;display:inline-block;width:110px;height:110px`);icon(ib,'user',110,'#fff','left:0;top:0',2);h(c,'anton',`font-size:48px;color:#fff;margin-top:10px`,'VC #'+(i+1));h(c,'inter',`font-size:24px;color:rgba(255,255,255,.6);font-weight:700`,'BOARD MEMBER');K.in(c,tVC-.15+i*.1,'up',.3);return c});sfx(tVC,'pop',.4);sfx(tBo,'pop2',.35);
+ const allX=[pl,...seats];
+ K.fn(t=>{const p=Ez.in(P(t,tRe+.05,.5));allX.forEach((c,i)=>{if(p>0){c.style.filter=`grayscale(1)`;c.style.transform+=` translateY(${p*40}px)`;c.style.opacity=String(parseFloat(c.style.opacity||1)*(1-p*.6))}})});
+ const st=stamp(r,'RESIGNED',RED,`left:220px;top:960px;font-size:120px;transform:rotate(-8deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(st,tRe-.05,'slam',.28,{r:-8});sfx(tRe,'bigimpact',.6);shakeAt(tRe+.04,18,.35);
+ const ek=T(r,'hand c',`top:1170px;font-size:62px;color:${GOLD}`,'ek saath, ek hi din!');write(K,ek,tRe+.4,.5);
+},{dim:.74,tint:'#24123a'});
+
+G(['x3','x4'],(r,K,s,e)=>{
+ const tJ=WT('June','x3'),tPr=WT('Prosus','x3'),t500=WT('$500M+','x3'),tIn=WT('investment','x4'),t0=WT('$0','x4'),tMa=WT('mark','x4');
+ chap(r,K,3,'GOVERNANCE FAIL',s,PUR);
+ const dt=T(r,'',`left:0;right:0;top:250px;text-align:center`,'');h(dt,'chip',`font-size:46px;background:#fff;color:#111`,'JUNE 2024');K.in(dt,tJ-.1,'down',.3);sfx(tJ,'whoosh2',.35);
+ const pw=T(r,'',`left:0;right:0;top:350px;text-align:center`,'');const pp=h(pw,'',`display:inline-block;padding:14px 50px;border-radius:18px;background:#fff;color:#1a1a1a;font-family:Mont;font-weight:900;font-size:84px;letter-spacing:8px;box-shadow:0 20px 50px rgba(0,0,0,.55)`,'PROSUS');K.in(pp,tPr-.1,'zoom',.35);sfx(tPr,'pop',.4);
+ const iv=T(r,'inter c',`top:500px;font-size:34px;color:rgba(255,255,255,.75);font-weight:800;letter-spacing:6px`,"BYJU'S MEIN INVESTMENT");K.in(iv,tPr+.15,'up',.3);
+ const n=T(r,'anton c',`top:560px;font-size:240px;line-height:1;color:${GREEN}`,'$500M+');K.in(n,t500-.1,'zoom',.3);sfx(t500,'impact',.45);
+ K.fn(t=>{if(t>t0-.3){const p=Ez.in(P(t,t0-.3,.35));const v=Math.round(500*(1-p));n.innerHTML=p>=1?'$0':'$'+v+'M';n.style.color=p>.4?RED:GOLD}});sfx(t0,'bigimpact',.6);shakeAt(t0+.04,18,.35);flashAt(t0,.3);
+ const st=stamp(r,'MARKED TO ZERO',RED,`left:120px;top:860px;font-size:100px;transform:rotate(-6deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(st,tMa-.05,'slam',.28,{r:-6});sfx(tMa,'impact',.5);
+},{dim:.74,tint:'#24123a'});
+
+G(['x5','x6','x7'],(r,K,s,e)=>{
+ const tO=WT('October','x5'),tSu=WT('Supreme','x5'),tB=WT('BCCI','x6'),t158=WT('₹158.9','x6'),tDf=WT('default','x6'),tIn=WT('insolvency','x7'),tRe=WT('restore','x7');
+ chap(r,K,3,'GOVERNANCE FAIL',s,PUR);
+ const dt=T(r,'',`left:0;right:0;top:250px;text-align:center`,'');h(dt,'chip',`font-size:46px;background:#fff;color:#111`,'OCT 2024');K.in(dt,tO-.1,'down',.3);sfx(tO,'whoosh2',.35);
+ const em=plate(r,`left:${CX-130}px;top:340px;width:260px;height:300px;display:flex;align-items:center;justify-content:center;background:#f3efe2`);LG(em,'Emblem_of_India.svg',260,'position:relative');K.in(em,tSu-.1,'drop',.35);sfx(tSu,'impact',.45);
+ const sc=T(r,'anton c',`top:660px;font-size:80px;color:#fff`,'SUPREME COURT');K.in(sc,tSu+.1,'up',.3);
+ const bp=plate(r,`left:140px;top:790px;width:200px;height:200px;border-radius:50%;display:flex;align-items:center;justify-content:center`);LG(bp,'BCCI.svg',180,'position:relative');K.in(bp,tB-.1,'pop',.3);sfx(tB,'pop',.4);
+ const dc=card(r,`left:370px;top:790px;width:570px;height:200px;padding:24px 34px;border-color:${GOLD}`);h(dc,'inter',`font-size:28px;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:4px`,'SPONSORSHIP DUES');const dv=h(dc,'anton',`font-size:96px;color:${GOLD};line-height:1.1`,'');count(K,dv,0,158.9,t158-.1,.6,v=>'₹'+v.toFixed(1)+' Cr');K.in(dc,t158-.15,'left',.3);sfx(t158,'impact',.4);
+ const df=T(r,'',`left:370px;top:1000px;width:570px;text-align:center`,'');h(df,'chip',`font-size:40px;background:${RED};color:#fff`,'DEFAULT');K.in(df,tDf,'pop',.3);sfx(tDf,'buzzer',.35);
+ const st=stamp(r,'INSOLVENCY RESTORED',RED,`left:70px;top:1090px;font-size:80px;transform:rotate(-5deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(st,tRe-.05,'slam',.28,{r:-5});sfx(tRe,'bigimpact',.6);shakeAt(tRe+.04,18,.35);
+ const gv=icon(r,'gavel',170,'#c98a3a',`left:820px;top:380px`,2);K.in(gv,tIn-.1,'drop',.3);K.fn(t=>{if(t>tRe-.1){const k=t-tRe+.1;gv.style.transform+=` rotate(${-30*Math.exp(-k*6)*Math.cos(k*14)}deg)`}});
+},{dim:.74,tint:'#24123a'});
+
+// ---------- ENDING ----------
+G(['e1','e2'],(r,K,s,e)=>{
+ const tCr=WT('crash','e1'),tFo=WT('founder','e1'),tVC=WT('VCs','e1'),tHy=WT('hype','e2'),tGo=WT('governance','e2'),tBh=WT('bhula','e2');
+ const b=byju(r,`left:${CX-200}px;top:300px`,96);K.in(b,s,'pop',.3);K.fn(t=>{if(t>tCr){const p=P(t,tCr,.3);b.style.filter=`grayscale(${p})`;b.style.transform+=` rotate(${-6*p}deg)`}});sfx(tCr,'glitch',.4);
+ const c1=card(r,`left:110px;top:500px;width:410px;height:250px;text-align:center;padding-top:26px;border-color:${GOLD}`);const i1=h(c1,'',`position:relative;display:inline-block;width:100px;height:100px`);icon(i1,'user',100,GOLD,'left:0;top:0',2);h(c1,'anton',`font-size:56px;color:#fff;margin-top:6px`,'FOUNDER');K.in(c1,tFo-.12,'left',.32);sfx(tFo,'pop',.4);
+ const pl=T(r,'anton',`left:${CX-30}px;top:570px;font-size:110px;color:#fff`,'+');K.in(pl,tVC-.2,'pop',.25);
+ const c2=card(r,`left:560px;top:500px;width:410px;height:250px;text-align:center;padding-top:26px;border-color:${PUR}`);const i2=h(c2,'',`position:relative;display:inline-block;width:100px;height:100px`);icon(i2,'users',100,PUR,'left:0;top:0',2);h(c2,'anton',`font-size:56px;color:#fff;margin-top:6px`,'VCs');K.in(c2,tVC-.12,'right',.32);sfx(tVC,'impact',.45);
+ // scale: HYPE vs GOVERNANCE
+ const sc=T(r,'',`left:${CX-380}px;top:800px;width:760px;height:400px`,'');const beam=h(sc,'abs',`left:60px;top:80px;width:640px;height:16px;border-radius:8px;background:#ddd;transform-origin:50% 50%`);h(sc,'abs',`left:372px;top:88px;width:16px;height:260px;background:#ddd`);
+ const pa=h(beam,'abs anton',`left:-40px;top:20px;width:260px;height:120px;border-radius:20px;background:${RED};text-align:center;line-height:120px;font-size:60px;color:#fff`,'HYPE');const pb=h(beam,'abs anton',`right:-40px;top:20px;width:300px;height:120px;border-radius:20px;background:${GREEN};text-align:center;line-height:120px;font-size:50px;color:#03301a`,'GOVERNANCE');
+ K.in(sc,tHy-.15,'up',.35);sfx(tHy,'whoosh2',.4);K.fn(t=>{const p=Ez.back(P(t,tGo,.5));beam.style.transform=`rotate(${-14*p}deg)`;pa.style.transform=`rotate(${14*p}deg)`;pb.style.transform=`rotate(${14*p}deg)`});
+ const bh=T(r,'hand c',`top:1180px;font-size:70px;color:${GOLD}`,'governance bhula di');write(K,bh,tBh,.5);sfx(tBh,'impact',.4);
+},{dim:.72,tint:'#24123a'});
+
+G('e3',(r,K,s,e)=>{
+ const tRu=WT('rule','e3'),tEq=WT('Equity','e3'),tMa=WT('maaf','e3'),tDo=WT('dollar','e3'),tAu=WT('audit','e3'),tKa=WT('kabhi','e3'),tNa=WT('nahi','e3');
+ leak(s-.1,.9,.1);
+ const t=T(r,'anton c',`top:280px;font-size:100px;color:#fff;line-height:1`,'BUSINESS KA <span style="color:'+GOLD+'">#1 RULE</span>');K.in(t,s,'zoom',.35);sfx(s,'impact',.5);
+ const row=(y,ic,lab,ok,t0,col)=>{const c=card(r,`left:110px;top:${y}px;width:860px;height:170px;display:flex;align-items:center;gap:28px;padding:0 40px;border-color:${col}`);const ib=h(c,'',`position:relative;width:100px;height:100px;flex:none`);icon(ib,ic,100,col,'left:0;top:0',2.2);h(c,'anton',`font-size:60px;color:#fff;flex:1`,lab);h(c,'anton',`font-size:50px;color:${col}`,ok);K.in(c,t0-.12,'left',.32);return c};
+ row(440,'circle-check','EQUITY INVESTORS','MAAF ✓'.replace(' ✓',''),tEq,GREEN);sfx(tMa,'ding',.45);
+ row(640,'circle-x','DOLLAR DEBT','NEVER',tDo,RED);sfx(tDo,'buzzer',.35);
+ row(840,'circle-x','AUDIT RULES','NEVER',tAu,RED);sfx(tAu,'buzzer',.35);
+ const k=T(r,'anton c',`top:1060px;font-size:110px;color:${RED};text-shadow:0 0 50px rgba(255,59,59,.5)`,'KABHI MAAF NAHI');K.in(k,tNa-.15,'slam',.3);sfx(tNa,'bigimpact',.55);shakeAt(tNa+.03,14,.3);
+},{dim:.74,tint:'#1a1030'});
+
+G('#END',(r,K,s,e)=>{
+ leak(s-.15,1.0,.12);
+ const a=T(r,'anton c',`top:400px;font-size:130px;color:#fff;line-height:1.05`,'<span style="color:'+GREEN+'">$22B</span> → <span style="color:'+RED+'">$0</span>');K.in(a,s,'zoom',.4);sfx(s,'impact',.45);
+ const q=T(r,'',`left:0;right:0;top:600px;text-align:center`,'');h(q,'chip',`font-size:44px;background:#fff;color:#000`,'Sabse badi galti kaunsi? 1, 2 ya 3?');K.in(q,s+.4,'up',.35);sfx(s+.4,'pop',.4);
+ const n=T(r,'hand c',`top:720px;font-size:64px;color:${GOLD}`,'comment karo · save karo · share karo');write(K,n,s+.8,.7);
+ K.fn(t=>{r.style.opacity=1-P(t,e-.4,.4)});
+},{caps:false,dim:.82,tint:'#1a0a14'});
+
+
+// ---------- captions ----------
+const caps=document.getElementById('caps');caps.className=LS?'capL':'capP';
+const words=[];TL.words.forEach(w=>{if(/^[—–-]+$/.test(w.w)&&words.length){words[words.length-1].e=w.e;return}words.push({...w})});
+const groups=[];let g=[];
+if(LS){words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.?!:]$/.test(w.w)||(/[,—]$/.test(w.w)&&chars>18)||g.length>=8||chars>40||nx.s-w.e>.45||nx.seg!==w.seg){groups.push(g);g=[]}})}
+else{words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.,?:!—]$/.test(w.w)||g.length>=3||chars>14||nx.s-w.e>.3||nx.seg!==w.seg){groups.push(g);g=[]}})}
+groups.forEach((gr,i)=>{gr.s0=gr[0].s-.05;const nx=groups[i+1];gr.e0=Math.min(nx?nx[0].s-.05:gr[gr.length-1].e+.5,gr[gr.length-1].e+(LS?.6:.45))});
+let lastG=null,spans=[];
+const KEY=/^(₹|\$|\d|byju|messi|fifa|cricket|jersey|zero|billion|covid|brutal|fatal|galti|upfront|revenue|illusion|nbfc|day-1|deloitte|audit|loss|massive|debt|bomb|loan|floating|aakash|whitehat|great|interest|funding|meter|resign|prosus|investment|supreme|bcci|default|insolvency|crash|vcs|hype|governance|equity|maaf|rule)/i;
+function capRender(t,show){const gr=show?groups.find(x=>t>=x.s0&&t<x.e0):null;
+ if(gr!==lastG){caps.innerHTML='';spans=[];if(gr){if(LS){const s=document.createElement('span');s.textContent=gr.map(w=>w.w).join(' ').replace(/\s*—\s*$/,'').replace(/[—]+$/,'');caps.appendChild(s);spans.push(s)}
+   else gr.forEach(w=>{const s=document.createElement('span');s.textContent=w.w.replace(/[.,—:]+$/,'');caps.appendChild(s);spans.push(s)})}lastG=gr}
+ if(!gr){caps.style.opacity=0;return}
+ if(LS){caps.style.opacity=cl(P(t,gr.s0,.08)*1);caps.style.transform='';return}
+ const p=P(t,gr.s0,.13);caps.style.transform=`scale(${lerp(.86,1,Ez.back(p))}) translateY(${lerp(18,0,Ez.out(p))}px)`;caps.style.opacity=cl(p*3);
+ gr.forEach((w,i)=>{const on=t>=w.s-.03;const cur=on&&(i===gr.length-1||t<gr[i+1].s-.03);const key=KEY.test(w.w);
+  spans[i].style.color=cur?GOLD:(on?(key?'#a6ffd2':'#fff'):'rgba(255,255,255,.6)');spans[i].style.transform=`scale(${cur?1.08:1})`})}
+// ---------- hook (shorts) ----------
+const hook=document.getElementById('hook');if(CFG.hook){h(hook,'anton',`display:inline-block;font-size:66px;color:#fff;background:#0b0b0b;padding:16px 30px 10px;border-radius:10px;box-shadow:0 0 0 4px ${GOLD},0 20px 50px rgba(0,0,0,.6);transform:rotate(-1.5deg)`,CFG.hook)}
+// ---------- globals ----------
+const gc=document.getElementById('grain');gc.width=W+200;gc.height=H+200;const gx=gc.getContext('2d');const gim=gx.createImageData(gc.width,gc.height);for(let i=0;i<gim.data.length;i+=4){const v=Math.random()*255;gim.data[i]=gim.data[i+1]=gim.data[i+2]=v;gim.data[i+3]=255}gx.putImageData(gim,0,0);
+const world=document.getElementById('world'),brl=document.getElementById('brl'),br=document.getElementById('br'),dimEl=document.getElementById('dim'),flash=document.getElementById('flash'),flick=document.getElementById('flick'),leakEl=document.getElementById('leak'),bgglow=document.getElementById('bgglow');
+const barT=document.getElementById('barT'),barB=document.getElementById('barB');
+const pad=n=>String(n).padStart(4,'0');
+function setSrc(el,src,proms){if(el.dataset.s!==src){el.dataset.s=src;el.src=src;proms.push(el.decode().catch(()=>{}))}}
+BR.forEach((b,i)=>{b.i=i});
+window.render=async function(t){
+ const proms=[];let cur=null;
+ SC.forEach(sc=>{const on=t>=sc.s&&t<sc.e;sc.el.style.display=on?'block':'none';if(on){cur=sc;sc.K.A.forEach(f=>f(t))}});
+ // broll
+ const b=BR.find(x=>t>=x.t0&&t<x.t1);
+ if(b&&b.c){const f=Math.min(b.frames,1+Math.floor((t-b.t0)*30));setSrc(br,`../frames/${CFG.name}/${b.n}/${pad(f)}.jpg`,proms);brl.style.display='block';
+  const len=b.t1-b.t0,p=P(t,b.t0,len);const dir=b.i%2?1:-1;const z=1.0+.05*p;const dx=dir*20*(p-.5);
+  brl.style.transform=`translate(${dx+noise(t*.7,1)*5}px,${noise(t*.6,2)*4}px) rotate(${noise(t*.5,3)*.25}deg) scale(${z})`;
+ }else brl.style.display='none';
+ dimEl.style.opacity=b&&b.c?(cur?cur.dim:.2):0;
+ bgglow.style.background=cur?cur.tint:'#3a2f5a';bgglow.style.transform=`translate(${noise(t*.2,5)*120}px,${noise(t*.17,6)*90}px)`;
+ // camera: punch-ins, whips, shakes
+ let z=1;PUNCH.forEach(([t0,zz,t1])=>{const end=t1;if(t>=t0-.001&&t<end)z*=lerp(1,zz,Ez.expo(P(t,t0,.18)))});
+ let wx=0,wb=0;WHIPS.forEach(([t0,dir])=>{const k=(t-t0)/.12;if(k>-1&&k<1){const A=W*.12;wx+=dir*(k<0?-A*(1+k):A*(1-k));wb=Math.max(wb,(1-Math.abs(k))*28)}});
+ let sx=0,sy=0,rz=0;SHAKES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d){const k=1-(t-t0)/d;const fr=Math.floor(t*60);sx+=(rnd(fr+t0)-.5)*2*a*k;sy+=(rnd(fr+t0+5)-.5)*2*a*k;rz+=(rnd(fr+9)-.5)*a*.04*k}});
+ world.style.transform=`translate(${sx+wx}px,${sy}px) rotate(${rz}deg) scale(${z})`;world.style.filter=wb>1?`blur(${wb.toFixed(1)}px)`:'';
+ let fa=0;FLASHES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d)fa=Math.max(fa,a*(1-(t-t0)/d))});flash.style.opacity=fa;
+ let lo=0,lx=0,lh=0;LEAKS.forEach(([t0,d,hue])=>{if(t>=t0&&t<t0+d){const p=(t-t0)/d;lo=Math.max(lo,Math.sin(p*Math.PI));lx=p;lh=hue}});
+ leakEl.style.opacity=lo*.85;if(lo>0)leakEl.style.background=`radial-gradient(ellipse 60% 90% at ${lerp(-10,110,lx)}% ${40+lh*10}%,rgba(255,${150-lh*60},60,.95),rgba(255,${70-lh*30},30,.45) 35%,rgba(0,0,0,0) 70%)`;
+ let bh=0;BARS.forEach(([t0,t1])=>{if(t>=t0&&t<t1+.4)bh=Math.max(bh,Ez.io(P(t,t0,.5))*(1-Ez.io(P(t,t1,.4))))});const bpx=bh*(LS?H*.1:H*.07);barT.style.height=bpx+'px';barB.style.height=bpx+'px';
+ flick.style.opacity=rnd(Math.floor(t*30)*1.3)*.035;
+ gc.style.transform=`translate(${-Math.floor(rnd(Math.floor(t*30))*100)}px,${-Math.floor(rnd(Math.floor(t*30)+3)*100)}px)`;
+ if(CFG.hook){const hd=CFG.hookDur||3.2;hook.style.display=t<hd?'block':'none';if(t<hd){const p=P(t,.0,.35);hook.style.transform=`translateY(${lerp(-40,0,Ez.out(p))}px)`;hook.style.opacity=(t<.05?1:cl(p*3))*(1-P(t,hd-.25,.25))}}
+ capRender(t,cur?cur.caps:true);
+ await Promise.all(proms);
+};
+window.CUES={sfx:SFX,shakes:SHAKES};
+</script></body></html>

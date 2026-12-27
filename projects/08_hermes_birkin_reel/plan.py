@@ -1,0 +1,10 @@
+BP={
+'h1':[(45705,0.5,None,None)],'h2':[(49381,0.5,None,None)],'h3':[(9060,0.5,None,None)],'h4':[(35987,0.3,None,None)],'h5':[(31086,0.5,None,None)],
+'c1':[(23327,3.0,None,None)],'c2':[(13948,0.5,None,None)],'c3':[(41428,0.5,None,None)],'c4':[(47018,0.5,None,None)],'c5':[(47006,2.0,None,None)],
+'s1':[(31086,3.0,None,None)],'s2':[(4145,0.5,None,None)],'s3':[(12528,0.5,None,None),(32433,0.5,'haath',None)],'s4':[(34499,0.5,None,None)],
+'s5':[(34213,0.5,None,None)],'s6':[(47005,0.5,None,None)],'s7':[(47005,2.0,None,None)],'s8':[(9119,0.5,None,None)],
+'s9':[(51216,0.5,None,None)],'s10':[(15914,0.5,None,None)],'s11':[(1841,0.5,None,None),(15999,0.5,'joote',None),(3672,0.5,'ghadiyan',None)],'s12':[(23412,0.5,None,None)],
+'r1':[(47016,0.5,None,None)],'r2':[(18249,0.5,None,None)],'r3':[(34611,0.5,None,None)],'r4':[(47926,0.5,None,None)],
+'r5':[(47602,0.5,None,None)],'r6':[(46820,0.5,None,None)],'r7':[(47602,3.0,None,None)],
+'e1':[(48216,0.5,None,None),(21326,0.5,'customer',None)],'e2':[(28888,0.5,None,None)],'e3':[(44070,0.5,None,None),(51217,0.5,'customers',None)],'#END':[(17149,0.5,None,None)],
+}

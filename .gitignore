@@ -1,0 +1,16 @@
+# Heavy media is NOT stored in git (GitHub limit 100 MB/file). Keep masters on Drive / external disk.
+*.mp4
+*.mov
+*.MOV
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.opus
+node_modules/
+build/
+__pycache__/
+*.pyc
+.DS_Store

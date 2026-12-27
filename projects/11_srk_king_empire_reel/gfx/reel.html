@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:Serif;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Serif;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#08070b}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1a1722 0%,#0b0a0f 60%,#050407 100%)}
+#bgglow{position:absolute;width:70%;height:70%;left:15%;top:10%;border-radius:50%;filter:blur(160px);opacity:.28}
+#brl{position:absolute;inset:-3%;}
+#br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.88) brightness(.92)}
+#grade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,90,110,.55),rgba(0,0,0,0) 45%,rgba(255,140,50,.45));mix-blend-mode:soft-light;opacity:.7}
+#dim{position:absolute;inset:0;background:#05040a}
+#gfx{position:absolute;inset:0}
+.scene{position:absolute;inset:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.anton{font-family:Anton;text-transform:uppercase;line-height:1;letter-spacing:.5px}
+.mont{font-family:Mont;font-weight:900}
+.inter{font-family:Inter;font-weight:700}
+.hand{font-family:Hand;font-weight:700;line-height:1}
+.marker{font-family:Marker;line-height:1.05}
+.serif{font-family:Serif;font-weight:900;line-height:1.05}
+.mono{font-family:Mono;font-weight:700}
+.ico svg{width:100%;height:100%;display:block}
+.sh{text-shadow:0 4px 24px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.6)}
+.paper{position:absolute;background-color:#efe9dc;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .18 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),linear-gradient(170deg,rgba(255,255,255,.35),rgba(0,0,0,.06));box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35);color:#1d1b18}
+.chip{display:inline-block;padding:.35em .8em .3em;border-radius:.35em;font-family:Inter;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tape{position:absolute;width:150px;height:44px;background:rgba(240,230,200,.62);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pol{position:absolute;background:#fbfaf6;padding:16px 16px 0;box-shadow:0 25px 60px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.4)}
+.pol img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.05) saturate(.9) sepia(.08)}
+.pol .cap{font-family:Hand;font-weight:700;color:#222;text-align:center;padding:10px 0 14px;line-height:1}
+.sticky{position:absolute;background:linear-gradient(160deg,#ffe866,#f7d42c);box-shadow:0 22px 40px rgba(0,0,0,.5),inset 0 -12px 20px rgba(0,0,0,.06);color:#1a1a1a;font-family:Marker;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.stamp{position:absolute;font-family:Anton;text-transform:uppercase;letter-spacing:3px;padding:10px 26px 4px;border:8px solid;border-radius:12px;line-height:1;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.08' numOctaves='3'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 0 1 1'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)' fill='black'/></svg>");white-space:nowrap}
+.cut{position:absolute;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+#bars{position:absolute;inset:0;pointer-events:none}
+#barT,#barB{position:absolute;left:0;right:0;background:#000;height:0}
+#barT{top:0}#barB{bottom:0}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(0,0,0,.62) 100%)}
+#grain{position:absolute;left:-100px;top:-100px;opacity:.07;mix-blend-mode:overlay}
+#flick{position:absolute;inset:0;background:#000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#caps{position:absolute;left:0;right:0;text-align:center}
+.capL{bottom:58px;font-family:Inter;font-weight:700;font-size:42px;color:#fff;letter-spacing:.2px;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.8)}
+.capL span{background:rgba(0,0,0,.38);padding:4px 16px 6px;border-radius:8px;-webkit-box-decoration-break:clone}
+.capP{top:1390px;padding:0 60px;font-family:Mont;font-weight:900;font-size:76px;line-height:1.12;color:#fff;text-transform:uppercase;text-shadow:0 6px 0 rgba(0,0,0,.65),0 0 30px rgba(0,0,0,.85);-webkit-text-stroke:3px rgba(0,0,0,.45);paint-order:stroke fill}
+.capP span{display:inline-block;margin:0 14px}
+#hook{position:absolute;left:0;right:0;top:120px;text-align:center}
+</style></head>
+<body><div id="stage">
+ <div id="world">
+  <div id="bg"><div id="bgglow"></div></div>
+  <div id="brl"><img id="br"></div>
+  <div id="grade"></div>
+  <div id="dim"></div>
+  <div id="gfx"></div>
+ </div>
+ <div id="leak"></div>
+ <div id="vig"></div>
+ <div id="bars"><div id="barT"></div><div id="barB"></div></div>
+ <div id="caps"></div>
+ <div id="hook"></div>
+ <canvas id="grain"></canvas>
+ <div id="flick"></div>
+ <div id="flash"></div>
+</div>
+<script>
+const CFG={"W":1080,"H":1920,"O":"P","name":"reel","hook":"SRK KE <span style=\"color:#f3c646\">₹7,300 CR</span> KA ASLI RAAZ","hookDur":3.4};const LOGOS={};const ICONS={"crown":"<svg\n  class=\"lucide lucide-crown\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" />\n  <path d=\"M5 21h14\" />\n</svg>","film":"<svg\n  class=\"lucide lucide-film\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />\n  <path d=\"M7 3v18\" />\n  <path d=\"M3 7.5h4\" />\n  <path d=\"M3 12h18\" />\n  <path d=\"M3 16.5h4\" />\n  <path d=\"M17 3v18\" />\n  <path d=\"M17 7.5h4\" />\n  <path d=\"M17 16.5h4\" />\n</svg>","clapperboard":"<svg\n  class=\"lucide lucide-clapperboard\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m12.296 3.464 3.02 3.956\" />\n  <path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\" />\n  <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n  <path d=\"m6.18 5.276 3.1 3.899\" />\n</svg>","trophy":"<svg\n  class=\"lucide lucide-trophy\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" />\n  <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" />\n  <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" />\n  <path d=\"M4 22h16\" />\n  <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" />\n  <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />\n</svg>","banknote":"<svg\n  class=\"lucide lucide-banknote\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <path d=\"M6 12h.01M18 12h.01\" />\n</svg>","globe":"<svg\n  class=\"lucide lucide-globe\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n  <path d=\"M2 12h20\" />\n</svg>","satellite-dish":"<svg\n  class=\"lucide lucide-satellite-dish\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 12a6 6 0 0 0-6-6\" />\n  <path d=\"M2.824 10.459a8 8 0 0 0 10.717 10.717c.558-.276.623-1.012.183-1.452l-9.448-9.448c-.44-.44-1.176-.375-1.452.183\" />\n  <path d=\"M22 12A10 10 0 0 0 12 2\" />\n  <path d=\"m9 15 4-4\" />\n</svg>","tv":"<svg\n  class=\"lucide lucide-tv\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m17 2-5 5-5-5\" />\n  <rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" />\n</svg>","music":"<svg\n  class=\"lucide lucide-music\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19\" />\n  <circle cx=\"18\" cy=\"16\" r=\"3\" />\n  <circle cx=\"6\" cy=\"19\" r=\"3\" />\n</svg>","sparkles":"<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>","wand-sparkles":"<svg\n  class=\"lucide lucide-wand-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\" />\n  <path d=\"m14 7 3 3\" />\n  <path d=\"M5 6v4\" />\n  <path d=\"M19 14v4\" />\n  <path d=\"M10 2v2\" />\n  <path d=\"M7 8H3\" />\n  <path d=\"M21 16h-4\" />\n  <path d=\"M11 3H9\" />\n</svg>","building-2":"<svg\n  class=\"lucide lucide-building-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 12h4\" />\n  <path d=\"M10 8h4\" />\n  <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" />\n  <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" />\n  <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />\n</svg>","briefcase":"<svg\n  class=\"lucide lucide-briefcase\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" />\n  <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />\n</svg>","handshake":"<svg\n  class=\"lucide lucide-handshake\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" />\n  <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" />\n  <path d=\"m21 3 1 11h-2\" />\n  <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" />\n  <path d=\"M3 4h8\" />\n</svg>","percent":"<svg\n  class=\"lucide lucide-percent\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" />\n  <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" />\n  <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />\n</svg>","trending-up":"<svg\n  class=\"lucide lucide-trending-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 7h6v6\" />\n  <path d=\"m22 7-8.5 8.5-5-5L2 17\" />\n</svg>","users":"<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>","user":"<svg\n  class=\"lucide lucide-user\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" />\n</svg>","lock":"<svg\n  class=\"lucide lucide-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />\n</svg>","circle-x":"<svg\n  class=\"lucide lucide-circle-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m15 9-6 6\" />\n  <path d=\"m9 9 6 6\" />\n</svg>","circle-check":"<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>","log-out":"<svg\n  class=\"lucide lucide-log-out\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m16 17 5-5-5-5\" />\n  <path d=\"M21 12H9\" />\n  <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />\n</svg>","wallet":"<svg\n  class=\"lucide lucide-wallet\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />\n</svg>","gem":"<svg\n  class=\"lucide lucide-gem\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" />\n  <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" />\n  <path d=\"M2 9h20\" />\n</svg>","x":"<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>","check":"<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>"};const TL={
+"duration": 94.981,
+"segs": [
+{
+"id": "h1",
+"start": 0.038,
+"end": 3.152,
+"text": "Aaj poora India Shah Rukh Khan ki nayi film King ke baare mein baat kar raha hai —"
+},
+{
+"id": "h2",
+"start": 3.429,
+"end": 4.552,
+"text": "par 99% logon ko"
+},
+{
+"id": "h3",
+"start": 4.733,
+"end": 6.114,
+"text": "ye nahi pata ki SRK ki"
+},
+{
+"id": "h4",
+"start": 6.286,
+"end": 8.419,
+"text": "₹7,300+ crore ki wealth"
+},
+{
+"id": "h5",
+"start": 8.59,
+"end": 10.057,
+"text": "sirf acting fees se nahi bani!"
+},
+{
+"id": "c1",
+"start": 10.714,
+"end": 11.924,
+"text": "Hurun India Rich List"
+},
+{
+"id": "c2",
+"start": 12.133,
+"end": 12.867,
+"text": "2024"
+},
+{
+"id": "c3",
+"start": 13.076,
+"end": 15.638,
+"text": "mein jab SRK ne ₹7,300 crore ke saath"
+},
+{
+"id": "c4",
+"start": 15.81,
+"end": 16.4,
+"text": "debut kiya,"
+},
+{
+"id": "c5",
+"start": 16.648,
+"end": 19.276,
+"text": "toh asli wealth ka raaz unki films ka salary cheque nahi tha —"
+},
+{
+"id": "c6",
+"start": 19.524,
+"end": 20.971,
+"text": "balki teen silent business engines the!"
+},
+{
+"id": "a1",
+"start": 21.629,
+"end": 24.229,
+"text": "Pehla engine — Red Chillies Entertainment & Profit Sharing."
+},
+{
+"id": "a2",
+"start": 24.79,
+"end": 27.99,
+"text": "Aam actors ₹50–100 crore fee lete hain aur chal dete hain."
+},
+{
+"id": "a3",
+"start": 28.505,
+"end": 30.162,
+"text": "SRK aksar upfront fee chhod kar"
+},
+{
+"id": "a4",
+"start": 30.371,
+"end": 32.695,
+"text": "co-producer aur backend profit-share ban jaate hain —"
+},
+{
+"id": "a5",
+"start": 32.971,
+"end": 34.857,
+"text": "jaise Jawan aur ab King!"
+},
+{
+"id": "a6",
+"start": 35.419,
+"end": 43.019,
+"text": "Isse film ke OTT, satellite aur music rights ka permanent Intellectual Property unhi ke paas rehta hai — jo agle 20 saal tak paisa banata hai!"
+},
+{
+"id": "b1",
+"start": 43.724,
+"end": 45.552,
+"text": "Doosra engine — Red Chillies VFX."
+},
+{
+"id": "b2",
+"start": 46.067,
+"end": 48.39,
+"text": "Logon ko laga Ra.One aur Zero par kharcha waste hua."
+},
+{
+"id": "b3",
+"start": 48.81,
+"end": 49.505,
+"text": "Par SRK ne"
+},
+{
+"id": "b4",
+"start": 49.676,
+"end": 57.067,
+"text": "usi R&D se India ka top B2B VFX studio bana diya — jo doosre producers ki filmon ke liye kaam karke saal bhar revenue kamata hai!"
+},
+{
+"id": "k1",
+"start": 57.771,
+"end": 60.048,
+"text": "Aur teesra — sabse bada jackpot: Kolkata Knight Riders!"
+},
+{
+"id": "k2",
+"start": 60.562,
+"end": 65.362,
+"text": "2008 mein SRK aur Mehta Group ne KKR ko $75 million mein kharida tha."
+},
+{
+"id": "k3",
+"start": 65.876,
+"end": 69.59,
+"text": "Aaj BCCI ke ₹48,390 crore media rights ke baad,"
+},
+{
+"id": "k4",
+"start": 69.819,
+"end": 74.781,
+"text": "wahi ek decision aur unki 4 global Knight Riders teams — India, US, UAE, Caribbean —"
+},
+{
+"id": "k5",
+"start": 75.029,
+"end": 76.467,
+"text": "unki wealth ka sabse bada pillar hain!"
+},
+{
+"id": "e1",
+"start": 77.171,
+"end": 79.514,
+"text": "2018 se 2023 tak SRK ne"
+},
+{
+"id": "e2",
+"start": 79.695,
+"end": 81.162,
+"text": "4 saal koi lead film nahi ki —"
+},
+{
+"id": "e3",
+"start": 81.41,
+"end": 82.752,
+"text": "phir bhi unka empire badhta gaya,"
+},
+{
+"id": "e4",
+"start": 83.0,
+"end": 85.6,
+"text": "kyunki unhone Venky Mysore jaise corporate CEO"
+},
+{
+"id": "e5",
+"start": 85.771,
+"end": 86.695,
+"text": "ko appoint kiya tha."
+},
+{
+"id": "e6",
+"start": 87.4,
+"end": 92.314,
+"text": "Yaad rakhna: Salary aapko ameer bana sakti hai — par Equity aur Intellectual Property aapko \"King\" banati hai."
+},
+{
+"id": "#END",
+"start": 92.695,
+"end": 94.981,
+"silent": true
+}
+],
+"words": [
+{
+"w": "Aaj",
+"s": 0.038,
+"e": 0.18,
+"seg": "h1"
+},
+{
+"w": "poora",
+"s": 0.18,
+"e": 0.415,
+"seg": "h1"
+},
+{
+"w": "India",
+"s": 0.415,
+"e": 0.651,
+"seg": "h1"
+},
+{
+"w": "Shah",
+"s": 0.651,
+"e": 0.84,
+"seg": "h1"
+},
+{
+"w": "Rukh",
+"s": 0.84,
+"e": 1.029,
+"seg": "h1"
+},
+{
+"w": "Khan",
+"s": 1.029,
+"e": 1.218,
+"seg": "h1"
+},
+{
+"w": "ki",
+"s": 1.218,
+"e": 1.312,
+"seg": "h1"
+},
+{
+"w": "nayi",
+"s": 1.312,
+"e": 1.501,
+"seg": "h1"
+},
+{
+"w": "film",
+"s": 1.501,
+"e": 1.69,
+"seg": "h1"
+},
+{
+"w": "King",
+"s": 1.69,
+"e": 1.878,
+"seg": "h1"
+},
+{
+"w": "ke",
+"s": 1.878,
+"e": 1.972,
+"seg": "h1"
+},
+{
+"w": "baare",
+"s": 1.972,
+"e": 2.209,
+"seg": "h1"
+},
+{
+"w": "mein",
+"s": 2.209,
+"e": 2.397,
+"seg": "h1"
+},
+{
+"w": "baat",
+"s": 2.397,
+"e": 2.586,
+"seg": "h1"
+},
+{
+"w": "kar",
+"s": 2.586,
+"e": 2.728,
+"seg": "h1"
+},
+{
+"w": "raha",
+"s": 2.728,
+"e": 2.916,
+"seg": "h1"
+},
+{
+"w": "hai",
+"s": 2.916,
+"e": 3.058,
+"seg": "h1"
+},
+{
+"w": "—",
+"s": 3.058,
+"e": 3.152,
+"seg": "h1"
+},
+{
+"w": "par",
+"s": 3.429,
+"e": 3.639,
+"seg": "h2"
+},
+{
+"w": "99%",
+"s": 3.639,
+"e": 4.061,
+"seg": "h2"
+},
+{
+"w": "logon",
+"s": 4.061,
+"e": 4.412,
+"seg": "h2"
+},
+{
+"w": "ko",
+"s": 4.412,
+"e": 4.552,
+"seg": "h2"
+},
+{
+"w": "ye",
+"s": 4.733,
+"e": 4.896,
+"seg": "h3"
+},
+{
+"w": "nahi",
+"s": 4.896,
+"e": 5.221,
+"seg": "h3"
+},
+{
+"w": "pata",
+"s": 5.221,
+"e": 5.546,
+"seg": "h3"
+},
+{
+"w": "ki",
+"s": 5.546,
+"e": 5.709,
+"seg": "h3"
+},
+{
+"w": "SRK",
+"s": 5.709,
+"e": 5.951,
+"seg": "h3"
+},
+{
+"w": "ki",
+"s": 5.951,
+"e": 6.114,
+"seg": "h3"
+},
+{
+"w": "₹7,300+",
+"s": 6.286,
+"e": 7.098,
+"seg": "h4"
+},
+{
+"w": "crore",
+"s": 7.098,
+"e": 7.607,
+"seg": "h4"
+},
+{
+"w": "ki",
+"s": 7.607,
+"e": 7.81,
+"seg": "h4"
+},
+{
+"w": "wealth",
+"s": 7.81,
+"e": 8.419,
+"seg": "h4"
+},
+{
+"w": "sirf",
+"s": 8.59,
+"e": 8.835,
+"seg": "h5"
+},
+{
+"w": "acting",
+"s": 8.835,
+"e": 9.202,
+"seg": "h5"
+},
+{
+"w": "fees",
+"s": 9.202,
+"e": 9.446,
+"seg": "h5"
+},
+{
+"w": "se",
+"s": 9.446,
+"e": 9.569,
+"seg": "h5"
+},
+{
+"w": "nahi",
+"s": 9.569,
+"e": 9.812,
+"seg": "h5"
+},
+{
+"w": "bani!",
+"s": 9.812,
+"e": 10.057,
+"seg": "h5"
+},
+{
+"w": "Hurun",
+"s": 10.714,
+"e": 11.05,
+"seg": "c1"
+},
+{
+"w": "India",
+"s": 11.05,
+"e": 11.387,
+"seg": "c1"
+},
+{
+"w": "Rich",
+"s": 11.387,
+"e": 11.655,
+"seg": "c1"
+},
+{
+"w": "List",
+"s": 11.655,
+"e": 11.924,
+"seg": "c1"
+},
+{
+"w": "2024",
+"s": 12.133,
+"e": 12.867,
+"seg": "c2"
+},
+{
+"w": "mein",
+"s": 13.076,
+"e": 13.396,
+"seg": "c3"
+},
+{
+"w": "jab",
+"s": 13.396,
+"e": 13.636,
+"seg": "c3"
+},
+{
+"w": "SRK",
+"s": 13.636,
+"e": 13.877,
+"seg": "c3"
+},
+{
+"w": "ne",
+"s": 13.877,
+"e": 14.037,
+"seg": "c3"
+},
+{
+"w": "₹7,300",
+"s": 14.037,
+"e": 14.677,
+"seg": "c3"
+},
+{
+"w": "crore",
+"s": 14.677,
+"e": 15.078,
+"seg": "c3"
+},
+{
+"w": "ke",
+"s": 15.078,
+"e": 15.238,
+"seg": "c3"
+},
+{
+"w": "saath",
+"s": 15.238,
+"e": 15.638,
+"seg": "c3"
+},
+{
+"w": "debut",
+"s": 15.81,
+"e": 16.137,
+"seg": "c4"
+},
+{
+"w": "kiya,",
+"s": 16.137,
+"e": 16.4,
+"seg": "c4"
+},
+{
+"w": "toh",
+"s": 16.648,
+"e": 16.802,
+"seg": "c5"
+},
+{
+"w": "asli",
+"s": 16.802,
+"e": 17.009,
+"seg": "c5"
+},
+{
+"w": "wealth",
+"s": 17.009,
+"e": 17.318,
+"seg": "c5"
+},
+{
+"w": "ka",
+"s": 17.318,
+"e": 17.421,
+"seg": "c5"
+},
+{
+"w": "raaz",
+"s": 17.421,
+"e": 17.627,
+"seg": "c5"
+},
+{
+"w": "unki",
+"s": 17.627,
+"e": 17.833,
+"seg": "c5"
+},
+{
+"w": "films",
+"s": 17.833,
+"e": 18.09,
+"seg": "c5"
+},
+{
+"w": "ka",
+"s": 18.09,
+"e": 18.194,
+"seg": "c5"
+},
+{
+"w": "salary",
+"s": 18.194,
+"e": 18.503,
+"seg": "c5"
+},
+{
+"w": "cheque",
+"s": 18.503,
+"e": 18.812,
+"seg": "c5"
+},
+{
+"w": "nahi",
+"s": 18.812,
+"e": 19.018,
+"seg": "c5"
+},
+{
+"w": "tha",
+"s": 19.018,
+"e": 19.173,
+"seg": "c5"
+},
+{
+"w": "—",
+"s": 19.173,
+"e": 19.276,
+"seg": "c5"
+},
+{
+"w": "balki",
+"s": 19.524,
+"e": 19.743,
+"seg": "c6"
+},
+{
+"w": "teen",
+"s": 19.743,
+"e": 19.919,
+"seg": "c6"
+},
+{
+"w": "silent",
+"s": 19.919,
+"e": 20.182,
+"seg": "c6"
+},
+{
+"w": "business",
+"s": 20.182,
+"e": 20.532,
+"seg": "c6"
+},
+{
+"w": "engines",
+"s": 20.532,
+"e": 20.84,
+"seg": "c6"
+},
+{
+"w": "the!",
+"s": 20.84,
+"e": 20.971,
+"seg": "c6"
+},
+{
+"w": "Pehla",
+"s": 21.629,
+"e": 21.879,
+"seg": "a1"
+},
+{
+"w": "engine",
+"s": 21.879,
+"e": 22.179,
+"seg": "a1"
+},
+{
+"w": "—",
+"s": 22.179,
+"e": 22.279,
+"seg": "a1"
+},
+{
+"w": "Red",
+"s": 22.279,
+"e": 22.429,
+"seg": "a1"
+},
+{
+"w": "Chillies",
+"s": 22.429,
+"e": 22.829,
+"seg": "a1"
+},
+{
+"w": "Entertainment",
+"s": 22.829,
+"e": 23.479,
+"seg": "a1"
+},
+{
+"w": "&",
+"s": 23.479,
+"e": 23.579,
+"seg": "a1"
+},
+{
+"w": "Profit",
+"s": 23.579,
+"e": 23.879,
+"seg": "a1"
+},
+{
+"w": "Sharing.",
+"s": 23.879,
+"e": 24.229,
+"seg": "a1"
+},
+{
+"w": "Aam",
+"s": 24.79,
+"e": 24.987,
+"seg": "a2"
+},
+{
+"w": "actors",
+"s": 24.987,
+"e": 25.378,
+"seg": "a2"
+},
+{
+"w": "₹50–100",
+"s": 25.378,
+"e": 25.966,
+"seg": "a2"
+},
+{
+"w": "crore",
+"s": 25.966,
+"e": 26.292,
+"seg": "a2"
+},
+{
+"w": "fee",
+"s": 26.292,
+"e": 26.489,
+"seg": "a2"
+},
+{
+"w": "lete",
+"s": 26.489,
+"e": 26.75,
+"seg": "a2"
+},
+{
+"w": "hain",
+"s": 26.75,
+"e": 27.01,
+"seg": "a2"
+},
+{
+"w": "aur",
+"s": 27.01,
+"e": 27.207,
+"seg": "a2"
+},
+{
+"w": "chal",
+"s": 27.207,
+"e": 27.468,
+"seg": "a2"
+},
+{
+"w": "dete",
+"s": 27.468,
+"e": 27.73,
+"seg": "a2"
+},
+{
+"w": "hain.",
+"s": 27.73,
+"e": 27.99,
+"seg": "a2"
+},
+{
+"w": "SRK",
+"s": 28.505,
+"e": 28.696,
+"seg": "a3"
+},
+{
+"w": "aksar",
+"s": 28.696,
+"e": 29.014,
+"seg": "a3"
+},
+{
+"w": "upfront",
+"s": 29.014,
+"e": 29.461,
+"seg": "a3"
+},
+{
+"w": "fee",
+"s": 29.461,
+"e": 29.652,
+"seg": "a3"
+},
+{
+"w": "chhod",
+"s": 29.652,
+"e": 29.97,
+"seg": "a3"
+},
+{
+"w": "kar",
+"s": 29.97,
+"e": 30.162,
+"seg": "a3"
+},
+{
+"w": "co-producer",
+"s": 30.371,
+"e": 30.888,
+"seg": "a4"
+},
+{
+"w": "aur",
+"s": 30.888,
+"e": 31.043,
+"seg": "a4"
+},
+{
+"w": "backend",
+"s": 31.043,
+"e": 31.404,
+"seg": "a4"
+},
+{
+"w": "profit-share",
+"s": 31.404,
+"e": 31.972,
+"seg": "a4"
+},
+{
+"w": "ban",
+"s": 31.972,
+"e": 32.128,
+"seg": "a4"
+},
+{
+"w": "jaate",
+"s": 32.128,
+"e": 32.386,
+"seg": "a4"
+},
+{
+"w": "hain",
+"s": 32.386,
+"e": 32.592,
+"seg": "a4"
+},
+{
+"w": "—",
+"s": 32.592,
+"e": 32.695,
+"seg": "a4"
+},
+{
+"w": "jaise",
+"s": 32.971,
+"e": 33.468,
+"seg": "a5"
+},
+{
+"w": "Jawan",
+"s": 33.468,
+"e": 33.964,
+"seg": "a5"
+},
+{
+"w": "aur",
+"s": 33.964,
+"e": 34.262,
+"seg": "a5"
+},
+{
+"w": "ab",
+"s": 34.262,
+"e": 34.46,
+"seg": "a5"
+},
+{
+"w": "King!",
+"s": 34.46,
+"e": 34.857,
+"seg": "a5"
+},
+{
+"w": "Isse",
+"s": 35.419,
+"e": 35.674,
+"seg": "a6"
+},
+{
+"w": "film",
+"s": 35.674,
+"e": 35.93,
+"seg": "a6"
+},
+{
+"w": "ke",
+"s": 35.93,
+"e": 36.058,
+"seg": "a6"
+},
+{
+"w": "OTT,",
+"s": 36.058,
+"e": 36.25,
+"seg": "a6"
+},
+{
+"w": "satellite",
+"s": 36.25,
+"e": 36.824,
+"seg": "a6"
+},
+{
+"w": "aur",
+"s": 36.824,
+"e": 37.016,
+"seg": "a6"
+},
+{
+"w": "music",
+"s": 37.016,
+"e": 37.335,
+"seg": "a6"
+},
+{
+"w": "rights",
+"s": 37.335,
+"e": 37.718,
+"seg": "a6"
+},
+{
+"w": "ka",
+"s": 37.718,
+"e": 37.846,
+"seg": "a6"
+},
+{
+"w": "permanent",
+"s": 37.846,
+"e": 38.421,
+"seg": "a6"
+},
+{
+"w": "Intellectual",
+"s": 38.421,
+"e": 39.188,
+"seg": "a6"
+},
+{
+"w": "Property",
+"s": 39.188,
+"e": 39.698,
+"seg": "a6"
+},
+{
+"w": "unhi",
+"s": 39.698,
+"e": 39.953,
+"seg": "a6"
+},
+{
+"w": "ke",
+"s": 39.953,
+"e": 40.081,
+"seg": "a6"
+},
+{
+"w": "paas",
+"s": 40.081,
+"e": 40.337,
+"seg": "a6"
+},
+{
+"w": "rehta",
+"s": 40.337,
+"e": 40.656,
+"seg": "a6"
+},
+{
+"w": "hai",
+"s": 40.656,
+"e": 40.848,
+"seg": "a6"
+},
+{
+"w": "—",
+"s": 40.848,
+"e": 40.975,
+"seg": "a6"
+},
+{
+"w": "jo",
+"s": 40.975,
+"e": 41.103,
+"seg": "a6"
+},
+{
+"w": "agle",
+"s": 41.103,
+"e": 41.359,
+"seg": "a6"
+},
+{
+"w": "20",
+"s": 41.359,
+"e": 41.678,
+"seg": "a6"
+},
+{
+"w": "saal",
+"s": 41.678,
+"e": 41.933,
+"seg": "a6"
+},
+{
+"w": "tak",
+"s": 41.933,
+"e": 42.125,
+"seg": "a6"
+},
+{
+"w": "paisa",
+"s": 42.125,
+"e": 42.445,
+"seg": "a6"
+},
+{
+"w": "banata",
+"s": 42.445,
+"e": 42.828,
+"seg": "a6"
+},
+{
+"w": "hai!",
+"s": 42.828,
+"e": 43.019,
+"seg": "a6"
+},
+{
+"w": "Doosra",
+"s": 43.724,
+"e": 44.115,
+"seg": "b1"
+},
+{
+"w": "engine",
+"s": 44.115,
+"e": 44.508,
+"seg": "b1"
+},
+{
+"w": "—",
+"s": 44.508,
+"e": 44.638,
+"seg": "b1"
+},
+{
+"w": "Red",
+"s": 44.638,
+"e": 44.834,
+"seg": "b1"
+},
+{
+"w": "Chillies",
+"s": 44.834,
+"e": 45.356,
+"seg": "b1"
+},
+{
+"w": "VFX.",
+"s": 45.356,
+"e": 45.552,
+"seg": "b1"
+},
+{
+"w": "Logon",
+"s": 46.067,
+"e": 46.35,
+"seg": "b2"
+},
+{
+"w": "ko",
+"s": 46.35,
+"e": 46.464,
+"seg": "b2"
+},
+{
+"w": "laga",
+"s": 46.464,
+"e": 46.69,
+"seg": "b2"
+},
+{
+"w": "Ra.One",
+"s": 46.69,
+"e": 46.973,
+"seg": "b2"
+},
+{
+"w": "aur",
+"s": 46.973,
+"e": 47.144,
+"seg": "b2"
+},
+{
+"w": "Zero",
+"s": 47.144,
+"e": 47.37,
+"seg": "b2"
+},
+{
+"w": "par",
+"s": 47.37,
+"e": 47.54,
+"seg": "b2"
+},
+{
+"w": "kharcha",
+"s": 47.54,
+"e": 47.937,
+"seg": "b2"
+},
+{
+"w": "waste",
+"s": 47.937,
+"e": 48.221,
+"seg": "b2"
+},
+{
+"w": "hua.",
+"s": 48.221,
+"e": 48.39,
+"seg": "b2"
+},
+{
+"w": "Par",
+"s": 48.81,
+"e": 49.07,
+"seg": "b3"
+},
+{
+"w": "SRK",
+"s": 49.07,
+"e": 49.331,
+"seg": "b3"
+},
+{
+"w": "ne",
+"s": 49.331,
+"e": 49.505,
+"seg": "b3"
+},
+{
+"w": "usi",
+"s": 49.676,
+"e": 49.886,
+"seg": "b4"
+},
+{
+"w": "R&D",
+"s": 49.886,
+"e": 50.025,
+"seg": "b4"
+},
+{
+"w": "se",
+"s": 50.025,
+"e": 50.164,
+"seg": "b4"
+},
+{
+"w": "India",
+"s": 50.164,
+"e": 50.513,
+"seg": "b4"
+},
+{
+"w": "ka",
+"s": 50.513,
+"e": 50.652,
+"seg": "b4"
+},
+{
+"w": "top",
+"s": 50.652,
+"e": 50.862,
+"seg": "b4"
+},
+{
+"w": "B2B",
+"s": 50.862,
+"e": 51.28,
+"seg": "b4"
+},
+{
+"w": "VFX",
+"s": 51.28,
+"e": 51.489,
+"seg": "b4"
+},
+{
+"w": "studio",
+"s": 51.489,
+"e": 51.908,
+"seg": "b4"
+},
+{
+"w": "bana",
+"s": 51.908,
+"e": 52.186,
+"seg": "b4"
+},
+{
+"w": "diya",
+"s": 52.186,
+"e": 52.465,
+"seg": "b4"
+},
+{
+"w": "—",
+"s": 52.465,
+"e": 52.605,
+"seg": "b4"
+},
+{
+"w": "jo",
+"s": 52.605,
+"e": 52.744,
+"seg": "b4"
+},
+{
+"w": "doosre",
+"s": 52.744,
+"e": 53.162,
+"seg": "b4"
+},
+{
+"w": "producers",
+"s": 53.162,
+"e": 53.79,
+"seg": "b4"
+},
+{
+"w": "ki",
+"s": 53.79,
+"e": 53.93,
+"seg": "b4"
+},
+{
+"w": "filmon",
+"s": 53.93,
+"e": 54.348,
+"seg": "b4"
+},
+{
+"w": "ke",
+"s": 54.348,
+"e": 54.487,
+"seg": "b4"
+},
+{
+"w": "liye",
+"s": 54.487,
+"e": 54.766,
+"seg": "b4"
+},
+{
+"w": "kaam",
+"s": 54.766,
+"e": 55.045,
+"seg": "b4"
+},
+{
+"w": "karke",
+"s": 55.045,
+"e": 55.393,
+"seg": "b4"
+},
+{
+"w": "saal",
+"s": 55.393,
+"e": 55.672,
+"seg": "b4"
+},
+{
+"w": "bhar",
+"s": 55.672,
+"e": 55.951,
+"seg": "b4"
+},
+{
+"w": "revenue",
+"s": 55.951,
+"e": 56.439,
+"seg": "b4"
+},
+{
+"w": "kamata",
+"s": 56.439,
+"e": 56.857,
+"seg": "b4"
+},
+{
+"w": "hai!",
+"s": 56.857,
+"e": 57.067,
+"seg": "b4"
+},
+{
+"w": "Aur",
+"s": 57.771,
+"e": 57.92,
+"seg": "k1"
+},
+{
+"w": "teesra",
+"s": 57.92,
+"e": 58.217,
+"seg": "k1"
+},
+{
+"w": "—",
+"s": 58.217,
+"e": 58.316,
+"seg": "k1"
+},
+{
+"w": "sabse",
+"s": 58.316,
+"e": 58.563,
+"seg": "k1"
+},
+{
+"w": "bada",
+"s": 58.563,
+"e": 58.761,
+"seg": "k1"
+},
+{
+"w": "jackpot:",
+"s": 58.761,
+"e": 59.108,
+"seg": "k1"
+},
+{
+"w": "Kolkata",
+"s": 59.108,
+"e": 59.454,
+"seg": "k1"
+},
+{
+"w": "Knight",
+"s": 59.454,
+"e": 59.75,
+"seg": "k1"
+},
+{
+"w": "Riders!",
+"s": 59.75,
+"e": 60.048,
+"seg": "k1"
+},
+{
+"w": "2008",
+"s": 60.562,
+"e": 61.112,
+"seg": "k2"
+},
+{
+"w": "mein",
+"s": 61.112,
+"e": 61.428,
+"seg": "k2"
+},
+{
+"w": "SRK",
+"s": 61.428,
+"e": 61.664,
+"seg": "k2"
+},
+{
+"w": "aur",
+"s": 61.664,
+"e": 61.9,
+"seg": "k2"
+},
+{
+"w": "Mehta",
+"s": 61.9,
+"e": 62.293,
+"seg": "k2"
+},
+{
+"w": "Group",
+"s": 62.293,
+"e": 62.687,
+"seg": "k2"
+},
+{
+"w": "ne",
+"s": 62.687,
+"e": 62.844,
+"seg": "k2"
+},
+{
+"w": "KKR",
+"s": 62.844,
+"e": 63.08,
+"seg": "k2"
+},
+{
+"w": "ko",
+"s": 63.08,
+"e": 63.237,
+"seg": "k2"
+},
+{
+"w": "$75",
+"s": 63.237,
+"e": 63.71,
+"seg": "k2"
+},
+{
+"w": "million",
+"s": 63.71,
+"e": 64.26,
+"seg": "k2"
+},
+{
+"w": "mein",
+"s": 64.26,
+"e": 64.575,
+"seg": "k2"
+},
+{
+"w": "kharida",
+"s": 64.575,
+"e": 65.126,
+"seg": "k2"
+},
+{
+"w": "tha.",
+"s": 65.126,
+"e": 65.362,
+"seg": "k2"
+},
+{
+"w": "Aaj",
+"s": 65.876,
+"e": 66.155,
+"seg": "k3"
+},
+{
+"w": "BCCI",
+"s": 66.155,
+"e": 66.527,
+"seg": "k3"
+},
+{
+"w": "ke",
+"s": 66.527,
+"e": 66.712,
+"seg": "k3"
+},
+{
+"w": "₹48,390",
+"s": 66.712,
+"e": 67.548,
+"seg": "k3"
+},
+{
+"w": "crore",
+"s": 67.548,
+"e": 68.012,
+"seg": "k3"
+},
+{
+"w": "media",
+"s": 68.012,
+"e": 68.476,
+"seg": "k3"
+},
+{
+"w": "rights",
+"s": 68.476,
+"e": 69.033,
+"seg": "k3"
+},
+{
+"w": "ke",
+"s": 69.033,
+"e": 69.219,
+"seg": "k3"
+},
+{
+"w": "baad,",
+"s": 69.219,
+"e": 69.59,
+"seg": "k3"
+},
+{
+"w": "wahi",
+"s": 69.819,
+"e": 70.094,
+"seg": "k4"
+},
+{
+"w": "ek",
+"s": 70.094,
+"e": 70.232,
+"seg": "k4"
+},
+{
+"w": "decision",
+"s": 70.232,
+"e": 70.784,
+"seg": "k4"
+},
+{
+"w": "aur",
+"s": 70.784,
+"e": 70.99,
+"seg": "k4"
+},
+{
+"w": "unki",
+"s": 70.99,
+"e": 71.267,
+"seg": "k4"
+},
+{
+"w": "4",
+"s": 71.267,
+"e": 71.61,
+"seg": "k4"
+},
+{
+"w": "global",
+"s": 71.61,
+"e": 72.025,
+"seg": "k4"
+},
+{
+"w": "Knight",
+"s": 72.025,
+"e": 72.438,
+"seg": "k4"
+},
+{
+"w": "Riders",
+"s": 72.438,
+"e": 72.851,
+"seg": "k4"
+},
+{
+"w": "teams",
+"s": 72.851,
+"e": 73.196,
+"seg": "k4"
+},
+{
+"w": "—",
+"s": 73.196,
+"e": 73.333,
+"seg": "k4"
+},
+{
+"w": "India,",
+"s": 73.333,
+"e": 73.678,
+"seg": "k4"
+},
+{
+"w": "US,",
+"s": 73.678,
+"e": 73.816,
+"seg": "k4"
+},
+{
+"w": "UAE,",
+"s": 73.816,
+"e": 74.023,
+"seg": "k4"
+},
+{
+"w": "Caribbean",
+"s": 74.023,
+"e": 74.643,
+"seg": "k4"
+},
+{
+"w": "—",
+"s": 74.643,
+"e": 74.781,
+"seg": "k4"
+},
+{
+"w": "unki",
+"s": 75.029,
+"e": 75.214,
+"seg": "k5"
+},
+{
+"w": "wealth",
+"s": 75.214,
+"e": 75.492,
+"seg": "k5"
+},
+{
+"w": "ka",
+"s": 75.492,
+"e": 75.586,
+"seg": "k5"
+},
+{
+"w": "sabse",
+"s": 75.586,
+"e": 75.817,
+"seg": "k5"
+},
+{
+"w": "bada",
+"s": 75.817,
+"e": 76.003,
+"seg": "k5"
+},
+{
+"w": "pillar",
+"s": 76.003,
+"e": 76.281,
+"seg": "k5"
+},
+{
+"w": "hain!",
+"s": 76.281,
+"e": 76.467,
+"seg": "k5"
+},
+{
+"w": "2018",
+"s": 77.171,
+"e": 77.855,
+"seg": "e1"
+},
+{
+"w": "se",
+"s": 77.855,
+"e": 78.05,
+"seg": "e1"
+},
+{
+"w": "2023",
+"s": 78.05,
+"e": 78.733,
+"seg": "e1"
+},
+{
+"w": "tak",
+"s": 78.733,
+"e": 79.027,
+"seg": "e1"
+},
+{
+"w": "SRK",
+"s": 79.027,
+"e": 79.319,
+"seg": "e1"
+},
+{
+"w": "ne",
+"s": 79.319,
+"e": 79.514,
+"seg": "e1"
+},
+{
+"w": "4",
+"s": 79.695,
+"e": 79.957,
+"seg": "e2"
+},
+{
+"w": "saal",
+"s": 79.957,
+"e": 80.167,
+"seg": "e2"
+},
+{
+"w": "koi",
+"s": 80.167,
+"e": 80.324,
+"seg": "e2"
+},
+{
+"w": "lead",
+"s": 80.324,
+"e": 80.533,
+"seg": "e2"
+},
+{
+"w": "film",
+"s": 80.533,
+"e": 80.743,
+"seg": "e2"
+},
+{
+"w": "nahi",
+"s": 80.743,
+"e": 80.952,
+"seg": "e2"
+},
+{
+"w": "ki",
+"s": 80.952,
+"e": 81.057,
+"seg": "e2"
+},
+{
+"w": "—",
+"s": 81.057,
+"e": 81.162,
+"seg": "e2"
+},
+{
+"w": "phir",
+"s": 81.41,
+"e": 81.609,
+"seg": "e3"
+},
+{
+"w": "bhi",
+"s": 81.609,
+"e": 81.758,
+"seg": "e3"
+},
+{
+"w": "unka",
+"s": 81.758,
+"e": 81.956,
+"seg": "e3"
+},
+{
+"w": "empire",
+"s": 81.956,
+"e": 82.255,
+"seg": "e3"
+},
+{
+"w": "badhta",
+"s": 82.255,
+"e": 82.553,
+"seg": "e3"
+},
+{
+"w": "gaya,",
+"s": 82.553,
+"e": 82.752,
+"seg": "e3"
+},
+{
+"w": "kyunki",
+"s": 83.0,
+"e": 83.39,
+"seg": "e4"
+},
+{
+"w": "unhone",
+"s": 83.39,
+"e": 83.78,
+"seg": "e4"
+},
+{
+"w": "Venky",
+"s": 83.78,
+"e": 84.105,
+"seg": "e4"
+},
+{
+"w": "Mysore",
+"s": 84.105,
+"e": 84.495,
+"seg": "e4"
+},
+{
+"w": "jaise",
+"s": 84.495,
+"e": 84.82,
+"seg": "e4"
+},
+{
+"w": "corporate",
+"s": 84.82,
+"e": 85.405,
+"seg": "e4"
+},
+{
+"w": "CEO",
+"s": 85.405,
+"e": 85.6,
+"seg": "e4"
+},
+{
+"w": "ko",
+"s": 85.771,
+"e": 85.887,
+"seg": "e5"
+},
+{
+"w": "appoint",
+"s": 85.887,
+"e": 86.291,
+"seg": "e5"
+},
+{
+"w": "kiya",
+"s": 86.291,
+"e": 86.522,
+"seg": "e5"
+},
+{
+"w": "tha.",
+"s": 86.522,
+"e": 86.695,
+"seg": "e5"
+},
+{
+"w": "Yaad",
+"s": 87.4,
+"e": 87.618,
+"seg": "e6"
+},
+{
+"w": "rakhna:",
+"s": 87.618,
+"e": 87.946,
+"seg": "e6"
+},
+{
+"w": "Salary",
+"s": 87.946,
+"e": 88.273,
+"seg": "e6"
+},
+{
+"w": "aapko",
+"s": 88.273,
+"e": 88.547,
+"seg": "e6"
+},
+{
+"w": "ameer",
+"s": 88.547,
+"e": 88.82,
+"seg": "e6"
+},
+{
+"w": "bana",
+"s": 88.82,
+"e": 89.038,
+"seg": "e6"
+},
+{
+"w": "sakti",
+"s": 89.038,
+"e": 89.311,
+"seg": "e6"
+},
+{
+"w": "hai",
+"s": 89.311,
+"e": 89.475,
+"seg": "e6"
+},
+{
+"w": "—",
+"s": 89.475,
+"e": 89.584,
+"seg": "e6"
+},
+{
+"w": "par",
+"s": 89.584,
+"e": 89.748,
+"seg": "e6"
+},
+{
+"w": "Equity",
+"s": 89.748,
+"e": 90.075,
+"seg": "e6"
+},
+{
+"w": "aur",
+"s": 90.075,
+"e": 90.239,
+"seg": "e6"
+},
+{
+"w": "Intellectual",
+"s": 90.239,
+"e": 90.894,
+"seg": "e6"
+},
+{
+"w": "Property",
+"s": 90.894,
+"e": 91.331,
+"seg": "e6"
+},
+{
+"w": "aapko",
+"s": 91.331,
+"e": 91.605,
+"seg": "e6"
+},
+{
+"w": "\"King\"",
+"s": 91.605,
+"e": 91.823,
+"seg": "e6"
+},
+{
+"w": "banati",
+"s": 91.823,
+"e": 92.15,
+"seg": "e6"
+},
+{
+"w": "hai.",
+"s": 92.15,
+"e": 92.314,
+"seg": "e6"
+}
+]
+};const BR=[{"t0":0,"t1":1.64,"c":33312,"o":0.5,"cx":null,"n":"00_33312","frames":52},{"t0":1.64,"t1":3.429,"c":40676,"o":0.5,"cx":null,"n":"01_40676","frames":57},{"t0":3.429,"t1":4.733,"c":25478,"o":0.5,"cx":null,"n":"02_25478","frames":42},{"t0":4.733,"t1":6.6,"c":23000,"o":0.5,"cx":null,"n":"03_23000","frames":59},{"t0":6.6,"t1":8.905,"c":18303,"o":0.5,"cx":null,"n":"04_18303","frames":72},{"t0":8.905,"t1":11.029,"c":23335,"o":0.5,"cx":null,"n":"05_23335","frames":66},{"t0":11.029,"t1":12.448,"c":4813,"o":0.5,"cx":null,"n":"06_4813","frames":46},{"t0":12.448,"t1":13.39,"c":4813,"o":2,"cx":null,"n":"07_4813","frames":31},{"t0":13.39,"t1":15.233,"c":30544,"o":0.5,"cx":null,"n":"08_30544","frames":58},{"t0":15.233,"t1":16.59,"c":26787,"o":0.5,"cx":null,"n":"09_26787","frames":43},{"t0":16.59,"t1":17.429,"c":26787,"o":2.5,"cx":null,"n":"10_26787","frames":28},{"t0":17.429,"t1":18.925,"c":49326,"o":0.5,"cx":null,"n":"11_49326","frames":48},{"t0":18.925,"t1":20.305,"c":18303,"o":3,"cx":null,"n":"12_18303","frames":44},{"t0":20.305,"t1":22.61,"c":31786,"o":0.5,"cx":null,"n":"13_31786","frames":72},{"t0":22.61,"t1":25.771,"c":2860,"o":0.5,"cx":null,"n":"14_2860","frames":98},{"t0":25.771,"t1":29.486,"c":23000,"o":3,"cx":null,"n":"15_23000","frames":114},{"t0":29.486,"t1":31.352,"c":46351,"o":0.5,"cx":null,"n":"16_46351","frames":59},{"t0":31.352,"t1":33.952,"c":46445,"o":0.5,"cx":null,"n":"17_46445","frames":80},{"t0":33.952,"t1":35.391,"c":25478,"o":3,"cx":null,"n":"18_25478","frames":46},{"t0":35.391,"t1":36.4,"c":40676,"o":3,"cx":null,"n":"19_40676","frames":33},{"t0":36.4,"t1":37.18,"c":50610,"o":0.5,"cx":null,"n":"20_50610","frames":26},{"t0":37.18,"t1":38.777,"c":2453,"o":0.5,"cx":null,"n":"21_2453","frames":51},{"t0":38.777,"t1":42.29,"c":28418,"o":0.5,"cx":null,"n":"22_28418","frames":108},{"t0":42.29,"t1":44.705,"c":47016,"o":0.5,"cx":null,"n":"23_47016","frames":75},{"t0":44.705,"t1":47.048,"c":44069,"o":0.5,"cx":null,"n":"24_44069","frames":73},{"t0":47.048,"t1":48.868,"c":13241,"o":0.5,"cx":null,"n":"25_13241","frames":57},{"t0":48.868,"t1":49.79,"c":48288,"o":0.5,"cx":null,"n":"26_48288","frames":31},{"t0":49.79,"t1":50.657,"c":23145,"o":0.5,"cx":null,"n":"27_23145","frames":29},{"t0":50.657,"t1":51.793,"c":23145,"o":2.5,"cx":null,"n":"28_23145","frames":37},{"t0":51.793,"t1":53.675,"c":47208,"o":0.5,"cx":null,"n":"29_47208","frames":59},{"t0":53.675,"t1":58.752,"c":50610,"o":3,"cx":null,"n":"30_50610","frames":155},{"t0":58.752,"t1":60.039,"c":30326,"o":0.5,"cx":null,"n":"31_30326","frames":41},{"t0":60.039,"t1":61.543,"c":9585,"o":0.5,"cx":null,"n":"32_9585","frames":48},{"t0":61.543,"t1":62.831,"c":12233,"o":0.5,"cx":null,"n":"33_12233","frames":41},{"t0":62.831,"t1":64.168,"c":46445,"o":3,"cx":null,"n":"34_46445","frames":43},{"t0":64.168,"t1":66.857,"c":18303,"o":4,"cx":null,"n":"35_18303","frames":84},{"t0":66.857,"t1":68.943,"c":4262,"o":0.5,"cx":null,"n":"36_4262","frames":66},{"t0":68.943,"t1":70.8,"c":2453,"o":3,"cx":null,"n":"37_2453","frames":59},{"t0":70.8,"t1":74.264,"c":46148,"o":0.5,"cx":null,"n":"38_46148","frames":106},{"t0":74.264,"t1":76.01,"c":45037,"o":0.5,"cx":null,"n":"39_45037","frames":55},{"t0":76.01,"t1":78.152,"c":49878,"o":0.5,"cx":null,"n":"40_49878","frames":67},{"t0":78.152,"t1":80.676,"c":13241,"o":3,"cx":null,"n":"41_13241","frames":79},{"t0":80.676,"t1":82.39,"c":16160,"o":0.5,"cx":null,"n":"42_16160","frames":54},{"t0":82.39,"t1":83.981,"c":40654,"o":0.5,"cx":null,"n":"43_40654","frames":51},{"t0":83.981,"t1":86.752,"c":4813,"o":3,"cx":null,"n":"44_4813","frames":86},{"t0":86.752,"t1":88.381,"c":46445,"o":5,"cx":null,"n":"45_46445","frames":52},{"t0":88.381,"t1":90.679,"c":18303,"o":5,"cx":null,"n":"46_18303","frames":72},{"t0":90.679,"t1":92.536,"c":47016,"o":3,"cx":null,"n":"47_47016","frames":59},{"t0":92.536,"t1":93.676,"c":45739,"o":0.5,"cx":null,"n":"48_45739","frames":37},{"t0":93.676,"t1":95.962,"c":48291,"o":1,"cx":null,"n":"49_48291","frames":72}];
+const W=CFG.W,H=CFG.H,LS=CFG.O==='L',DUR=TL.duration;const LP=(a,b)=>LS?a:b;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const P=(t,a,d)=>cl((t-a)/d);const lerp=(a,b,p)=>a+(b-a)*p;
+const Ez={out:p=>1-Math.pow(1-p,3),in:p=>p*p*p,io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+ back:p=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},
+ expo:p=>p===1?1:1-Math.pow(2,-10*p),sine:p=>-(Math.cos(Math.PI*p)-1)/2};
+function rnd(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function noise(t,s){const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return lerp(rnd(i+s*13.7),rnd(i+1+s*13.7),u)*2-1}
+function h(parent,cls,style,html){const e=document.createElement('div');if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!==undefined)e.innerHTML=html;parent.appendChild(e);return e}
+function icon(parent,name,size,color,style='',sw=2){return h(parent,'abs ico',`width:${size}px;height:${size}px;color:${color};${style}`,ICONS[name].replace(/stroke-width="2"/,`stroke-width="${sw}"`))}
+function im(parent,src,cls,style){const e=document.createElement('img');e.src=src;if(cls)e.className=cls;e.style.cssText=style;parent.appendChild(e);return e}
+function S(el,{x=0,y=0,s=1,r=0,o=1,b=0,sx=1,sy=1}={}){el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s*sx},${s*sy})`;el.style.opacity=o;el.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:''}
+function ent(el,t,t0,kind='up',d=.45,extra={}){
+ const p=P(t,t0,d);let st={o:t<t0?0:Ez.out(cl(p*2.2))};const r0=extra.r||0;
+ if(kind==='pop')st.s=lerp(.5,1,Ez.back(p));
+ else if(kind==='up'){st.y=lerp(70,0,Ez.out(p))}
+ else if(kind==='down'){st.y=lerp(-70,0,Ez.out(p))}
+ else if(kind==='left'){st.x=lerp(-140,0,Ez.out(p))}
+ else if(kind==='right'){st.x=lerp(140,0,Ez.out(p))}
+ else if(kind==='zoom'){st.s=lerp(1.35,1,Ez.expo(p))}
+ else if(kind==='slam'){st.s=lerp(2.4,1,Ez.expo(cl(p*1.3)));st.o=t<t0?0:cl(p*6)}
+ else if(kind==='drop'){st.y=lerp(-260,0,Ez.back(p));st.r=lerp(r0-10,r0,Ez.out(p))}
+ else if(kind==='rise'){st.y=lerp(H*.6,0,Ez.expo(p));st.o=t<t0?0:cl(p*4)}
+ else if(kind==='toss'){st.y=lerp(220,0,Ez.out(p));st.x=lerp(-60,0,Ez.out(p));st.r=lerp(r0-14,r0,Ez.back(p));st.s=lerp(1.15,1,Ez.out(p))}
+ Object.assign(st,extra);if(kind==='drop'||kind==='toss')st.r=lerp(r0-(kind==='drop'?10:14),r0,Ez.out(p));S(el,st);return p}
+function out(el,t,t1,d=.25,kind='fade'){if(t>t1){const p=Ez.in(P(t,t1,d));el.style.opacity=String(parseFloat(el.style.opacity||1)*(1-p));
+ if(kind==='down')el.style.transform+=` translateY(${p*260}px)`;if(kind==='up')el.style.transform+=` translateY(${-p*260}px)`;
+ if(kind==='left')el.style.transform+=` translateX(${-p*W*.6}px)`;if(kind==='right')el.style.transform+=` translateX(${p*W*.6}px)`;if(kind==='shrink')el.style.transform+=` scale(${1-p*.4})`}}
+const fmtIN=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const PINK='#fc2779',GREEN='#2fe08a',RED='#ff3b3b',GOLD='#ffd21f',CREAM='#efe9dc',INK='#1d1b18',TEAL='#59e0d0';
+// ---------- timeline helpers ----------
+const SEGS=TL.segs;const ST={};SEGS.forEach((s,i)=>{ST[s.id]={s:i===0?0:s.start,a:s.start,e:s.end,n:SEGS[i+1]?SEGS[i+1].start:DUR,i}});
+const has=id=>id in ST;
+const norm=w=>w.toLowerCase().replace(/[^\w₹°%#+.\-$]/g,'').replace(/[.\-]+$/,'');
+function WT(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].s}
+function WE(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].e}
+const SHAKES=[],FLASHES=[],SFX=[],PUNCH=[],WHIPS=[],LEAKS=[],BARS=[];
+function shakeAt(t0,amp=14,d=.3){SHAKES.push([t0,amp,d])}function flashAt(t0,a=.4,d=.16){FLASHES.push([t0,a,d])}function sfx(t0,name,vol=1){SFX.push([+t0.toFixed(3),name,vol])}
+let CUR_E=null;function punch(t0,z=1.08,t1=null){PUNCH.push([t0,z,t1??CUR_E??t0+2])}function whip(t0,dir=1){WHIPS.push([t0,dir]);sfx(t0-.08,'whoosh2',.45)}function leak(t0,d=.9,hue=0){LEAKS.push([t0,d,hue])}
+function bars(t0,t1){BARS.push([t0,t1])}
+const gfx=document.getElementById('gfx');const SC=[];
+function G(ids,build,opts={}){ids=[].concat(ids).filter(has);if(!ids.length)return;
+ const s=ST[ids[0]].s,e=ST[ids[ids.length-1]].n;const el=h(gfx,'scene','');el.style.display='none';
+ const K={A:[],ids,s,e,in(el,t0,kind,d,extra){this.A.push(t=>ent(el,t,t0,kind,d,extra));return el},out(el,t1,d,kind){this.A.push(t=>out(el,t,t1,d,kind));return el},fn(f){this.A.push(f)}};
+ CUR_E=e;build(el,K,s,e);CUR_E=null;SC.push({s,e,el,K,caps:opts.caps!==false,dim:opts.dim??.25,tint:opts.tint||'#3a2f5a'});}
+// ---------- components ----------
+function T(parent,cls,css,html){return h(parent,'abs '+cls,css,html)}
+function paper(parent,css,torn=false){const e=h(parent,'paper',css);if(torn){let pts=[];for(let i=0;i<=40;i++)pts.push(`${i*2.5}% ${100-rnd(i+7)*2.2}%`);e.style.clipPath=`polygon(0 0,100% 0,${pts.reverse().join(',')})`}return e}
+function polaroid(parent,src,cap,x,y,w,r){const e=h(parent,'pol',`left:${x}px;top:${y}px;width:${w}px`);if(src)im(e,src,'',`aspect-ratio:1/1`);else h(e,'',`width:100%;aspect-ratio:1/1;background:#222`);
+ h(e,'cap',`font-size:${Math.round(w*.11)}px`,cap);h(e,'tape',`left:${w/2-75}px;top:-22px;transform:rotate(${(rnd(x)-.5)*14}deg)`);e._r=r;return e}
+function sticky(parent,html,x,y,w,fs){return h(parent,'sticky',`left:${x}px;top:${y}px;width:${w}px;height:${w}px;font-size:${fs}px;padding:30px`,html)}
+function stamp(parent,text,color,css){return h(parent,'stamp',`color:${color};border-color:${color};${css}`,text)}
+// hand-drawn strokes. returns {el,set(p)}
+function scrib(parent,kind,x,y,w,hh,color=RED,sw=8,seed=1){
+ let d='',d2='';const J=(i,a)=>(rnd(i*3.1+seed)-.5)*a;
+ if(kind==='circle'){const n=42;for(let i=0;i<=n;i++){const a=-0.5+i/n*(Math.PI*2+0.7);const rx=w/2*(1+J(i,.06)+i/n*.05),ry=hh/2*(1+J(i+50,.08)+i/n*.04);d+=(i?'L':'M')+(w/2+Math.cos(a)*rx).toFixed(1)+' '+(hh/2+Math.sin(a)*ry).toFixed(1)}}
+ else if(kind==='under'){const n=16;for(let i=0;i<=n;i++){d+=(i?'L':'M')+(i/n*w).toFixed(1)+' '+(hh/2+Math.sin(i*.9+seed)*hh*.18+J(i,hh*.1)).toFixed(1)}}
+ else if(kind==='strike'){d=`M0 ${hh*.62} Q ${w*.5} ${hh*.38} ${w} ${hh*.48}`}
+ else if(kind==='cross'){d=`M0 0 L${w} ${hh}`;d2=`M${w} 0 L0 ${hh}`}
+ else if(kind==='check'){d=`M0 ${hh*.55} L${w*.36} ${hh} L${w} 0`}
+ else if(kind==='arrowR'){d=`M0 ${hh*.8} Q ${w*.45} ${-hh*.2} ${w} ${hh*.35}`;d2=`M${w-hh*.45} ${hh*.05} L${w} ${hh*.35} L${w-hh*.5} ${hh*.6}`}
+ else if(kind==='arrowD'){d=`M${w*.3} 0 Q ${w*1.0} ${hh*.45} ${w*.5} ${hh}`;d2=`M${w*.5-w*.35} ${hh-w*.25} L${w*.5} ${hh} L${w*.5+w*.12} ${hh-w*.42}`}
+ else if(kind==='box'){d=`M${J(1,8)} ${J(2,8)} L${w+J(3,8)} ${J(4,8)} L${w+J(5,8)} ${hh+J(6,8)} L${J(7,8)} ${hh+J(8,8)} Z`}
+ const e=h(parent,'abs',`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;overflow:visible`,`<svg width="${w}" height="${hh}" style="overflow:visible"><path d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>${d2?`<path d="${d2}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>`:''}</svg>`);
+ const ps=e.querySelectorAll('path');return {el:e,set(p){if(ps.length===1)ps[0].style.strokeDashoffset=1-p;else{ps[0].style.strokeDashoffset=1-cl(p*1.6);ps[1].style.strokeDashoffset=1-cl(p*2.6-1.6)}}}}
+function draw(K,sc,t0,d=.45){K.fn(t=>sc.set(Ez.io(P(t,t0,d))))}
+function write(K,el,t0,d=.6){K.fn(t=>{const p=P(t,t0,d);el.style.clipPath=`inset(-20% ${100-Ez.sine(p)*100}% -30% -5%)`;el.style.opacity=t<t0?0:1})}
+function typeOn(K,el,text,t0,cps=26){el.textContent='';K.fn(t=>{const n=t<t0?0:Math.min(text.length,Math.floor((t-t0)*cps)+1);el.textContent=text.slice(0,n)})}
+function count(K,el,a,b,t0,d,f){K.fn(t=>{el.innerHTML=f(lerp(a,b,Ez.out(P(t,t0,d))))})}
+function hiliter(parent,css,color='rgba(255,214,0,.85)'){return h(parent,'abs',`background:${color};transform-origin:0 50%;mix-blend-mode:multiply;border-radius:4px;${css}`)}
+function swing(K,el,t0,amp=14){K.fn(t=>{if(t<t0)return;const k=t-t0;el.style.transform+=` rotate(${amp*Math.exp(-k*2.2)*Math.sin(k*7)}deg)`})}
+function logo(parent,name,hh,color,css=''){const L=LOGOS[name];if(!L)return null;
+ if(L.png)return im(parent,L.png,'abs',`height:${hh}px;${css}`);
+ let s=L.svg.replace('<svg',`<svg style="width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;display:block;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);
+ return h(parent,'abs',`width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;${css}`,s)}
+function logoInline(name,hh,color,va='-0.12em'){const L=LOGOS[name];if(!L)return name;let s=L.svg.replace('<svg',`<svg style="display:inline-block;vertical-align:${va};width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);return s}
+function cutout(parent,src,css){return im(parent,src,'cut',css)}
+const DEE='../assets/deepika_cannes_cut.png',KAT='../assets/katrina_bharat_cut.png',RIH='../assets/rihanna_sq.jpg',HAI='../assets/hailey_sq.jpg',SEL=CFG.selena?'../assets/selena_sq.jpg':null;
+function srcNote(parent,text){if(!LS)return;return T(parent,'inter',`right:44px;top:36px;font-size:20px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.5px`,text)}
+
+// ====================== BYJU'S REEL (9:16) ======================
+const CX=W/2;const PUR='#8b3fd1';const BLUE='#4da3ff';
+function LG(parent,f,hh,css=''){return im(parent,'../assets/'+f,'abs',`height:${hh}px;${css}`)}
+function plate(parent,css){return h(parent,'abs',`border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6);${css}`)}
+function card(r,css){return T(r,'',`border-radius:26px;background:rgba(12,13,16,.88);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.6);${css}`,'')}
+function byju(parent,css,fs=120){return h(parent,'abs',`padding:10px 44px;border-radius:26px;background:linear-gradient(135deg,#9d4edd,#6a1fb0);color:#fff;font-family:Mont;font-weight:900;font-size:${fs}px;letter-spacing:2px;box-shadow:0 30px 70px rgba(106,31,176,.55);white-space:nowrap;${css}`,"BYJU'S")}
+function txtPlate(parent,text,css,fs=56,bg='#fff',fg='#111'){return h(parent,'abs',`padding:14px 30px;border-radius:18px;background:${bg};color:${fg};font-family:Mont;font-weight:900;font-size:${fs}px;white-space:nowrap;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.55);${css}`,text)}
+function chap(r,K,n,title,t0,col){const c=T(r,'',`left:40px;top:150px;display:flex;align-items:center;gap:14px`,'');h(c,'chip',`font-size:40px;background:${col};color:#fff`,'GALTI #'+n+'/3');h(c,'inter',`font-size:32px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:3px;text-shadow:0 2px 10px #000`,title);K.in(c,t0,'left',.3);return c}
+function bigCard(r,K,n,title,sub,col,t0,ic){const c=card(r,`left:90px;top:420px;width:900px;height:520px;text-align:center;padding-top:40px;border:4px solid ${col};box-shadow:0 0 90px ${col}66`);
+ h(c,'anton',`font-size:70px;color:${col};letter-spacing:6px`,'GALTI #'+n);const ib=h(c,'',`position:relative;display:inline-block;width:150px;height:150px;margin:10px 0`);const i=icon(ib,ic,150,'#fff','left:0;top:0',2);
+ h(c,'anton',`font-size:${title.length>22?68:84}px;color:#fff;line-height:1.05`,title);if(sub)h(c,'inter',`font-size:34px;color:rgba(255,255,255,.7);font-weight:700;margin-top:10px`,sub);
+ K.in(c,t0-.1,'slam',.32);sfx(t0,'bigimpact',.55);shakeAt(t0+.04,16,.3);flashAt(t0,.25);return {c,i}}
+function jersey(parent,css,col,txt){return h(parent,'abs',css,`<svg viewBox="0 0 400 420" width="100%" height="100%"><path d="M120 20 L160 10 Q200 50 240 10 L280 20 L390 80 L350 170 L310 150 L310 410 L90 410 L90 150 L50 170 L10 80 Z" fill="${col}" stroke="rgba(0,0,0,.35)" stroke-width="6"/><path d="M160 10 Q200 50 240 10" fill="none" stroke="#ffd21f" stroke-width="8"/><text x="200" y="215" text-anchor="middle" font-family="Mont" font-weight="900" font-size="58" fill="#fff">${txt}</text></svg>`)}
+
+
+function step(r,K,lab,title,t0,col){const c=T(r,'',`left:40px;top:150px;display:flex;align-items:center;gap:14px`,'');h(c,'chip',`font-size:40px;background:${col};color:#fff`,lab);h(c,'inter',`font-size:32px;font-weight:800;color:rgba(255,255,255,.88);letter-spacing:3px;text-shadow:0 2px 10px #000`,title);K.in(c,t0,'left',.3);return c}
+function logoPlate(r,f,hh,css){const p=plate(r,`display:flex;align-items:center;justify-content:center;${css}`);LG(p,f,hh,'position:relative');return p}
+function pillSVG(c1,c2){return `<svg viewBox="0 0 300 120" width="100%" height="100%"><rect x="6" y="6" width="288" height="108" rx="54" fill="${c2}"/><path d="M60 6 H150 V114 H60 A54 54 0 0 1 60 6Z" fill="${c1}"/><rect x="30" y="22" width="110" height="18" rx="9" fill="rgba(255,255,255,.45)"/></svg>`}
+function priceTag(r,lab,val,col,css,K,t0){const c=card(r,`text-align:center;padding:26px 10px;border-color:${col};${css}`);h(c,'inter',`font-size:30px;font-weight:800;letter-spacing:4px;color:rgba(255,255,255,.75)`,lab);const v=h(c,'anton',`font-size:120px;line-height:1.05;color:${col}`,val);K.in(c,t0-.12,'pop',.32);return {c,v}}
+const KPUR='#5b2a86',KGOLD='#f3c646';
+function photo(r,f,css,pos='center'){return h(r,'abs',`background:url(../assets/${f}) ${pos}/cover;border-radius:26px;border:5px solid ${KGOLD};box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(243,198,70,.3);${css}`,'')}
+function avatar(parent,f,sz,pos='center 20%'){return h(parent,'',`width:${sz}px;height:${sz}px;flex:none;border-radius:50%;background:url(../assets/${f}) ${pos}/cover;border:4px solid ${KGOLD};box-shadow:0 0 30px rgba(243,198,70,.45)`,'')}
+function srkCut(r,css){return im(r,'../assets/srk_cut.png','abs',`filter:drop-shadow(0 0 40px rgba(243,198,70,.45)) drop-shadow(0 30px 40px rgba(0,0,0,.8));${css}`)}
+function nameTag(r,txt,sub,css,fs=96){const c=T(r,'',`text-align:center;${css}`,'');h(c,'',`display:inline-block;padding:14px 46px;border-radius:22px;background:linear-gradient(135deg,#1b1b1f,#2c2c33);border:3px solid ${KGOLD};box-shadow:0 0 70px rgba(243,198,70,.35);font-family:Anton;font-size:${fs}px;color:#fff;letter-spacing:3px`,txt);if(sub)h(c,'inter',`font-size:30px;font-weight:800;color:${KGOLD};letter-spacing:6px;margin-top:12px`,sub);return c}
+function kkr(parent,css,fs=90){return h(parent,'abs',`padding:12px 40px;border-radius:24px;background:linear-gradient(135deg,#6b35a0,#3a1760);border:4px solid ${KGOLD};color:${KGOLD};font-family:Anton;font-size:${fs}px;letter-spacing:4px;box-shadow:0 30px 70px rgba(91,42,134,.6);white-space:nowrap;${css}`,'KKR')}
+function rce(parent,css,fs=56){return h(parent,'abs',`padding:14px 34px;border-radius:20px;background:#d71920;color:#fff;font-family:Mont;font-weight:900;font-size:${fs}px;letter-spacing:1px;box-shadow:0 30px 70px rgba(215,25,32,.45);white-space:nowrap;text-align:center;line-height:1.05;${css}`,'RED CHILLIES<br><span style="font-size:.5em;letter-spacing:6px">ENTERTAINMENT</span>')}
+function engineCard(r,K,n,title,sub,col,t0,ic){const c=card(r,`left:90px;top:400px;width:900px;height:560px;text-align:center;padding-top:36px;border:4px solid ${col};box-shadow:0 0 100px ${col}77`);
+ h(c,'anton',`font-size:66px;color:${col};letter-spacing:8px`,'ENGINE #'+n);const ib=h(c,'',`position:relative;display:inline-block;width:160px;height:160px;margin:8px 0`);const i=icon(ib,ic,160,'#fff','left:0;top:0',2);
+ h(c,'anton',`font-size:${title.length>24?64:80}px;color:#fff;line-height:1.05`,title);if(sub)h(c,'inter',`font-size:32px;color:rgba(255,255,255,.75);font-weight:800;margin-top:12px;letter-spacing:2px`,sub);
+ K.in(c,t0-.1,'slam',.32);sfx(t0,'bigimpact',.6);shakeAt(t0+.04,16,.3);flashAt(t0,.28);return {c,i}}
+function crownSVG(col){return `<svg viewBox="0 0 300 200" width="100%" height="100%"><path d="M20 170 L40 50 L100 110 L150 20 L200 110 L260 50 L280 170 Z" fill="${col}" stroke="#7a5a00" stroke-width="6"/><rect x="20" y="165" width="260" height="28" rx="8" fill="#e0a800"/><circle cx="150" cy="20" r="14" fill="#fff6c8"/><circle cx="40" cy="50" r="11" fill="#fff6c8"/><circle cx="260" cy="50" r="11" fill="#fff6c8"/><circle cx="100" cy="140" r="10" fill="#d71920"/><circle cx="150" cy="140" r="12" fill="#2fe08a"/><circle cx="200" cy="140" r="10" fill="#4da3ff"/></svg>`}
+
+// ---------- HOOK ----------
+G('h1',(r,K,s,e)=>{
+ const tAa=WT('Aaj','h1'),tIn=WT('India','h1'),tSh=WT('Shah','h1'),tKi=WT('King','h1'),tBa=WT('baat','h1');
+ const ai=T(r,'',`left:0;right:0;top:250px;text-align:center`,'');h(ai,'chip',`font-size:44px;background:#fff;color:#111`,'AAJ POORA INDIA 🇮🇳'.replace(' 🇮🇳',''));K.in(ai,tAa-.1,'down',.3);sfx(tAa,'whoosh2',.4);
+ const sc=srkCut(r,`left:150px;top:470px;width:780px;-webkit-mask-image:linear-gradient(#000 65%,transparent 95%)`);K.in(sc,tSh-.2,'up',.4);sfx(tSh-.1,'whoosh',.4);K.out(sc,tKi-.25,.18);
+ const nm=nameTag(r,'SHAH RUKH KHAN','',`left:0;right:0;top:360px`,86);K.in(nm,tSh-.12,'zoom',.35);sfx(tSh,'impact',.5);
+ const kp=photo(r,'king2.jpg',`left:${CX-235}px;top:470px;width:470px;height:588px;transform:rotate(-3deg)`);K.in(kp,tKi-.2,'slam',.3,{r:-3});
+ const cr=h(r,'abs',`left:${CX-160}px;top:330px;width:320px;height:213px;filter:drop-shadow(0 0 40px rgba(243,198,70,.6))`,crownSVG(KGOLD));K.in(cr,tKi-.3,'drop',.35);K.out(nm,tKi-.3,.15);
+ const kg=T(r,'anton c',`top:1000px;font-size:260px;line-height:1;color:${KGOLD};letter-spacing:20px;text-shadow:0 0 90px rgba(243,198,70,.6),0 10px 0 #7a5a00,0 0 30px #000`,'KING');K.in(kg,tKi-.08,'slam',.32);sfx(tKi,'bigimpact',.7);shakeAt(tKi+.04,22,.4);flashAt(tKi,.4);
+ const dt=T(r,'',`left:0;right:0;top:1300px;text-align:center`,'');h(dt,'chip',`font-size:40px;background:${RED};color:#fff`,'IN CINEMAS · 24 DEC 2026');K.in(dt,tBa-.1,'up',.3);sfx(tBa,'pop',.4);
+ K.fn(t=>{if(t>tKi)cr.style.transform+=` translateY(${Math.sin((t-tKi)*3)*8}px)`});
+},{dim:.66,tint:'#2a1e05'});
+
+G(['h2','h3','h4','h5'],(r,K,s,e)=>{
+ const t99=WT('99%','h2'),tNa=WT('nahi','h3'),tSR=WT('SRK','h3'),t73=WT('₹7,300+','h4'),tWe=WT('wealth','h4'),tAc=WT('acting','h5'),tBa=WT('bani','h5');
+ const n=T(r,'anton c',`top:280px;font-size:280px;line-height:1;color:#fff`,'');count(K,n,0,99,t99-.1,.45,v=>Math.round(v)+'%');K.in(n,t99-.15,'zoom',.3);sfx(t99,'impact',.5);
+ const nj=T(r,'',`left:0;right:0;top:580px;text-align:center`,'');h(nj,'chip',`font-size:48px;background:${RED};color:#fff`,'LOG NAHI JAANTE');K.in(nj,tNa-.1,'up',.3);sfx(tNa,'pop',.4);
+ [n,nj].forEach(x=>K.out(x,t73-.3,.2));
+ const sk=nameTag(r,'SRK','',`left:0;right:0;top:290px`,110);K.in(sk,tSR-.1,'pop',.3);sfx(tSR,'whoosh',.4);K.out(sk,t73-.3,.2);
+ const wc=card(r,`left:110px;top:340px;width:860px;height:360px;text-align:center;padding-top:30px;border-color:${KGOLD};box-shadow:0 0 90px rgba(243,198,70,.3)`);h(wc,'inter',`font-size:34px;font-weight:800;letter-spacing:6px;color:rgba(255,255,255,.75)`,'SRK KI WEALTH');
+ const wv=h(wc,'anton',`font-size:190px;line-height:1.1;color:${KGOLD}`,'');count(K,wv,0,7300,t73-.1,.8,v=>'₹'+fmtIN(Math.round(v))+'+ Cr');K.in(wc,t73-.2,'up',.32);sfx(t73,'bigimpact',.55);shakeAt(t73+.6,12,.3);
+ const mn=photo(r,'mannat.jpg',`left:190px;top:730px;width:700px;height:420px`,'center 40%');const ml=T(mn,'',`left:0;right:0;bottom:-30px;text-align:center`,'');h(ml,'chip',`font-size:36px;background:${KGOLD};color:#221a00`,'MANNAT · MUMBAI');K.in(mn,tWe-.1,'pop',.35);sfx(tWe,'pop2',.45);K.out(mn,tAc-.25,.18);
+ const af=card(r,`left:240px;top:760px;width:600px;height:170px;display:flex;align-items:center;justify-content:center;gap:24px;border-color:${RED}`);const ib=h(af,'',`position:relative;width:100px;height:100px`);icon(ib,'clapperboard',100,'#fff','left:0;top:0',2);h(af,'anton',`font-size:66px;color:#fff`,'ACTING FEES?');K.in(af,tAc-.12,'pop',.3);sfx(tAc,'pop2',.4);
+ const x=scrib(r,'cross',250,760,580,170,RED,14,3);draw(K,x,tBa-.1,.3);sfx(tBa,'buzzer',.45);
+ const nb=T(r,'anton c',`top:970px;font-size:110px;color:${RED};text-shadow:0 0 50px rgba(255,59,59,.5)`,'SIRF YE NAHI!');K.in(nb,tBa+.15,'slam',.28);sfx(tBa+.15,'impact',.45);
+},{dim:.7,tint:'#1a1205'});
+
+// ---------- CONTEXT ----------
+G(['c1','c2','c3','c4'],(r,K,s,e)=>{
+ const tHu=WT('Hurun','c1'),t24=WT('2024','c2'),tSR=WT('SRK','c3'),t73=WT('₹7,300','c3'),tDe=WT('debut','c4');
+ const hp=card(r,`left:140px;top:280px;width:800px;height:250px;text-align:center;padding-top:30px;border-color:#fff`);h(hp,'serif',`font-size:84px;color:#fff;line-height:1`,'HURUN');h(hp,'inter',`font-size:40px;font-weight:800;letter-spacing:8px;color:${KGOLD};margin-top:12px`,'INDIA RICH LIST');K.in(hp,tHu-.12,'zoom',.35);sfx(tHu,'whoosh',.45);
+ const yr=T(r,'',`left:0;right:0;top:550px;text-align:center`,'');h(yr,'chip',`font-size:50px;background:#fff;color:#111`,'2024');K.in(yr,t24-.1,'pop',.3);sfx(t24,'pop',.4);
+ const rw=card(r,`left:110px;top:680px;width:860px;height:200px;display:flex;align-items:center;gap:30px;padding:0 40px;border-color:${KGOLD}`);avatar(rw,'srk.jpg',130,'center 22%');h(rw,'anton',`font-size:64px;color:#fff;flex:1`,'SHAH RUKH KHAN');const rv=h(rw,'anton',`font-size:70px;color:${GREEN}`,'');count(K,rv,0,7300,t73-.1,.6,v=>'₹'+fmtIN(Math.round(v))+' Cr');K.in(rw,tSR-.12,'left',.32);sfx(tSR,'impact',.45);
+ const st=stamp(r,'NEW ENTRY',GREEN,`left:300px;top:920px;font-size:110px;transform:rotate(-6deg);background:rgba(0,25,10,.92);-webkit-mask:none;mask:none`);K.in(st,tDe-.05,'slam',.28,{r:-6});sfx(tDe,'bigimpact',.55);shakeAt(tDe+.04,14,.3);
+},{dim:.72,tint:'#0a1a12'});
+
+G(['c5','c6'],(r,K,s,e)=>{
+ const tAs=WT('asli','c5'),tRa=WT('raaz','c5'),tSa=WT('salary','c5'),tNa=WT('nahi','c5'),tBa=WT('balki','c6'),tTe=WT('teen','c6'),tSi=WT('silent','c6'),tEn=WT('engines','c6');
+ const q=T(r,'anton c',`top:270px;font-size:110px;color:#fff`,'ASLI <span style="color:'+KGOLD+'">RAAZ?</span>');K.in(q,tAs-.1,'zoom',.3);sfx(tRa,'impact',.45);
+ const ch=h(r,'abs',`left:130px;top:430px;width:820px;height:320px;border-radius:18px;background:linear-gradient(160deg,#f4f1e6,#e3dcc4);box-shadow:0 30px 60px rgba(0,0,0,.6);padding:26px 36px;font-family:Inter;color:#333`,'<div style="display:flex;justify-content:space-between;font-weight:800;font-size:30px"><span>FILM SALARY CHEQUE</span><span>DATE: ____</span></div><div style="margin-top:40px;font-size:34px;font-weight:700">PAY: <span style="font-family:Hand;font-size:56px;color:#1e3a8a">Shah Rukh Khan</span></div><div style="margin-top:30px;font-size:34px;font-weight:700">₹ <span style="font-family:Hand;font-size:56px;color:#1e3a8a">Acting Fees Only</span></div><div style="position:absolute;right:40px;bottom:24px;font-family:Hand;font-size:44px;color:#1e3a8a">Producer</div>');
+ K.in(ch,tSa-.12,'toss',.35,{r:-4});sfx(tSa,'swoosh',.4);
+ const nt=stamp(r,'NAHI!',RED,`left:560px;top:600px;font-size:110px;transform:rotate(-10deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(nt,tNa-.05,'slam',.28,{r:-10});sfx(tNa,'impact',.5);
+ [q,ch,nt].forEach(x=>K.out(x,tBa-.2,.2));
+ const t3=T(r,'anton c',`top:270px;font-size:120px;line-height:1;color:#fff`,'<span style="color:'+KGOLD+'">3</span> SILENT ENGINES');K.in(t3,tTe-.1,'slam',.3);sfx(tTe,'bigimpact',.5);
+ [['film','RED CHILLIES · IP',RED],['wand-sparkles','RED CHILLIES VFX','#4da3ff'],['trophy','KOLKATA KNIGHT RIDERS',KGOLD]].forEach(([ic,lab,col],i)=>{const c=card(r,`left:110px;top:${450+i*200}px;width:860px;height:170px;display:flex;align-items:center;gap:30px;padding:0 40px;border-color:${col}`);h(c,'anton',`font-size:86px;color:${col};width:60px`,String(i+1));const ib=h(c,'',`position:relative;width:90px;height:90px;flex:none`);icon(ib,ic,90,col,'left:0;top:0',2.2);h(c,'anton',`font-size:58px;color:#fff`,lab);K.in(c,tSi-.1+i*.22,'left',.3);sfx(tSi+i*.22,'pop',.42)});
+ K.fn(t=>{if(t>tEn){const g=.5+.5*Math.sin((t-tEn)*8);t3.style.textShadow=`0 0 ${30+40*g}px rgba(243,198,70,.6)`}});sfx(tEn,'whoosh2',.4);
+},{dim:.72,tint:'#1a1205'});
+
+// ---------- ENGINE 1 ----------
+G('a1',(r,K,s,e)=>{
+ const tPe=WT('Pehla','a1'),tRe=WT('Red','a1'),tPr=WT('Profit','a1');
+ const ec=engineCard(r,K,1,'ZERO-FEE IP MODEL','',RED,tPe+.1,'film');
+ const rc=h(r,'abs',`left:${CX-260}px;top:990px;width:520px;height:150px;border-radius:24px;background:#fff url(../assets/rc_logo.png) center/115% no-repeat;box-shadow:0 30px 70px rgba(215,25,32,.45)`,'');K.in(rc,tRe-.1,'pop',.32);sfx(tRe,'impact',.45);
+ const ps=T(r,'',`left:0;right:0;top:1160px;text-align:center`,'');h(ps,'chip',`font-size:42px;background:${KGOLD};color:#221a00`,'+ PROFIT SHARING');ps.style.top='1170px';K.in(ps,tPr-.1,'up',.3);sfx(tPr,'pop2',.4);
+ K.fn(t=>{ec.i.style.transform=`rotate(${(t-s)*40}deg)`});
+},{dim:.76,tint:'#2a0505'});
+
+G('a2',(r,K,s,e)=>{
+ const tAa=WT('Aam','a2'),t50=WT('₹50–100','a2'),tFe=WT('fee','a2'),tCh=WT('chal','a2');
+ step(r,K,'ENGINE #1','ZERO-FEE IP MODEL',s,RED);
+ const ac=card(r,`left:140px;top:300px;width:800px;height:280px;text-align:center;padding-top:30px`);const ia=h(ac,'',`position:relative;display:inline-block;width:120px;height:120px`);icon(ia,'users',120,'#aaa','left:0;top:0',2);h(ac,'anton',`font-size:70px;color:#fff;margin-top:6px`,'AAM ACTORS');K.in(ac,tAa-.12,'down',.32);sfx(tAa,'whoosh2',.4);
+ const fv=T(r,'anton c',`top:620px;font-size:180px;line-height:1;color:${GREEN}`,'₹50–100 CR');K.in(fv,t50-.1,'zoom',.32);sfx(t50,'impact',.5);
+ const fl=T(r,'',`left:0;right:0;top:820px;text-align:center`,'');h(fl,'chip',`font-size:42px;background:#fff;color:#111`,'FEE LI… AUR CHAL DIYE');K.in(fl,tFe-.1,'up',.3);
+ const ex=icon(r,'log-out',150,'#fff',`left:${CX-75}px;top:930px`,2.2);K.in(ex,tCh-.1,'pop',.3);sfx(tCh,'swoosh',.45);K.fn(t=>{if(t>tCh)ex.style.transform+=` translateX(${Math.min(1,(t-tCh)*1.5)*380}px)`});
+},{dim:.74,tint:'#1a1a1a'});
+
+G(['a3','a4','a5'],(r,K,s,e)=>{
+ const tSR=WT('SRK','a3'),tUp=WT('upfront','a3'),tCh=WT('chhod','a3'),tCo=WT('co-producer','a4'),tBa=WT('backend','a4'),tJa=WT('Jawan','a5'),tKi=WT('King','a5');
+ step(r,K,'ENGINE #1','ZERO-FEE IP MODEL',s,RED);
+ const sk=T(r,'',`left:0;right:0;top:240px;display:flex;justify-content:center;align-items:center;gap:24px`,'');avatar(sk,'srk.jpg',150,'center 22%');h(sk,'anton',`font-size:110px;color:#fff`,'SRK');K.in(sk,tSR-.1,'pop',.3);sfx(tSR,'whoosh',.4);
+ const uf=card(r,`left:190px;top:430px;width:700px;height:170px;display:flex;align-items:center;justify-content:center;gap:24px;border-color:#888`);const iu=h(uf,'',`position:relative;width:100px;height:100px`);icon(iu,'banknote',100,'#bbb','left:0;top:0',2);h(uf,'anton',`font-size:64px;color:#ddd`,'UPFRONT FEE');K.in(uf,tUp-.12,'pop',.3);sfx(tUp,'pop',.4);
+ const x=scrib(r,'cross',200,430,680,170,RED,14,3);draw(K,x,tCh-.05,.3);sfx(tCh,'buzzer',.4);
+ const a=card(r,`left:90px;top:640px;width:430px;height:250px;text-align:center;padding-top:26px;border-color:${GREEN}`);const i1=h(a,'',`position:relative;display:inline-block;width:100px;height:100px`);icon(i1,'handshake',100,GREEN,'left:0;top:0',2);h(a,'anton',`font-size:54px;color:#fff;margin-top:8px`,'CO-PRODUCER');K.in(a,tCo-.12,'left',.32);sfx(tCo,'impact',.45);
+ const b=card(r,`left:560px;top:640px;width:430px;height:250px;text-align:center;padding-top:26px;border-color:${KGOLD}`);const i2=h(b,'',`position:relative;display:inline-block;width:100px;height:100px`);icon(i2,'percent',100,KGOLD,'left:0;top:0',2);h(b,'anton',`font-size:50px;color:#fff;margin-top:8px`,'BACKEND PROFIT');K.in(b,tBa-.12,'right',.32);sfx(tBa,'impact',.45);
+ const jw=card(r,`left:90px;top:940px;width:430px;height:300px;padding-top:70px !important;text-align:center;padding-top:24px;border-color:${RED}`);h(jw,'anton',`font-size:80px;color:#fff;letter-spacing:6px`,'JAWAN');h(jw,'anton',`font-size:44px;color:${GREEN}`,'₹1,148+ CR GROSS');K.in(jw,tJa-.12,'pop',.32);sfx(tJa,'pop2',.45);
+ const kg=photo(r,'king1.jpg',`left:560px;top:940px;width:430px;height:300px`,'center 25%');const kt=h(kg,'abs',`left:0;right:0;bottom:0;height:110px;border-radius:0 0 22px 22px;background:linear-gradient(transparent,rgba(0,0,0,.9));text-align:center;padding-top:40px`,'');h(kt,'anton',`font-size:44px;color:#fff`,'KING · 24 DEC 2026');K.in(kg,tKi-.12,'slam',.3);sfx(tKi,'bigimpact',.55);shakeAt(tKi+.04,12,.3);
+},{dim:.76,tint:'#2a0505'});
+
+G('a6',(r,K,s,e)=>{
+ const tOT=WT('OTT','a6'),tSa=WT('satellite','a6'),tMu=WT('music','a6'),tPe=WT('permanent','a6'),tIn=WT('Intellectual','a6'),tUn=WT('unhi','a6'),t20=WT('20','a6'),tPa=WT('paisa','a6');
+ step(r,K,'ENGINE #1','ZERO-FEE IP MODEL',s,RED);
+ const rows=[['tv','OTT RIGHTS',tOT,'#4da3ff'],['satellite-dish','SATELLITE RIGHTS',tSa,GREEN],['music','MUSIC RIGHTS',tMu,KGOLD]];
+ rows.forEach(([ic,lab,t0,col],i)=>{const c=card(r,`left:110px;top:${270+i*165}px;width:860px;height:140px;display:flex;align-items:center;gap:28px;padding:0 36px;border-color:${col}`);const ib=h(c,'',`position:relative;width:84px;height:84px;flex:none`);icon(ib,ic,84,col,'left:0;top:0',2.2);h(c,'anton',`font-size:60px;color:#fff;flex:1`,lab);const lk=h(c,'',`position:relative;width:70px;height:70px;flex:none`);icon(lk,'lock',70,KGOLD,'left:0;top:0',2.4);K.in(c,t0-.12,'left',.3);sfx(t0,'pop',.42)});
+ const ip=card(r,`left:140px;top:790px;width:800px;height:200px;text-align:center;padding-top:22px;border-color:${KGOLD};box-shadow:0 0 90px rgba(243,198,70,.35)`);h(ip,'inter',`font-size:30px;font-weight:800;letter-spacing:6px;color:rgba(255,255,255,.75)`,'PERMANENT');h(ip,'anton',`font-size:80px;color:${KGOLD}`,'INTELLECTUAL PROPERTY');K.in(ip,tPe-.12,'slam',.3);sfx(tIn,'bigimpact',.55);shakeAt(tIn+.04,12,.3);
+ const own=T(r,'',`left:0;right:0;top:1010px;text-align:center`,'');h(own,'chip',`font-size:40px;background:#fff;color:#111`,'SRK KE PAAS 🔒'.replace(' 🔒',''));K.in(own,tUn-.1,'up',.3);
+ const yr=T(r,'anton c',`top:1080px;font-size:120px;color:${GREEN}`,'');count(K,yr,1,20,t20-.15,.8,v=>Math.round(v)+' SAAL TAK ₹₹₹');K.in(yr,t20-.2,'pop',.3);sfx(t20,'impact',.45);sfx(tPa,'ding',.45);
+},{dim:.76,tint:'#2a1a05'});
+
+// ---------- ENGINE 2 ----------
+G('b1',(r,K,s,e)=>{
+ const tDo=WT('Doosra','b1'),tVF=WT('VFX','b1');
+ const ec=engineCard(r,K,2,'RED CHILLIES VFX','',BLUE,tDo+.1,'wand-sparkles');
+ K.fn(t=>{ec.i.style.transform=`rotate(${Math.sin(t*5)*14}deg)`});sfx(tVF,'impact',.45);
+ for(let i=0;i<8;i++){const sp=icon(r,'sparkles',60,BLUE,`left:${120+rnd(i+3)*840}px;top:${380+rnd(i+11)*600}px`,2);K.fn(t=>{const k=t-(tVF+i*.05);sp.style.opacity=k<0?0:String(Math.max(0,1-k/1.2));sp.style.transform=`scale(${.5+k})`})}
+},{dim:.76,tint:'#051a2a'});
+
+G(['b2','b3','b4'],(r,K,s,e)=>{
+ const tLo=WT('Logon','b2'),tRa=WT('Ra.One','b2'),tZe=WT('Zero','b2'),tWa=WT('waste','b2'),tPa=WT('Par','b3'),tRD=WT('R&D','b4'),tTo=WT('top','b4'),tB2=WT('B2B','b4'),tDo=WT('doosre','b4'),tSa=WT('saal','b4'),tRe=WT('revenue','b4');
+ step(r,K,'ENGINE #2','RED CHILLIES VFX',s,BLUE);
+ const lk=T(r,'',`left:0;right:0;top:260px;text-align:center`,'');h(lk,'chip',`font-size:42px;background:#fff;color:#111`,'LOGON KO LAGA…');K.in(lk,tLo-.1,'down',.3);sfx(tLo,'whoosh2',.35);
+ const r1=photo(r,'raone.jpg',`left:120px;top:360px;width:380px;height:570px;transform:rotate(-5deg)`,'center 20%');K.in(r1,tRa-.1,'toss',.32,{r:-4});sfx(tRa,'pop',.42);
+ const z1=photo(r,'zero.jpg',`left:580px;top:360px;width:380px;height:570px;transform:rotate(5deg)`);K.in(z1,tZe-.1,'toss',.32,{r:4});sfx(tZe,'pop',.42);
+ const ws=stamp(r,'WASTE?',RED,`left:300px;top:960px;font-size:110px;transform:rotate(-8deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(ws,tWa-.05,'slam',.28,{r:-8});sfx(tWa,'buzzer',.45);
+ [lk,r1,z1,ws].forEach(x=>K.out(x,tPa-.15,.2));
+ const rd=card(r,`left:110px;top:290px;width:360px;height:220px;text-align:center;padding-top:30px;border-color:${BLUE}`);const i1=h(rd,'',`position:relative;display:inline-block;width:100px;height:100px`);icon(i1,'sparkles',100,BLUE,'left:0;top:0',2);h(rd,'anton',`font-size:64px;color:#fff`,'R&D');K.in(rd,tRD-.12,'left',.32);sfx(tRD,'pop',.42);
+ const ar=scrib(r,'arrowR',490,370,110,60,'#fff',7,2);draw(K,ar,tTo-.3,.25);
+ const st=card(r,`left:620px;top:290px;width:360px;height:220px;text-align:center;padding-top:24px;border-color:${KGOLD};box-shadow:0 0 70px rgba(243,198,70,.3)`);const i2=h(st,'',`position:relative;display:inline-block;width:90px;height:90px`);icon(i2,'building-2',90,KGOLD,'left:0;top:0',2);h(st,'anton',`font-size:44px;color:#fff;line-height:1.05`,'INDIA KA TOP<br>VFX STUDIO');K.in(st,tTo-.1,'zoom',.32);sfx(tTo,'impact',.5);
+ const b2=T(r,'anton c',`top:560px;font-size:150px;color:${BLUE};text-shadow:0 0 60px rgba(77,163,255,.5)`,'B2B');K.in(b2,tB2-.1,'slam',.28);sfx(tB2,'bigimpact',.5);shakeAt(tB2+.04,12,.3);
+ const op=T(r,'',`left:0;right:0;top:760px;text-align:center`,'');h(op,'chip',`font-size:38px;background:#fff;color:#111`,'DOOSRE PRODUCERS KI FILMEIN');K.in(op,tDo-.1,'up',.3);sfx(tDo,'pop2',.4);
+ const bw=card(r,`left:110px;top:860px;width:860px;height:300px;padding:24px 30px`);h(bw,'inter',`font-size:28px;font-weight:800;letter-spacing:4px;color:rgba(255,255,255,.7)`,'SAAL BHAR REVENUE');const bars=h(bw,'',`display:flex;align-items:flex-end;gap:14px;height:200px;margin-top:14px`);
+ const bs=[...Array(12)].map((_,i)=>h(bars,'',`flex:1;background:linear-gradient(${GREEN},#0b7a3e);border-radius:8px 8px 2px 2px;height:${40+i*12+rnd(i+5)*30}px;transform-origin:50% 100%`));
+ K.in(bw,tSa-.2,'up',.3);K.fn(t=>{bs.forEach((b,i)=>{b.style.transform=`scaleY(${Ez.back(P(t,tSa+i*.06,.3))})`})});sfx(tRe,'ding',.5);
+},{dim:.76,tint:'#051a2a'});
+
+// ---------- ENGINE 3 ----------
+G('k1',(r,K,s,e)=>{
+ const tTe=WT('teesra','k1'),tJa=WT('jackpot','k1'),tKo=WT('Kolkata','k1'),tRi=WT('Riders','k1');
+ const ec=engineCard(r,K,3,'SABSE BADA JACKPOT','',KGOLD,tTe+.05,'trophy');sfx(tJa,'ding',.55);
+ const k=h(r,'abs',`left:${CX-210}px;top:980px;width:420px;height:280px;border-radius:26px;background:url(../assets/kkr_full.png) center/cover;border:4px solid ${KGOLD};box-shadow:0 30px 80px rgba(91,42,134,.7)`,'');K.in(k,tKo-.1,'zoom',.35);sfx(tKo,'bigimpact',.6);shakeAt(tKo+.04,18,.35);flashAt(tKo,.35);
+ const kn=T(r,'anton c',`top:1280px;font-size:58px;color:#fff;letter-spacing:4px`,'KOLKATA KNIGHT RIDERS');K.in(kn,tRi-.2,'up',.3);
+ K.fn(t=>{ec.i.style.transform=`scale(${1+.06*Math.sin(t*6)})`});leak(tKo-.1,.8,.12);
+},{dim:.72,tint:'#1e0a30'});
+
+G('k2',(r,K,s,e)=>{
+ const t08=WT('2008','k2'),tSR=WT('SRK','k2'),tMe=WT('Mehta','k2'),tKK=WT('KKR','k2'),t75=WT('$75','k2'),tKh=WT('kharida','k2');
+ step(r,K,'ENGINE #3','KKR',s,KPUR);
+ const yr=T(r,'',`left:0;right:0;top:260px;text-align:center`,'');h(yr,'chip',`font-size:50px;background:#fff;color:#111`,'2008 · IPL AUCTION');K.in(yr,t08-.1,'down',.3);sfx(t08,'whoosh2',.4);
+ const pie=T(r,'',`left:${CX-210}px;top:380px;width:420px;height:420px`,`<svg viewBox="0 0 420 420" width="100%" height="100%"><circle cx="210" cy="210" r="190" fill="#2a2d34"/><path id="sl" d="" fill="${KGOLD}"/><circle cx="210" cy="210" r="95" fill="#0d0e12"/></svg>`);
+ const sl=pie.querySelector('#sl');K.in(pie,tSR-.15,'pop',.32);
+ K.fn(t=>{const p=Ez.out(P(t,tSR,.7))*.55,a=p*2*Math.PI;const x=210+190*Math.sin(a),y=210-190*Math.cos(a);sl.setAttribute('d',p<=0?'':`M210 210 L210 20 A190 190 0 ${a>Math.PI?1:0} 1 ${x} ${y} Z`)});
+ const pc=T(r,'anton',`left:${CX-110}px;top:540px;width:220px;text-align:center;font-size:84px;color:${KGOLD}`,'');count(K,pc,0,55,tSR,.7,v=>Math.round(v)+'%');sfx(tSR,'impact',.45);
+ const l1=T(r,'',`left:90px;top:500px`,'');h(l1,'chip',`font-size:36px;background:${KGOLD};color:#221a00`,'SRK · 55%');K.in(l1,tSR+.3,'left',.3);
+ const l2=T(r,'',`left:780px;top:640px`,'');h(l2,'chip',`font-size:34px;background:#555;color:#fff`,'MEHTA GROUP');K.in(l2,tMe-.1,'right',.3);sfx(tMe,'pop',.4);
+ const pr=card(r,`left:140px;top:860px;width:800px;height:260px;text-align:center;padding-top:24px;border-color:${KGOLD}`);h(pr,'inter',`font-size:30px;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.7)`,'KKR KHARIDA');const pv=h(pr,'anton',`font-size:140px;color:${GREEN};line-height:1.1`,'');count(K,pv,0,75,t75-.1,.6,v=>'$'+Math.round(v)+'M');h(pr,'inter',`font-size:32px;font-weight:800;color:#fff`,'≈ ₹300 CRORE (2008)');K.in(pr,tKK-.15,'up',.32);sfx(t75,'bigimpact',.55);shakeAt(t75+.5,12,.3);
+},{dim:.74,tint:'#1e0a30'});
+
+G(['k3','k4','k5'],(r,K,s,e)=>{
+ const tAa=WT('Aaj','k3'),tBC=WT('BCCI','k3'),t48=WT('₹48,390','k3'),tMe=WT('media','k3'),tDe=WT('decision','k4'),t4=WT('4','k4'),tIn=WT('India','k4'),tUS=WT('US','k4'),tUA=WT('UAE','k4'),tCa=WT('Caribbean','k4'),tWe=WT('wealth','k5'),tPi=WT('pillar','k5');
+ step(r,K,'ENGINE #3','KKR',s,KPUR);
+ const bc=logoPlate(r,'BCCI.svg',170,`left:${CX-110}px;top:260px;width:220px;height:220px;border-radius:50%`);K.in(bc,tBC-.12,'drop',.35);sfx(tBC,'impact',.45);
+ const mr=card(r,`left:140px;top:510px;width:800px;height:260px;text-align:center;padding-top:24px;border-color:${GREEN}`);h(mr,'inter',`font-size:30px;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.7)`,'IPL MEDIA RIGHTS · 2023–27');const mv=h(mr,'anton',`font-size:140px;color:${GREEN};line-height:1.15`,'');count(K,mv,0,48390,t48-.1,.8,v=>'₹'+fmtIN(Math.round(v))+' Cr');K.in(mr,t48-.2,'up',.32);sfx(t48,'bigimpact',.55);shakeAt(t48+.7,14,.3);
+ [bc,mr].forEach(x=>K.out(x,t4-.3,.2));
+ const tt=T(r,'anton c',`top:260px;font-size:100px;color:#fff;line-height:1`,'<span style="color:'+KGOLD+'">4</span> GLOBAL TEAMS');K.in(tt,t4-.1,'slam',.3);sfx(t4,'impact',.5);
+ const teams=[['KOLKATA KNIGHT RIDERS','INDIA · IPL',tIn],['LOS ANGELES KNIGHT RIDERS','USA · MLC',tUS],['ABU DHABI KNIGHT RIDERS','UAE · ILT20',tUA],['TRINBAGO KNIGHT RIDERS','CARIBBEAN · CPL',tCa]];
+ const tcs=[];teams.forEach(([n,sub,t0],i)=>{const c=card(r,`left:90px;top:${400+i*175}px;width:900px;height:150px;display:flex;align-items:center;gap:26px;padding:0 30px;border-color:${KGOLD};background:linear-gradient(90deg,rgba(91,42,134,.9),rgba(12,13,16,.9))`);const ib=h(c,'',`position:relative;width:80px;height:80px;flex:none`);icon(ib,'trophy',80,KGOLD,'left:0;top:0',2.2);const tx=h(c,'',`flex:1`);h(tx,'anton',`font-size:48px;color:#fff;line-height:1.05`,n);h(tx,'inter',`font-size:26px;font-weight:800;color:${KGOLD};letter-spacing:4px`,sub);K.in(c,t0-.12,'left',.3);sfx(t0,'pop',.42);K.out(c,tWe-.2,.15)});
+ const tm=photo(r,'kkr_team.jpg',`left:90px;top:400px;width:900px;height:600px`);K.in(tm,tWe-.15,'zoom',.35);sfx(tWe,'whoosh2',.45);
+ const pl=T(r,'anton c',`top:1060px;font-size:96px;color:${KGOLD};text-shadow:0 0 60px rgba(243,198,70,.55)`,'SABSE BADA PILLAR');K.in(pl,tPi-.15,'slam',.3);sfx(tPi,'bigimpact',.6);shakeAt(tPi+.04,16,.35);flashAt(tPi,.3);
+},{dim:.74,tint:'#1e0a30'});
+
+// ---------- ENDING ----------
+G(['e1','e2','e3','e4','e5'],(r,K,s,e)=>{
+ const t18=WT('2018','e1'),t4=WT('4','e2'),tLe=WT('lead','e2'),tPh=WT('phir','e3'),tEm=WT('empire','e3'),tBa=WT('badhta','e3'),tVe=WT('Venky','e4'),tCE=WT('CEO','e4'),tAp=WT('appoint','e5');
+ const tl=card(r,`left:90px;top:280px;width:900px;height:260px;padding:30px 40px`);const line=h(tl,'abs',`left:80px;right:80px;top:110px;height:12px;border-radius:6px;background:#333`);const fill=h(tl,'abs',`left:80px;top:110px;height:12px;border-radius:6px;background:${RED};width:0`);
+ h(tl,'abs anton',`left:40px;top:150px;font-size:60px;color:#fff`,'2018');const y2=h(tl,'abs anton',`right:40px;top:150px;font-size:60px;color:#fff`,'2023');h(tl,'abs inter',`left:40px;top:220px;font-size:22px;font-weight:700;color:rgba(255,255,255,.6)`,'Zero (Dec 2018)');h(tl,'abs inter',`right:40px;top:220px;font-size:22px;font-weight:700;color:rgba(255,255,255,.6)`,'Pathaan (Jan 2023)');
+ K.in(tl,t18-.12,'down',.32);sfx(t18,'whoosh2',.4);K.fn(t=>{fill.style.width=(740*Ez.io(P(t,t18+.2,1.6)))+'px'});
+ const nl=T(r,'anton c',`top:300px;font-size:72px;color:${RED}`,'4 SAAL · NO LEAD FILM');K.in(nl,tLe-.15,'pop',.3);sfx(tLe,'buzzer',.4);
+ // empire chart
+ const ch=card(r,`left:90px;top:600px;width:900px;height:420px;padding:26px 34px;border-color:${GREEN}`);h(ch,'inter',`font-size:30px;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.75)`,'PHIR BHI EMPIRE ↑');
+ const sv=h(ch,'abs',`left:30px;top:80px;width:840px;height:310px`,`<svg viewBox="0 0 840 310" width="100%" height="100%"><path id="ln" d="M10 290 C 180 270, 300 240, 420 200 S 640 90, 830 20" fill="none" stroke="${GREEN}" stroke-width="12" stroke-linecap="round" stroke-dasharray="1100" stroke-dashoffset="1100"/></svg>`);
+ const ln=sv.querySelector('#ln');K.in(ch,tPh-.15,'up',.32);sfx(tEm,'impact',.45);K.fn(t=>{ln.setAttribute('stroke-dashoffset',String(1100*(1-Ez.io(P(t,tBa-.1,1.0)))))});
+ const up=icon(r,'trending-up',120,GREEN,`left:830px;top:610px`,2.4);K.in(up,tBa+.6,'pop',.3);sfx(tBa+.6,'ding',.45);
+ // CEO card
+ const vc=card(r,`left:140px;top:1060px;width:800px;height:190px;display:flex;align-items:center;gap:26px;padding:0 34px;border-color:${KGOLD}`);avatar(vc,'venky.jpg',150,'center 15%');const tx=h(vc,'',`flex:1`);h(tx,'anton',`font-size:66px;color:#fff;line-height:1`,'VENKY MYSORE');h(tx,'inter',`font-size:28px;font-weight:800;letter-spacing:4px;color:${KGOLD}`,'CORPORATE CEO · KKR');K.in(vc,tVe-.12,'left',.32);sfx(tVe,'impact',.45);
+ const ap=stamp(r,'APPOINTED',GREEN,`left:560px;top:1200px;font-size:60px;transform:rotate(-6deg);background:rgba(0,25,10,.92);-webkit-mask:none;mask:none`);K.in(ap,tAp-.05,'slam',.28,{r:-6});sfx(tAp,'bigimpact',.5);
+},{dim:.76,tint:'#0a1a12'});
+
+G('e6',(r,K,s,e)=>{
+ const tYa=WT('Yaad','e6'),tSa=WT('Salary','e6'),tAm=WT('ameer','e6'),tEq=WT('Equity','e6'),tIn=WT('Intellectual','e6'),tKi=WT('King','e6');
+ leak(s-.1,.9,.1);
+ const t=T(r,'anton c',`top:260px;font-size:96px;color:#fff`,'YAAD RAKHNA');K.in(t,tYa-.1,'zoom',.32);sfx(tYa,'impact',.45);
+ const a=card(r,`left:110px;top:400px;width:860px;height:170px;display:flex;align-items:center;gap:28px;padding:0 40px;border-color:#888`);const ia=h(a,'',`position:relative;width:96px;height:96px;flex:none`);icon(ia,'wallet',96,'#ccc','left:0;top:0',2);h(a,'anton',`font-size:66px;color:#fff;flex:1`,'SALARY');h(a,'anton',`font-size:54px;color:#ccc`,'= AMEER');K.in(a,tSa-.12,'left',.32);sfx(tSa,'pop',.42);
+ const b=card(r,`left:110px;top:610px;width:860px;height:240px;display:flex;align-items:center;gap:28px;padding:0 40px;border-color:${KGOLD};box-shadow:0 0 90px rgba(243,198,70,.35)`);const ib=h(b,'',`position:relative;width:110px;height:110px;flex:none`);icon(ib,'gem',110,KGOLD,'left:0;top:0',2);h(b,'anton',`font-size:60px;color:#fff;flex:1;line-height:1.05`,'EQUITY +<br>INTELLECTUAL PROPERTY');K.in(b,tEq-.12,'left',.32);sfx(tEq,'impact',.5);
+ [a,b,t].forEach(x=>K.out(x,tKi-.45,.2));
+ const sc=srkCut(r,`left:200px;top:470px;width:760px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 100%),linear-gradient(#000 70%,transparent 98%);-webkit-mask-composite:source-in`);K.in(sc,tKi-.45,'up',.35);
+ const cr=h(r,'abs',`left:${200+260-150}px;top:330px;width:300px;height:200px;transform:rotate(-10deg);filter:drop-shadow(0 0 50px rgba(243,198,70,.8))`,crownSVG(KGOLD));K.in(cr,tKi-.12,'drop',.3,{r:-10});
+ const kg=T(r,'anton c',`top:1040px;font-size:200px;line-height:1;color:${KGOLD};letter-spacing:16px;text-shadow:0 0 80px rgba(243,198,70,.6),0 8px 0 #7a5a00`,'= KING');K.in(kg,tKi-.08,'slam',.32);sfx(tKi,'bigimpact',.7);shakeAt(tKi+.04,22,.45);flashAt(tKi,.4);
+},{dim:.74,tint:'#2a1e05'});
+
+G('#END',(r,K,s,e)=>{
+ leak(s-.15,1.0,.12);
+ const cr=h(r,'abs',`left:${CX-130}px;top:330px;width:260px;height:173px`,crownSVG(KGOLD));K.in(cr,s,'drop',.4);
+ const a=T(r,'anton c',`top:520px;font-size:96px;color:#fff;line-height:1.1`,'SALARY ya <span style="color:'+KGOLD+'">EQUITY?</span>');K.in(a,s+.1,'zoom',.4);sfx(s,'impact',.45);
+ const q=T(r,'',`left:0;right:0;top:680px;text-align:center`,'');h(q,'chip',`font-size:40px;background:#fff;color:#000`,'Aapka engine kaunsa hai? Comment karo');K.in(q,s+.45,'up',.35);sfx(s+.45,'pop',.4);
+ const n=T(r,'hand c',`top:790px;font-size:62px;color:${KGOLD}`,'save karo · share karo');write(K,n,s+.8,.7);
+ K.fn(t=>{r.style.opacity=1-P(t,e-.4,.4)});
+},{caps:false,dim:.82,tint:'#1a1205'});
+
+
+// ---------- captions ----------
+const caps=document.getElementById('caps');caps.className=LS?'capL':'capP';
+const words=[];TL.words.forEach(w=>{if(/^[—–-]+$/.test(w.w)&&words.length){words[words.length-1].e=w.e;return}words.push({...w})});
+const groups=[];let g=[];
+if(LS){words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.?!:]$/.test(w.w)||(/[,—]$/.test(w.w)&&chars>18)||g.length>=8||chars>40||nx.s-w.e>.45||nx.seg!==w.seg){groups.push(g);g=[]}})}
+else{words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.,?:!—]$/.test(w.w)||g.length>=3||chars>14||nx.s-w.e>.3||nx.seg!==w.seg){groups.push(g);g=[]}})}
+groups.forEach((gr,i)=>{gr.s0=gr[0].s-.05;const nx=groups[i+1];gr.e0=Math.min(nx?nx[0].s-.05:gr[gr.length-1].e+.5,gr[gr.length-1].e+(LS?.6:.45))});
+let lastG=null,spans=[];
+const KEY=/^(₹|\$|\d|shah|rukh|khan|srk|king|wealth|acting|fees|hurun|rich|debut|salary|cheque|silent|engine|red|chillies|profit|actors|upfront|co-producer|backend|jawan|ott|satellite|music|intellectual|property|paisa|vfx|ra\.one|zero|waste|r&d|b2b|revenue|jackpot|kolkata|knight|riders|mehta|kkr|bcci|media|decision|global|pillar|empire|venky|mysore|ceo|appoint|equity|ameer)/i;
+function capRender(t,show){const gr=show?groups.find(x=>t>=x.s0&&t<x.e0):null;
+ if(gr!==lastG){caps.innerHTML='';spans=[];if(gr){if(LS){const s=document.createElement('span');s.textContent=gr.map(w=>w.w).join(' ').replace(/\s*—\s*$/,'').replace(/[—]+$/,'');caps.appendChild(s);spans.push(s)}
+   else gr.forEach(w=>{const s=document.createElement('span');s.textContent=w.w.replace(/[.,—:]+$/,'');caps.appendChild(s);spans.push(s)})}lastG=gr}
+ if(!gr){caps.style.opacity=0;return}
+ if(LS){caps.style.opacity=cl(P(t,gr.s0,.08)*1);caps.style.transform='';return}
+ const p=P(t,gr.s0,.13);caps.style.transform=`scale(${lerp(.86,1,Ez.back(p))}) translateY(${lerp(18,0,Ez.out(p))}px)`;caps.style.opacity=cl(p*3);
+ gr.forEach((w,i)=>{const on=t>=w.s-.03;const cur=on&&(i===gr.length-1||t<gr[i+1].s-.03);const key=KEY.test(w.w);
+  spans[i].style.color=cur?GOLD:(on?(key?'#a6ffd2':'#fff'):'rgba(255,255,255,.6)');spans[i].style.transform=`scale(${cur?1.08:1})`})}
+// ---------- hook (shorts) ----------
+const hook=document.getElementById('hook');if(CFG.hook){h(hook,'anton',`display:inline-block;font-size:66px;color:#fff;background:#0b0b0b;padding:16px 30px 10px;border-radius:10px;box-shadow:0 0 0 4px ${GOLD},0 20px 50px rgba(0,0,0,.6);transform:rotate(-1.5deg)`,CFG.hook)}
+// ---------- globals ----------
+const gc=document.getElementById('grain');gc.width=W+200;gc.height=H+200;const gx=gc.getContext('2d');const gim=gx.createImageData(gc.width,gc.height);for(let i=0;i<gim.data.length;i+=4){const v=Math.random()*255;gim.data[i]=gim.data[i+1]=gim.data[i+2]=v;gim.data[i+3]=255}gx.putImageData(gim,0,0);
+const world=document.getElementById('world'),brl=document.getElementById('brl'),br=document.getElementById('br'),dimEl=document.getElementById('dim'),flash=document.getElementById('flash'),flick=document.getElementById('flick'),leakEl=document.getElementById('leak'),bgglow=document.getElementById('bgglow');
+const barT=document.getElementById('barT'),barB=document.getElementById('barB');
+const pad=n=>String(n).padStart(4,'0');
+function setSrc(el,src,proms){if(el.dataset.s!==src){el.dataset.s=src;el.src=src;proms.push(el.decode().catch(()=>{}))}}
+BR.forEach((b,i)=>{b.i=i});
+window.render=async function(t){
+ const proms=[];let cur=null;
+ SC.forEach(sc=>{const on=t>=sc.s&&t<sc.e;sc.el.style.display=on?'block':'none';if(on){cur=sc;sc.K.A.forEach(f=>f(t))}});
+ // broll
+ const b=BR.find(x=>t>=x.t0&&t<x.t1);
+ if(b&&b.c){const f=Math.min(b.frames,1+Math.floor((t-b.t0)*30));setSrc(br,`../frames/${CFG.name}/${b.n}/${pad(f)}.jpg`,proms);brl.style.display='block';
+  const len=b.t1-b.t0,p=P(t,b.t0,len);const dir=b.i%2?1:-1;const z=1.0+.05*p;const dx=dir*20*(p-.5);
+  brl.style.transform=`translate(${dx+noise(t*.7,1)*5}px,${noise(t*.6,2)*4}px) rotate(${noise(t*.5,3)*.25}deg) scale(${z})`;
+ }else brl.style.display='none';
+ dimEl.style.opacity=b&&b.c?(cur?cur.dim:.2):0;
+ bgglow.style.background=cur?cur.tint:'#3a2f5a';bgglow.style.transform=`translate(${noise(t*.2,5)*120}px,${noise(t*.17,6)*90}px)`;
+ // camera: punch-ins, whips, shakes
+ let z=1;PUNCH.forEach(([t0,zz,t1])=>{const end=t1;if(t>=t0-.001&&t<end)z*=lerp(1,zz,Ez.expo(P(t,t0,.18)))});
+ let wx=0,wb=0;WHIPS.forEach(([t0,dir])=>{const k=(t-t0)/.12;if(k>-1&&k<1){const A=W*.12;wx+=dir*(k<0?-A*(1+k):A*(1-k));wb=Math.max(wb,(1-Math.abs(k))*28)}});
+ let sx=0,sy=0,rz=0;SHAKES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d){const k=1-(t-t0)/d;const fr=Math.floor(t*60);sx+=(rnd(fr+t0)-.5)*2*a*k;sy+=(rnd(fr+t0+5)-.5)*2*a*k;rz+=(rnd(fr+9)-.5)*a*.04*k}});
+ world.style.transform=`translate(${sx+wx}px,${sy}px) rotate(${rz}deg) scale(${z})`;world.style.filter=wb>1?`blur(${wb.toFixed(1)}px)`:'';
+ let fa=0;FLASHES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d)fa=Math.max(fa,a*(1-(t-t0)/d))});flash.style.opacity=fa;
+ let lo=0,lx=0,lh=0;LEAKS.forEach(([t0,d,hue])=>{if(t>=t0&&t<t0+d){const p=(t-t0)/d;lo=Math.max(lo,Math.sin(p*Math.PI));lx=p;lh=hue}});
+ leakEl.style.opacity=lo*.85;if(lo>0)leakEl.style.background=`radial-gradient(ellipse 60% 90% at ${lerp(-10,110,lx)}% ${40+lh*10}%,rgba(255,${150-lh*60},60,.95),rgba(255,${70-lh*30},30,.45) 35%,rgba(0,0,0,0) 70%)`;
+ let bh=0;BARS.forEach(([t0,t1])=>{if(t>=t0&&t<t1+.4)bh=Math.max(bh,Ez.io(P(t,t0,.5))*(1-Ez.io(P(t,t1,.4))))});const bpx=bh*(LS?H*.1:H*.07);barT.style.height=bpx+'px';barB.style.height=bpx+'px';
+ flick.style.opacity=rnd(Math.floor(t*30)*1.3)*.035;
+ gc.style.transform=`translate(${-Math.floor(rnd(Math.floor(t*30))*100)}px,${-Math.floor(rnd(Math.floor(t*30)+3)*100)}px)`;
+ if(CFG.hook){const hd=CFG.hookDur||3.2;hook.style.display=t<hd?'block':'none';if(t<hd){const p=P(t,.0,.35);hook.style.transform=`translateY(${lerp(-40,0,Ez.out(p))}px)`;hook.style.opacity=(t<.05?1:cl(p*3))*(1-P(t,hd-.25,.25))}}
+ capRender(t,cur?cur.caps:true);
+ await Promise.all(proms);
+};
+window.CUES={sfx:SFX,shakes:SHAKES};
+</script></body></html>

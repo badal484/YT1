@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#07060c}
+#stage{position:absolute;inset:0;overflow:hidden;background:#07060c}
+#cam{position:absolute;inset:0;transform-origin:50% 40%}
+.abs{position:absolute}
+.scene{position:absolute;inset:0}
+.anton{font-family:Anton;text-transform:uppercase;letter-spacing:1px;line-height:1}
+.mont{font-family:Mont;font-weight:800}
+.c{left:0;right:0;text-align:center}
+.ico svg{width:100%;height:100%;display:block}
+.panel{background:linear-gradient(160deg,rgba(20,18,30,.88),rgba(10,9,16,.82));border:2px solid rgba(255,255,255,.14);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.tag{display:inline-block;padding:12px 28px;border-radius:100px;font-family:Mont;font-weight:900;font-size:34px;letter-spacing:3px;text-transform:uppercase}
+.cut{position:absolute;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
+#bgfx{position:absolute;inset:0}
+#grid{position:absolute;left:-100px;top:-200px;width:1280px;height:2400px;opacity:.06;background-image:linear-gradient(rgba(255,255,255,1) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,1) 2px,transparent 2px);background-size:90px 90px}
+#glow1,#glow2{position:absolute;border-radius:50%;filter:blur(130px);opacity:.45}
+#glow1{width:1100px;height:1100px;left:-300px;top:-200px}#glow2{width:1000px;height:1000px;right:-350px;top:900px}
+#brl{position:absolute;inset:0}
+#brfull{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#brbg{position:absolute;left:-40px;top:-60px;width:1160px;height:2040px}
+#cardw{position:absolute;left:60px;top:250px;width:960px;height:720px;border-radius:36px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 3px rgba(255,255,255,.18)}
+#brcard{width:960px;height:720px;display:block}
+#dim{position:absolute;inset:0;background:#000}
+#grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 80%,rgba(0,0,0,.9) 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 50%,rgba(0,0,0,.7) 100%)}
+#grain{position:absolute;inset:-200px;opacity:.06;mix-blend-mode:overlay}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#caps{position:absolute;left:50px;right:50px;top:1370px;text-align:center;font-family:Mont;font-weight:900;font-size:80px;line-height:1.1;color:#fff;text-transform:uppercase;
+ text-shadow:0 6px 0 rgba(0,0,0,.7),0 0 34px rgba(0,0,0,.85);-webkit-text-stroke:3px rgba(0,0,0,.5);paint-order:stroke fill}
+#caps span{display:inline-block;margin:0 16px}
+#prog{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#fc2779,#ffd400)}
+#hookbar{position:absolute;left:0;right:0;top:120px;text-align:center}
+</style></head>
+<body><div id="stage">
+ <div id="bgfx"><div id="glow1"></div><div id="glow2"></div><div id="grid"></div></div>
+ <div id="cam">
+  <div id="brl"><img id="brfull"><img id="brbg"><div id="cardw"><img id="brcard"></div><div id="dim"></div></div>
+  <div id="grad"></div>
+ </div>
+ <div id="vig"></div>
+ <div id="caps"></div>
+ <canvas id="grain" width="1480" height="2320"></canvas>
+ <div id="flash"></div>
+ <div id="prog"></div>
+</div>
+<script>
+const ICONS={"handshake":"<svg\n  class=\"lucide lucide-handshake\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" />\n  <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" />\n  <path d=\"m21 3 1 11h-2\" />\n  <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" />\n  <path d=\"M3 4h8\" />\n</svg>","file-text":"<svg\n  class=\"lucide lucide-file-text\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />\n  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" />\n</svg>","store":"<svg\n  class=\"lucide lucide-store\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" />\n  <path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" />\n  <path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />\n</svg>","users":"<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>","package":"<svg\n  class=\"lucide lucide-package\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" />\n  <path d=\"M12 22V12\" />\n  <polyline points=\"3.29 7 12 12 20.71 7\" />\n  <path d=\"m7.5 4.27 9 5.15\" />\n</svg>","truck":"<svg\n  class=\"lucide lucide-truck\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" />\n  <path d=\"M15 18H9\" />\n  <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" />\n  <circle cx=\"17\" cy=\"18\" r=\"2\" />\n  <circle cx=\"7\" cy=\"18\" r=\"2\" />\n</svg>","megaphone":"<svg\n  class=\"lucide lucide-megaphone\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" />\n  <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" />\n  <path d=\"M8 6v8\" />\n</svg>","shopping-bag":"<svg\n  class=\"lucide lucide-shopping-bag\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 10a4 4 0 0 1-8 0\" />\n  <path d=\"M3.103 6.034h17.794\" />\n  <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />\n</svg>","crown":"<svg\n  class=\"lucide lucide-crown\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" />\n  <path d=\"M5 21h14\" />\n</svg>","circle-x":"<svg\n  class=\"lucide lucide-circle-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m15 9-6 6\" />\n  <path d=\"m9 9 6 6\" />\n</svg>","circle-check":"<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>","cog":"<svg\n  class=\"lucide lucide-cog\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 10.27 7 3.34\" />\n  <path d=\"m11 13.73-4 6.93\" />\n  <path d=\"M12 22v-2\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M14 12h8\" />\n  <path d=\"m17 20.66-1-1.73\" />\n  <path d=\"m17 3.34-1 1.73\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"m20.66 17-1.73-1\" />\n  <path d=\"m20.66 7-1.73 1\" />\n  <path d=\"m3.34 17 1.73-1\" />\n  <path d=\"m3.34 7 1.73 1\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"8\" />\n</svg>","sparkles":"<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>","calendar":"<svg\n  class=\"lucide lucide-calendar\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n</svg>","newspaper":"<svg\n  class=\"lucide lucide-newspaper\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 18h-5\" />\n  <path d=\"M18 14h-8\" />\n  <path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2\" />\n  <rect width=\"8\" height=\"4\" x=\"10\" y=\"6\" rx=\"1\" />\n</svg>","trending-down":"<svg\n  class=\"lucide lucide-trending-down\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 17h6v-6\" />\n  <path d=\"m22 17-8.5-8.5-5 5L2 7\" />\n</svg>","trending-up":"<svg\n  class=\"lucide lucide-trending-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 7h6v6\" />\n  <path d=\"m22 7-8.5 8.5-5-5L2 17\" />\n</svg>","triangle-alert":"<svg\n  class=\"lucide lucide-triangle-alert\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" />\n</svg>","banknote":"<svg\n  class=\"lucide lucide-banknote\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <path d=\"M6 12h.01M18 12h.01\" />\n</svg>","zap":"<svg\n  class=\"lucide lucide-zap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />\n</svg>","network":"<svg\n  class=\"lucide lucide-network\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" />\n  <rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\" />\n  <rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\" />\n  <path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\" />\n  <path d=\"M12 12V8\" />\n</svg>","warehouse":"<svg\n  class=\"lucide lucide-warehouse\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11\" />\n  <path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z\" />\n  <path d=\"M6 13h12\" />\n  <path d=\"M6 17h12\" />\n</svg>"};const TL={
+ "duration": 105.15,
+ "segs": [
+  {
+   "i": 0,
+   "start": 0.4,
+   "end": 3.26,
+   "text": "Katrina Kaif ka beauty brand ₹350 crore ka ban gaya."
+  },
+  {
+   "i": 1,
+   "start": 3.73,
+   "end": 7.09,
+   "text": "Deepika Padukone ka skincare brand ₹5.67 crore par aa gaya."
+  },
+  {
+   "i": 2,
+   "start": 8.01,
+   "end": 9.73,
+   "text": "Dono India ki biggest superstars hain —"
+  },
+  {
+   "i": 3,
+   "start": 10.02,
+   "end": 11.02,
+   "text": "toh farq kahan pada?"
+  },
+  {
+   "i": 4,
+   "start": 11.74,
+   "end": 17.29,
+   "text": "Abhi 15 December 2026 ko Nykaa ne announce kiya ki wo Deepika Padukone ke brand 82°E"
+  },
+  {
+   "i": 5,
+   "start": 17.52,
+   "end": 22.42,
+   "text": "ka 55% stake kharid rahi hai — up to ₹40.4 crore mein."
+  },
+  {
+   "i": 6,
+   "start": 22.89,
+   "end": 26.04,
+   "text": "Aur stock exchange filing mein ek shocking number saamne aaya."
+  },
+  {
+   "i": 7,
+   "start": 26.66,
+   "end": 32.02,
+   "text": "2022 mein Deepika ne 82°E launch kiya aur lagbhag ₹52 crore ki seed funding uthayi."
+  },
+  {
+   "i": 8,
+   "start": 32.49,
+   "end": 36.91,
+   "text": "FY24 mein company ka turnover tha ₹23.66 crore."
+  },
+  {
+   "i": 9,
+   "start": 37.38,
+   "end": 40.58,
+   "text": "FY25 mein gir kar hua ₹15.16 crore."
+  },
+  {
+   "i": 10,
+   "start": 41.05,
+   "end": 44.28,
+   "text": "Aur FY26 mein? Sirf ₹5.67 crore."
+  },
+  {
+   "i": 11,
+   "start": 44.8,
+   "end": 46.97,
+   "text": "Do saal mein 76% crash."
+  },
+  {
+   "i": 12,
+   "start": 47.74,
+   "end": 48.52,
+   "text": "Kyun hua aisa?"
+  },
+  {
+   "i": 13,
+   "start": 48.94,
+   "end": 50.4,
+   "text": "Do brutal business mistakes."
+  },
+  {
+   "i": 14,
+   "start": 51.02,
+   "end": 57.27,
+   "text": "Pehla — Pricing aur Repeat Rate. 82°E ne 50 ml moisturizer ₹2,700 mein becha."
+  },
+  {
+   "i": 15,
+   "start": 57.74,
+   "end": 60.56,
+   "text": "Celebrity ka naam dekh kar log ek baar try kar lete hain —"
+  },
+  {
+   "i": 16,
+   "start": 60.83,
+   "end": 61.94,
+   "text": "par repeat nahi karte."
+  },
+  {
+   "i": 17,
+   "start": 62.41,
+   "end": 68.14,
+   "text": "FY24 mein company ₹1 kamane ke liye ₹2.22 kharch kar rahi thi."
+  },
+  {
+   "i": 18,
+   "start": 68.56,
+   "end": 70.79,
+   "text": "Jaise hi ads kam kiye, sales toot gayi."
+  },
+  {
+   "i": 19,
+   "start": 71.46,
+   "end": 73.09,
+   "text": "Doosra — Solo D2C"
+  },
+  {
+   "i": 20,
+   "start": 73.38,
+   "end": 74.39,
+   "text": "vs. Distribution."
+  },
+  {
+   "i": 21,
+   "start": 74.86,
+   "end": 80.82,
+   "text": "Katrina Kaif ne Day 1 se Kay Beauty ko Nykaa ke saath joint venture mein launch kiya."
+  },
+  {
+   "i": 22,
+   "start": 81.29,
+   "end": 88.03,
+   "text": "Accessible pricing, aur Nykaa ke 4 crore se zyada customers aur 230+ offline stores ka direct distribution."
+  },
+  {
+   "i": 23,
+   "start": 88.65,
+   "end": 94.49,
+   "text": "Ab Nykaa wahi 82°E ko 82 East banakar apne distribution engine mein daal rahi hai."
+  },
+  {
+   "i": 24,
+   "start": 95.56,
+   "end": 97.79,
+   "text": "Business ka sabse kadwa sach yaad rakhna:"
+  },
+  {
+   "i": 25,
+   "start": 98.31,
+   "end": 103.43,
+   "text": "Fame aapko pehla customer de sakta hai. Par empire sirf distribution aur repeat purchase banata hai."
+  }
+ ],
+ "words": [
+  {
+   "w": "Katrina",
+   "s": 0.4,
+   "e": 0.791,
+   "seg": 0
+  },
+  {
+   "w": "Kaif",
+   "s": 0.791,
+   "e": 1.014,
+   "seg": 0
+  },
+  {
+   "w": "ka",
+   "s": 1.014,
+   "e": 1.126,
+   "seg": 0
+  },
+  {
+   "w": "beauty",
+   "s": 1.126,
+   "e": 1.461,
+   "seg": 0
+  },
+  {
+   "w": "brand",
+   "s": 1.461,
+   "e": 1.74,
+   "seg": 0
+  },
+  {
+   "w": "₹350",
+   "s": 1.94,
+   "e": 2.38,
+   "seg": 0
+  },
+  {
+   "w": "crore",
+   "s": 2.38,
+   "e": 2.694,
+   "seg": 0
+  },
+  {
+   "w": "ka",
+   "s": 2.694,
+   "e": 2.82,
+   "seg": 0
+  },
+  {
+   "w": "ban",
+   "s": 2.82,
+   "e": 3.009,
+   "seg": 0
+  },
+  {
+   "w": "gaya.",
+   "s": 3.009,
+   "e": 3.26,
+   "seg": 0
+  },
+  {
+   "w": "Deepika",
+   "s": 3.73,
+   "e": 4.15,
+   "seg": 1
+  },
+  {
+   "w": "Padukone",
+   "s": 4.15,
+   "e": 4.63,
+   "seg": 1
+  },
+  {
+   "w": "ka",
+   "s": 4.63,
+   "e": 4.75,
+   "seg": 1
+  },
+  {
+   "w": "skincare",
+   "s": 4.75,
+   "e": 5.23,
+   "seg": 1
+  },
+  {
+   "w": "brand",
+   "s": 5.23,
+   "e": 5.53,
+   "seg": 1
+  },
+  {
+   "w": "₹5.67",
+   "s": 5.84,
+   "e": 6.257,
+   "seg": 1
+  },
+  {
+   "w": "crore",
+   "s": 6.257,
+   "e": 6.554,
+   "seg": 1
+  },
+  {
+   "w": "par",
+   "s": 6.554,
+   "e": 6.733,
+   "seg": 1
+  },
+  {
+   "w": "aa",
+   "s": 6.733,
+   "e": 6.852,
+   "seg": 1
+  },
+  {
+   "w": "gaya.",
+   "s": 6.852,
+   "e": 7.09,
+   "seg": 1
+  },
+  {
+   "w": "Dono",
+   "s": 8.01,
+   "e": 8.212,
+   "seg": 2
+  },
+  {
+   "w": "India",
+   "s": 8.212,
+   "e": 8.465,
+   "seg": 2
+  },
+  {
+   "w": "ki",
+   "s": 8.465,
+   "e": 8.566,
+   "seg": 2
+  },
+  {
+   "w": "biggest",
+   "s": 8.566,
+   "e": 8.921,
+   "seg": 2
+  },
+  {
+   "w": "superstars",
+   "s": 8.921,
+   "e": 9.426,
+   "seg": 2
+  },
+  {
+   "w": "hain",
+   "s": 9.426,
+   "e": 9.629,
+   "seg": 2
+  },
+  {
+   "w": "—",
+   "s": 9.629,
+   "e": 9.73,
+   "seg": 2
+  },
+  {
+   "w": "toh",
+   "s": 10.02,
+   "e": 10.207,
+   "seg": 3
+  },
+  {
+   "w": "farq",
+   "s": 10.207,
+   "e": 10.457,
+   "seg": 3
+  },
+  {
+   "w": "kahan",
+   "s": 10.457,
+   "e": 10.77,
+   "seg": 3
+  },
+  {
+   "w": "pada?",
+   "s": 10.77,
+   "e": 11.02,
+   "seg": 3
+  },
+  {
+   "w": "Abhi",
+   "s": 11.74,
+   "e": 11.971,
+   "seg": 4
+  },
+  {
+   "w": "15",
+   "s": 11.971,
+   "e": 12.26,
+   "seg": 4
+  },
+  {
+   "w": "December",
+   "s": 12.26,
+   "e": 12.722,
+   "seg": 4
+  },
+  {
+   "w": "2026",
+   "s": 12.722,
+   "e": 13.127,
+   "seg": 4
+  },
+  {
+   "w": "ko",
+   "s": 13.127,
+   "e": 13.242,
+   "seg": 4
+  },
+  {
+   "w": "Nykaa",
+   "s": 13.242,
+   "e": 13.531,
+   "seg": 4
+  },
+  {
+   "w": "ne",
+   "s": 13.531,
+   "e": 13.647,
+   "seg": 4
+  },
+  {
+   "w": "announce",
+   "s": 13.647,
+   "e": 14.109,
+   "seg": 4
+  },
+  {
+   "w": "kiya",
+   "s": 14.109,
+   "e": 14.34,
+   "seg": 4
+  },
+  {
+   "w": "ki",
+   "s": 14.34,
+   "e": 14.524,
+   "seg": 4
+  },
+  {
+   "w": "wo",
+   "s": 14.524,
+   "e": 14.709,
+   "seg": 4
+  },
+  {
+   "w": "Deepika",
+   "s": 14.709,
+   "e": 15.354,
+   "seg": 4
+  },
+  {
+   "w": "Padukone",
+   "s": 15.354,
+   "e": 16.092,
+   "seg": 4
+  },
+  {
+   "w": "ke",
+   "s": 16.092,
+   "e": 16.276,
+   "seg": 4
+  },
+  {
+   "w": "brand",
+   "s": 16.276,
+   "e": 16.737,
+   "seg": 4
+  },
+  {
+   "w": "82°E",
+   "s": 16.737,
+   "e": 17.29,
+   "seg": 4
+  },
+  {
+   "w": "ka",
+   "s": 17.52,
+   "e": 17.738,
+   "seg": 5
+  },
+  {
+   "w": "55%",
+   "s": 17.738,
+   "e": 18.391,
+   "seg": 5
+  },
+  {
+   "w": "stake",
+   "s": 18.391,
+   "e": 18.936,
+   "seg": 5
+  },
+  {
+   "w": "kharid",
+   "s": 18.936,
+   "e": 19.59,
+   "seg": 5
+  },
+  {
+   "w": "rahi",
+   "s": 19.59,
+   "e": 20.025,
+   "seg": 5
+  },
+  {
+   "w": "hai",
+   "s": 20.025,
+   "e": 20.352,
+   "seg": 5
+  },
+  {
+   "w": "—",
+   "s": 20.352,
+   "e": 20.57,
+   "seg": 5
+  },
+  {
+   "w": "up",
+   "s": 20.86,
+   "e": 21.016,
+   "seg": 5
+  },
+  {
+   "w": "to",
+   "s": 21.016,
+   "e": 21.172,
+   "seg": 5
+  },
+  {
+   "w": "₹40.4",
+   "s": 21.172,
+   "e": 21.718,
+   "seg": 5
+  },
+  {
+   "w": "crore",
+   "s": 21.718,
+   "e": 22.108,
+   "seg": 5
+  },
+  {
+   "w": "mein.",
+   "s": 22.108,
+   "e": 22.42,
+   "seg": 5
+  },
+  {
+   "w": "Aur",
+   "s": 22.89,
+   "e": 23.072,
+   "seg": 6
+  },
+  {
+   "w": "stock",
+   "s": 23.072,
+   "e": 23.375,
+   "seg": 6
+  },
+  {
+   "w": "exchange",
+   "s": 23.375,
+   "e": 23.859,
+   "seg": 6
+  },
+  {
+   "w": "filing",
+   "s": 23.859,
+   "e": 24.223,
+   "seg": 6
+  },
+  {
+   "w": "mein",
+   "s": 24.223,
+   "e": 24.465,
+   "seg": 6
+  },
+  {
+   "w": "ek",
+   "s": 24.465,
+   "e": 24.586,
+   "seg": 6
+  },
+  {
+   "w": "shocking",
+   "s": 24.586,
+   "e": 25.071,
+   "seg": 6
+  },
+  {
+   "w": "number",
+   "s": 25.071,
+   "e": 25.434,
+   "seg": 6
+  },
+  {
+   "w": "saamne",
+   "s": 25.434,
+   "e": 25.798,
+   "seg": 6
+  },
+  {
+   "w": "aaya.",
+   "s": 25.798,
+   "e": 26.04,
+   "seg": 6
+  },
+  {
+   "w": "2022",
+   "s": 26.66,
+   "e": 27.15,
+   "seg": 7
+  },
+  {
+   "w": "mein",
+   "s": 27.15,
+   "e": 27.43,
+   "seg": 7
+  },
+  {
+   "w": "Deepika",
+   "s": 27.43,
+   "e": 27.92,
+   "seg": 7
+  },
+  {
+   "w": "ne",
+   "s": 27.92,
+   "e": 28.06,
+   "seg": 7
+  },
+  {
+   "w": "82°E",
+   "s": 28.06,
+   "e": 28.48,
+   "seg": 7
+  },
+  {
+   "w": "launch",
+   "s": 28.48,
+   "e": 28.9,
+   "seg": 7
+  },
+  {
+   "w": "kiya",
+   "s": 28.9,
+   "e": 29.18,
+   "seg": 7
+  },
+  {
+   "w": "aur",
+   "s": 29.18,
+   "e": 29.39,
+   "seg": 7
+  },
+  {
+   "w": "lagbhag",
+   "s": 29.39,
+   "e": 29.88,
+   "seg": 7
+  },
+  {
+   "w": "₹52",
+   "s": 29.88,
+   "e": 30.3,
+   "seg": 7
+  },
+  {
+   "w": "crore",
+   "s": 30.3,
+   "e": 30.65,
+   "seg": 7
+  },
+  {
+   "w": "ki",
+   "s": 31.02,
+   "e": 31.125,
+   "seg": 7
+  },
+  {
+   "w": "seed",
+   "s": 31.125,
+   "e": 31.336,
+   "seg": 7
+  },
+  {
+   "w": "funding",
+   "s": 31.336,
+   "e": 31.704,
+   "seg": 7
+  },
+  {
+   "w": "uthayi.",
+   "s": 31.704,
+   "e": 32.02,
+   "seg": 7
+  },
+  {
+   "w": "FY24",
+   "s": 32.49,
+   "e": 33.193,
+   "seg": 8
+  },
+  {
+   "w": "mein",
+   "s": 33.193,
+   "e": 33.595,
+   "seg": 8
+  },
+  {
+   "w": "company",
+   "s": 33.595,
+   "e": 34.298,
+   "seg": 8
+  },
+  {
+   "w": "ka",
+   "s": 34.298,
+   "e": 34.499,
+   "seg": 8
+  },
+  {
+   "w": "turnover",
+   "s": 34.499,
+   "e": 35.303,
+   "seg": 8
+  },
+  {
+   "w": "tha",
+   "s": 35.303,
+   "e": 35.604,
+   "seg": 8
+  },
+  {
+   "w": "₹23.66",
+   "s": 35.604,
+   "e": 36.408,
+   "seg": 8
+  },
+  {
+   "w": "crore.",
+   "s": 36.408,
+   "e": 36.91,
+   "seg": 8
+  },
+  {
+   "w": "FY25",
+   "s": 37.38,
+   "e": 38.059,
+   "seg": 9
+  },
+  {
+   "w": "mein",
+   "s": 38.059,
+   "e": 38.447,
+   "seg": 9
+  },
+  {
+   "w": "gir",
+   "s": 38.447,
+   "e": 38.738,
+   "seg": 9
+  },
+  {
+   "w": "kar",
+   "s": 38.738,
+   "e": 39.029,
+   "seg": 9
+  },
+  {
+   "w": "hua",
+   "s": 39.029,
+   "e": 39.319,
+   "seg": 9
+  },
+  {
+   "w": "₹15.16",
+   "s": 39.319,
+   "e": 40.095,
+   "seg": 9
+  },
+  {
+   "w": "crore.",
+   "s": 40.095,
+   "e": 40.58,
+   "seg": 9
+  },
+  {
+   "w": "Aur",
+   "s": 41.05,
+   "e": 41.348,
+   "seg": 10
+  },
+  {
+   "w": "FY26",
+   "s": 41.348,
+   "e": 42.043,
+   "seg": 10
+  },
+  {
+   "w": "mein?",
+   "s": 42.043,
+   "e": 42.44,
+   "seg": 10
+  },
+  {
+   "w": "Sirf",
+   "s": 42.78,
+   "e": 43.155,
+   "seg": 10
+  },
+  {
+   "w": "₹5.67",
+   "s": 43.155,
+   "e": 43.811,
+   "seg": 10
+  },
+  {
+   "w": "crore.",
+   "s": 43.811,
+   "e": 44.28,
+   "seg": 10
+  },
+  {
+   "w": "Do",
+   "s": 44.8,
+   "e": 45.007,
+   "seg": 11
+  },
+  {
+   "w": "saal",
+   "s": 45.007,
+   "e": 45.42,
+   "seg": 11
+  },
+  {
+   "w": "mein",
+   "s": 45.42,
+   "e": 45.833,
+   "seg": 11
+  },
+  {
+   "w": "76%",
+   "s": 45.833,
+   "e": 46.453,
+   "seg": 11
+  },
+  {
+   "w": "crash.",
+   "s": 46.453,
+   "e": 46.97,
+   "seg": 11
+  },
+  {
+   "w": "Kyun",
+   "s": 47.74,
+   "e": 48.024,
+   "seg": 12
+  },
+  {
+   "w": "hua",
+   "s": 48.024,
+   "e": 48.236,
+   "seg": 12
+  },
+  {
+   "w": "aisa?",
+   "s": 48.236,
+   "e": 48.52,
+   "seg": 12
+  },
+  {
+   "w": "Do",
+   "s": 48.94,
+   "e": 49.062,
+   "seg": 13
+  },
+  {
+   "w": "brutal",
+   "s": 49.062,
+   "e": 49.427,
+   "seg": 13
+  },
+  {
+   "w": "business",
+   "s": 49.427,
+   "e": 49.913,
+   "seg": 13
+  },
+  {
+   "w": "mistakes.",
+   "s": 49.913,
+   "e": 50.4,
+   "seg": 13
+  },
+  {
+   "w": "Pehla",
+   "s": 51.02,
+   "e": 51.27,
+   "seg": 14
+  },
+  {
+   "w": "—",
+   "s": 51.27,
+   "e": 51.37,
+   "seg": 14
+  },
+  {
+   "w": "Pricing",
+   "s": 51.67,
+   "e": 52.09,
+   "seg": 14
+  },
+  {
+   "w": "aur",
+   "s": 52.09,
+   "e": 52.27,
+   "seg": 14
+  },
+  {
+   "w": "Repeat",
+   "s": 52.27,
+   "e": 52.63,
+   "seg": 14
+  },
+  {
+   "w": "Rate.",
+   "s": 52.63,
+   "e": 52.87,
+   "seg": 14
+  },
+  {
+   "w": "82°E",
+   "s": 53.25,
+   "e": 53.811,
+   "seg": 14
+  },
+  {
+   "w": "ne",
+   "s": 53.811,
+   "e": 53.998,
+   "seg": 14
+  },
+  {
+   "w": "50",
+   "s": 53.998,
+   "e": 54.465,
+   "seg": 14
+  },
+  {
+   "w": "ml",
+   "s": 54.465,
+   "e": 54.652,
+   "seg": 14
+  },
+  {
+   "w": "moisturizer",
+   "s": 54.652,
+   "e": 55.681,
+   "seg": 14
+  },
+  {
+   "w": "₹2,700",
+   "s": 55.681,
+   "e": 56.429,
+   "seg": 14
+  },
+  {
+   "w": "mein",
+   "s": 56.429,
+   "e": 56.803,
+   "seg": 14
+  },
+  {
+   "w": "becha.",
+   "s": 56.803,
+   "e": 57.27,
+   "seg": 14
+  },
+  {
+   "w": "Celebrity",
+   "s": 57.74,
+   "e": 58.28,
+   "seg": 15
+  },
+  {
+   "w": "ka",
+   "s": 58.28,
+   "e": 58.4,
+   "seg": 15
+  },
+  {
+   "w": "naam",
+   "s": 58.4,
+   "e": 58.64,
+   "seg": 15
+  },
+  {
+   "w": "dekh",
+   "s": 58.64,
+   "e": 58.88,
+   "seg": 15
+  },
+  {
+   "w": "kar",
+   "s": 58.88,
+   "e": 59.06,
+   "seg": 15
+  },
+  {
+   "w": "log",
+   "s": 59.06,
+   "e": 59.24,
+   "seg": 15
+  },
+  {
+   "w": "ek",
+   "s": 59.24,
+   "e": 59.36,
+   "seg": 15
+  },
+  {
+   "w": "baar",
+   "s": 59.36,
+   "e": 59.6,
+   "seg": 15
+  },
+  {
+   "w": "try",
+   "s": 59.6,
+   "e": 59.78,
+   "seg": 15
+  },
+  {
+   "w": "kar",
+   "s": 59.78,
+   "e": 59.96,
+   "seg": 15
+  },
+  {
+   "w": "lete",
+   "s": 59.96,
+   "e": 60.2,
+   "seg": 15
+  },
+  {
+   "w": "hain",
+   "s": 60.2,
+   "e": 60.44,
+   "seg": 15
+  },
+  {
+   "w": "—",
+   "s": 60.44,
+   "e": 60.56,
+   "seg": 15
+  },
+  {
+   "w": "par",
+   "s": 60.83,
+   "e": 61.015,
+   "seg": 16
+  },
+  {
+   "w": "repeat",
+   "s": 61.015,
+   "e": 61.385,
+   "seg": 16
+  },
+  {
+   "w": "nahi",
+   "s": 61.385,
+   "e": 61.632,
+   "seg": 16
+  },
+  {
+   "w": "karte.",
+   "s": 61.632,
+   "e": 61.94,
+   "seg": 16
+  },
+  {
+   "w": "FY24",
+   "s": 62.41,
+   "e": 62.958,
+   "seg": 17
+  },
+  {
+   "w": "mein",
+   "s": 62.958,
+   "e": 63.271,
+   "seg": 17
+  },
+  {
+   "w": "company",
+   "s": 63.271,
+   "e": 63.819,
+   "seg": 17
+  },
+  {
+   "w": "₹1",
+   "s": 63.819,
+   "e": 64.211,
+   "seg": 17
+  },
+  {
+   "w": "kamane",
+   "s": 64.211,
+   "e": 64.68,
+   "seg": 17
+  },
+  {
+   "w": "ke",
+   "s": 64.68,
+   "e": 64.837,
+   "seg": 17
+  },
+  {
+   "w": "liye",
+   "s": 64.837,
+   "e": 65.15,
+   "seg": 17
+  },
+  {
+   "w": "₹2.22",
+   "s": 65.46,
+   "e": 66.276,
+   "seg": 17
+  },
+  {
+   "w": "kharch",
+   "s": 66.276,
+   "e": 66.975,
+   "seg": 17
+  },
+  {
+   "w": "kar",
+   "s": 66.975,
+   "e": 67.324,
+   "seg": 17
+  },
+  {
+   "w": "rahi",
+   "s": 67.324,
+   "e": 67.79,
+   "seg": 17
+  },
+  {
+   "w": "thi.",
+   "s": 67.79,
+   "e": 68.14,
+   "seg": 17
+  },
+  {
+   "w": "Jaise",
+   "s": 68.56,
+   "e": 68.932,
+   "seg": 18
+  },
+  {
+   "w": "hi",
+   "s": 68.932,
+   "e": 69.08,
+   "seg": 18
+  },
+  {
+   "w": "ads",
+   "s": 69.08,
+   "e": 69.303,
+   "seg": 18
+  },
+  {
+   "w": "kam",
+   "s": 69.303,
+   "e": 69.526,
+   "seg": 18
+  },
+  {
+   "w": "kiye,",
+   "s": 69.526,
+   "e": 69.824,
+   "seg": 18
+  },
+  {
+   "w": "sales",
+   "s": 69.824,
+   "e": 70.195,
+   "seg": 18
+  },
+  {
+   "w": "toot",
+   "s": 70.195,
+   "e": 70.493,
+   "seg": 18
+  },
+  {
+   "w": "gayi.",
+   "s": 70.493,
+   "e": 70.79,
+   "seg": 18
+  },
+  {
+   "w": "Doosra",
+   "s": 71.46,
+   "e": 71.722,
+   "seg": 19
+  },
+  {
+   "w": "—",
+   "s": 71.722,
+   "e": 71.81,
+   "seg": 19
+  },
+  {
+   "w": "Solo",
+   "s": 71.97,
+   "e": 72.418,
+   "seg": 19
+  },
+  {
+   "w": "D2C",
+   "s": 72.418,
+   "e": 73.09,
+   "seg": 19
+  },
+  {
+   "w": "vs.",
+   "s": 73.38,
+   "e": 73.524,
+   "seg": 20
+  },
+  {
+   "w": "Distribution.",
+   "s": 73.524,
+   "e": 74.39,
+   "seg": 20
+  },
+  {
+   "w": "Katrina",
+   "s": 74.86,
+   "e": 75.475,
+   "seg": 21
+  },
+  {
+   "w": "Kaif",
+   "s": 75.475,
+   "e": 75.826,
+   "seg": 21
+  },
+  {
+   "w": "ne",
+   "s": 75.826,
+   "e": 76.002,
+   "seg": 21
+  },
+  {
+   "w": "Day",
+   "s": 76.002,
+   "e": 76.265,
+   "seg": 21
+  },
+  {
+   "w": "1",
+   "s": 76.265,
+   "e": 76.704,
+   "seg": 21
+  },
+  {
+   "w": "se",
+   "s": 76.704,
+   "e": 76.88,
+   "seg": 21
+  },
+  {
+   "w": "Kay",
+   "s": 77.35,
+   "e": 77.562,
+   "seg": 21
+  },
+  {
+   "w": "Beauty",
+   "s": 77.562,
+   "e": 77.987,
+   "seg": 21
+  },
+  {
+   "w": "ko",
+   "s": 77.987,
+   "e": 78.129,
+   "seg": 21
+  },
+  {
+   "w": "Nykaa",
+   "s": 78.129,
+   "e": 78.483,
+   "seg": 21
+  },
+  {
+   "w": "ke",
+   "s": 78.483,
+   "e": 78.625,
+   "seg": 21
+  },
+  {
+   "w": "saath",
+   "s": 78.625,
+   "e": 78.979,
+   "seg": 21
+  },
+  {
+   "w": "joint",
+   "s": 78.979,
+   "e": 79.333,
+   "seg": 21
+  },
+  {
+   "w": "venture",
+   "s": 79.333,
+   "e": 79.829,
+   "seg": 21
+  },
+  {
+   "w": "mein",
+   "s": 79.829,
+   "e": 80.112,
+   "seg": 21
+  },
+  {
+   "w": "launch",
+   "s": 80.112,
+   "e": 80.537,
+   "seg": 21
+  },
+  {
+   "w": "kiya.",
+   "s": 80.537,
+   "e": 80.82,
+   "seg": 21
+  },
+  {
+   "w": "Accessible",
+   "s": 81.29,
+   "e": 81.947,
+   "seg": 22
+  },
+  {
+   "w": "pricing,",
+   "s": 81.947,
+   "e": 82.406,
+   "seg": 22
+  },
+  {
+   "w": "aur",
+   "s": 82.406,
+   "e": 82.603,
+   "seg": 22
+  },
+  {
+   "w": "Nykaa",
+   "s": 82.603,
+   "e": 82.931,
+   "seg": 22
+  },
+  {
+   "w": "ke",
+   "s": 82.931,
+   "e": 83.063,
+   "seg": 22
+  },
+  {
+   "w": "4",
+   "s": 83.063,
+   "e": 83.391,
+   "seg": 22
+  },
+  {
+   "w": "crore",
+   "s": 83.391,
+   "e": 83.719,
+   "seg": 22
+  },
+  {
+   "w": "se",
+   "s": 83.719,
+   "e": 83.851,
+   "seg": 22
+  },
+  {
+   "w": "zyada",
+   "s": 83.851,
+   "e": 84.179,
+   "seg": 22
+  },
+  {
+   "w": "customers",
+   "s": 84.179,
+   "e": 84.77,
+   "seg": 22
+  },
+  {
+   "w": "aur",
+   "s": 85.13,
+   "e": 85.337,
+   "seg": 22
+  },
+  {
+   "w": "230+",
+   "s": 85.337,
+   "e": 85.751,
+   "seg": 22
+  },
+  {
+   "w": "offline",
+   "s": 85.751,
+   "e": 86.235,
+   "seg": 22
+  },
+  {
+   "w": "stores",
+   "s": 86.235,
+   "e": 86.649,
+   "seg": 22
+  },
+  {
+   "w": "ka",
+   "s": 86.649,
+   "e": 86.787,
+   "seg": 22
+  },
+  {
+   "w": "direct",
+   "s": 86.787,
+   "e": 87.201,
+   "seg": 22
+  },
+  {
+   "w": "distribution.",
+   "s": 87.201,
+   "e": 88.03,
+   "seg": 22
+  },
+  {
+   "w": "Ab",
+   "s": 88.65,
+   "e": 88.812,
+   "seg": 23
+  },
+  {
+   "w": "Nykaa",
+   "s": 88.812,
+   "e": 89.218,
+   "seg": 23
+  },
+  {
+   "w": "wahi",
+   "s": 89.218,
+   "e": 89.542,
+   "seg": 23
+  },
+  {
+   "w": "82°E",
+   "s": 89.542,
+   "e": 90.029,
+   "seg": 23
+  },
+  {
+   "w": "ko",
+   "s": 90.029,
+   "e": 90.191,
+   "seg": 23
+  },
+  {
+   "w": "82",
+   "s": 90.191,
+   "e": 90.597,
+   "seg": 23
+  },
+  {
+   "w": "East",
+   "s": 90.597,
+   "e": 90.921,
+   "seg": 23
+  },
+  {
+   "w": "banakar",
+   "s": 90.921,
+   "e": 91.489,
+   "seg": 23
+  },
+  {
+   "w": "apne",
+   "s": 91.489,
+   "e": 91.813,
+   "seg": 23
+  },
+  {
+   "w": "distribution",
+   "s": 91.813,
+   "e": 92.787,
+   "seg": 23
+  },
+  {
+   "w": "engine",
+   "s": 92.787,
+   "e": 93.273,
+   "seg": 23
+  },
+  {
+   "w": "mein",
+   "s": 93.273,
+   "e": 93.598,
+   "seg": 23
+  },
+  {
+   "w": "daal",
+   "s": 93.598,
+   "e": 93.922,
+   "seg": 23
+  },
+  {
+   "w": "rahi",
+   "s": 93.922,
+   "e": 94.247,
+   "seg": 23
+  },
+  {
+   "w": "hai.",
+   "s": 94.247,
+   "e": 94.49,
+   "seg": 23
+  },
+  {
+   "w": "Business",
+   "s": 95.56,
+   "e": 96.085,
+   "seg": 24
+  },
+  {
+   "w": "ka",
+   "s": 96.085,
+   "e": 96.216,
+   "seg": 24
+  },
+  {
+   "w": "sabse",
+   "s": 96.216,
+   "e": 96.544,
+   "seg": 24
+  },
+  {
+   "w": "kadwa",
+   "s": 96.544,
+   "e": 96.872,
+   "seg": 24
+  },
+  {
+   "w": "sach",
+   "s": 96.872,
+   "e": 97.134,
+   "seg": 24
+  },
+  {
+   "w": "yaad",
+   "s": 97.134,
+   "e": 97.396,
+   "seg": 24
+  },
+  {
+   "w": "rakhna:",
+   "s": 97.396,
+   "e": 97.79,
+   "seg": 24
+  },
+  {
+   "w": "Fame",
+   "s": 98.31,
+   "e": 98.551,
+   "seg": 25
+  },
+  {
+   "w": "aapko",
+   "s": 98.551,
+   "e": 98.853,
+   "seg": 25
+  },
+  {
+   "w": "pehla",
+   "s": 98.853,
+   "e": 99.154,
+   "seg": 25
+  },
+  {
+   "w": "customer",
+   "s": 99.154,
+   "e": 99.637,
+   "seg": 25
+  },
+  {
+   "w": "de",
+   "s": 99.637,
+   "e": 99.757,
+   "seg": 25
+  },
+  {
+   "w": "sakta",
+   "s": 99.757,
+   "e": 100.059,
+   "seg": 25
+  },
+  {
+   "w": "hai.",
+   "s": 100.059,
+   "e": 100.24,
+   "seg": 25
+  },
+  {
+   "w": "Par",
+   "s": 100.51,
+   "e": 100.682,
+   "seg": 25
+  },
+  {
+   "w": "empire",
+   "s": 100.682,
+   "e": 101.025,
+   "seg": 25
+  },
+  {
+   "w": "sirf",
+   "s": 101.025,
+   "e": 101.254,
+   "seg": 25
+  },
+  {
+   "w": "distribution",
+   "s": 101.254,
+   "e": 101.941,
+   "seg": 25
+  },
+  {
+   "w": "aur",
+   "s": 101.941,
+   "e": 102.113,
+   "seg": 25
+  },
+  {
+   "w": "repeat",
+   "s": 102.113,
+   "e": 102.457,
+   "seg": 25
+  },
+  {
+   "w": "purchase",
+   "s": 102.457,
+   "e": 102.915,
+   "seg": 25
+  },
+  {
+   "w": "banata",
+   "s": 102.915,
+   "e": 103.258,
+   "seg": 25
+  },
+  {
+   "w": "hai.",
+   "s": 103.258,
+   "e": 103.43,
+   "seg": 25
+  }
+ ]
+};const BR=[{"n":"a","id":52030,"t0":0,"t1":3.55,"mode":"full","frames":110},{"n":"b","id":45160,"t0":3.55,"t1":7.75,"mode":"full","frames":129},{"n":"c","id":23578,"t0":7.75,"t1":9.95,"mode":"full","frames":69},{"n":"e","id":42136,"t0":11.6,"t1":17.4,"mode":"fullv","frames":177},{"n":"f","id":46755,"t0":17.4,"t1":22.7,"mode":"card","frames":162},{"n":"g","id":46977,"t0":22.7,"t1":26.4,"mode":"card","frames":114},{"n":"h","id":18305,"t0":26.4,"t1":32.3,"mode":"full","frames":180},{"n":"i","id":47016,"t0":32.3,"t1":44.6,"mode":"full","frames":372},{"n":"m","id":45160,"t0":50.9,"t1":56.6,"mode":"card","frames":174},{"n":"n1","id":50417,"t0":57.5,"t1":60.75,"mode":"card","frames":101},{"n":"n2","id":33462,"t0":60.75,"t1":62.3,"mode":"card","frames":49},{"n":"o","id":18296,"t0":62.3,"t1":68.35,"mode":"card","frames":184},{"n":"p","id":42133,"t0":68.35,"t1":71.2,"mode":"fullv","frames":89},{"n":"r","id":52030,"t0":74.7,"t1":81.15,"mode":"full","frames":197},{"n":"s","id":31086,"t0":81.15,"t1":88.45,"mode":"card","frames":222},{"n":"t1","id":45848,"t0":88.45,"t1":91.5,"mode":"card","frames":94},{"n":"t2","id":31346,"t0":91.5,"t1":94.95,"mode":"card","frames":107},{"n":"v1","id":23597,"t0":98.1,"t1":100.45,"mode":"card","frames":74},{"n":"v2","id":25516,"t0":100.45,"t1":105.2,"mode":"card","frames":146}];const DUR=TL.duration;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const P=(t,a,d)=>cl((t-a)/d);const lerp=(a,b,p)=>a+(b-a)*p;
+const Ez={out:p=>1-Math.pow(1-p,3),in:p=>p*p*p,io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+ back:p=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},
+ el:p=>p===0?0:p===1?1:Math.pow(2,-10*p)*Math.sin((p*10-.75)*(2*Math.PI)/3)+1,expo:p=>p===1?1:1-Math.pow(2,-10*p)};
+function rnd(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function h(parent,cls,style,html){const e=document.createElement('div');if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!==undefined)e.innerHTML=html;parent.appendChild(e);return e}
+function icon(parent,name,size,color,style='',sw=2){return h(parent,'abs ico',`width:${size}px;height:${size}px;color:${color};${style}`,ICONS[name].replace(/stroke-width="2"/,`stroke-width="${sw}"`))}
+function svg(parent,w,hh,inner,style=''){return h(parent,'abs',`width:${w}px;height:${hh}px;${style}`,`<svg width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}" style="overflow:visible">${inner}</svg>`)}
+function img(parent,src,style){const e=document.createElement('img');e.src=src;e.className='cut';e.style.cssText=style;parent.appendChild(e);return e}
+function S(el,{x=0,y=0,s=1,r=0,o=1,b=0,sx=1,sy=1}={}){el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s*sx},${s*sy})`;el.style.opacity=o;el.style.filter=b>0.05?`blur(${b}px)`:''}
+function ent(el,t,t0,kind='pop',d=.45,extra={}){
+ const p=P(t,t0,d);let st={o:Ez.out(cl(p*2.2))};if(t<t0)st.o=0;
+ if(kind==='pop')st.s=lerp(.4,1,Ez.back(p));
+ else if(kind==='up'){st.y=lerp(90,0,Ez.out(p));st.b=lerp(12,0,Ez.out(p))}
+ else if(kind==='down'){st.y=lerp(-90,0,Ez.out(p));st.b=lerp(12,0,Ez.out(p))}
+ else if(kind==='left'){st.x=lerp(-180,0,Ez.out(p));st.b=lerp(14,0,Ez.out(p))}
+ else if(kind==='right'){st.x=lerp(180,0,Ez.out(p));st.b=lerp(14,0,Ez.out(p))}
+ else if(kind==='zoom'){st.s=lerp(1.6,1,Ez.expo(p));st.b=lerp(25,0,Ez.out(p))}
+ else if(kind==='slam'){st.s=lerp(3.0,1,Ez.expo(cl(p*1.4)));st.o=cl(p*6)}
+ else if(kind==='rise'){st.y=lerp(700,0,Ez.expo(p));st.o=cl(p*4)}
+ else if(kind==='fade'){}
+ Object.assign(st,extra);S(el,st);return p}
+function out(el,t,t1,d=.25,kind='fade'){if(t>t1){const p=Ez.in(P(t,t1,d));el.style.opacity=String(parseFloat(el.style.opacity||1)*(1-p));if(kind==='down')el.style.transform+=` translateY(${p*300}px)`;if(kind==='left')el.style.transform+=` translateX(${-p*700}px)`;if(kind==='right')el.style.transform+=` translateX(${p*700}px)`}}
+const fmtIN=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const SHAKES=[],FLASHES=[],SFX=[];
+function shakeAt(t0,amp=18,d=.35){SHAKES.push([t0,amp,d])}function flashAt(t0,a=.5,d=.18){FLASHES.push([t0,a,d])}function sfx(t0,name,vol=1){SFX.push([t0,name,vol])}
+function W(i,k=0){const ws=TL.words.filter(w=>w.seg===i);return ws[Math.min(k,ws.length-1)].s}
+function WT(text,i,n=0){const ws=TL.words.filter(w=>w.seg===i&&w.w.toLowerCase().startsWith(text.toLowerCase()));if(!ws[n])throw new Error('word '+text+' '+i);return ws[n].s}
+const cam=document.getElementById('cam');const SC=[];
+function scene(s,e,tint,build,opts={}){const el=h(cam,'scene','');el.style.display='none';const up=build(el);SC.push({s,e,tint,el,upd:up,caps:opts.caps!==false,dim:opts.dim??.35,tin:opts.tin||'zoom'});sfx(s-.12,opts.whoosh||'whoosh',.5)}
+const KAT='../assets/katrina_bharat_cut.png',DEE='../assets/deepika_cannes_cut.png';
+const PINK='#fc2779',GREEN='#21e07c',RED='#ff3b47',GOLD='#ffd400';
+function money(parent,style,color){return h(parent,'abs c anton',`font-size:200px;color:${color};text-shadow:0 8px 0 rgba(0,0,0,.5),0 0 60px ${color}88;${style}`,'')}
+
+// ---------------- HOOK ----------------
+const hook=h(document.getElementById('stage'),'','position:absolute;left:0;right:0;top:110px;text-align:center;z-index:5');
+const hk1=h(hook,'anton','display:inline-block;font-size:70px;color:#fff;background:#000;padding:14px 28px 8px;border-radius:14px;box-shadow:0 0 0 4px '+GOLD,'SAME FAME. <span style="color:'+GOLD+'">DIFFERENT FATE.</span>');
+document.getElementById('stage').insertBefore(hook,document.getElementById('flash'));
+
+// A: Katrina 350 cr
+scene(0,3.55,'#21e07c',root=>{
+ const k=img(root,KAT,'left:330px;top:520px;width:900px');
+ const tg=h(root,'abs','left:60px;top:330px');h(tg,'tag',`background:${GOLD};color:#000`,'KAY BEAUTY');
+ const nm=h(root,'abs mont','left:64px;top:420px;font-size:40px;color:#fff;letter-spacing:3px;text-shadow:0 4px 20px #000','KATRINA KAIF');
+ const n=money(root,'top:560px;left:40px;right:auto;text-align:left;font-size:190px',GREEN);
+ const cr=h(root,'abs anton',`left:60px;top:760px;font-size:80px;color:#fff;text-shadow:0 4px 20px #000`,'CRORE BRAND');
+ const up=icon(root,'trending-up',130,GREEN,'left:60px;top:870px',3);
+ const t0=WT('₹350',0);shakeAt(t0+.6,14,.3);sfx(t0,'pop',.7);
+ return t=>{ent(k,t,0.0,'right',.6,{s:lerp(1,1.05,P(t,0,3.5))});ent(tg,t,0.35,'left',.4);ent(nm,t,0.5,'left',.4);
+  ent(n,t,t0-.05,'zoom',.4);n.textContent='₹'+Math.round(350*Ez.out(P(t,t0,.6)));ent(cr,t,t0+.3,'up',.4);ent(up,t,t0+.5,'up',.4);
+  out(k,t,3.3,.25,'right');}},{dim:.45,tin:'none'});
+
+// B: Deepika 5.67 cr
+scene(3.55,7.75,'#ff3b47',root=>{
+ const d=img(root,DEE,'left:-140px;top:620px;width:860px');
+ const tg=h(root,'abs','right:60px;top:330px;text-align:right');h(tg,'tag',`background:#fff;color:#000`,'82°E');
+ const nm=h(root,'abs mont','right:64px;top:420px;font-size:40px;color:#fff;letter-spacing:3px;text-align:right;text-shadow:0 4px 20px #000','DEEPIKA PADUKONE');
+ const n=h(root,'abs anton',`right:50px;top:560px;font-size:190px;color:${RED};text-align:right;text-shadow:0 8px 0 rgba(0,0,0,.5),0 0 60px ${RED}88`,'');
+ const cr=h(root,'abs anton',`right:60px;top:760px;font-size:80px;color:#fff;text-align:right;text-shadow:0 4px 20px #000`,'CRORE PAR');
+ const dn=icon(root,'trending-down',130,RED,'right:60px;top:870px',3);
+ const t0=WT('₹5.67',1);shakeAt(t0+.6,16,.35);sfx(t0+.55,'buzzer',.35);
+ return t=>{ent(d,t,3.55,'left',.6,{s:lerp(1,1.05,P(t,3.55,4))});ent(tg,t,3.9,'right',.4);ent(nm,t,4.05,'right',.4);
+  ent(n,t,t0-.05,'zoom',.4);n.textContent='₹'+fmtIN(lerp(52,5.67,Ez.out(P(t,t0,.7))),2);ent(cr,t,t0+.3,'up',.4);ent(dn,t,t0+.5,'down',.4);}},{dim:.45});
+
+// C: both superstars
+scene(7.75,9.95,'#ffd400',root=>{
+ const k=img(root,KAT,'left:420px;top:560px;width:760px');const d=img(root,DEE,'left:-150px;top:540px;width:760px');
+ const st=h(root,'abs c anton',`top:330px;font-size:130px;color:#fff;text-shadow:0 6px 30px #000`,'INDIA KI <span style="color:'+GOLD+'">BIGGEST</span><br>SUPERSTARS');
+ const tS=WT('superstars',2);sfx(7.8,'shutter',.6);sfx(8.4,'shutter',.5);sfx(tS,'shutter',.6);flashAt(7.85,.35,.12);flashAt(8.45,.3,.12);flashAt(tS,.35,.12);
+ return t=>{ent(d,t,7.75,'left',.5);ent(k,t,7.85,'right',.5);ent(st,t,WT('biggest',2)-.1,'zoom',.4)}},{dim:.5});
+
+// D: farq kahan pada
+scene(9.95,11.6,'#fc2779',root=>{
+ const L=h(root,'abs','left:0;top:0;width:540px;height:1920px;overflow:hidden;background:linear-gradient(#0b2a18,#04110a)');
+ const R=h(root,'abs','left:540px;top:0;width:540px;height:1920px;overflow:hidden;background:linear-gradient(#2a0b0f,#110405)');
+ img(L,KAT,'left:-190px;top:520px;width:860px');img(R,DEE,'left:-160px;top:520px;width:860px');
+ const l1=h(root,'abs anton',`left:0;width:540px;top:340px;text-align:center;font-size:120px;color:${GREEN};text-shadow:0 6px 30px #000`,'₹350 CR');
+ const r1=h(root,'abs anton',`left:540px;width:540px;top:340px;text-align:center;font-size:120px;color:${RED};text-shadow:0 6px 30px #000`,'₹5.67 CR');
+ const vs=h(root,'abs anton',`left:430px;top:720px;width:220px;height:220px;border-radius:50%;background:${GOLD};color:#000;font-size:130px;text-align:center;line-height:232px;box-shadow:0 0 0 10px #000,0 0 60px ${GOLD}`,'?');
+ const ln=h(root,'abs','left:536px;top:0;width:8px;height:1920px;background:'+GOLD);
+ const tq=WT('farq',3);shakeAt(tq,16,.3);sfx(tq,'impact',.5);
+ return t=>{ent(L,t,9.95,'left',.35);ent(R,t,9.95,'right',.35);ent(l1,t,10.1,'down',.35);ent(r1,t,10.2,'down',.35);ent(vs,t,tq,'slam',.4,{r:lerp(-30,0,P(t,tq,.4))});ln.style.transform=`scaleY(${Ez.out(P(t,9.95,.4))})`}},{dim:0,tin:'none'});
+
+// E: breaking news
+scene(11.6,17.4,'#fc2779',root=>{
+ const bn=h(root,'abs','left:0;top:300px;width:1080px;height:120px;background:'+RED+';overflow:hidden');
+ h(bn,'abs anton','left:40px;top:22px;font-size:80px;color:#fff;letter-spacing:4px','● BREAKING NEWS');
+ const dt=h(root,'abs panel','left:60px;top:470px;width:420px;height:250px;text-align:center');
+ h(dt,'abs mont','left:0;right:0;top:30px;font-size:34px;letter-spacing:6px;color:rgba(255,255,255,.7)','DECEMBER');
+ const dd=h(dt,'abs anton','left:0;right:0;top:80px;font-size:120px;color:#fff','15');
+ h(dt,'abs mont','left:0;right:0;top:200px;font-size:30px;letter-spacing:6px;color:'+GOLD,'2026');
+ const ny=h(root,'abs','left:520px;top:470px;width:500px;height:250px;border-radius:30px;background:'+PINK+';box-shadow:0 20px 60px rgba(252,39,121,.5)');
+ h(ny,'abs','left:0;right:0;top:52px;text-align:center;font-family:Mont;font-weight:900;font-size:120px;color:#fff;letter-spacing:-2px','NYKAA');
+ const an=h(root,'abs c anton','top:770px;font-size:84px;color:#fff;text-shadow:0 4px 30px #000','NE ANNOUNCE KIYA');
+ const ar=h(root,'abs c','top:900px');h(ar,'anton','display:inline-block;font-size:110px;color:#fff;text-shadow:0 4px 30px #000',`<span style="color:${PINK}">NYKAA</span> → <span style="color:${GOLD}">82°E</span>`);
+ sfx(11.65,'glitch',.4);const t82=WT('82°E',4);sfx(t82,'pop',.6);shakeAt(t82,10,.25);
+ return t=>{const p=ent(bn,t,11.65,'left',.35);ent(dt,t,WT('15',4)-.1,'pop',.45);ent(ny,t,WT('Nykaa',4)-.1,'pop',.45);
+  ent(an,t,WT('announce',4),'up',.4);out(an,t,t82-.2,.2);ent(ar,t,t82-.1,'zoom',.4);
+  bn.style.background=Math.floor(t*2)%2?RED:'#d81f2d'}},{dim:.55});
+
+// F: 55% stake, 40.4 cr
+scene(17.4,22.7,'#fc2779',root=>{
+ const R=150,C=2*Math.PI*R;
+ const pie=svg(root,1080,700,`<circle cx="320" cy="1170" r="${R}" fill="rgba(0,0,0,.55)" stroke="rgba(255,255,255,.18)" stroke-width="70"/><circle id="pc" cx="320" cy="1170" r="${R}" fill="none" stroke="${PINK}" stroke-width="70" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 320 1170)"/>`,'left:0;top:0');
+ const pc=pie.querySelector('#pc');
+ const pt=h(root,'abs anton','left:170px;top:1100px;width:300px;text-align:center;font-size:110px;color:#fff','0%');
+ const lb=h(root,'abs mont','left:120px;top:1360px;width:400px;text-align:center;font-size:34px;letter-spacing:4px;color:#fff;text-shadow:0 3px 12px #000','STAKE');
+ const dc=h(root,'abs panel','left:540px;top:1030px;width:480px;height:290px;border-color:'+GOLD);
+ h(dc,'abs mont','left:0;right:0;top:34px;text-align:center;font-size:34px;letter-spacing:5px;color:rgba(255,255,255,.75)','DEAL VALUE · UP TO');
+ const dv=h(dc,'abs anton','left:0;right:0;top:100px;text-align:center;font-size:120px;white-space:nowrap;color:'+GOLD,'₹40.4 CR');
+ const t55=WT('55%',5),t40=WT('₹40.4',5);sfx(t55,'pop',.6);sfx(t40,'impact',.45);shakeAt(t40,12,.3);
+ return t=>{ent(pie,t,t55-.15,'fade',.3);const p=Ez.out(P(t,t55,.9));pc.style.strokeDashoffset=C*(1-.55*p);ent(pt,t,t55-.15,'pop',.4);pt.textContent=Math.round(55*p)+'%';ent(lb,t,t55+.3,'up',.4);
+  ent(dc,t,t40-.1,'zoom',.45)}},{dim:.2});
+
+// G: stock exchange filing
+scene(22.7,26.4,'#ff3b47',root=>{
+ const doc=h(root,'abs','left:200px;top:1000px;width:680px;height:330px;background:#f4f2ec;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.7);overflow:hidden');
+ h(doc,'abs mont','left:36px;top:30px;font-size:30px;color:#222;letter-spacing:3px','STOCK EXCHANGE FILING');
+ h(doc,'abs','left:36px;top:80px;width:300px;height:6px;background:#222');
+ for(let i=0;i<5;i++)h(doc,'abs',`left:36px;top:${120+i*40}px;width:${560-rnd(i)*180}px;height:14px;background:#cfcac0;border-radius:7px`);
+ const hl=h(doc,'abs','left:30px;top:192px;width:620px;height:40px;background:rgba(255,212,0,.8);transform-origin:0 50%');
+ const st=h(root,'abs anton',`left:300px;top:840px;font-size:110px;color:${RED};border:10px solid ${RED};padding:14px 34px 4px;border-radius:16px;background:rgba(30,0,4,.85);box-shadow:0 0 60px ${RED}88`,'SHOCKING!');
+ const tS=WT('shocking',6);shakeAt(tS+.05,22,.4);sfx(tS,'impact',.6);sfx(tS,'glitch',.4);flashAt(tS,.25);sfx(WT('filing',6),'type',.25);
+ return t=>{ent(doc,t,WT('stock',6)-.1,'rise',.5,{r:-3});hl.style.transform=`scaleX(${Ez.out(P(t,tS-.4,.4))})`;
+  const p=P(t,tS,.3);S(st,{s:t<tS?0:lerp(2.6,1,Ez.expo(p)),r:-8,o:t<tS?0:cl(p*5),x:t>tS&&t<tS+.3?(rnd(Math.floor(t*60))-.5)*30:0})}},{dim:.25});
+
+// H: 2022 launch + funding
+scene(26.4,32.3,'#ffd400',root=>{
+ const d=img(root,DEE,'left:-120px;top:620px;width:780px');
+ const yr=h(root,'abs anton','left:560px;top:330px;font-size:200px;color:#fff;text-shadow:0 8px 40px #000','2022');
+ const lc=h(root,'abs','left:566px;top:540px');h(lc,'tag','background:#fff;color:#000;font-size:38px','82°E LAUNCH');
+ const fb=h(root,'abs panel','left:520px;top:700px;width:500px;height:330px;border-color:'+GREEN);
+ h(fb,'abs mont','left:0;right:0;top:30px;text-align:center;font-size:32px;letter-spacing:5px;color:rgba(255,255,255,.75)','SEED FUNDING');
+ const fv=h(fb,'abs anton','left:0;right:0;top:85px;text-align:center;font-size:150px;color:'+GREEN,'₹0 CR');
+ h(fb,'abs mont','left:0;right:0;top:255px;text-align:center;font-size:38px;color:#fff','≈ $7.5 MILLION');
+ const t52=WT('₹52',7);sfx(t52,'ding',.4);
+ return t=>{ent(d,t,26.45,'left',.55);ent(yr,t,WT('2022',7)-.1,'slam',.4);ent(lc,t,WT('launch',7)-.1,'pop',.4);ent(fb,t,t52-.2,'up',.45);fv.textContent='₹'+Math.round(52*Ez.out(P(t,t52,.8)))+' CR'}},{dim:.5});
+
+// I: revenue bars
+scene(32.3,44.6,'#ff3b47',root=>{
+ const hd=h(root,'abs c','top:250px');h(hd,'tag','background:rgba(0,0,0,.6);color:#fff;border:2px solid rgba(255,255,255,.3)','82°E · TURNOVER');
+ const data=[['FY24',23.66,WT('FY24',8),WT('₹23.66',8),'#ffffff'],['FY25',15.16,WT('FY25',9),WT('₹15.16',9),'#ff9a3c'],['FY26',5.67,WT('FY26',10),WT('₹5.67',10),RED]];
+ const base=1250,maxH=760;
+ const bars=data.map((d,i)=>{const x=110+i*310;const col=h(root,'abs',`left:${x}px;top:${base}px;width:240px;height:0;border-radius:20px 20px 6px 6px;background:linear-gradient(180deg,${d[4]},${d[4]}55);box-shadow:0 0 50px ${d[4]}44`);
+  const v=h(root,'abs anton',`left:${x-40}px;width:320px;text-align:center;font-size:84px;color:${d[4]};text-shadow:0 4px 20px #000`,'');
+  const l=h(root,'abs mont',`left:${x}px;width:240px;top:${base+20}px;text-align:center;font-size:44px;color:#fff;letter-spacing:2px`,d[0]);sfx(d[3],'pop',.55);return {col,v,l,d}});
+ const tr=svg(root,1080,1300,`<path id="tl" d="M230,${base-maxH*23.66/23.66-70} L540,${base-maxH*15.16/23.66-70} L850,${base-maxH*5.67/23.66-70}" fill="none" stroke="${RED}" stroke-width="10" stroke-dasharray="20 14" stroke-linecap="round"/>`,'left:0;top:0');
+ const tl=tr.querySelector('#tl');shakeAt(WT('Sirf',10)+.4,14,.35);sfx(WT('Sirf',10)+.35,'impact',.45);
+ return t=>{ent(hd,t,32.35,'down',.4);
+  bars.forEach(({col,v,l,d})=>{ent(l,t,d[2]-.1,'up',.35);const p=Ez.out(P(t,d[2],.5));const hh=maxH*(d[1]/23.66)*Ez.back(P(t,d[2],.6));col.style.height=Math.max(0,hh)+'px';col.style.top=(base-hh)+'px';col.style.opacity=t>d[2]?1:0;
+   ent(v,t,d[3]-.1,'pop',.4);v.style.top=(base-maxH*(d[1]/23.66)-110)+'px';v.textContent='₹'+fmtIN(d[1]*Ez.out(P(t,d[3],.6)),2)});
+  tl.style.opacity=cl(P(t,WT('Sirf',10)+.3,.4))}},{dim:.78,tin:'none'});
+
+// J: 76% crash
+scene(44.6,47.6,'#ff3b47',root=>{
+ const ch=svg(root,1080,1300,`<path id="cp" d="M40,420 L200,380 L330,470 L470,440 L600,640 L700,600 L820,900 L900,860 L1060,1180" fill="none" stroke="${RED}" stroke-width="14" stroke-linejoin="round"/>`,'left:0;top:0;opacity:.6');
+ const cp=ch.querySelector('#cp');const L=cp.getTotalLength();cp.style.strokeDasharray=L;
+ const t1=h(root,'abs c mont','top:420px;font-size:56px;letter-spacing:10px;color:#fff','DO SAAL MEIN');
+ const big=h(root,'abs c anton',`top:540px;font-size:290px;white-space:nowrap;color:${RED};text-shadow:0 0 90px ${RED}aa,0 10px 0 #000`,'-76%');
+ const cr=h(root,'abs c anton','top:900px;font-size:150px;color:#fff;letter-spacing:12px','CRASH');
+ const t7=WT('76%',11);shakeAt(t7,28,.5);flashAt(t7,.35);sfx(t7,'bigimpact',.55);sfx(WT('crash',11),'glitch2',.4);
+ return t=>{cp.style.strokeDashoffset=L*(1-Ez.io(P(t,44.6,1.4)));ent(t1,t,44.75,'down',.4);ent(big,t,t7,'slam',.4,{x:t>t7&&t<t7+.4?(rnd(Math.floor(t*50))-.5)*40:0});ent(cr,t,WT('crash',11),'up',.35)}},{dim:0,tin:'none',whoosh:'whoosh2'});
+
+// K: kyun hua aisa
+scene(47.6,48.85,'#ffd400',root=>{const k=h(root,'abs c anton','top:560px;font-size:220px;color:#fff','KYUN<br><span style="color:'+GOLD+'">HUA AISA?</span>');
+ return t=>{ent(k,t,47.65,'zoom',.35,{s:lerp(1.1,1,P(t,47.65,1))})}},{caps:false,tin:'none'});
+
+// L: 2 brutal mistakes
+scene(48.85,50.9,'#ff3b47',root=>{
+ const a=h(root,'abs c anton',`top:330px;font-size:120px;color:${RED}`,'2 BRUTAL');
+ const b=h(root,'abs c anton','top:470px;font-size:150px;color:#fff','MISTAKES');
+ const cs=[['01','PRICING & REPEAT'],['02','SOLO D2C']].map((d,i)=>{const c=h(root,'abs panel',`left:${70+i*480}px;top:720px;width:460px;height:300px;border-color:${RED}88`);
+  h(c,'abs anton',`left:0;right:0;top:40px;text-align:center;font-size:130px;color:${RED}`,d[0]);h(c,'abs mont','left:0;right:0;top:200px;text-align:center;font-size:34px;color:#fff;letter-spacing:2px',d[1]);return c});
+ shakeAt(WT('brutal',13),14,.3);sfx(WT('brutal',13),'impact',.45);
+ return t=>{ent(a,t,WT('brutal',13)-.05,'slam',.35);ent(b,t,WT('mistakes',13)-.1,'up',.35);cs.forEach((c,i)=>ent(c,t,49.4+i*.3,'pop',.4))}},{dim:0,tin:'none'});
+
+// M: mistake 1 pricing
+scene(50.9,57.5,'#ffd400',root=>{
+ const hd=h(root,'abs','left:60px;top:1000px');h(hd,'tag',`background:${RED};color:#fff`,'MISTAKE #1');
+ const tt=h(root,'abs anton','left:60px;top:1080px;font-size:96px;color:#fff;text-shadow:0 4px 20px #000','PRICING <span style="color:'+GOLD+'">&</span> REPEAT RATE');
+ const tag=h(root,'abs','left:330px;top:300px;width:620px;height:360px;transform-origin:50% 0');
+ h(tag,'abs','inset:0;background:'+GOLD+';border-radius:30px 30px 30px 30px;box-shadow:0 30px 80px rgba(0,0,0,.6)');
+ h(tag,'abs','left:40px;top:40px;width:44px;height:44px;border-radius:50%;background:#0a0a0a');
+ h(tag,'abs mont','left:120px;top:38px;font-size:40px;color:#000;letter-spacing:3px','50 ML MOISTURIZER');
+ const pv=h(tag,'abs anton','left:0;right:0;top:120px;text-align:center;font-size:190px;color:#000','₹0');
+ const tP=WT('₹2,700',14);shakeAt(tP+.6,16,.35);sfx(tP,'ding',.45);sfx(tP+.6,'impact',.4);
+ return t=>{ent(hd,t,51.0,'left',.35);ent(tt,t,WT('Pricing',14)-.1,'left',.4);out(hd,t,56.6,.3);out(tt,t,56.6,.3);
+  ent(tag,t,WT('50',14)-.1,'down',.5,{r:Math.sin(t*2.2)*3,s:t>56.6?lerp(1,1.25,Ez.out(P(t,56.6,.5))):1,y:t>56.6?lerp(0,300,Ez.out(P(t,56.6,.5))):0,x:t>56.6?lerp(0,-150,Ez.out(P(t,56.6,.5))):0});
+  pv.textContent='₹'+fmtIN(Math.round(2700*Ez.out(P(t,tP,.6))))}},{dim:.2});
+
+// N: try once, no repeat
+scene(57.5,62.3,'#21e07c',root=>{
+ const a=h(root,'abs panel','left:70px;top:1010px;width:450px;height:230px;border-color:'+GREEN);
+ icon(a,'circle-check',90,GREEN,'left:30px;top:30px',2.5);h(a,'abs anton','left:140px;top:36px;font-size:76px;color:#fff','1ST BUY');h(a,'abs mont','left:34px;top:150px;font-size:30px;color:rgba(255,255,255,.75);letter-spacing:2px','CELEBRITY KA NAAM');
+ const b=h(root,'abs panel','left:560px;top:1010px;width:450px;height:230px;border-color:'+RED);
+ icon(b,'circle-x',90,RED,'left:30px;top:30px',2.5);h(b,'abs anton','left:140px;top:36px;font-size:76px;color:#fff','REPEAT');h(b,'abs mont','left:34px;top:150px;font-size:30px;color:rgba(255,255,255,.75);letter-spacing:2px','NAHI KARTE');
+ const x=h(root,'abs anton',`left:240px;top:560px;font-size:150px;color:${RED};border:10px solid ${RED};padding:10px 30px 0;border-radius:16px;background:rgba(30,0,4,.8)`,'NO REPEAT');
+ const tR=WT('repeat',16);sfx(WT('try',15),'pop',.5);sfx(tR,'buzzer',.4);shakeAt(tR+.05,14,.3);
+ return t=>{ent(a,t,WT('try',15)-.15,'left',.4);ent(b,t,tR-.1,'right',.4);const p=P(t,WT('nahi',16),.3);S(x,{s:t<WT('nahi',16)?0:lerp(2.5,1,Ez.expo(p)),r:-7,o:t<WT('nahi',16)?0:cl(p*5)})}},{dim:.15});
+
+// O: 1 rupee vs 2.22
+scene(62.3,68.35,'#ff3b47',root=>{
+ const hd=h(root,'abs','left:60px;top:1000px');h(hd,'tag','background:#fff;color:#000','FY24 KA HISAAB');
+ const L=h(root,'abs panel','left:60px;top:1080px;width:460px;height:250px;border-color:'+GREEN);
+ h(L,'abs mont','left:0;right:0;top:26px;text-align:center;font-size:30px;letter-spacing:4px;color:rgba(255,255,255,.75)','KAMAAYA');
+ h(L,'abs anton','left:0;right:0;top:80px;text-align:center;font-size:140px;color:'+GREEN,'₹1');
+ const R=h(root,'abs panel','left:560px;top:1080px;width:460px;height:250px;border-color:'+RED);
+ h(R,'abs mont','left:0;right:0;top:26px;text-align:center;font-size:30px;letter-spacing:4px;color:rgba(255,255,255,.75)','KHARCHA');
+ const rv=h(R,'abs anton','left:0;right:0;top:80px;text-align:center;font-size:140px;color:'+RED,'₹0');
+ const lo=h(root,'abs c anton',`top:330px;font-size:120px;color:#fff;text-shadow:0 6px 30px #000`,'HAR ₹1 PAR<br><span style="color:'+RED+'">₹1.22 LOSS</span>');
+ const t1=WT('₹1',17),t2=WT('₹2.22',17);sfx(t1,'pop',.5);sfx(t2,'ding',.4);shakeAt(t2+.6,14,.3);sfx(WT('thi',17),'impact',.4);
+ return t=>{ent(hd,t,62.4,'left',.35);ent(L,t,t1-.1,'left',.4);ent(R,t,t2-.1,'right',.4);rv.textContent='₹'+fmtIN(2.22*Ez.out(P(t,t2,.6)),2);ent(lo,t,WT('thi',17)-.2,'zoom',.45)}},{dim:.15});
+
+// P: ads down, sales crash
+scene(68.35,71.2,'#ff3b47',root=>{
+ const a=h(root,'abs panel','left:80px;top:420px;width:420px;height:220px;border-color:#fff');icon(a,'megaphone',90,'#fff','left:30px;top:30px',2);h(a,'abs anton','left:150px;top:40px;font-size:90px;color:#fff','ADS');
+ const ad=icon(a,'trending-down',80,RED,'left:300px;top:120px',3);
+ const s=h(root,'abs panel','left:560px;top:420px;width:440px;height:220px;border-color:'+RED);icon(s,'shopping-bag',90,RED,'left:30px;top:30px',2);h(s,'abs anton','left:150px;top:40px;font-size:90px;color:#fff','SALES');
+ const ch=svg(root,1080,600,`<path id="sp" d="M100,760 L300,730 L460,780 L600,760 L700,980 L830,940 L980,1180" fill="none" stroke="${RED}" stroke-width="16" stroke-linejoin="round"/>`,'left:0;top:0');
+ const sp=ch.querySelector('#sp');const L=sp.getTotalLength();sp.style.strokeDasharray=L;
+ const tb=h(root,'abs anton',`left:560px;top:1040px;font-size:120px;color:${RED};text-shadow:0 0 40px ${RED}`,'TOOT GAYI');
+ const tS=WT('sales',18);sfx(WT('ads',18),'pop',.5);sfx(tS+.3,'bigimpact',.4);shakeAt(tS+.35,22,.45);flashAt(tS+.35,.2);
+ return t=>{ent(a,t,WT('ads',18)-.1,'left',.4);ent(s,t,tS-.1,'right',.4);sp.style.strokeDashoffset=L*(1-Ez.io(P(t,tS,.7)));ent(tb,t,tS+.35,'slam',.35)}},{dim:.55});
+
+// Q: mistake 2 solo d2c vs distribution
+scene(71.2,74.7,'#fc2779',root=>{
+ const hd=h(root,'abs c','top:280px');h(hd,'tag',`background:${RED};color:#fff`,'MISTAKE #2');
+ const L=h(root,'abs panel','left:60px;top:400px;width:450px;height:720px;border-color:'+RED);
+ icon(L,'store',170,'#bbb','left:140px;top:150px',1.5);h(L,'abs anton','left:0;right:0;top:420px;text-align:center;font-size:100px;color:#fff','SOLO D2C');h(L,'abs mont','left:0;right:0;top:550px;text-align:center;font-size:30px;color:rgba(255,255,255,.6);letter-spacing:3px','SIRF APNI WEBSITE');
+ const R=h(root,'abs panel','left:570px;top:400px;width:450px;height:720px;border-color:'+GREEN);
+ let net='';const pts=[[225,250],[90,130],[360,130],[80,380],[370,380],[225,80]];pts.slice(1).forEach(p=>net+=`<line x1="225" y1="250" x2="${p[0]}" y2="${p[1]}" stroke="${GREEN}" stroke-width="5"/>`);pts.forEach((p,i)=>net+=`<circle cx="${p[0]}" cy="${p[1]}" r="${i?26:44}" fill="${i?'#fff':GREEN}"/>`);
+ svg(R,450,500,net,'left:0;top:40px');h(R,'abs anton','left:0;right:0;top:460px;text-align:center;font-size:68px;color:'+GREEN,'DISTRIBUTION');h(R,'abs mont','left:0;right:0;top:550px;text-align:center;font-size:30px;color:rgba(255,255,255,.6);letter-spacing:3px','HAR JAGAH PRODUCT');
+ const vs=h(root,'abs anton',`left:470px;top:700px;width:140px;height:140px;border-radius:50%;background:${GOLD};color:#000;font-size:70px;text-align:center;line-height:148px;box-shadow:0 0 0 8px #000`,'VS');
+ const tv=WT('vs.',20);sfx(tv,'impact',.4);shakeAt(tv,10,.25);
+ return t=>{ent(hd,t,71.3,'down',.35);ent(L,t,WT('Solo',19)-.1,'left',.45);ent(vs,t,tv-.05,'slam',.35);ent(R,t,tv,'right',.45)}},{dim:0,tin:'none'});
+
+// R: Katrina JV
+scene(74.7,81.15,'#21e07c',root=>{
+ const k=img(root,KAT,'left:340px;top:560px;width:860px');
+ const d1=h(root,'abs','left:60px;top:330px');h(d1,'tag',`background:${GREEN};color:#000;font-size:44px`,'DAY 1 SE');
+ const kb=h(root,'abs anton','left:60px;top:440px;font-size:120px;color:#fff;text-shadow:0 6px 30px #000;line-height:1.05',`KAY BEAUTY<br><span style="color:${PINK}">× NYKAA</span>`);
+ const jv=h(root,'abs panel','left:60px;top:740px;width:470px;height:170px;border-color:'+GOLD);
+ icon(jv,'handshake',90,GOLD,'left:30px;top:40px',2);h(jv,'abs anton','left:140px;top:30px;font-size:64px;color:#fff','JOINT');h(jv,'abs anton','left:140px;top:92px;font-size:64px;color:'+GOLD,'VENTURE');
+ sfx(WT('Kay',21),'pop',.5);sfx(WT('joint',21),'ding',.35);
+ return t=>{ent(k,t,74.75,'right',.6,{s:lerp(1,1.05,P(t,74.7,6))});ent(d1,t,WT('Day',21)-.1,'left',.4);ent(kb,t,WT('Kay',21)-.1,'left',.45);ent(jv,t,WT('joint',21)-.1,'up',.45)}},{dim:.5});
+
+// S: stats
+scene(81.15,88.45,'#fc2779',root=>{
+ const it=[['sparkles','ACCESSIBLE','PRICING',WT('Accessible',22),''],['users','4 CRORE+','CUSTOMERS',WT('4',22),''],['store','230+','OFFLINE STORES',WT('230+',22),'']];
+ const cs=it.map((d,i)=>{const c=h(root,'abs panel',`left:60px;top:${1000+i*0}px;width:960px;height:300px;border-color:${PINK}`);
+  const ib=h(c,'abs',`left:40px;top:60px;width:180px;height:180px;border-radius:36px;background:${PINK}22;border:3px solid ${PINK}`);icon(ib,d[0],100,PINK,'left:37px;top:37px',2);
+  h(c,'abs anton','left:270px;top:50px;font-size:120px;color:#fff',d[1]);h(c,'abs mont','left:276px;top:190px;font-size:40px;letter-spacing:5px;color:'+PINK,d[2]);return [c,d]});
+ cs.forEach(([c,d])=>sfx(d[3],'pop',.55));
+ return t=>{cs.forEach(([c,d],i)=>{ent(c,t,d[3]-.1,'up',.4);const nx=cs[i+1];if(nx)out(c,t,nx[1][3]-.15,.15,'left')});
+  const z=t>WT('direct',22)?Ez.out(P(t,WT('direct',22),.5)):0;cs[2][0].style.transform+=` scale(${1+.05*z})`}},{dim:.1});
+
+// T: 82 East distribution engine
+scene(88.45,94.95,'#fc2779',root=>{
+ const a=h(root,'abs c anton','top:1010px;font-size:170px;color:#fff;text-shadow:0 6px 30px #000','82°E');
+ const b=h(root,'abs c anton',`top:1010px;font-size:170px;color:${GOLD};text-shadow:0 6px 30px #000`,'82 EAST');
+ const en=h(root,'abs panel','left:90px;top:1000px;width:900px;height:300px;border-color:'+PINK);
+ const g1=icon(en,'cog',170,PINK,'left:40px;top:65px',1.6);
+ h(en,'abs mont','left:250px;top:60px;font-size:36px;letter-spacing:6px;color:rgba(255,255,255,.75)','NYKAA KA');
+ h(en,'abs anton','left:246px;top:110px;font-size:110px;color:#fff','DISTRIBUTION');h(en,'abs anton','left:246px;top:215px;font-size:60px;color:'+PINK,'ENGINE');
+ const tE=WT('East',23),tD=WT('distribution',23);sfx(tE,'glitch',.4);sfx(tD,'impact',.4);shakeAt(tD,10,.3);
+ return t=>{ent(a,t,WT('82°E',23)-.1,'zoom',.4);out(a,t,tE-.1,.2);if(t>tE-.1){a.style.filter=`blur(${8*P(t,tE-.1,.2)}px)`}
+  ent(b,t,tE,'zoom',.35,{x:t>tE&&t<tE+.25?(rnd(Math.floor(t*60))-.5)*30:0});out(b,t,tD-.2,.2);
+  ent(en,t,tD-.1,'up',.45);g1.style.transform=`rotate(${(t-tD)*90}deg)`}},{dim:.15});
+
+// U: kadwa sach
+scene(94.95,98.1,'#ffd400',root=>{
+ const a=h(root,'abs c mont','top:560px;font-size:52px;letter-spacing:12px;color:rgba(255,255,255,.75)','BUSINESS KA');
+ const b=h(root,'abs c anton',`top:650px;font-size:230px;color:${GOLD};text-shadow:0 0 80px ${GOLD}66`,'KADWA SACH');
+ const c=h(root,'abs c mont','top:920px;font-size:44px;letter-spacing:8px;color:#fff','YAAD RAKHNA 👇'.replace(' 👇',''));
+ sfx(95.0,'heartbeat',.7);
+ return t=>{ent(a,t,95.1,'down',.5);ent(b,t,WT('kadwa',24)-.1,'zoom',.5,{s:lerp(1.08,1,P(t,96.4,1.6))});ent(c,t,WT('yaad',24),'up',.4)}},{caps:false,dim:0,tin:'none'});
+
+// V: fame vs empire + end
+scene(98.1,DUR,'#ffd400',root=>{
+ const f=h(root,'abs panel','left:60px;top:1000px;width:960px;height:300px;border-color:'+GOLD);
+ icon(f,'sparkles',110,GOLD,'left:40px;top:95px',2);h(f,'abs anton','left:190px;top:50px;font-size:120px;color:#fff','FAME =');h(f,'abs mont','left:196px;top:190px;font-size:44px;letter-spacing:4px;color:'+GOLD,'SIRF PEHLA CUSTOMER');
+ const e=h(root,'abs panel','left:60px;top:1000px;width:960px;height:300px;border-color:'+GREEN);
+ icon(e,'crown',110,GREEN,'left:40px;top:95px',2);h(e,'abs anton','left:190px;top:40px;font-size:110px;color:#fff','EMPIRE =');
+ h(e,'abs mont','left:196px;top:170px;font-size:42px;letter-spacing:2px;color:'+GREEN,'DISTRIBUTION');h(e,'abs mont','left:196px;top:225px;font-size:42px;letter-spacing:2px;color:'+GREEN,'+ REPEAT PURCHASE');
+ const end=h(root,'abs','left:0;top:0;width:1080px;height:1920px;background:rgba(5,4,10,.97)');
+ h(end,'abs c anton',`top:620px;font-size:150px;color:#fff`,'FAME <span style="color:'+RED+'">≠</span> EMPIRE');
+ h(end,'abs c mont','top:820px;font-size:44px;letter-spacing:4px;color:rgba(255,255,255,.8)','DISTRIBUTION + REPEAT PURCHASE');
+ const fl=h(end,'abs c','top:1000px');h(fl,'tag',`background:${GOLD};color:#000;font-size:44px;padding:18px 44px`,'FOLLOW FOR MORE');
+ const sv=h(end,'abs c mont','top:1130px;font-size:36px;letter-spacing:3px;color:rgba(255,255,255,.75)','SHARE with your business friend');
+ const tE=WT('empire',25);sfx(WT('Fame',25),'pop',.5);sfx(tE,'impact',.45);shakeAt(tE,12,.3);sfx(103.75,'whoosh2',.5);
+ return t=>{ent(f,t,WT('Fame',25)-.1,'left',.45);out(f,t,tE-.2,.2,'left');ent(e,t,tE-.1,'right',.45);
+  ent(end,t,103.75,'fade',.35);[...end.children].forEach((c,i)=>{if(i<4)ent(c,t,103.85+i*.15,'up',.4)});}},{});
+
+// -------- captions --------
+const words=[];TL.words.forEach(w=>{if(/^[—–-]$/.test(w.w)&&words.length){words[words.length-1].e=w.e;return}words.push({...w})});
+const groups=[];let g=[];
+words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+ if(!nx||/[.,?:!—]$/.test(w.w)||g.length>=3||chars>15||nx.s-w.e>.3||nx.seg!==w.seg){groups.push(g);g=[]}});
+groups.forEach((gr,i)=>{gr.s0=gr[0].s-.04;const nx=groups[i+1];gr.e0=Math.min(nx?nx[0].s-.04:gr[gr.length-1].e+.4,gr[gr.length-1].e+.45)});
+const caps=document.getElementById('caps');let lastG=null,spans=[];
+const KEY=/^(₹|\d|fy|nykaa|82|kay|deepika|katrina|repeat|distribution|fame|empire|crash|76|55|ads|sales|d2c|pricing)/i;
+function capRender(t,show){const gr=show?groups.find(x=>t>=x.s0&&t<x.e0):null;
+ if(gr!==lastG){caps.innerHTML='';spans=[];if(gr)gr.forEach(w=>{const s=document.createElement('span');s.textContent=w.w.replace(/[.,—:]+$/,'');caps.appendChild(s);spans.push(s)});lastG=gr}
+ if(!gr)return;const p=P(t,gr.s0,.14);caps.style.transform=`scale(${lerp(.8,1,Ez.back(p))}) translateY(${lerp(24,0,Ez.out(p))}px)`;caps.style.opacity=cl(p*3);
+ gr.forEach((w,i)=>{const on=t>=w.s-.03;const cur=on&&(i===gr.length-1||t<gr[i+1].s-.03);const key=KEY.test(w.w);
+  spans[i].style.color=cur?GOLD:(on?(key?'#9fffc9':'#fff'):'rgba(255,255,255,.55)');spans[i].style.transform=`scale(${cur?1.1:1}) rotate(${cur?-1.5:0}deg)`})}
+
+// -------- bg & broll --------
+const gc=document.getElementById('grain'),gx=gc.getContext('2d');const gim=gx.createImageData(1480,2320);for(let i=0;i<gim.data.length;i+=4){const v=Math.random()*255;gim.data[i]=gim.data[i+1]=gim.data[i+2]=v;gim.data[i+3]=255}gx.putImageData(gim,0,0);
+const hex=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+function mixc(a,b,p){const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],p))).join(',')})`}
+const g1=document.getElementById('glow1'),g2=document.getElementById('glow2'),grid=document.getElementById('grid'),flash=document.getElementById('flash'),prog=document.getElementById('prog');
+const brfull=document.getElementById('brfull'),brbg=document.getElementById('brbg'),cardw=document.getElementById('cardw'),brcard=document.getElementById('brcard'),dimEl=document.getElementById('dim');
+const pad=n=>String(n).padStart(4,'0');
+function setSrc(el,src,proms){if(el.dataset.s!==src){el.dataset.s=src;el.src=src;proms.push(el.decode().catch(()=>{}))}}
+window.render=async function(t){
+ const proms=[];let cur=null,prev=null;
+ SC.forEach((sc,i)=>{const on=t>=sc.s&&t<sc.e;sc.el.style.display=on?'block':'none';if(on){cur=sc;prev=SC[i-1];
+  const lt=P(t,sc.s,.3);if(sc.tin==='zoom'){sc.el.style.transform=`scale(${lerp(1.1,1,Ez.expo(lt))})`;sc.el.style.opacity=cl(lt*2.5)}else{sc.el.style.transform='';sc.el.style.opacity=1}
+  sc.upd(t)}});
+ // broll
+ const b=BR.find(x=>t>=x.t0&&t<x.t1);
+ if(b){const f=Math.min(b.n,1+Math.floor((t-b.t0)*30));const lt=t-b.t0;const z=1+.06*P(t,b.t0,b.t1-b.t0);
+  if(b.mode==='card'){brfull.style.display='none';brbg.style.display='block';cardw.style.display='block';
+   setSrc(brbg,`../frames/${b.n_}/bg${pad(f)}.jpg`,proms);setSrc(brcard,`../frames/${b.n_}/${pad(f)}.jpg`,proms);
+   const p=P(t,b.t0,.4);cardw.style.transform=`translateY(${lerp(80,0,Ez.out(p))}px) scale(${lerp(.9,1,Ez.back(p))})`;cardw.style.opacity=cl(p*3);brcard.style.transform=`scale(${z})`;brbg.style.transform=`scale(${z})`}
+  else{brbg.style.display='none';cardw.style.display='none';brfull.style.display='block';setSrc(brfull,`../frames/${b.n_}/${pad(f)}.jpg`,proms);brfull.style.transform=`scale(${z})`}
+  document.getElementById('brl').style.display='block';
+  const fi=P(t,b.t0,.25);document.getElementById('brl').style.opacity=b.t0<0.05?1:fi;
+ }else document.getElementById('brl').style.display='none';
+ dimEl.style.opacity=cur?cur.dim:0;
+ // tint glows
+ const tint=cur?cur.tint:'#fc2779';const ptint=prev?prev.tint:tint;const col=mixc(ptint,tint,cur?P(t,cur.s,.6):1);
+ g1.style.background=col;g2.style.background=col;g1.style.transform=`translate(${Math.sin(t*.4)*80}px,${Math.cos(t*.3)*60}px)`;g2.style.transform=`translate(${Math.cos(t*.35)*90}px,${Math.sin(t*.27)*70}px)`;grid.style.transform=`translateY(${(t*18)%90}px)`;
+ // camera
+ let sx=0,sy=0,rz=0;SHAKES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d){const k=1-(t-t0)/d;sx+=(rnd(Math.floor(t*60)+t0)-.5)*2*a*k;sy+=(rnd(Math.floor(t*60)+t0+5)-.5)*2*a*k;rz+=(rnd(Math.floor(t*60)+9)-.5)*a*.05*k}});
+ const drift=cur?lerp(1,1.03,P(t,cur.s,cur.e-cur.s)):1;cam.style.transform=`translate(${sx}px,${sy}px) rotate(${rz}deg) scale(${drift})`;
+ let fa=0;FLASHES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d)fa=Math.max(fa,a*(1-(t-t0)/d))});flash.style.opacity=fa;
+ gc.style.transform=`translate(${-Math.floor(rnd(Math.floor(t*30))*200)}px,${-Math.floor(rnd(Math.floor(t*30)+3)*200)}px)`;
+ prog.style.width=(t/DUR*1080)+'px';
+ // hook bar visible first 11.6s
+ hook.style.display=t<11.6?'block':'none';if(t<11.6){const p=P(t,.05,.4);hook.style.transform=`translateY(${lerp(-60,0,Ez.out(p))}px) scale(${1+.03*Math.sin(t*6)})`;hook.style.opacity=cl(p*3)*(1-P(t,11.35,.25))}
+ capRender(t,cur?cur.caps:true);
+ await Promise.all(proms);
+};
+BR.forEach(b=>{b.n_=b.n;b.n=b.frames});
+window.CUES={shakes:SHAKES,flashes:FLASHES,sfx:SFX};
+</script></body></html>

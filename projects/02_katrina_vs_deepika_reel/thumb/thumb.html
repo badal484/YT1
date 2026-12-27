@@ -1,0 +1,43 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}body{overflow:hidden}
+.w{position:relative;overflow:hidden;background:#000}
+.half{position:absolute;top:0;bottom:0;overflow:hidden}
+.L{left:0;background:radial-gradient(ellipse at 50% 70%,#1fa85c 0%,#06331b 55%,#020d07 100%)}
+.R{right:0;background:radial-gradient(ellipse at 50% 70%,#c41f2c 0%,#3d070c 55%,#100203 100%)}
+img{position:absolute;filter:drop-shadow(0 20px 40px rgba(0,0,0,.8))}
+.t{position:absolute;font-family:Anton;text-transform:uppercase;line-height:.95;text-align:center;-webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 10px 0 #000}
+.g{color:#2dff8c}.r{color:#ff3b47}.y{color:#ffd400}.wh{color:#fff}
+.vs{position:absolute;border-radius:50%;background:#ffd400;color:#000;font-family:Anton;text-align:center;box-shadow:0 0 0 12px #000,0 0 80px #ffd400}
+.bar{position:absolute;background:#000;color:#fff;font-family:Anton;text-align:center;border:5px solid #ffd400;border-radius:18px}
+.ln{position:absolute;top:0;bottom:0;background:#ffd400}
+.lab{position:absolute;font-family:Mont;font-weight:900;color:#000;border-radius:12px;padding:8px 20px;letter-spacing:2px}
+</style></head><body>
+<!-- VERTICAL -->
+<div class="w" id="v" style="width:1080px;height:1920px">
+ <div class="half L" style="width:540px"><img src="../assets/katrina_bharat_cut.png" style="left:-200px;top:640px;width:900px"></div>
+ <div class="half R" style="width:540px"><img src="../assets/deepika_cannes_cut.png" style="left:-170px;top:660px;width:880px"></div>
+ <div class="ln" style="left:535px;width:10px"></div>
+ <div class="bar" style="left:60px;right:60px;top:90px;font-size:92px;padding:22px 10px 12px">SAME FAME.<br><span class="y">DIFFERENT FATE.</span></div>
+ <div class="t g" style="left:0;width:540px;top:430px;font-size:160px">₹350<br>CR</div>
+ <div class="t r" style="left:540px;width:540px;top:430px;font-size:160px">₹5.67<br>CR</div>
+ <div class="lab" style="left:120px;top:770px;background:#2dff8c;font-size:34px">KAY BEAUTY</div>
+ <div class="lab" style="left:690px;top:770px;background:#ff3b47;color:#fff;font-size:34px">82°E</div>
+ <div class="vs" style="left:420px;top:920px;width:240px;height:240px;font-size:120px;line-height:252px">VS</div>
+ <div class="t y" style="left:0;right:0;top:1640px;font-size:120px">FARQ KAHAN PADA?</div>
+</div>
+<!-- LANDSCAPE -->
+<div class="w" id="h" style="width:1280px;height:720px">
+ <div class="half L" style="width:640px"><img src="../assets/katrina_bharat_cut.png" style="left:150px;top:120px;width:540px"></div>
+ <div class="half R" style="width:640px"><img src="../assets/deepika_cannes_cut.png" style="left:-80px;top:130px;width:540px"></div>
+ <div class="ln" style="left:636px;width:8px"></div>
+ <div class="t g" style="left:30px;top:170px;font-size:150px;text-align:left">₹350<br>CR</div>
+ <div class="t r" style="right:30px;top:170px;font-size:150px;text-align:right">₹5.67<br>CR</div>
+ <div class="lab" style="left:36px;top:500px;background:#2dff8c;font-size:30px">KAY BEAUTY ↑</div>
+ <div class="lab" style="right:36px;top:500px;background:#ff3b47;color:#fff;font-size:30px">82°E ↓</div>
+ <div class="bar" style="left:270px;right:270px;top:18px;font-size:44px;padding:10px 10px 4px;white-space:nowrap">SAME FAME. <span class="y">DIFFERENT FATE.</span></div>
+ <div class="vs" style="left:565px;top:300px;width:150px;height:150px;font-size:76px;line-height:158px">VS</div>
+ <div class="t y" style="left:0;right:0;top:600px;font-size:84px">FARQ KAHAN PADA?</div>
+</div>
+</body></html>

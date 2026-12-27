@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:Serif;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Serif;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#08070b}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1a1722 0%,#0b0a0f 60%,#050407 100%)}
+#bgglow{position:absolute;width:70%;height:70%;left:15%;top:10%;border-radius:50%;filter:blur(160px);opacity:.28}
+#brl{position:absolute;inset:-3%;}
+#br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.88) brightness(.92)}
+#grade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,90,110,.55),rgba(0,0,0,0) 45%,rgba(255,140,50,.45));mix-blend-mode:soft-light;opacity:.7}
+#dim{position:absolute;inset:0;background:#05040a}
+#gfx{position:absolute;inset:0}
+.scene{position:absolute;inset:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.anton{font-family:Anton;text-transform:uppercase;line-height:1;letter-spacing:.5px}
+.mont{font-family:Mont;font-weight:900}
+.inter{font-family:Inter;font-weight:700}
+.hand{font-family:Hand;font-weight:700;line-height:1}
+.marker{font-family:Marker;line-height:1.05}
+.serif{font-family:Serif;font-weight:900;line-height:1.05}
+.mono{font-family:Mono;font-weight:700}
+.ico svg{width:100%;height:100%;display:block}
+.sh{text-shadow:0 4px 24px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.6)}
+.paper{position:absolute;background-color:#efe9dc;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .18 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),linear-gradient(170deg,rgba(255,255,255,.35),rgba(0,0,0,.06));box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35);color:#1d1b18}
+.chip{display:inline-block;padding:.35em .8em .3em;border-radius:.35em;font-family:Inter;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tape{position:absolute;width:150px;height:44px;background:rgba(240,230,200,.62);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pol{position:absolute;background:#fbfaf6;padding:16px 16px 0;box-shadow:0 25px 60px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.4)}
+.pol img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.05) saturate(.9) sepia(.08)}
+.pol .cap{font-family:Hand;font-weight:700;color:#222;text-align:center;padding:10px 0 14px;line-height:1}
+.sticky{position:absolute;background:linear-gradient(160deg,#ffe866,#f7d42c);box-shadow:0 22px 40px rgba(0,0,0,.5),inset 0 -12px 20px rgba(0,0,0,.06);color:#1a1a1a;font-family:Marker;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.stamp{position:absolute;font-family:Anton;text-transform:uppercase;letter-spacing:3px;padding:10px 26px 4px;border:8px solid;border-radius:12px;line-height:1;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.08' numOctaves='3'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 0 1 1'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)' fill='black'/></svg>");white-space:nowrap}
+.cut{position:absolute;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+#bars{position:absolute;inset:0;pointer-events:none}
+#barT,#barB{position:absolute;left:0;right:0;background:#000;height:0}
+#barT{top:0}#barB{bottom:0}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(0,0,0,.62) 100%)}
+#grain{position:absolute;left:-100px;top:-100px;opacity:.07;mix-blend-mode:overlay}
+#flick{position:absolute;inset:0;background:#000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#caps{position:absolute;left:0;right:0;text-align:center}
+.capL{bottom:58px;font-family:Inter;font-weight:700;font-size:42px;color:#fff;letter-spacing:.2px;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.8)}
+.capL span{background:rgba(0,0,0,.38);padding:4px 16px 6px;border-radius:8px;-webkit-box-decoration-break:clone}
+.capP{top:1390px;padding:0 60px;font-family:Mont;font-weight:900;font-size:76px;line-height:1.12;color:#fff;text-transform:uppercase;text-shadow:0 6px 0 rgba(0,0,0,.65),0 0 30px rgba(0,0,0,.85);-webkit-text-stroke:3px rgba(0,0,0,.45);paint-order:stroke fill}
+.capP span{display:inline-block;margin:0 14px}
+#hook{position:absolute;left:0;right:0;top:120px;text-align:center}
+</style></head>
+<body><div id="stage">
+ <div id="world">
+  <div id="bg"><div id="bgglow"></div></div>
+  <div id="brl"><img id="br"></div>
+  <div id="grade"></div>
+  <div id="dim"></div>
+  <div id="gfx"></div>
+ </div>
+ <div id="leak"></div>
+ <div id="vig"></div>
+ <div id="bars"><div id="barT"></div><div id="barB"></div></div>
+ <div id="caps"></div>
+ <div id="hook"></div>
+ <canvas id="grain"></canvas>
+ <div id="flick"></div>
+ <div id="flash"></div>
+</div>
+<script>
+const CFG={"W":1080,"H":1920,"O":"P","name":"reel","damani":true,"hook":"DMART KA <span style=\"color:#2fe08a\">₹50,000 CR</span> SECRET","hookDur":3.4};const LOGOS={};const ICONS={"book-open":"<svg\n  class=\"lucide lucide-book-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 5v16\" />\n  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />\n</svg>","graduation-cap":"<svg\n  class=\"lucide lucide-graduation-cap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" />\n  <path d=\"M22 10v6\" />\n  <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" />\n</svg>","user":"<svg\n  class=\"lucide lucide-user\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" />\n</svg>","store":"<svg\n  class=\"lucide lucide-store\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" />\n  <path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" />\n  <path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />\n</svg>","trending-up":"<svg\n  class=\"lucide lucide-trending-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 7h6v6\" />\n  <path d=\"m22 7-8.5 8.5-5-5L2 17\" />\n</svg>","trending-down":"<svg\n  class=\"lucide lucide-trending-down\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 17h6v-6\" />\n  <path d=\"m22 17-8.5-8.5-5 5L2 7\" />\n</svg>","tv":"<svg\n  class=\"lucide lucide-tv\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m17 2-5 5-5-5\" />\n  <rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"2\" />\n</svg>","ban":"<svg\n  class=\"lucide lucide-ban\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" />\n</svg>","circle-x":"<svg\n  class=\"lucide lucide-circle-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m15 9-6 6\" />\n  <path d=\"m9 9 6 6\" />\n</svg>","circle-check":"<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>","hourglass":"<svg\n  class=\"lucide lucide-hourglass\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 22h14\" />\n  <path d=\"M5 2h14\" />\n  <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" />\n  <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />\n</svg>","calendar":"<svg\n  class=\"lucide lucide-calendar\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n</svg>","truck":"<svg\n  class=\"lucide lucide-truck\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" />\n  <path d=\"M15 18H9\" />\n  <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" />\n  <circle cx=\"17\" cy=\"18\" r=\"2\" />\n  <circle cx=\"7\" cy=\"18\" r=\"2\" />\n</svg>","percent":"<svg\n  class=\"lucide lucide-percent\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" />\n  <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" />\n  <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />\n</svg>","users":"<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>","shopping-cart":"<svg\n  class=\"lucide lucide-shopping-cart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\" />\n  <path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\" />\n  <circle cx=\"18\" cy=\"20\" r=\"2\" />\n  <circle cx=\"8\" cy=\"20\" r=\"2\" />\n</svg>","indian-rupee":"<svg\n  class=\"lucide lucide-indian-rupee\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m14 20-8-8h4c5.333 0 5.333-8 0-8\" />\n  <path d=\"M6 4h12\" />\n  <path d=\"M6 8h12\" />\n</svg>","key-round":"<svg\n  class=\"lucide lucide-key-round\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" />\n  <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />\n</svg>","building-2":"<svg\n  class=\"lucide lucide-building-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 12h4\" />\n  <path d=\"M10 8h4\" />\n  <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" />\n  <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" />\n  <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />\n</svg>","lock":"<svg\n  class=\"lucide lucide-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />\n</svg>","zap":"<svg\n  class=\"lucide lucide-zap\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />\n</svg>","timer":"<svg\n  class=\"lucide lucide-timer\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" />\n  <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" />\n  <circle cx=\"12\" cy=\"14\" r=\"8\" />\n</svg>","landmark":"<svg\n  class=\"lucide lucide-landmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 18v-7\" />\n  <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" />\n  <path d=\"M14 18v-7\" />\n  <path d=\"M18 18v-7\" />\n  <path d=\"M3 22h18\" />\n  <path d=\"M6 18v-7\" />\n</svg>","refresh-cw":"<svg\n  class=\"lucide lucide-refresh-cw\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" />\n  <path d=\"M21 3v5h-5\" />\n  <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" />\n  <path d=\"M8 16H3v5\" />\n</svg>","tag":"<svg\n  class=\"lucide lucide-tag\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" />\n  <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />\n</svg>","check":"<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>","x":"<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>","arrow-right":"<svg\n  class=\"lucide lucide-arrow-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" />\n</svg>","highlighter":"<svg\n  class=\"lucide lucide-highlighter\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m9 11-6 6v3h9l3-3\" />\n  <path d=\"m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4\" />\n</svg>","weight":"<svg\n  class=\"lucide lucide-weight\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"5\" r=\"3\" />\n  <path d=\"M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z\" />\n</svg>","bike":"<svg\n  class=\"lucide lucide-bike\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17\" />\n  <circle cx=\"16\" cy=\"5\" r=\"1\" fill=\"currentColor\" />\n  <circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\" />\n  <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\" />\n</svg>","smartphone":"<svg\n  class=\"lucide lucide-smartphone\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" />\n  <path d=\"M12 18h.01\" />\n</svg>","crown":"<svg\n  class=\"lucide lucide-crown\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" />\n  <path d=\"M5 21h14\" />\n</svg>","trophy":"<svg\n  class=\"lucide lucide-trophy\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" />\n  <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" />\n  <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" />\n  <path d=\"M4 22h16\" />\n  <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" />\n  <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />\n</svg>","sparkles":"<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>"};const TL={
+"duration": 89.343,
+"segs": [
+{
+"id": "h1",
+"start": 0.038,
+"end": 4.257,
+"text": "Har MBA textbook sikhati hai ki apne suppliers ko jitna late ho sake utna late paisa do."
+},
+{
+"id": "h2",
+"start": 4.533,
+"end": 6.124,
+"text": "Par DMart ke founder Radhakishan"
+},
+{
+"id": "h3",
+"start": 6.333,
+"end": 9.762,
+"text": "Damani ne exact ulta kiya — aur ₹50,000 crore ka empire bana diya."
+},
+{
+"id": "c1",
+"start": 10.371,
+"end": 12.581,
+"text": "India mein grocery retail sabse mushkil business hai."
+},
+{
+"id": "c2",
+"start": 12.857,
+"end": 14.762,
+"text": "Margin sirf 14–15% hota hai."
+},
+{
+"id": "c3",
+"start": 15.038,
+"end": 18.305,
+"text": "Big Bazaar jaise giants rent aur debt ke bojh tale toot gaye."
+},
+{
+"id": "c4",
+"start": 18.724,
+"end": 22.886,
+"text": "Phir bhi, FY24 mein DMart ne ₹50,789 crore revenue"
+},
+{
+"id": "c5",
+"start": 23.095,
+"end": 23.381,
+"text": "aur"
+},
+{
+"id": "c6",
+"start": 23.59,
+"end": 26.257,
+"text": "₹2,536 crore ka net profit kamaya —"
+},
+{
+"id": "c7",
+"start": 26.486,
+"end": 28.81,
+"text": "wo bhi bina kisi celebrity TV ad ke!"
+},
+{
+"id": "#KAISE",
+"start": 29.019,
+"end": 29.971,
+"silent": true
+},
+{
+"id": "s1",
+"start": 30.01,
+"end": 31.857,
+"text": "Pehla secret hai Fast Payment Arbitrage."
+},
+{
+"id": "s2",
+"start": 32.276,
+"end": 35.133,
+"text": "Doosre bade supermarkets apne suppliers ka paisa"
+},
+{
+"id": "s3",
+"start": 35.324,
+"end": 37.467,
+"text": "30 se 60 din tak rok kar rakhte hain."
+},
+{
+"id": "s4",
+"start": 37.838,
+"end": 40.21,
+"text": "DMart apne suppliers ko lagbhag 7 se 10 din mein"
+},
+{
+"id": "s5",
+"start": 40.39,
+"end": 41.19,
+"text": "cash de deta hai!"
+},
+{
+"id": "s6",
+"start": 41.61,
+"end": 44.733,
+"text": "Is fast cash ke badle suppliers DMart ko extra discount dete hain."
+},
+{
+"id": "s7",
+"start": 45.057,
+"end": 47.962,
+"text": "DMart us discount ka bada hissa customers ko pass kar deta hai —"
+},
+{
+"id": "s8",
+"start": 48.19,
+"end": 50.79,
+"text": "jisse bheed badhti hai aur maal tezi se bikta hai."
+},
+{
+"id": "m1",
+"start": 51.4,
+"end": 52.819,
+"text": "Doosra aur sabse bada secret —"
+},
+{
+"id": "m2",
+"start": 53.029,
+"end": 53.771,
+"text": "Zero Rent Trap."
+},
+{
+"id": "m3",
+"start": 54.19,
+"end": 57.067,
+"text": "Doosre retailers mehenge malls mein rent par store kholte hain —"
+},
+{
+"id": "m4",
+"start": 57.314,
+"end": 60.438,
+"text": "jahan unki kamai ka 5% se 8% sirf kiraye mein chala jaata hai."
+},
+{
+"id": "m5",
+"start": 60.81,
+"end": 64.476,
+"text": "DMart apni lagbhag 80% stores ki zameen aur building khud kharidta hai."
+},
+{
+"id": "m6",
+"start": 64.848,
+"end": 68.59,
+"text": "Na har teen saal mein rent badhne ka darr,"
+},
+{
+"id": "m7",
+"start": 68.819,
+"end": 70.448,
+"text": "na landlord ka pressure —"
+},
+{
+"id": "m8",
+"start": 70.676,
+"end": 73.4,
+"text": "aur upar se 15–20 saal mein us zameen ki keemat bhi kai guna badh jaati hai."
+},
+{
+"id": "e1",
+"start": 73.962,
+"end": 78.124,
+"text": "Aaj Blinkit aur Zepto jaise 10-minute delivery apps DMart ko bada challenge de rahe hain."
+},
+{
+"id": "e2",
+"start": 78.829,
+"end": 80.667,
+"text": "Par ek business rule hamesha yaad rakhna:"
+},
+{
+"id": "e3",
+"start": 80.99,
+"end": 81.295,
+"text": "Jab aap"
+},
+{
+"id": "e4",
+"start": 81.429,
+"end": 83.829,
+"text": "apne cost structure aur cash flow par control rakhte ho,"
+},
+{
+"id": "e5",
+"start": 84.105,
+"end": 86.676,
+"text": "toh aapko bechne ke liye shor machane ki zaroorat nahi padti."
+},
+{
+"id": "#END",
+"start": 87.057,
+"end": 89.343,
+"silent": true
+}
+],
+"words": [
+{
+"w": "Har",
+"s": 0.038,
+"e": 0.216,
+"seg": "h1"
+},
+{
+"w": "MBA",
+"s": 0.216,
+"e": 0.394,
+"seg": "h1"
+},
+{
+"w": "textbook",
+"s": 0.394,
+"e": 0.87,
+"seg": "h1"
+},
+{
+"w": "sikhati",
+"s": 0.87,
+"e": 1.286,
+"seg": "h1"
+},
+{
+"w": "hai",
+"s": 1.286,
+"e": 1.464,
+"seg": "h1"
+},
+{
+"w": "ki",
+"s": 1.464,
+"e": 1.583,
+"seg": "h1"
+},
+{
+"w": "apne",
+"s": 1.583,
+"e": 1.821,
+"seg": "h1"
+},
+{
+"w": "suppliers",
+"s": 1.821,
+"e": 2.355,
+"seg": "h1"
+},
+{
+"w": "ko",
+"s": 2.355,
+"e": 2.474,
+"seg": "h1"
+},
+{
+"w": "jitna",
+"s": 2.474,
+"e": 2.771,
+"seg": "h1"
+},
+{
+"w": "late",
+"s": 2.771,
+"e": 3.01,
+"seg": "h1"
+},
+{
+"w": "ho",
+"s": 3.01,
+"e": 3.129,
+"seg": "h1"
+},
+{
+"w": "sake",
+"s": 3.129,
+"e": 3.366,
+"seg": "h1"
+},
+{
+"w": "utna",
+"s": 3.366,
+"e": 3.604,
+"seg": "h1"
+},
+{
+"w": "late",
+"s": 3.604,
+"e": 3.841,
+"seg": "h1"
+},
+{
+"w": "paisa",
+"s": 3.841,
+"e": 4.138,
+"seg": "h1"
+},
+{
+"w": "do.",
+"s": 4.138,
+"e": 4.257,
+"seg": "h1"
+},
+{
+"w": "Par",
+"s": 4.533,
+"e": 4.704,
+"seg": "h2"
+},
+{
+"w": "DMart",
+"s": 4.704,
+"e": 4.988,
+"seg": "h2"
+},
+{
+"w": "ke",
+"s": 4.988,
+"e": 5.101,
+"seg": "h2"
+},
+{
+"w": "founder",
+"s": 5.101,
+"e": 5.499,
+"seg": "h2"
+},
+{
+"w": "Radhakishan",
+"s": 5.499,
+"e": 6.124,
+"seg": "h2"
+},
+{
+"w": "Damani",
+"s": 6.333,
+"e": 6.701,
+"seg": "h3"
+},
+{
+"w": "ne",
+"s": 6.701,
+"e": 6.823,
+"seg": "h3"
+},
+{
+"w": "exact",
+"s": 6.823,
+"e": 7.13,
+"seg": "h3"
+},
+{
+"w": "ulta",
+"s": 7.13,
+"e": 7.374,
+"seg": "h3"
+},
+{
+"w": "kiya",
+"s": 7.374,
+"e": 7.619,
+"seg": "h3"
+},
+{
+"w": "—",
+"s": 7.619,
+"e": 7.742,
+"seg": "h3"
+},
+{
+"w": "aur",
+"s": 7.742,
+"e": 7.925,
+"seg": "h3"
+},
+{
+"w": "₹50,000",
+"s": 7.925,
+"e": 8.476,
+"seg": "h3"
+},
+{
+"w": "crore",
+"s": 8.476,
+"e": 8.782,
+"seg": "h3"
+},
+{
+"w": "ka",
+"s": 8.782,
+"e": 8.905,
+"seg": "h3"
+},
+{
+"w": "empire",
+"s": 8.905,
+"e": 9.272,
+"seg": "h3"
+},
+{
+"w": "bana",
+"s": 9.272,
+"e": 9.517,
+"seg": "h3"
+},
+{
+"w": "diya.",
+"s": 9.517,
+"e": 9.762,
+"seg": "h3"
+},
+{
+"w": "India",
+"s": 10.371,
+"e": 10.617,
+"seg": "c1"
+},
+{
+"w": "mein",
+"s": 10.617,
+"e": 10.813,
+"seg": "c1"
+},
+{
+"w": "grocery",
+"s": 10.813,
+"e": 11.157,
+"seg": "c1"
+},
+{
+"w": "retail",
+"s": 11.157,
+"e": 11.451,
+"seg": "c1"
+},
+{
+"w": "sabse",
+"s": 11.451,
+"e": 11.697,
+"seg": "c1"
+},
+{
+"w": "mushkil",
+"s": 11.697,
+"e": 12.041,
+"seg": "c1"
+},
+{
+"w": "business",
+"s": 12.041,
+"e": 12.433,
+"seg": "c1"
+},
+{
+"w": "hai.",
+"s": 12.433,
+"e": 12.581,
+"seg": "c1"
+},
+{
+"w": "Margin",
+"s": 12.857,
+"e": 13.314,
+"seg": "c2"
+},
+{
+"w": "sirf",
+"s": 13.314,
+"e": 13.619,
+"seg": "c2"
+},
+{
+"w": "14–15%",
+"s": 13.619,
+"e": 14.229,
+"seg": "c2"
+},
+{
+"w": "hota",
+"s": 14.229,
+"e": 14.533,
+"seg": "c2"
+},
+{
+"w": "hai.",
+"s": 14.533,
+"e": 14.762,
+"seg": "c2"
+},
+{
+"w": "Big",
+"s": 15.038,
+"e": 15.238,
+"seg": "c3"
+},
+{
+"w": "Bazaar",
+"s": 15.238,
+"e": 15.638,
+"seg": "c3"
+},
+{
+"w": "jaise",
+"s": 15.638,
+"e": 15.971,
+"seg": "c3"
+},
+{
+"w": "giants",
+"s": 15.971,
+"e": 16.371,
+"seg": "c3"
+},
+{
+"w": "rent",
+"s": 16.371,
+"e": 16.638,
+"seg": "c3"
+},
+{
+"w": "aur",
+"s": 16.638,
+"e": 16.838,
+"seg": "c3"
+},
+{
+"w": "debt",
+"s": 16.838,
+"e": 17.105,
+"seg": "c3"
+},
+{
+"w": "ke",
+"s": 17.105,
+"e": 17.238,
+"seg": "c3"
+},
+{
+"w": "bojh",
+"s": 17.238,
+"e": 17.505,
+"seg": "c3"
+},
+{
+"w": "tale",
+"s": 17.505,
+"e": 17.771,
+"seg": "c3"
+},
+{
+"w": "toot",
+"s": 17.771,
+"e": 18.038,
+"seg": "c3"
+},
+{
+"w": "gaye.",
+"s": 18.038,
+"e": 18.305,
+"seg": "c3"
+},
+{
+"w": "Phir",
+"s": 18.724,
+"e": 19.086,
+"seg": "c4"
+},
+{
+"w": "bhi,",
+"s": 19.086,
+"e": 19.357,
+"seg": "c4"
+},
+{
+"w": "FY24",
+"s": 19.357,
+"e": 19.99,
+"seg": "c4"
+},
+{
+"w": "mein",
+"s": 19.99,
+"e": 20.352,
+"seg": "c4"
+},
+{
+"w": "DMart",
+"s": 20.352,
+"e": 20.805,
+"seg": "c4"
+},
+{
+"w": "ne",
+"s": 20.805,
+"e": 20.986,
+"seg": "c4"
+},
+{
+"w": "₹50,789",
+"s": 20.986,
+"e": 21.8,
+"seg": "c4"
+},
+{
+"w": "crore",
+"s": 21.8,
+"e": 22.252,
+"seg": "c4"
+},
+{
+"w": "revenue",
+"s": 22.252,
+"e": 22.886,
+"seg": "c4"
+},
+{
+"w": "aur",
+"s": 23.095,
+"e": 23.381,
+"seg": "c5"
+},
+{
+"w": "₹2,536",
+"s": 23.59,
+"e": 24.257,
+"seg": "c6"
+},
+{
+"w": "crore",
+"s": 24.257,
+"e": 24.673,
+"seg": "c6"
+},
+{
+"w": "ka",
+"s": 24.673,
+"e": 24.84,
+"seg": "c6"
+},
+{
+"w": "net",
+"s": 24.84,
+"e": 25.09,
+"seg": "c6"
+},
+{
+"w": "profit",
+"s": 25.09,
+"e": 25.59,
+"seg": "c6"
+},
+{
+"w": "kamaya",
+"s": 25.59,
+"e": 26.09,
+"seg": "c6"
+},
+{
+"w": "—",
+"s": 26.09,
+"e": 26.257,
+"seg": "c6"
+},
+{
+"w": "wo",
+"s": 26.486,
+"e": 26.651,
+"seg": "c7"
+},
+{
+"w": "bhi",
+"s": 26.651,
+"e": 26.901,
+"seg": "c7"
+},
+{
+"w": "bina",
+"s": 26.901,
+"e": 27.232,
+"seg": "c7"
+},
+{
+"w": "kisi",
+"s": 27.232,
+"e": 27.565,
+"seg": "c7"
+},
+{
+"w": "celebrity",
+"s": 27.565,
+"e": 28.311,
+"seg": "c7"
+},
+{
+"w": "TV",
+"s": 28.311,
+"e": 28.477,
+"seg": "c7"
+},
+{
+"w": "ad",
+"s": 28.477,
+"e": 28.644,
+"seg": "c7"
+},
+{
+"w": "ke!",
+"s": 28.644,
+"e": 28.81,
+"seg": "c7"
+},
+{
+"w": "Pehla",
+"s": 30.01,
+"e": 30.281,
+"seg": "s1"
+},
+{
+"w": "secret",
+"s": 30.281,
+"e": 30.608,
+"seg": "s1"
+},
+{
+"w": "hai",
+"s": 30.608,
+"e": 30.77,
+"seg": "s1"
+},
+{
+"w": "Fast",
+"s": 30.77,
+"e": 30.988,
+"seg": "s1"
+},
+{
+"w": "Payment",
+"s": 30.988,
+"e": 31.368,
+"seg": "s1"
+},
+{
+"w": "Arbitrage.",
+"s": 31.368,
+"e": 31.857,
+"seg": "s1"
+},
+{
+"w": "Doosre",
+"s": 32.276,
+"e": 32.685,
+"seg": "s2"
+},
+{
+"w": "bade",
+"s": 32.685,
+"e": 32.956,
+"seg": "s2"
+},
+{
+"w": "supermarkets",
+"s": 32.956,
+"e": 33.772,
+"seg": "s2"
+},
+{
+"w": "apne",
+"s": 33.772,
+"e": 34.045,
+"seg": "s2"
+},
+{
+"w": "suppliers",
+"s": 34.045,
+"e": 34.657,
+"seg": "s2"
+},
+{
+"w": "ka",
+"s": 34.657,
+"e": 34.793,
+"seg": "s2"
+},
+{
+"w": "paisa",
+"s": 34.793,
+"e": 35.133,
+"seg": "s2"
+},
+{
+"w": "30",
+"s": 35.324,
+"e": 35.639,
+"seg": "s3"
+},
+{
+"w": "se",
+"s": 35.639,
+"e": 35.765,
+"seg": "s3"
+},
+{
+"w": "60",
+"s": 35.765,
+"e": 36.08,
+"seg": "s3"
+},
+{
+"w": "din",
+"s": 36.08,
+"e": 36.27,
+"seg": "s3"
+},
+{
+"w": "tak",
+"s": 36.27,
+"e": 36.458,
+"seg": "s3"
+},
+{
+"w": "rok",
+"s": 36.458,
+"e": 36.648,
+"seg": "s3"
+},
+{
+"w": "kar",
+"s": 36.648,
+"e": 36.836,
+"seg": "s3"
+},
+{
+"w": "rakhte",
+"s": 36.836,
+"e": 37.214,
+"seg": "s3"
+},
+{
+"w": "hain.",
+"s": 37.214,
+"e": 37.467,
+"seg": "s3"
+},
+{
+"w": "DMart",
+"s": 37.838,
+"e": 38.096,
+"seg": "s4"
+},
+{
+"w": "apne",
+"s": 38.096,
+"e": 38.302,
+"seg": "s4"
+},
+{
+"w": "suppliers",
+"s": 38.302,
+"e": 38.766,
+"seg": "s4"
+},
+{
+"w": "ko",
+"s": 38.766,
+"e": 38.87,
+"seg": "s4"
+},
+{
+"w": "lagbhag",
+"s": 38.87,
+"e": 39.23,
+"seg": "s4"
+},
+{
+"w": "7",
+"s": 39.23,
+"e": 39.488,
+"seg": "s4"
+},
+{
+"w": "se",
+"s": 39.488,
+"e": 39.59,
+"seg": "s4"
+},
+{
+"w": "10",
+"s": 39.59,
+"e": 39.849,
+"seg": "s4"
+},
+{
+"w": "din",
+"s": 39.849,
+"e": 40.003,
+"seg": "s4"
+},
+{
+"w": "mein",
+"s": 40.003,
+"e": 40.21,
+"seg": "s4"
+},
+{
+"w": "cash",
+"s": 40.39,
+"e": 40.636,
+"seg": "s5"
+},
+{
+"w": "de",
+"s": 40.636,
+"e": 40.76,
+"seg": "s5"
+},
+{
+"w": "deta",
+"s": 40.76,
+"e": 41.006,
+"seg": "s5"
+},
+{
+"w": "hai!",
+"s": 41.006,
+"e": 41.19,
+"seg": "s5"
+},
+{
+"w": "Is",
+"s": 41.61,
+"e": 41.725,
+"seg": "s6"
+},
+{
+"w": "fast",
+"s": 41.725,
+"e": 41.956,
+"seg": "s6"
+},
+{
+"w": "cash",
+"s": 41.956,
+"e": 42.188,
+"seg": "s6"
+},
+{
+"w": "ke",
+"s": 42.188,
+"e": 42.304,
+"seg": "s6"
+},
+{
+"w": "badle",
+"s": 42.304,
+"e": 42.593,
+"seg": "s6"
+},
+{
+"w": "suppliers",
+"s": 42.593,
+"e": 43.113,
+"seg": "s6"
+},
+{
+"w": "DMart",
+"s": 43.113,
+"e": 43.403,
+"seg": "s6"
+},
+{
+"w": "ko",
+"s": 43.403,
+"e": 43.518,
+"seg": "s6"
+},
+{
+"w": "extra",
+"s": 43.518,
+"e": 43.808,
+"seg": "s6"
+},
+{
+"w": "discount",
+"s": 43.808,
+"e": 44.27,
+"seg": "s6"
+},
+{
+"w": "dete",
+"s": 44.27,
+"e": 44.502,
+"seg": "s6"
+},
+{
+"w": "hain.",
+"s": 44.502,
+"e": 44.733,
+"seg": "s6"
+},
+{
+"w": "DMart",
+"s": 45.057,
+"e": 45.331,
+"seg": "s7"
+},
+{
+"w": "us",
+"s": 45.331,
+"e": 45.441,
+"seg": "s7"
+},
+{
+"w": "discount",
+"s": 45.441,
+"e": 45.879,
+"seg": "s7"
+},
+{
+"w": "ka",
+"s": 45.879,
+"e": 45.989,
+"seg": "s7"
+},
+{
+"w": "bada",
+"s": 45.989,
+"e": 46.208,
+"seg": "s7"
+},
+{
+"w": "hissa",
+"s": 46.208,
+"e": 46.482,
+"seg": "s7"
+},
+{
+"w": "customers",
+"s": 46.482,
+"e": 46.975,
+"seg": "s7"
+},
+{
+"w": "ko",
+"s": 46.975,
+"e": 47.085,
+"seg": "s7"
+},
+{
+"w": "pass",
+"s": 47.085,
+"e": 47.304,
+"seg": "s7"
+},
+{
+"w": "kar",
+"s": 47.304,
+"e": 47.469,
+"seg": "s7"
+},
+{
+"w": "deta",
+"s": 47.469,
+"e": 47.688,
+"seg": "s7"
+},
+{
+"w": "hai",
+"s": 47.688,
+"e": 47.852,
+"seg": "s7"
+},
+{
+"w": "—",
+"s": 47.852,
+"e": 47.962,
+"seg": "s7"
+},
+{
+"w": "jisse",
+"s": 48.19,
+"e": 48.515,
+"seg": "s8"
+},
+{
+"w": "bheed",
+"s": 48.515,
+"e": 48.841,
+"seg": "s8"
+},
+{
+"w": "badhti",
+"s": 48.841,
+"e": 49.23,
+"seg": "s8"
+},
+{
+"w": "hai",
+"s": 49.23,
+"e": 49.426,
+"seg": "s8"
+},
+{
+"w": "aur",
+"s": 49.426,
+"e": 49.621,
+"seg": "s8"
+},
+{
+"w": "maal",
+"s": 49.621,
+"e": 49.881,
+"seg": "s8"
+},
+{
+"w": "tezi",
+"s": 49.881,
+"e": 50.141,
+"seg": "s8"
+},
+{
+"w": "se",
+"s": 50.141,
+"e": 50.27,
+"seg": "s8"
+},
+{
+"w": "bikta",
+"s": 50.27,
+"e": 50.595,
+"seg": "s8"
+},
+{
+"w": "hai.",
+"s": 50.595,
+"e": 50.79,
+"seg": "s8"
+},
+{
+"w": "Doosra",
+"s": 51.4,
+"e": 51.728,
+"seg": "m1"
+},
+{
+"w": "aur",
+"s": 51.728,
+"e": 51.891,
+"seg": "m1"
+},
+{
+"w": "sabse",
+"s": 51.891,
+"e": 52.164,
+"seg": "m1"
+},
+{
+"w": "bada",
+"s": 52.164,
+"e": 52.383,
+"seg": "m1"
+},
+{
+"w": "secret",
+"s": 52.383,
+"e": 52.71,
+"seg": "m1"
+},
+{
+"w": "—",
+"s": 52.71,
+"e": 52.819,
+"seg": "m1"
+},
+{
+"w": "Zero",
+"s": 53.029,
+"e": 53.276,
+"seg": "m2"
+},
+{
+"w": "Rent",
+"s": 53.276,
+"e": 53.524,
+"seg": "m2"
+},
+{
+"w": "Trap.",
+"s": 53.524,
+"e": 53.771,
+"seg": "m2"
+},
+{
+"w": "Doosre",
+"s": 54.19,
+"e": 54.504,
+"seg": "m3"
+},
+{
+"w": "retailers",
+"s": 54.504,
+"e": 54.975,
+"seg": "m3"
+},
+{
+"w": "mehenge",
+"s": 54.975,
+"e": 55.341,
+"seg": "m3"
+},
+{
+"w": "malls",
+"s": 55.341,
+"e": 55.603,
+"seg": "m3"
+},
+{
+"w": "mein",
+"s": 55.603,
+"e": 55.811,
+"seg": "m3"
+},
+{
+"w": "rent",
+"s": 55.811,
+"e": 56.021,
+"seg": "m3"
+},
+{
+"w": "par",
+"s": 56.021,
+"e": 56.178,
+"seg": "m3"
+},
+{
+"w": "store",
+"s": 56.178,
+"e": 56.439,
+"seg": "m3"
+},
+{
+"w": "kholte",
+"s": 56.439,
+"e": 56.753,
+"seg": "m3"
+},
+{
+"w": "hain",
+"s": 56.753,
+"e": 56.962,
+"seg": "m3"
+},
+{
+"w": "—",
+"s": 56.962,
+"e": 57.067,
+"seg": "m3"
+},
+{
+"w": "jahan",
+"s": 57.314,
+"e": 57.598,
+"seg": "m4"
+},
+{
+"w": "unki",
+"s": 57.598,
+"e": 57.826,
+"seg": "m4"
+},
+{
+"w": "kamai",
+"s": 57.826,
+"e": 58.11,
+"seg": "m4"
+},
+{
+"w": "ka",
+"s": 58.11,
+"e": 58.223,
+"seg": "m4"
+},
+{
+"w": "5%",
+"s": 58.223,
+"e": 58.507,
+"seg": "m4"
+},
+{
+"w": "se",
+"s": 58.507,
+"e": 58.621,
+"seg": "m4"
+},
+{
+"w": "8%",
+"s": 58.621,
+"e": 58.905,
+"seg": "m4"
+},
+{
+"w": "sirf",
+"s": 58.905,
+"e": 59.131,
+"seg": "m4"
+},
+{
+"w": "kiraye",
+"s": 59.131,
+"e": 59.472,
+"seg": "m4"
+},
+{
+"w": "mein",
+"s": 59.472,
+"e": 59.7,
+"seg": "m4"
+},
+{
+"w": "chala",
+"s": 59.7,
+"e": 59.984,
+"seg": "m4"
+},
+{
+"w": "jaata",
+"s": 59.984,
+"e": 60.268,
+"seg": "m4"
+},
+{
+"w": "hai.",
+"s": 60.268,
+"e": 60.438,
+"seg": "m4"
+},
+{
+"w": "DMart",
+"s": 60.81,
+"e": 61.105,
+"seg": "m5"
+},
+{
+"w": "apni",
+"s": 61.105,
+"e": 61.342,
+"seg": "m5"
+},
+{
+"w": "lagbhag",
+"s": 61.342,
+"e": 61.756,
+"seg": "m5"
+},
+{
+"w": "80%",
+"s": 61.756,
+"e": 62.11,
+"seg": "m5"
+},
+{
+"w": "stores",
+"s": 62.11,
+"e": 62.466,
+"seg": "m5"
+},
+{
+"w": "ki",
+"s": 62.466,
+"e": 62.584,
+"seg": "m5"
+},
+{
+"w": "zameen",
+"s": 62.584,
+"e": 62.938,
+"seg": "m5"
+},
+{
+"w": "aur",
+"s": 62.938,
+"e": 63.116,
+"seg": "m5"
+},
+{
+"w": "building",
+"s": 63.116,
+"e": 63.59,
+"seg": "m5"
+},
+{
+"w": "khud",
+"s": 63.59,
+"e": 63.826,
+"seg": "m5"
+},
+{
+"w": "kharidta",
+"s": 63.826,
+"e": 64.299,
+"seg": "m5"
+},
+{
+"w": "hai.",
+"s": 64.299,
+"e": 64.476,
+"seg": "m5"
+},
+{
+"w": "Na",
+"s": 64.848,
+"e": 65.074,
+"seg": "m6"
+},
+{
+"w": "har",
+"s": 65.074,
+"e": 65.414,
+"seg": "m6"
+},
+{
+"w": "teen",
+"s": 65.414,
+"e": 65.869,
+"seg": "m6"
+},
+{
+"w": "saal",
+"s": 65.869,
+"e": 66.322,
+"seg": "m6"
+},
+{
+"w": "mein",
+"s": 66.322,
+"e": 66.776,
+"seg": "m6"
+},
+{
+"w": "rent",
+"s": 66.776,
+"e": 67.23,
+"seg": "m6"
+},
+{
+"w": "badhne",
+"s": 67.23,
+"e": 67.91,
+"seg": "m6"
+},
+{
+"w": "ka",
+"s": 67.91,
+"e": 68.137,
+"seg": "m6"
+},
+{
+"w": "darr,",
+"s": 68.137,
+"e": 68.59,
+"seg": "m6"
+},
+{
+"w": "na",
+"s": 68.819,
+"e": 68.967,
+"seg": "m7"
+},
+{
+"w": "landlord",
+"s": 68.967,
+"e": 69.559,
+"seg": "m7"
+},
+{
+"w": "ka",
+"s": 69.559,
+"e": 69.708,
+"seg": "m7"
+},
+{
+"w": "pressure",
+"s": 69.708,
+"e": 70.3,
+"seg": "m7"
+},
+{
+"w": "—",
+"s": 70.3,
+"e": 70.448,
+"seg": "m7"
+},
+{
+"w": "aur",
+"s": 70.676,
+"e": 70.808,
+"seg": "m8"
+},
+{
+"w": "upar",
+"s": 70.808,
+"e": 70.984,
+"seg": "m8"
+},
+{
+"w": "se",
+"s": 70.984,
+"e": 71.071,
+"seg": "m8"
+},
+{
+"w": "15–20",
+"s": 71.071,
+"e": 71.379,
+"seg": "m8"
+},
+{
+"w": "saal",
+"s": 71.379,
+"e": 71.555,
+"seg": "m8"
+},
+{
+"w": "mein",
+"s": 71.555,
+"e": 71.73,
+"seg": "m8"
+},
+{
+"w": "us",
+"s": 71.73,
+"e": 71.818,
+"seg": "m8"
+},
+{
+"w": "zameen",
+"s": 71.818,
+"e": 72.082,
+"seg": "m8"
+},
+{
+"w": "ki",
+"s": 72.082,
+"e": 72.17,
+"seg": "m8"
+},
+{
+"w": "keemat",
+"s": 72.17,
+"e": 72.433,
+"seg": "m8"
+},
+{
+"w": "bhi",
+"s": 72.433,
+"e": 72.566,
+"seg": "m8"
+},
+{
+"w": "kai",
+"s": 72.566,
+"e": 72.697,
+"seg": "m8"
+},
+{
+"w": "guna",
+"s": 72.697,
+"e": 72.872,
+"seg": "m8"
+},
+{
+"w": "badh",
+"s": 72.872,
+"e": 73.049,
+"seg": "m8"
+},
+{
+"w": "jaati",
+"s": 73.049,
+"e": 73.269,
+"seg": "m8"
+},
+{
+"w": "hai.",
+"s": 73.269,
+"e": 73.4,
+"seg": "m8"
+},
+{
+"w": "Aaj",
+"s": 73.962,
+"e": 74.127,
+"seg": "e1"
+},
+{
+"w": "Blinkit",
+"s": 74.127,
+"e": 74.51,
+"seg": "e1"
+},
+{
+"w": "aur",
+"s": 74.51,
+"e": 74.674,
+"seg": "e1"
+},
+{
+"w": "Zepto",
+"s": 74.674,
+"e": 74.948,
+"seg": "e1"
+},
+{
+"w": "jaise",
+"s": 74.948,
+"e": 75.222,
+"seg": "e1"
+},
+{
+"w": "10-minute",
+"s": 75.222,
+"e": 75.824,
+"seg": "e1"
+},
+{
+"w": "delivery",
+"s": 75.824,
+"e": 76.262,
+"seg": "e1"
+},
+{
+"w": "apps",
+"s": 76.262,
+"e": 76.481,
+"seg": "e1"
+},
+{
+"w": "DMart",
+"s": 76.481,
+"e": 76.755,
+"seg": "e1"
+},
+{
+"w": "ko",
+"s": 76.755,
+"e": 76.865,
+"seg": "e1"
+},
+{
+"w": "bada",
+"s": 76.865,
+"e": 77.084,
+"seg": "e1"
+},
+{
+"w": "challenge",
+"s": 77.084,
+"e": 77.576,
+"seg": "e1"
+},
+{
+"w": "de",
+"s": 77.576,
+"e": 77.686,
+"seg": "e1"
+},
+{
+"w": "rahe",
+"s": 77.686,
+"e": 77.905,
+"seg": "e1"
+},
+{
+"w": "hain.",
+"s": 77.905,
+"e": 78.124,
+"seg": "e1"
+},
+{
+"w": "Par",
+"s": 78.829,
+"e": 78.99,
+"seg": "e2"
+},
+{
+"w": "ek",
+"s": 78.99,
+"e": 79.099,
+"seg": "e2"
+},
+{
+"w": "business",
+"s": 79.099,
+"e": 79.531,
+"seg": "e2"
+},
+{
+"w": "rule",
+"s": 79.531,
+"e": 79.748,
+"seg": "e2"
+},
+{
+"w": "hamesha",
+"s": 79.748,
+"e": 80.126,
+"seg": "e2"
+},
+{
+"w": "yaad",
+"s": 80.126,
+"e": 80.342,
+"seg": "e2"
+},
+{
+"w": "rakhna:",
+"s": 80.342,
+"e": 80.667,
+"seg": "e2"
+},
+{
+"w": "Jab",
+"s": 80.99,
+"e": 81.143,
+"seg": "e3"
+},
+{
+"w": "aap",
+"s": 81.143,
+"e": 81.295,
+"seg": "e3"
+},
+{
+"w": "apne",
+"s": 81.429,
+"e": 81.637,
+"seg": "e4"
+},
+{
+"w": "cost",
+"s": 81.637,
+"e": 81.846,
+"seg": "e4"
+},
+{
+"w": "structure",
+"s": 81.846,
+"e": 82.315,
+"seg": "e4"
+},
+{
+"w": "aur",
+"s": 82.315,
+"e": 82.472,
+"seg": "e4"
+},
+{
+"w": "cash",
+"s": 82.472,
+"e": 82.681,
+"seg": "e4"
+},
+{
+"w": "flow",
+"s": 82.681,
+"e": 82.89,
+"seg": "e4"
+},
+{
+"w": "par",
+"s": 82.89,
+"e": 83.046,
+"seg": "e4"
+},
+{
+"w": "control",
+"s": 83.046,
+"e": 83.411,
+"seg": "e4"
+},
+{
+"w": "rakhte",
+"s": 83.411,
+"e": 83.724,
+"seg": "e4"
+},
+{
+"w": "ho,",
+"s": 83.724,
+"e": 83.829,
+"seg": "e4"
+},
+{
+"w": "toh",
+"s": 84.105,
+"e": 84.259,
+"seg": "e5"
+},
+{
+"w": "aapko",
+"s": 84.259,
+"e": 84.516,
+"seg": "e5"
+},
+{
+"w": "bechne",
+"s": 84.516,
+"e": 84.825,
+"seg": "e5"
+},
+{
+"w": "ke",
+"s": 84.825,
+"e": 84.928,
+"seg": "e5"
+},
+{
+"w": "liye",
+"s": 84.928,
+"e": 85.133,
+"seg": "e5"
+},
+{
+"w": "shor",
+"s": 85.133,
+"e": 85.339,
+"seg": "e5"
+},
+{
+"w": "machane",
+"s": 85.339,
+"e": 85.699,
+"seg": "e5"
+},
+{
+"w": "ki",
+"s": 85.699,
+"e": 85.802,
+"seg": "e5"
+},
+{
+"w": "zaroorat",
+"s": 85.802,
+"e": 86.213,
+"seg": "e5"
+},
+{
+"w": "nahi",
+"s": 86.213,
+"e": 86.419,
+"seg": "e5"
+},
+{
+"w": "padti.",
+"s": 86.419,
+"e": 86.676,
+"seg": "e5"
+}
+]
+};const BR=[{"t0":0,"t1":2.721,"c":45773,"o":0.5,"cx":null,"n":"00_45773","frames":84},{"t0":2.721,"t1":4.533,"c":16184,"o":0.5,"cx":null,"n":"01_16184","frames":57},{"t0":4.533,"t1":7.692,"c":6204,"o":0.5,"cx":null,"n":"02_6204","frames":98},{"t0":7.692,"t1":10.371,"c":6102,"o":0.5,"cx":null,"n":"03_6102","frames":83},{"t0":10.371,"t1":12.857,"c":48129,"o":0.5,"cx":null,"n":"04_48129","frames":77},{"t0":12.857,"t1":15.038,"c":31969,"o":0.5,"cx":null,"n":"05_31969","frames":68},{"t0":15.038,"t1":18.724,"c":25897,"o":0.5,"cx":null,"n":"06_25897","frames":114},{"t0":18.724,"t1":23.59,"c":6102,"o":4,"cx":null,"n":"07_6102","frames":149},{"t0":23.59,"t1":26.486,"c":48129,"o":4,"cx":null,"n":"08_48129","frames":90},{"t0":26.486,"t1":29.019,"c":15914,"o":0.5,"cx":null,"n":"09_15914","frames":78},{"t0":29.019,"t1":30.01,"c":null},{"t0":30.01,"t1":32.276,"c":45848,"o":0.5,"cx":null,"n":"11_45848","frames":70},{"t0":32.276,"t1":35.324,"c":23011,"o":0.5,"cx":null,"n":"12_23011","frames":94},{"t0":35.324,"t1":37.838,"c":38501,"o":0.5,"cx":null,"n":"13_38501","frames":78},{"t0":37.838,"t1":40.39,"c":2847,"o":0.5,"cx":null,"n":"14_2847","frames":80},{"t0":40.39,"t1":41.61,"c":15914,"o":2,"cx":null,"n":"15_15914","frames":40},{"t0":41.61,"t1":45.057,"c":6029,"o":0.5,"cx":null,"n":"16_6029","frames":106},{"t0":45.057,"t1":48.19,"c":14991,"o":0.5,"cx":null,"n":"17_14991","frames":97},{"t0":48.19,"t1":51.4,"c":25438,"o":0.5,"cx":null,"n":"18_25438","frames":99},{"t0":51.4,"t1":53.029,"c":null},{"t0":53.029,"t1":54.19,"c":31086,"o":0.5,"cx":null,"n":"20_31086","frames":37},{"t0":54.19,"t1":57.314,"c":14529,"o":0.5,"cx":null,"n":"21_14529","frames":96},{"t0":57.314,"t1":60.81,"c":9253,"o":0.5,"cx":null,"n":"22_9253","frames":107},{"t0":60.81,"t1":63.066,"c":3873,"o":0.5,"cx":null,"n":"23_3873","frames":71},{"t0":63.066,"t1":64.848,"c":21949,"o":0.5,"cx":null,"n":"24_21949","frames":56},{"t0":64.848,"t1":68.819,"c":17412,"o":0.5,"cx":null,"n":"25_17412","frames":122},{"t0":68.819,"t1":70.676,"c":35903,"o":0.5,"cx":null,"n":"26_35903","frames":58},{"t0":70.676,"t1":73.962,"c":10250,"o":0.5,"cx":null,"n":"27_10250","frames":102},{"t0":73.962,"t1":75.774,"c":31155,"o":0.5,"cx":null,"n":"28_31155","frames":57},{"t0":75.774,"t1":78.829,"c":8875,"o":0.5,"cx":null,"n":"29_8875","frames":94},{"t0":78.829,"t1":81.429,"c":23318,"o":0.5,"cx":null,"n":"30_23318","frames":80},{"t0":81.429,"t1":84.105,"c":23669,"o":0.5,"cx":null,"n":"31_23669","frames":83},{"t0":84.105,"t1":87.057,"c":14991,"o":3,"cx":null,"n":"32_14991","frames":92},{"t0":87.057,"t1":89.343,"c":null}];
+const W=CFG.W,H=CFG.H,LS=CFG.O==='L',DUR=TL.duration;const LP=(a,b)=>LS?a:b;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const P=(t,a,d)=>cl((t-a)/d);const lerp=(a,b,p)=>a+(b-a)*p;
+const Ez={out:p=>1-Math.pow(1-p,3),in:p=>p*p*p,io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+ back:p=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},
+ expo:p=>p===1?1:1-Math.pow(2,-10*p),sine:p=>-(Math.cos(Math.PI*p)-1)/2};
+function rnd(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function noise(t,s){const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return lerp(rnd(i+s*13.7),rnd(i+1+s*13.7),u)*2-1}
+function h(parent,cls,style,html){const e=document.createElement('div');if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!==undefined)e.innerHTML=html;parent.appendChild(e);return e}
+function icon(parent,name,size,color,style='',sw=2){return h(parent,'abs ico',`width:${size}px;height:${size}px;color:${color};${style}`,ICONS[name].replace(/stroke-width="2"/,`stroke-width="${sw}"`))}
+function im(parent,src,cls,style){const e=document.createElement('img');e.src=src;if(cls)e.className=cls;e.style.cssText=style;parent.appendChild(e);return e}
+function S(el,{x=0,y=0,s=1,r=0,o=1,b=0,sx=1,sy=1}={}){el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s*sx},${s*sy})`;el.style.opacity=o;el.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:''}
+function ent(el,t,t0,kind='up',d=.45,extra={}){
+ const p=P(t,t0,d);let st={o:t<t0?0:Ez.out(cl(p*2.2))};const r0=extra.r||0;
+ if(kind==='pop')st.s=lerp(.5,1,Ez.back(p));
+ else if(kind==='up'){st.y=lerp(70,0,Ez.out(p))}
+ else if(kind==='down'){st.y=lerp(-70,0,Ez.out(p))}
+ else if(kind==='left'){st.x=lerp(-140,0,Ez.out(p))}
+ else if(kind==='right'){st.x=lerp(140,0,Ez.out(p))}
+ else if(kind==='zoom'){st.s=lerp(1.35,1,Ez.expo(p))}
+ else if(kind==='slam'){st.s=lerp(2.4,1,Ez.expo(cl(p*1.3)));st.o=t<t0?0:cl(p*6)}
+ else if(kind==='drop'){st.y=lerp(-260,0,Ez.back(p));st.r=lerp(r0-10,r0,Ez.out(p))}
+ else if(kind==='rise'){st.y=lerp(H*.6,0,Ez.expo(p));st.o=t<t0?0:cl(p*4)}
+ else if(kind==='toss'){st.y=lerp(220,0,Ez.out(p));st.x=lerp(-60,0,Ez.out(p));st.r=lerp(r0-14,r0,Ez.back(p));st.s=lerp(1.15,1,Ez.out(p))}
+ Object.assign(st,extra);if(kind==='drop'||kind==='toss')st.r=lerp(r0-(kind==='drop'?10:14),r0,Ez.out(p));S(el,st);return p}
+function out(el,t,t1,d=.25,kind='fade'){if(t>t1){const p=Ez.in(P(t,t1,d));el.style.opacity=String(parseFloat(el.style.opacity||1)*(1-p));
+ if(kind==='down')el.style.transform+=` translateY(${p*260}px)`;if(kind==='up')el.style.transform+=` translateY(${-p*260}px)`;
+ if(kind==='left')el.style.transform+=` translateX(${-p*W*.6}px)`;if(kind==='right')el.style.transform+=` translateX(${p*W*.6}px)`;if(kind==='shrink')el.style.transform+=` scale(${1-p*.4})`}}
+const fmtIN=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const PINK='#fc2779',GREEN='#2fe08a',RED='#ff3b3b',GOLD='#ffd21f',CREAM='#efe9dc',INK='#1d1b18',TEAL='#59e0d0';
+// ---------- timeline helpers ----------
+const SEGS=TL.segs;const ST={};SEGS.forEach((s,i)=>{ST[s.id]={s:i===0?0:s.start,a:s.start,e:s.end,n:SEGS[i+1]?SEGS[i+1].start:DUR,i}});
+const has=id=>id in ST;
+const norm=w=>w.toLowerCase().replace(/[^\w₹°%#+.\-$]/g,'').replace(/[.\-]+$/,'');
+function WT(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].s}
+function WE(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].e}
+const SHAKES=[],FLASHES=[],SFX=[],PUNCH=[],WHIPS=[],LEAKS=[],BARS=[];
+function shakeAt(t0,amp=14,d=.3){SHAKES.push([t0,amp,d])}function flashAt(t0,a=.4,d=.16){FLASHES.push([t0,a,d])}function sfx(t0,name,vol=1){SFX.push([+t0.toFixed(3),name,vol])}
+let CUR_E=null;function punch(t0,z=1.08,t1=null){PUNCH.push([t0,z,t1??CUR_E??t0+2])}function whip(t0,dir=1){WHIPS.push([t0,dir]);sfx(t0-.08,'whoosh2',.45)}function leak(t0,d=.9,hue=0){LEAKS.push([t0,d,hue])}
+function bars(t0,t1){BARS.push([t0,t1])}
+const gfx=document.getElementById('gfx');const SC=[];
+function G(ids,build,opts={}){ids=[].concat(ids).filter(has);if(!ids.length)return;
+ const s=ST[ids[0]].s,e=ST[ids[ids.length-1]].n;const el=h(gfx,'scene','');el.style.display='none';
+ const K={A:[],ids,s,e,in(el,t0,kind,d,extra){this.A.push(t=>ent(el,t,t0,kind,d,extra));return el},out(el,t1,d,kind){this.A.push(t=>out(el,t,t1,d,kind));return el},fn(f){this.A.push(f)}};
+ CUR_E=e;build(el,K,s,e);CUR_E=null;SC.push({s,e,el,K,caps:opts.caps!==false,dim:opts.dim??.25,tint:opts.tint||'#3a2f5a'});}
+// ---------- components ----------
+function T(parent,cls,css,html){return h(parent,'abs '+cls,css,html)}
+function paper(parent,css,torn=false){const e=h(parent,'paper',css);if(torn){let pts=[];for(let i=0;i<=40;i++)pts.push(`${i*2.5}% ${100-rnd(i+7)*2.2}%`);e.style.clipPath=`polygon(0 0,100% 0,${pts.reverse().join(',')})`}return e}
+function polaroid(parent,src,cap,x,y,w,r){const e=h(parent,'pol',`left:${x}px;top:${y}px;width:${w}px`);if(src)im(e,src,'',`aspect-ratio:1/1`);else h(e,'',`width:100%;aspect-ratio:1/1;background:#222`);
+ h(e,'cap',`font-size:${Math.round(w*.11)}px`,cap);h(e,'tape',`left:${w/2-75}px;top:-22px;transform:rotate(${(rnd(x)-.5)*14}deg)`);e._r=r;return e}
+function sticky(parent,html,x,y,w,fs){return h(parent,'sticky',`left:${x}px;top:${y}px;width:${w}px;height:${w}px;font-size:${fs}px;padding:30px`,html)}
+function stamp(parent,text,color,css){return h(parent,'stamp',`color:${color};border-color:${color};${css}`,text)}
+// hand-drawn strokes. returns {el,set(p)}
+function scrib(parent,kind,x,y,w,hh,color=RED,sw=8,seed=1){
+ let d='',d2='';const J=(i,a)=>(rnd(i*3.1+seed)-.5)*a;
+ if(kind==='circle'){const n=42;for(let i=0;i<=n;i++){const a=-0.5+i/n*(Math.PI*2+0.7);const rx=w/2*(1+J(i,.06)+i/n*.05),ry=hh/2*(1+J(i+50,.08)+i/n*.04);d+=(i?'L':'M')+(w/2+Math.cos(a)*rx).toFixed(1)+' '+(hh/2+Math.sin(a)*ry).toFixed(1)}}
+ else if(kind==='under'){const n=16;for(let i=0;i<=n;i++){d+=(i?'L':'M')+(i/n*w).toFixed(1)+' '+(hh/2+Math.sin(i*.9+seed)*hh*.18+J(i,hh*.1)).toFixed(1)}}
+ else if(kind==='strike'){d=`M0 ${hh*.62} Q ${w*.5} ${hh*.38} ${w} ${hh*.48}`}
+ else if(kind==='cross'){d=`M0 0 L${w} ${hh}`;d2=`M${w} 0 L0 ${hh}`}
+ else if(kind==='check'){d=`M0 ${hh*.55} L${w*.36} ${hh} L${w} 0`}
+ else if(kind==='arrowR'){d=`M0 ${hh*.8} Q ${w*.45} ${-hh*.2} ${w} ${hh*.35}`;d2=`M${w-hh*.45} ${hh*.05} L${w} ${hh*.35} L${w-hh*.5} ${hh*.6}`}
+ else if(kind==='arrowD'){d=`M${w*.3} 0 Q ${w*1.0} ${hh*.45} ${w*.5} ${hh}`;d2=`M${w*.5-w*.35} ${hh-w*.25} L${w*.5} ${hh} L${w*.5+w*.12} ${hh-w*.42}`}
+ else if(kind==='box'){d=`M${J(1,8)} ${J(2,8)} L${w+J(3,8)} ${J(4,8)} L${w+J(5,8)} ${hh+J(6,8)} L${J(7,8)} ${hh+J(8,8)} Z`}
+ const e=h(parent,'abs',`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;overflow:visible`,`<svg width="${w}" height="${hh}" style="overflow:visible"><path d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>${d2?`<path d="${d2}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>`:''}</svg>`);
+ const ps=e.querySelectorAll('path');return {el:e,set(p){if(ps.length===1)ps[0].style.strokeDashoffset=1-p;else{ps[0].style.strokeDashoffset=1-cl(p*1.6);ps[1].style.strokeDashoffset=1-cl(p*2.6-1.6)}}}}
+function draw(K,sc,t0,d=.45){K.fn(t=>sc.set(Ez.io(P(t,t0,d))))}
+function write(K,el,t0,d=.6){K.fn(t=>{const p=P(t,t0,d);el.style.clipPath=`inset(-20% ${100-Ez.sine(p)*100}% -30% -5%)`;el.style.opacity=t<t0?0:1})}
+function typeOn(K,el,text,t0,cps=26){el.textContent='';K.fn(t=>{const n=t<t0?0:Math.min(text.length,Math.floor((t-t0)*cps)+1);el.textContent=text.slice(0,n)})}
+function count(K,el,a,b,t0,d,f){K.fn(t=>{el.innerHTML=f(lerp(a,b,Ez.out(P(t,t0,d))))})}
+function hiliter(parent,css,color='rgba(255,214,0,.85)'){return h(parent,'abs',`background:${color};transform-origin:0 50%;mix-blend-mode:multiply;border-radius:4px;${css}`)}
+function swing(K,el,t0,amp=14){K.fn(t=>{if(t<t0)return;const k=t-t0;el.style.transform+=` rotate(${amp*Math.exp(-k*2.2)*Math.sin(k*7)}deg)`})}
+function logo(parent,name,hh,color,css=''){const L=LOGOS[name];if(!L)return null;
+ if(L.png)return im(parent,L.png,'abs',`height:${hh}px;${css}`);
+ let s=L.svg.replace('<svg',`<svg style="width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;display:block;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);
+ return h(parent,'abs',`width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;${css}`,s)}
+function logoInline(name,hh,color,va='-0.12em'){const L=LOGOS[name];if(!L)return name;let s=L.svg.replace('<svg',`<svg style="display:inline-block;vertical-align:${va};width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);return s}
+function cutout(parent,src,css){return im(parent,src,'cut',css)}
+const DEE='../assets/deepika_cannes_cut.png',KAT='../assets/katrina_bharat_cut.png',RIH='../assets/rihanna_sq.jpg',HAI='../assets/hailey_sq.jpg',SEL=CFG.selena?'../assets/selena_sq.jpg':null;
+function srcNote(parent,text){if(!LS)return;return T(parent,'inter',`right:44px;top:36px;font-size:20px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.5px`,text)}
+
+// ====================== DMART REEL (9:16) ======================
+const CX=W/2;const DG='#1f7a3a';
+function chipEl(r,text,bg,fg,css,fs=36){const w=T(r,'',css,'');h(w,'chip',`font-size:${fs}px;background:${bg};color:${fg}`,text);return w}
+function LG(parent,f,hh,css=''){return im(parent,'../assets/'+f,'abs',`height:${hh}px;${css}`)}
+function plate(parent,css){return h(parent,'abs',`border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6);${css}`)}
+function card(r,css){return T(r,'',`border-radius:26px;background:rgba(12,13,16,.86);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.6);${css}`,'')}
+function bar(r,x,y,w,hh,col,t0,d,K){const b=T(r,'',`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${hh/2}px;background:${col};transform-origin:0 50%`,'');K.fn(t=>{b.style.transform=`scaleX(${Ez.out(P(t,t0,d))})`;b.style.opacity=t<t0?0:1});return b}
+
+// ---------- HOOK ----------
+G('h1',(r,K,s,e)=>{
+ const tM=WT('MBA','h1'),tL=WT('late','h1');
+ const bk=T(r,'',`left:${CX-380}px;top:320px;width:760px;height:900px;border-radius:12px 26px 26px 12px;background:linear-gradient(135deg,#7a1020,#4a0812);box-shadow:inset 26px 0 0 rgba(0,0,0,.25),0 40px 80px rgba(0,0,0,.7)`,'');
+ icon(bk,'graduation-cap',170,GOLD,'left:295px;top:90px',1.4);
+ h(bk,'abs serif',`left:0;right:0;top:290px;text-align:center;font-size:96px;color:${GOLD};line-height:1`,'MBA');
+ h(bk,'abs mono',`left:0;right:0;top:410px;text-align:center;font-size:30px;color:rgba(255,220,160,.85);letter-spacing:5px`,'WORKING CAPITAL · 101');
+ const pg=paper(bk,`position:absolute;left:70px;top:520px;width:620px;padding:34px 36px`);
+ h(pg,'mono',`font-size:24px;color:#6a645a;letter-spacing:2px`,'CHAPTER 4 · PAYABLES');
+ const rule=h(pg,'serif',`margin-top:12px;font-size:50px;line-height:1.2;color:${INK};position:relative;display:inline-block`,'"Pay suppliers as <b>late</b> as possible."');
+ const hl=hiliter(rule,`left:-6px;top:6px;width:104%;height:90%;z-index:-1`);K.fn(t=>{hl.style.transform=`scaleX(${Ez.out(P(t,tL-.1,.45))})`});sfx(tL,'swoosh',.35);
+ K.in(bk,s+.05,'rise',.55,{r:-3});sfx(s+.05,'whoosh2',.4);K.fn(t=>{bk.style.transform+=` rotate(${Math.sin(t*1.2)*.6}deg)`});
+ const ck=scrib(r,'check',740,960,160,120,GREEN,12,2);draw(K,ck,WT('paisa','h1')-.1,.3);sfx(WT('paisa','h1'),'ding',.4);
+},{dim:.55,tint:'#3a2f5a'});
+
+G(['h2','h3'],(r,K,s,e)=>{
+ const tD=WT('DMart','h2'),tR=WT('Radhakishan','h2'),tU=WT('ulta','h3'),t50=WT('₹50,000','h3'),tE=WT('empire','h3');
+ const lp=plate(r,`left:${CX-330}px;top:320px;width:660px;height:200px;display:flex;align-items:center;justify-content:center`);LG(lp,'DMart_Logo.svg',140,'position:relative');
+ K.in(lp,tD-.12,'slam',.3);sfx(tD-.05,'impact',.5);flashAt(tD-.05,.2,.1);
+ // founder file
+ const fc=card(r,`left:${CX-400}px;top:560px;width:800px;height:360px;display:flex;align-items:center;gap:30px;padding:0 34px`);
+ const ph=h(fc,'',`position:relative;width:270px;height:300px;border-radius:16px;overflow:hidden;background:#24272e;flex:none;border:4px solid #fff`);
+ if(CFG.damani)im(ph,'../assets/damani.jpg','',`width:100%;height:100%;object-fit:cover`);else icon(ph,'user',180,'rgba(255,255,255,.3)','left:20px;top:30px',1.3);
+ const tx=h(fc,'',``);h(tx,'mono',`font-size:24px;letter-spacing:4px;color:rgba(255,255,255,.55)`,'FOUNDER, DMART');h(tx,'anton',`font-size:84px;color:#fff;line-height:1.02;margin-top:6px`,'Radhakishan<br>Damani');
+ K.in(fc,tR-.15,'up',.4);sfx(tR-.1,'shutter',.5);
+ // flipped rule
+ const ul=T(r,'',`left:0;right:0;top:960px;text-align:center`,'');const ut=h(ul,'chip',`font-size:52px;background:${GOLD};color:#000;display:inline-block`,'PAY SUPPLIERS LATE');
+ K.in(ul,WT('exact','h3')-.15,'up',.3);K.fn(t=>{const p=Ez.io(P(t,tU-.05,.45));ut.style.transform=`rotate(${180*p}deg)`;if(t>tU+.35){ut.innerHTML='PAY SUPPLIERS <b>FAST</b>';ut.style.transform='rotate(0deg)';ut.style.background=GREEN}else{ut.innerHTML='PAY SUPPLIERS LATE';ut.style.background=GOLD}});
+ sfx(tU-.05,'whoosh',.45);sfx(tU+.35,'pop2',.45);
+ [fc,ul].forEach(x=>K.out(x,t50-.25,.2));
+ const n=T(r,'anton c',`top:620px;font-size:200px;color:${GREEN};line-height:1;text-shadow:0 0 60px rgba(47,224,138,.4),0 10px 30px #000`,'');count(K,n,0,50000,t50-.15,.8,v=>'₹'+fmtIN(Math.round(v/100)*100)+'<span style="font-size:.4em;color:#fff"> CR</span>');
+ K.in(n,t50-.2,'zoom',.35);sfx(t50,'bigimpact',.55);shakeAt(t50+.03,14,.35);
+ const em=T(r,'anton c',`top:860px;font-size:130px;color:#fff;letter-spacing:6px`,'EMPIRE');K.in(em,tE-.1,'slam',.3);sfx(tE,'impact',.45);punch(tE,1.05);
+ const cr=icon(r,'crown',110,GOLD,`left:${CX-55}px;top:1010px`,2);K.in(cr,tE+.15,'pop',.35);
+},{dim:.62,tint:'#1a4a30'});
+
+// ---------- CONTEXT ----------
+G(['c1','c2'],(r,K,s,e)=>{
+ const t1=WT('grocery','c1'),tM=WT('mushkil','c1'),tMg=WT('Margin','c2'),t14=WT('14','c2');
+ const g=T(r,'anton c',`top:330px;font-size:120px;color:#fff;line-height:1`,'GROCERY RETAIL');K.in(g,t1-.1,'up',.35);
+ const sb=chipEl(r,'SABSE MUSHKIL BUSINESS',RED,'#fff','left:0;right:0;top:480px;text-align:center',48);K.in(sb,tM-.15,'slam',.3);sfx(tM,'impact',.45);
+ // ₹100 split
+ const c=card(r,`left:110px;top:620px;width:860px;padding:40px 44px`);
+ h(c,'mono',`font-size:30px;letter-spacing:4px;color:rgba(255,255,255,.6)`,'HAR ₹100 KI BIKRI MEIN');
+ const tr=h(c,'',`position:relative;margin-top:24px;height:120px;border-radius:16px;overflow:hidden;background:#2a2d34`);
+ const cost=h(tr,'abs',`left:0;top:0;height:100%;width:85.5%;background:#5b616d;transform-origin:0 50%`);const mg=h(tr,'abs',`left:85.5%;top:0;height:100%;right:0;background:${GREEN};transform-origin:0 50%`);
+ h(cost,'abs anton',`left:30px;top:22px;font-size:62px;color:#fff`,'₹85 MAAL KI COST');
+ const lb=h(c,'',`display:flex;justify-content:flex-end;margin-top:20px`);const ml=h(lb,'anton',`font-size:90px;color:${GREEN}`,'14–15%');h(c,'inter',`text-align:right;font-size:32px;color:#fff;font-weight:800;letter-spacing:3px`,'GROSS MARGIN');
+ K.in(c,tMg-.25,'up',.35);K.fn(t=>{cost.style.transform=`scaleX(${Ez.out(P(t,tMg-.1,.5))})`;mg.style.transform=`scaleX(${Ez.out(P(t,t14-.1,.4))})`;ml.style.opacity=cl(P(t,t14,.2))});sfx(t14,'pop',.45);
+ const ar=scrib(r,'arrowD',820,520,120,110,GREEN,7,3);draw(K,ar,t14+.2,.3);
+},{dim:.62,tint:'#1f3a5a'});
+
+G('c3',(r,K,s,e)=>{
+ const tB=WT('Big','c3'),tR=WT('rent','c3'),tD=WT('debt','c3'),tT=WT('toot','c3');
+ const lp=plate(r,`left:${CX-300}px;top:470px;width:600px;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden`);LG(lp,'Big_Bazaar_Logo.svg',170,'position:relative');
+ K.in(lp,tB-.12,'drop',.45);sfx(tB,'pop',.45);
+ const mk=(txt,x,t0)=>{const w=T(r,'',`left:${x}px;top:250px;width:260px;height:180px;border-radius:20px 20px 30px 30px;background:linear-gradient(180deg,#3a3d45,#16171b);text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.6)`,'');
+  icon(w,'weight',70,'#fff','left:95px;top:16px',2);h(w,'abs anton',`left:0;right:0;top:92px;font-size:62px;color:${RED}`,txt);
+  K.fn(t=>{const p=P(t,t0,.4);const y=lerp(-500,0,Ez.in(p));w.style.transform=`translateY(${y}px)`;w.style.opacity=t<t0?0:1});return w};
+ mk('RENT',230,tR-.35);mk('DEBT',590,tD-.35);sfx(tR+.05,'impact',.45);sfx(tD+.05,'impact',.45);shakeAt(tR+.05,10,.2);shakeAt(tD+.05,12,.25);
+ K.fn(t=>{const p=Ez.in(P(t,tT,.5));lp.style.transform+=` translateY(${p*260}px) rotate(${p*10}deg) scaleY(${1-p*.25})`;lp.style.filter=t>tR?`grayscale(${P(t,tR,.8)})`:''});
+ const st=stamp(r,'TOOT GAYE',RED,`left:250px;top:820px;font-size:120px;transform:rotate(-7deg);background:rgba(20,0,0,.85);-webkit-mask:none;mask:none`);K.in(st,tT-.05,'slam',.3,{r:-7});sfx(tT,'bigimpact',.55);shakeAt(tT+.03,18,.4);flashAt(tT,.25);
+},{dim:.62,tint:'#5a1a1a'});
+
+G(['c4','c5','c6','c7'],(r,K,s,e)=>{
+ const tF=WT('FY24','c4'),tRv=WT('₹50,789','c4'),tP=WT('₹2,536','c6'),tTV=WT('TV','c7'),tC=WT('celebrity','c7');
+ const lp=plate(r,`left:${CX-200}px;top:290px;width:400px;height:120px;display:flex;align-items:center;justify-content:center`);LG(lp,'DMart_Logo.svg',84,'position:relative');K.in(lp,s,'down',.35);
+ const fy=chipEl(r,'FY24 RESULTS','#fff','#000','left:0;right:0;top:440px;text-align:center',40);K.in(fy,tF-.1,'pop',.3);sfx(tF,'pop',.4);
+ const rc=card(r,`left:110px;top:540px;width:860px;padding:30px 40px`);h(rc,'inter',`font-size:32px;color:rgba(255,255,255,.65);font-weight:800;letter-spacing:4px`,'REVENUE');
+ const rv=h(rc,'anton',`font-size:130px;color:#fff;line-height:1.05`,'');count(K,rv,0,50789,tRv-.15,.9,v=>'₹'+fmtIN(Math.round(v))+'<span style="font-size:.42em"> CR</span>');K.in(rc,tRv-.3,'left',.35);sfx(tRv,'impact',.45);
+ const pc=card(r,`left:110px;top:800px;width:860px;padding:30px 40px;border-color:${GREEN}66`);h(pc,'inter',`font-size:32px;color:${GREEN};font-weight:800;letter-spacing:4px`,'NET PROFIT');
+ const pv=h(pc,'anton',`font-size:130px;color:${GREEN};line-height:1.05`,'');count(K,pv,0,2536,tP-.15,.8,v=>'₹'+fmtIN(Math.round(v))+'<span style="font-size:.42em"> CR</span>');K.in(pc,tP-.3,'right',.35);sfx(tP,'impact',.5);
+ icon(pc,'trending-up',110,GREEN,'right:40px;top:60px',2.2);
+ [rc,pc,fy].forEach(x=>K.out(x,tC-.3,.2));
+ const tv=T(r,'',`left:${CX-210}px;top:520px;width:420px;height:420px`,'');icon(tv,'tv',420,'#fff','left:0;top:0',1.4);h(tv,'abs inter',`left:0;right:0;top:150px;text-align:center;font-size:40px;color:#fff;font-weight:800`,'CELEBRITY<br>AD');
+ const x=scrib(tv,'cross',60,80,300,270,RED,18,4);K.in(tv,tC-.15,'pop',.35);draw(K,x,tTV,.3);sfx(tTV,'buzzer',.35);
+ const z=chipEl(r,'AD BUDGET: ZERO SHOR','#fff','#000','left:0;right:0;top:980px;text-align:center',46);K.in(z,tTV+.2,'up',.3);
+},{dim:.62,tint:'#1a4a30'});
+
+G('#KAISE',(r,K,s,e)=>{
+ const q=T(r,'anton c',`top:560px;font-size:330px;color:#fff;text-shadow:0 10px 60px rgba(0,0,0,.8)`,'KAISE?');K.in(q,s-.02,'slam',.26);sfx(s,'impact',.55);shakeAt(s+.03,12,.25);
+ K.fn(t=>{q.style.transform+=` scale(${1+P(t,s,1)*.06})`});
+},{dim:.85,caps:false,tint:'#3a2f5a'});
+
+// ---------- SECRET 1 ----------
+function secretCard(r,K,n,title,col,ic,tN,tT){
+ const k=T(r,'inter c',`top:420px;font-size:48px;color:rgba(255,255,255,.75);font-weight:800;letter-spacing:14px`,'SECRET #'+n);K.in(k,tN-.1,'down',.35);sfx(tN,'whoosh2',.45);
+ const i=icon(r,ic,170,col,`left:${CX-85}px;top:520px`,1.8);K.in(i,tN+.05,'pop',.4);
+ const t=T(r,'anton c',`top:730px;font-size:150px;color:#fff;line-height:.95;text-shadow:0 10px 40px #000`,title);K.in(t,tT-.12,'slam',.3);sfx(tT,'bigimpact',.55);shakeAt(tT+.03,14,.3);flashAt(tT,.22);
+ return t}
+G('s1',(r,K,s,e)=>{secretCard(r,K,1,'FAST PAYMENT<br><span style="color:'+GREEN+'">ARBITRAGE</span>',GREEN,'zap',WT('Pehla','s1'),WT('Fast','s1'))},{dim:.78,caps:true,tint:'#1a4a30'});
+
+G(['s2','s3','s4','s5'],(r,K,s,e)=>{
+ const tO=WT('supermarkets','s2'),t30=WT('30','s3'),t60=WT('60','s3'),tD=WT('DMart','s4'),t7=WT('7','s4'),tC=WT('cash','s5');
+ const hd=T(r,'inter c',`top:300px;font-size:42px;color:#fff;font-weight:800;letter-spacing:6px`,'SUPPLIER KO PAISA KAB?');K.in(hd,s,'down',.35);
+ const X=110,Wd=860,Y1=470,Y2=800;
+ // scale 0..60 days
+ const ax=T(r,'',`left:${X+34}px;top:${Y2+200}px;width:${Wd-68}px;height:4px;background:rgba(255,255,255,.4)`,'');K.in(ax,s,'fade',.3);
+ [0,10,30,60].forEach(d=>{const l=T(r,'mono',`left:${X+34+(Wd-68)*d/60-40}px;width:80px;text-align:center;top:${Y2+214}px;font-size:30px;color:rgba(255,255,255,.7)`,d+'d');K.in(l,s+.1,'fade',.3)});
+ const c1=card(r,`left:${X}px;top:${Y1}px;width:${Wd}px;height:260px;padding:26px 34px`);h(c1,'inter',`font-size:36px;color:rgba(255,255,255,.75);font-weight:800;letter-spacing:3px`,'DOOSRE SUPERMARKETS');
+ K.in(c1,tO-.15,'left',.35);
+ const b1=bar(r,X+34,Y1+110,(Wd-68)*.5,70,'#8a8f99',t30-.1,.5,K);const b1b=bar(r,X+34+(Wd-68)*.5,Y1+110,(Wd-68)*.5,70,'repeating-linear-gradient(90deg,#ff6a6a 0 20px,#c81f2c 20px 40px)',t60-.1,.5,K);b1b.style.borderRadius='0 35px 35px 0';b1.style.borderRadius='35px 0 0 35px';
+ const v1=T(r,'anton',`left:${X+34}px;top:${Y1+190}px;font-size:56px;color:${RED}`,'30–60 DIN ROKTE HAIN');K.in(v1,WT('rok','s3')-.1,'up',.3);sfx(t30,'pop',.35);sfx(t60,'pop',.35);
+ const hg=icon(c1,'hourglass',80,RED,'right:34px;top:22px',2);K.fn(t=>{hg.style.transform=`rotate(${Math.floor(t*1.5)*180}deg)`});
+ const c2=card(r,`left:${X}px;top:${Y2-30}px;width:${Wd}px;height:230px;padding:26px 34px;border-color:${GREEN}88`);const dl=h(c2,'',`position:relative;height:60px`);LG(dl,'DMart_Logo.svg',56,'left:0;top:0;background:#fff;border-radius:10px;padding:4px 10px');
+ K.in(c2,tD-.15,'left',.35);sfx(tD,'pop2',.4);
+ const b2=bar(r,X+34,Y2+80,(Wd-68)*10/60,70,GREEN,t7-.05,.3,K);
+ const v2=T(r,'anton',`left:${X+34+(Wd-68)*10/60+30}px;top:${Y2+78}px;font-size:66px;color:${GREEN}`,'7–10 DIN');K.in(v2,t7+.1,'left',.3);sfx(t7,'ding',.45);
+ const z=icon(r,'zap',80,GREEN,`right:150px;top:${Y2-10}px`,2.2);K.in(z,tC-.1,'pop',.3);
+ const cs=stamp(r,'CASH ⚡ FAST'.replace(' ⚡',''),GREEN,`left:560px;top:${Y2+90}px;font-size:60px;transform:rotate(-6deg);background:rgba(0,30,15,.9);-webkit-mask:none;mask:none`);K.in(cs,tC-.05,'slam',.3,{r:-6});sfx(tC,'impact',.5);
+},{dim:.7,tint:'#1a4a30'});
+
+G(['s6','s7','s8'],(r,K,s,e)=>{
+ // flywheel
+ const cx=CX,cy=790,R=330;
+ const N=[['FAST CASH','zap',GREEN,WT('fast','s6')],['EXTRA DISCOUNT','tag',GOLD,WT('discount','s6')],['SASTE DAAM','indian-rupee',GOLD,WT('customers','s7')],['ZYADA BHEED','users','#4da3ff',WT('bheed','s8')],['TEZ BIKRI','shopping-cart',GREEN,WT('bikta','s8')]];
+ const ring=T(r,'',`left:${cx-R}px;top:${cy-R}px;width:${2*R}px;height:${2*R}px`,`<svg width="${2*R}" height="${2*R}" style="overflow:visible"><circle cx="${R}" cy="${R}" r="${R-10}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-dasharray="26 18" pathLength="1000"/></svg>`);
+ K.in(ring,s,'zoom',.5);const rot=WT('bikta','s8')+.2;K.fn(t=>{ring.style.transform+=` rotate(${t*14+(t>rot?Ez.out(P(t,rot,1.2))*360:0)}deg)`});
+ const hub=T(r,'',`left:${cx-150}px;top:${cy-70}px;width:300px;height:140px;display:flex;align-items:center;justify-content:center`,'');const hp=plate(hub,`left:0;top:0;width:300px;height:140px;display:flex;align-items:center;justify-content:center`);LG(hp,'DMart_Logo.svg',70,'position:relative');K.in(hub,s+.1,'pop',.4);
+ N.forEach(([lab,ic,col,t0],i)=>{const a=-Math.PI/2+i*2*Math.PI/5;const x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;
+  const n=T(r,'',`left:${x-140}px;top:${y-90}px;width:280px;text-align:center`,'');const b=h(n,'',`position:relative;display:inline-block;width:120px;height:120px;border-radius:50%;background:#101114;border:5px solid ${col};box-shadow:0 0 30px ${col}66`);icon(b,ic,64,col,'left:23px;top:23px',2.2);
+  h(n,'anton',`font-size:44px;color:#fff;margin-top:8px;text-shadow:0 4px 14px #000;line-height:1`,lab);K.in(n,t0-.12,'pop',.35);sfx(t0-.05,'pop2',.4)});
+ const pass=WT('pass','s7');const ps=chipEl(r,'DISCOUNT → CUSTOMER KO','#fff','#000','left:0;right:0;top:300px;text-align:center',42);K.in(ps,pass-.1,'down',.3);
+ const lb=T(r,'hand c',`top:1180px;font-size:70px;color:${GOLD}`,'flywheel chal pada ↻'.replace(' ↻',''));write(K,lb,rot,.5);sfx(rot,'whoosh2',.45);
+},{dim:.72,tint:'#1a4a30'});
+
+// ---------- SECRET 2 ----------
+G(['m1','m2'],(r,K,s,e)=>{secretCard(r,K,2,'ZERO RENT<br><span style="color:'+RED+'">TRAP</span>',RED,'key-round',WT('Doosra','m1'),WT('Zero','m2'))},{dim:.78,caps:true,tint:'#5a1a1a'});
+
+G(['m3','m4'],(r,K,s,e)=>{
+ const tM=WT('malls','m3'),tR=WT('rent','m3'),t5=WT('5%','m4'),tK=WT('kiraye','m4');
+ const st=card(r,`left:${CX-330}px;top:310px;width:660px;height:420px;overflow:hidden;padding:0`);
+ const aw=h(st,'',`height:90px;background:repeating-linear-gradient(90deg,#c81f2c 0 60px,#fff 60px 120px)`);
+ icon(st,'store',190,'#fff','left:235px;top:120px',1.4);h(st,'abs anton',`left:0;right:0;top:330px;text-align:center;font-size:54px;color:#fff`,'MALL STORE');
+ K.in(st,tM-.2,'rise',.45);sfx(tM-.15,'swoosh',.4);
+ const rt=stamp(r,'RENT',RED,`left:640px;top:330px;font-size:80px;transform:rotate(10deg);background:rgba(20,0,0,.9);-webkit-mask:none;mask:none`);K.in(rt,tR-.05,'slam',.3,{r:10});sfx(tR,'impact',.45);
+ // ₹100 coin split
+ const c=card(r,`left:110px;top:780px;width:860px;padding:30px 40px`);h(c,'mono',`font-size:30px;letter-spacing:4px;color:rgba(255,255,255,.6)`,'HAR ₹100 KI KAMAI MEIN SE');
+ const tr=h(c,'',`position:relative;margin-top:20px;height:110px;border-radius:16px;overflow:hidden;background:#2a2d34`);
+ const rest=h(tr,'abs',`left:0;top:0;height:100%;width:92%;background:#5b616d`);const kr=h(tr,'abs',`right:0;top:0;height:100%;width:8%;background:${RED};transform-origin:100% 50%`);
+ const big=h(c,'anton',`margin-top:16px;font-size:110px;color:${RED};line-height:1`,'₹5–8 → KIRAYA');
+ K.in(c,t5-.35,'up',.35);K.fn(t=>{kr.style.transform=`scaleX(${Ez.out(P(t,t5-.1,.5))})`;big.style.opacity=cl(P(t,tK-.2,.25))});sfx(t5,'pop',.4);sfx(tK,'buzzer',.35);
+ const lnd=icon(r,'landmark',90,RED,'left:860px;top:1080px',2);K.in(lnd,tK,'pop',.3);
+},{dim:.66,tint:'#5a1a1a'});
+
+G('m5',(r,K,s,e)=>{
+ const t80=WT('80%','m5'),tZ=WT('zameen','m5'),tK=WT('kharidta','m5');
+ const lp=plate(r,`left:${CX-200}px;top:300px;width:400px;height:120px;display:flex;align-items:center;justify-content:center`);LG(lp,'DMart_Logo.svg',84,'position:relative');K.in(lp,s-.05,'down',.35);
+ const n=T(r,'anton c',`top:440px;font-size:220px;color:${GREEN};line-height:1;text-shadow:0 0 50px rgba(47,224,138,.4)`,'');count(K,n,0,80,t80-.1,.6,v=>'~'+Math.round(v)+'%');K.in(n,t80-.15,'zoom',.35);sfx(t80,'impact',.5);
+ const lb=T(r,'inter c',`top:680px;font-size:40px;color:#fff;font-weight:800;letter-spacing:4px`,'STORES KI ZAMEEN + BUILDING');K.in(lb,tZ-.1,'up',.3);
+ const row=T(r,'',`left:70px;top:770px;width:940px;text-align:center`,'');
+ for(let i=0;i<10;i++){const own=i<8;const b=h(row,'',`display:inline-block;position:relative;width:84px;height:110px;margin:0 4px`);icon(b,'store',84,own?GREEN:'rgba(255,255,255,.35)','left:0;top:0',2);
+  if(own){const k=icon(b,'key-round',38,GOLD,'left:23px;top:78px',2.4);K.in(k,tK+.05+i*.05,'pop',.25)}K.in(b,tZ+i*.05,'pop',.3)}
+ sfx(tK+.1,'ding',.45);
+ const ow=chipEl(r,'KHUD KI · NO LANDLORD',GREEN,'#03301a','left:0;right:0;top:940px;text-align:center',48);K.in(ow,tK,'slam',.3);sfx(tK,'impact',.45);
+},{dim:.66,tint:'#1a4a30'});
+
+G(['m6','m7'],(r,K,s,e)=>{
+ const pp=paper(r,`left:110px;top:340px;width:860px;padding:44px 50px`);h(pp,'mono',`font-size:30px;letter-spacing:4px;color:#6a645a`,'DMART KO KOI TENSION NAHI');h(pp,'',`margin:14px 0 20px;height:3px;background:${INK}`);
+ const row=(txt,ic,t0)=>{const w=h(pp,'',`position:relative;display:flex;align-items:center;gap:24px;margin:22px 0`);const ib=h(w,'',`position:relative;width:90px;height:90px;flex:none`);icon(ib,ic,90,INK,'left:0;top:0',2);
+  h(w,'anton',`font-size:66px;color:${INK}`,txt);const x=scrib(w,'strike',110,0,600,90,RED,12,t0);K.fn(t=>{w.style.opacity=cl(P(t,t0-.1,.2))});draw(K,x,t0+.5,.3);sfx(t0+.5,'swoosh',.35);return w};
+ K.in(pp,s-.05,'rise',.5,{r:-1});
+ row('HAR 3 SAAL RENT HIKE','trending-up',WT('teen','m6'));row('LANDLORD KA PRESSURE','user',WT('landlord','m7'));
+ const nb=T(r,'anton c',`top:930px;font-size:140px;color:${GREEN}`,'TENSION FREE');K.in(nb,WT('pressure','m7')+.3,'slam',.3);sfx(WT('pressure','m7')+.3,'impact',.45);
+},{dim:.62,tint:'#1a4a30'});
+
+G('m8',(r,K,s,e)=>{
+ const t15=WT('15','m8'),tK=WT('keemat','m8'),tG=WT('kai','m8');
+ const c=card(r,`left:110px;top:320px;width:860px;height:760px;padding:34px 40px`);K.in(c,s-.05,'up',.35);
+ h(c,'inter',`font-size:36px;color:#fff;font-weight:800;letter-spacing:3px`,'ZAMEEN KI KEEMAT');
+ const Wc=780,Hc=520,ox=40,oy=180;let d='';for(let i=0;i<=30;i++){const p=i/30;const y=Hc-(Math.pow(p,1.8)*Hc*.9)-noise(i*1.7,3)*12;d+=(i?'L':'M')+(p*Wc).toFixed(0)+' '+y.toFixed(0)}
+ const sv=T(r,'',`left:${110+ox}px;top:${320+oy}px;width:${Wc}px;height:${Hc}px`,`<svg width="${Wc}" height="${Hc}" style="overflow:visible"><path d="${d}" pathLength="1" fill="none" stroke="${GREEN}" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 2" stroke-dashoffset="1" style="filter:drop-shadow(0 0 14px ${GREEN})"/><line x1="0" y1="${Hc}" x2="${Wc}" y2="${Hc}" stroke="rgba(255,255,255,.4)" stroke-width="3"/></svg>`);
+ const pth=sv.querySelector('path');K.fn(t=>{pth.style.strokeDashoffset=1-Ez.io(P(t,t15-.1,tG-t15+.6))});
+ const yl=T(r,'mono',`left:150px;top:${320+oy+Hc+16}px;width:780px;display:flex;justify-content:space-between;font-size:30px;color:rgba(255,255,255,.7)`,'<span>Aaj</span><span>15–20 saal baad</span>');K.in(yl,t15-.1,'fade',.3);
+ const kg=stamp(r,'KAI GUNA ↑',GREEN,`left:520px;top:420px;font-size:80px;transform:rotate(-6deg);background:rgba(0,30,15,.9);-webkit-mask:none;mask:none`);K.in(kg,tG-.05,'slam',.3,{r:-6});sfx(tG,'bigimpact',.5);shakeAt(tG+.03,12,.3);
+ sfx(tK,'whoosh2',.35);
+},{dim:.66,tint:'#1a4a30'});
+
+// ---------- ENDING ----------
+G('e1',(r,K,s,e)=>{
+ const tB=WT('Blinkit','e1'),tZ=WT('Zepto','e1'),t10=WT('10-minute','e1'),tD=WT('DMart','e1'),tC=WT('challenge','e1');
+ const b=plate(r,`left:110px;top:330px;width:400px;height:260px;display:flex;align-items:center;justify-content:center;background:#f8cb46`);LG(b,'Blinkit-yellow-rounded.svg',240,'position:relative');
+ const z=plate(r,`left:570px;top:330px;width:400px;height:260px;display:flex;align-items:center;justify-content:center`);LG(z,'Zepto_Logo.svg',120,'position:relative');
+ K.in(b,tB-.12,'left',.35);K.in(z,tZ-.12,'right',.35);sfx(tB,'pop',.45);sfx(tZ,'pop',.45);
+ const tm=T(r,'',`left:0;right:0;top:640px;text-align:center`,'');const tt=h(tm,'anton',`display:inline-block;font-size:150px;color:#fff;line-height:1`,'');icon(tm,'timer',120,GOLD,`left:${CX-330}px;top:20px`,2.2);
+ K.in(tm,t10-.1,'zoom',.35);K.fn(t=>{const p=P(t,t10-.1,1.2);const sec=Math.round(lerp(600,0,p));tt.innerHTML=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`});sfx(t10,'heartbeat',.35);
+ const vs=T(r,'anton c',`top:820px;font-size:90px;color:${RED}`,'VS');K.in(vs,tD-.2,'pop',.3);
+ const d=plate(r,`left:${CX-220}px;top:930px;width:440px;height:130px;display:flex;align-items:center;justify-content:center`);LG(d,'DMart_Logo.svg',92,'position:relative');K.in(d,tD-.1,'up',.35);
+ K.fn(t=>{if(t>tC)d.style.transform+=` translateX(${Math.sin(t*40)*4*Math.exp(-(t-tC)*3)}px)`});
+ const ch=chipEl(r,'BADA CHALLENGE',RED,'#fff','left:0;right:0;top:1100px;text-align:center',50);K.in(ch,tC-.1,'slam',.3);sfx(tC,'impact',.5);shakeAt(tC,10,.25);
+},{dim:.66,tint:'#3a2f5a'});
+
+G(['e2','e3','e4','e5'],(r,K,s,e)=>{
+ const tR=WT('rule','e2'),tCo=WT('cost','e4'),tCa=WT('cash','e4'),tCt=WT('control','e4'),tS=WT('shor','e5'),tZ=WT('zaroorat','e5');
+ const pp=paper(r,`left:110px;top:330px;width:860px;padding:46px 52px`);
+ h(pp,'mono',`font-size:30px;letter-spacing:6px;color:#6a645a;text-align:center`,'BUSINESS RULE');h(pp,'',`margin:14px 0 26px;height:3px;background:${INK}`);
+ K.in(pp,tR-.25,'rise',.5,{r:-1});sfx(tR-.2,'swoosh',.45);
+ const row=(txt,t0)=>{const w=h(pp,'',`display:flex;align-items:center;gap:22px;margin:18px 0`);const ib=h(w,'',`position:relative;width:80px;height:80px;flex:none;border-radius:50%;background:${GREEN}`);icon(ib,'check',56,'#03301a','left:12px;top:12px',3);
+  h(w,'anton',`font-size:76px;color:${INK}`,txt);K.fn(t=>{w.style.opacity=cl(P(t,t0-.1,.2));w.style.transform=`translateX(${(1-Ez.out(P(t,t0-.1,.35)))*-50}px)`});sfx(t0,'pop2',.4);return w};
+ row('COST STRUCTURE',tCo);row('CASH FLOW',tCa);
+ const ct=h(pp,'',`margin-top:26px;text-align:center`);const cc=h(ct,'chip',`font-size:52px;background:${INK};color:${GOLD}`,'= CONTROL');K.fn(t=>{ct.style.opacity=cl(P(t,tCt-.1,.2));ct.style.transform=`scale(${lerp(1.4,1,Ez.out(P(t,tCt-.1,.35)))})`});sfx(tCt,'impact',.45);
+ const sh=T(r,'',`left:0;right:0;top:1000px;text-align:center`,'');icon(sh,'tv',110,'#fff',`left:${CX-250}px;top:6px`,2);h(sh,'anton',`display:inline-block;font-size:110px;color:#fff;margin-left:110px`,'SHOR?');
+ K.in(sh,tS-.1,'pop',.35);const xx=scrib(r,'cross',CX-260,990,520,140,RED,14,5);draw(K,xx,tZ,.3);sfx(tZ,'buzzer',.35);shakeAt(tZ+.05,10,.2);
+},{dim:.62,tint:'#1a4a30'});
+
+G('#END',(r,K,s,e)=>{
+ leak(s-.15,1.0,.12);
+ const lp=plate(r,`left:${CX-280}px;top:480px;width:560px;height:170px;display:flex;align-items:center;justify-content:center`);LG(lp,'DMart_Logo.svg',120,'position:relative');K.in(lp,s,'zoom',.45);sfx(s,'impact',.4);
+ const a=T(r,'anton c',`top:720px;font-size:96px;color:#fff;line-height:1.05`,'CONTROL <span style="color:'+GREEN+'">&gt;</span> SHOR');K.in(a,s+.3,'up',.4);
+ const n=T(r,'hand c',`top:880px;font-size:64px;color:${GOLD}`,'follow karo aise hi business secrets ke liye');write(K,n,s+.7,.7);
+ K.fn(t=>{r.style.opacity=1-P(t,e-.4,.4)});
+},{caps:false,tint:'#1a4a30'});
+
+
+// ---------- captions ----------
+const caps=document.getElementById('caps');caps.className=LS?'capL':'capP';
+const words=[];TL.words.forEach(w=>{if(/^[—–-]+$/.test(w.w)&&words.length){words[words.length-1].e=w.e;return}words.push({...w})});
+const groups=[];let g=[];
+if(LS){words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.?!:]$/.test(w.w)||(/[,—]$/.test(w.w)&&chars>18)||g.length>=8||chars>40||nx.s-w.e>.45||nx.seg!==w.seg){groups.push(g);g=[]}})}
+else{words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.,?:!—]$/.test(w.w)||g.length>=3||chars>14||nx.s-w.e>.3||nx.seg!==w.seg){groups.push(g);g=[]}})}
+groups.forEach((gr,i)=>{gr.s0=gr[0].s-.05;const nx=groups[i+1];gr.e0=Math.min(nx?nx[0].s-.05:gr[gr.length-1].e+.5,gr[gr.length-1].e+(LS?.6:.45))});
+let lastG=null,spans=[];
+const KEY=/^(₹|\$|\d|dmart|damani|mba|ulta|empire|margin|big|fy24|profit|revenue|secret|fast|cash|discount|zero|rent|kiraye|zameen|blinkit|zepto|control|shor)/i;
+function capRender(t,show){const gr=show?groups.find(x=>t>=x.s0&&t<x.e0):null;
+ if(gr!==lastG){caps.innerHTML='';spans=[];if(gr){if(LS){const s=document.createElement('span');s.textContent=gr.map(w=>w.w).join(' ').replace(/\s*—\s*$/,'').replace(/[—]+$/,'');caps.appendChild(s);spans.push(s)}
+   else gr.forEach(w=>{const s=document.createElement('span');s.textContent=w.w.replace(/[.,—:]+$/,'');caps.appendChild(s);spans.push(s)})}lastG=gr}
+ if(!gr){caps.style.opacity=0;return}
+ if(LS){caps.style.opacity=cl(P(t,gr.s0,.08)*1);caps.style.transform='';return}
+ const p=P(t,gr.s0,.13);caps.style.transform=`scale(${lerp(.86,1,Ez.back(p))}) translateY(${lerp(18,0,Ez.out(p))}px)`;caps.style.opacity=cl(p*3);
+ gr.forEach((w,i)=>{const on=t>=w.s-.03;const cur=on&&(i===gr.length-1||t<gr[i+1].s-.03);const key=KEY.test(w.w);
+  spans[i].style.color=cur?GOLD:(on?(key?'#a6ffd2':'#fff'):'rgba(255,255,255,.6)');spans[i].style.transform=`scale(${cur?1.08:1})`})}
+// ---------- hook (shorts) ----------
+const hook=document.getElementById('hook');if(CFG.hook){h(hook,'anton',`display:inline-block;font-size:66px;color:#fff;background:#0b0b0b;padding:16px 30px 10px;border-radius:10px;box-shadow:0 0 0 4px ${GOLD},0 20px 50px rgba(0,0,0,.6);transform:rotate(-1.5deg)`,CFG.hook)}
+// ---------- globals ----------
+const gc=document.getElementById('grain');gc.width=W+200;gc.height=H+200;const gx=gc.getContext('2d');const gim=gx.createImageData(gc.width,gc.height);for(let i=0;i<gim.data.length;i+=4){const v=Math.random()*255;gim.data[i]=gim.data[i+1]=gim.data[i+2]=v;gim.data[i+3]=255}gx.putImageData(gim,0,0);
+const world=document.getElementById('world'),brl=document.getElementById('brl'),br=document.getElementById('br'),dimEl=document.getElementById('dim'),flash=document.getElementById('flash'),flick=document.getElementById('flick'),leakEl=document.getElementById('leak'),bgglow=document.getElementById('bgglow');
+const barT=document.getElementById('barT'),barB=document.getElementById('barB');
+const pad=n=>String(n).padStart(4,'0');
+function setSrc(el,src,proms){if(el.dataset.s!==src){el.dataset.s=src;el.src=src;proms.push(el.decode().catch(()=>{}))}}
+BR.forEach((b,i)=>{b.i=i});
+window.render=async function(t){
+ const proms=[];let cur=null;
+ SC.forEach(sc=>{const on=t>=sc.s&&t<sc.e;sc.el.style.display=on?'block':'none';if(on){cur=sc;sc.K.A.forEach(f=>f(t))}});
+ // broll
+ const b=BR.find(x=>t>=x.t0&&t<x.t1);
+ if(b&&b.c){const f=Math.min(b.frames,1+Math.floor((t-b.t0)*30));setSrc(br,`../frames/${CFG.name}/${b.n}/${pad(f)}.jpg`,proms);brl.style.display='block';
+  const len=b.t1-b.t0,p=P(t,b.t0,len);const dir=b.i%2?1:-1;const z=1.0+.05*p;const dx=dir*20*(p-.5);
+  brl.style.transform=`translate(${dx+noise(t*.7,1)*5}px,${noise(t*.6,2)*4}px) rotate(${noise(t*.5,3)*.25}deg) scale(${z})`;
+ }else brl.style.display='none';
+ dimEl.style.opacity=b&&b.c?(cur?cur.dim:.2):0;
+ bgglow.style.background=cur?cur.tint:'#3a2f5a';bgglow.style.transform=`translate(${noise(t*.2,5)*120}px,${noise(t*.17,6)*90}px)`;
+ // camera: punch-ins, whips, shakes
+ let z=1;PUNCH.forEach(([t0,zz,t1])=>{const end=t1;if(t>=t0-.001&&t<end)z*=lerp(1,zz,Ez.expo(P(t,t0,.18)))});
+ let wx=0,wb=0;WHIPS.forEach(([t0,dir])=>{const k=(t-t0)/.12;if(k>-1&&k<1){const A=W*.12;wx+=dir*(k<0?-A*(1+k):A*(1-k));wb=Math.max(wb,(1-Math.abs(k))*28)}});
+ let sx=0,sy=0,rz=0;SHAKES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d){const k=1-(t-t0)/d;const fr=Math.floor(t*60);sx+=(rnd(fr+t0)-.5)*2*a*k;sy+=(rnd(fr+t0+5)-.5)*2*a*k;rz+=(rnd(fr+9)-.5)*a*.04*k}});
+ world.style.transform=`translate(${sx+wx}px,${sy}px) rotate(${rz}deg) scale(${z})`;world.style.filter=wb>1?`blur(${wb.toFixed(1)}px)`:'';
+ let fa=0;FLASHES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d)fa=Math.max(fa,a*(1-(t-t0)/d))});flash.style.opacity=fa;
+ let lo=0,lx=0,lh=0;LEAKS.forEach(([t0,d,hue])=>{if(t>=t0&&t<t0+d){const p=(t-t0)/d;lo=Math.max(lo,Math.sin(p*Math.PI));lx=p;lh=hue}});
+ leakEl.style.opacity=lo*.85;if(lo>0)leakEl.style.background=`radial-gradient(ellipse 60% 90% at ${lerp(-10,110,lx)}% ${40+lh*10}%,rgba(255,${150-lh*60},60,.95),rgba(255,${70-lh*30},30,.45) 35%,rgba(0,0,0,0) 70%)`;
+ let bh=0;BARS.forEach(([t0,t1])=>{if(t>=t0&&t<t1+.4)bh=Math.max(bh,Ez.io(P(t,t0,.5))*(1-Ez.io(P(t,t1,.4))))});const bpx=bh*(LS?H*.1:H*.07);barT.style.height=bpx+'px';barB.style.height=bpx+'px';
+ flick.style.opacity=rnd(Math.floor(t*30)*1.3)*.035;
+ gc.style.transform=`translate(${-Math.floor(rnd(Math.floor(t*30))*100)}px,${-Math.floor(rnd(Math.floor(t*30)+3)*100)}px)`;
+ if(CFG.hook){const hd=CFG.hookDur||3.2;hook.style.display=t<hd?'block':'none';if(t<hd){const p=P(t,.0,.35);hook.style.transform=`translateY(${lerp(-40,0,Ez.out(p))}px)`;hook.style.opacity=(t<.05?1:cl(p*3))*(1-P(t,hd-.25,.25))}}
+ capRender(t,cur?cur.caps:true);
+ await Promise.all(proms);
+};
+window.CUES={sfx:SFX,shakes:SHAKES};
+</script></body></html>

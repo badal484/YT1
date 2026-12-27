@@ -1,0 +1,93 @@
+TAKE REPORT  -  short1 (cybersecurity)
+source: raw_voice (IMG_3543.MOV, 272.7s)  ->  cleaned: 60.45s at 1.1x
+
+RULE: last complete, clean take of each sentence; earlier attempts/false starts discarded.
+
+=== KEPT (in output order) ===
+ 1. [B1] raw    1.49-   5.47s  ->  "Pichle ek saal mein Microsoft 9% gira, Google 10.5% gira,"
+ 2. [B1] raw   15.12-  17.16s  ->  "aur Meta sirf 6.6% badha."
+ 3. [B1] raw   43.63-  46.09s  ->  "Par usi saal mein CrowdStrike 105% (badha),"
+ 4. [B1] raw   49.54-  51.11s  ->  "Fortinet 126%,"
+ 5. [B1] raw   58.43-  61.13s  ->  "aur Palo Alto Networks 153% jump kar gaye!"   + [PAUSE 0.45s]
+ 6. [B1] raw   76.22-  79.53s  ->  "Achanak smart money AI chhod kar cybersecurity par kyun toot pada?"
+ 7. [B2] raw  104.79- 109.56s  ->  "2 December 2026 ko US government aur NSA ne ek document release kiya —"
+ 8. [B2] raw  169.87- 175.15s  ->  "aur sirf 24 din mein 15 cybersecurity companies ki value 24% bhaag gayi jabki NASDAQ neeche tha!"
+ 9. [B2] raw  176.38- 180.47s  ->  "Usi hafte Elon Musk ne warn kiya: "Purane encryption locks ab safe nahi hain.""
+10. [B2] raw  183.10- 186.68s  ->  "Aur Indian government ne India ke banks aur companies ko alert bhej diya!"
+11. [B3] raw  191.36- 193.46s  ->  "Reason? Quantum computers + Frontier AI."
+12. [B3] raw  199.89- 204.30s  ->  "Aaj aapka UPI, net banking, WhatsApp aur Bitcoin jin math locks par chalte hain,"
+13. [B3] raw  221.03- 223.56s  ->  "unhe future ke quantum computers minutes mein tod denge!"
+14. [B3] raw  224.55- 227.87s  ->  "Isliye hackers aaj "Harvest Now, Decrypt Later" khel rahe hain —"
+15. [B3] raw  244.04- 246.88s  ->  "aaj locked data churao, 10 saal baad quantum computer se khol lo!"
+16. [B4] raw  249.50- 253.14s  ->  "Ab duniya ke har bank aur company ko apna poora lock system badalna padega —"
+17. [B4] raw  253.63- 258.44s  ->  "aur jab har company ko upgrade karna pade, toh sabse bada paisa cybersecurity companies banati hain."   + [PAUSE 0.45s]
+18. [B4] raw  262.52- 263.81s  ->  "AI jitna powerful hoga,"
+19. [B4] raw  268.93- 271.85s  ->  "us AI se bachane wale locks ka business usse bhi bada hoga."
+
+=== DISCARDED (earlier takes / false starts / noise) ===
+    raw    0.00-   5.62s  ASR: (PARTLY KEPT - see in-utterance cuts) पिछले एक साल में Microsoft 9% कि रहा Google 10.5% कि रहा
+    raw    5.74-   7.22s  ASR: और MetaSeed 6%
+    raw    8.26-   8.66s  ASR: प्रूप प्रूप
+    raw    8.92-  11.06s  ASR: और मेता शिर्फ 6.6% गट
+    raw   11.46-  17.24s  ASR: (PARTLY KEPT - see in-utterance cuts) और मेता सिर्फ 6% और मेता सिर्फ 6.6% बढ़ा
+    raw   17.78-  18.74s  ASR: प्रूप प्रूप प्रूप प्रूप प्रू
+    raw   18.92-  21.08s  ASR: झाल
+    raw   22.22-  27.42s  ASR: पर उसी साल में crowd strike पर उसी साल में crowd strike 105
+    raw   29.08-  31.96s  ASR: पर उसी साल में क्रॉड स्ट्राइक 105 परसेन बड़ा।
+    raw   32.28-  33.48s  ASR: 148 1 2
+    raw   34.62-  36.40s  ASR: 148 126% बड़ा.
+    raw   39.58-  40.04s  ASR: सई
+    raw   40.54-  42.34s  ASR: पर उसी साल में क्रॉड स्ट्राइक
+    raw   43.24-  47.34s  ASR: (PARTLY KEPT - see in-utterance cuts) परुसी साल में क्रॉड स्ट्राइक 105 परसेन बढ़ा, फॉटनिट 1-2 जाल में परुसी साल में क्रॉड स्ट्राइक 105 परसेन बढ़ा, फॉटनिट 1-2 जाल में परुसी साल में क्रॉड स्ट्राइक 105 पर
+    raw   49.52-  52.92s  ASR: (PARTLY KEPT - see in-utterance cuts) Fortnit 126% और पालो अल्टो नेट्वर्क 1.5
+    raw   54.98-  56.90s  ASR: और पालो अल्टो नेट्वर्क्स वन फाइब
+    raw   61.86-  64.00s  ASR: अचानक स्मार्ट मनी ए आई छोड़कर अचानक स्मार्ट मनी ए आई छोड़कर अचानक स्मार्ट मनी
+    raw   64.12-  65.26s  ASR: Cyber Security पद
+    raw   66.54-  70.66s  ASR: अजानक स्मार्ट मनी AI छोड़कर साइबर सेक्योरिटी पर क्यूट टूट पड़ा।
+    raw   72.38-  73.34s  ASR: तर
+    raw   74.52-  74.96s  ASR: सवल
+    raw   91.54-  92.30s  ASR: प्रवाद
+    raw   93.18-  94.84s  ASR: 2 दिजमर 2
+    raw   96.16- 100.20s  ASR: December 2nd, 2026, को US Government or NSA
+    raw  101.38- 103.12s  ASR: झाल
+    raw  109.84- 111.12s  ASR: और सिर्फ 20 प्राइब
+    raw  111.84- 113.30s  ASR: और सिर्प 20-4
+    raw  114.62- 116.18s  ASR: और सिर्फ 24 देन
+    raw  117.66- 119.10s  ASR: और सिर्फ 24 दिन में
+    raw  120.12- 121.58s  ASR: अजय को अजय को
+    raw  123.26- 124.60s  ASR: और सिर्फ 24 दिन में
+    raw  127.26- 131.70s  ASR: और सिर्थ 24 दिन में 15 साइबर सेकुरिटी कमपनीज की वैल्यू 24 परसेंट बद
+    raw  133.04- 134.24s  ASR: आस एच चो बिस देन मेप
+    raw  135.08- 136.70s  ASR: और सिर्ख 24 देन में 15 रवस और सिर्ख 24 देन में 15 रवस
+    raw  137.66- 144.88s  ASR: और सिर्फ 24 दिन में 15 साइबर सेकुरिटी कम्पनीज की वेल्यू 24 परसेंट भाग गई जबकि नास्क बागा
+    raw  149.94- 151.60s  ASR: जबकि NASDA के
+    raw  152.98- 153.64s  ASR: प्रवादा
+    raw  164.44- 165.92s  ASR: जबकि नैस्टेक नीचे था।
+    raw  190.08- 190.74s  ASR: रिजर
+    raw  194.24- 197.80s  ASR: अज आपका UPI, Net Banking, WhatsApp और Bitcoin Gene Math Locks
+    raw  206.14- 208.86s  ASR: उन्हें feature के quantum computers minutes में तोड़ देंगे।
+    raw  209.40- 211.02s  ASR: इसलिए हैकर आज हार्विस्ट नहीं
+    raw  215.88- 217.26s  ASR: उन्हें future के quantum के लिए प्रूटर के quantum
+    raw  219.26- 219.78s  ASR: प्रवादा प्रवादा
+    raw  229.62- 233.26s  ASR: अज लॉक डेटर चुराव दस साल बात क्वांटम कंप्यूटर से खोल लो
+    raw  233.88- 235.80s  ASR: आज लोग डिटा चुराव
+    raw  236.58- 237.68s  ASR: अजलोग दिट
+    raw  240.30- 243.74s  ASR: अज लॉक डिटर चुराओ 10 सल बद क्वांटम कंप्यूटर से खोलो
+    raw  258.80- 262.08s  ASR: AI जितना पावरपूल होगा उस AI से बचाने वाले
+    raw  262.30- 267.34s  ASR: (PARTLY KEPT - see in-utterance cuts) AI जितना powerful होगा उस AI से बचाने वाले locks का business उससे भीजबड़त
+
+=== IN-UTTERANCE CUTS (head/tail verified) ===
+  15.12  drop "aur Meta sirf 6%" (stumble) + breath + lip click + half-word false start, keep retake "aur Meta sirf 6.6% badha"
+  46.10  keep "...CrowdStrike 105% badha", drop broken "Fortinet 1-2.."
+  51.10  keep "Fortinet 126%", drop "aur Palo Alto Network 1.." (later clean take used)
+ 204.30  keep "...math locks par chalte hain", drop the stumbled "unhe future ke.." (clean retake at 221.00)
+ 263.83  keep "AI jitna powerful hoga", drop stumbled "us AI se ... locks ka business ho.." (clean retake at 268.50)
+
+=== SCRIPT vs SPOKEN (not in audio, will appear as on-screen text only) ===
+  "(CERT-In)"  - not spoken; shown on screen in the CERT-In alert card
+  "(RSA aur Elliptic Curve)" - not spoken; shown on the padlocks (RSA / y^2 = x^3 + 7)
+  "CrowdStrike 105%" is spoken as "CrowdStrike 105% badha" (natural, kept)
+
+=== MASTERING ===
+  DeepFilterNet denoise (20 dB, gentle; raw onset kept for first word) -> edge click/smack strip -> de-click -> HPF 85 Hz -> +2 dB @140 / -2.5 dB @300 / +3 dB @4.2 kHz -> de-ess
+  -> warmth +0.8 dB @220, air shelf, harmonic exciter (clarity) -> 3.5:1 comp + 2:1 glue (confident, forward voice) -> limiter -> loudnorm -14 LUFS / -1 dBTP

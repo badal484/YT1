@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:Serif;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Serif;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#08070b}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1a1722 0%,#0b0a0f 60%,#050407 100%)}
+#bgglow{position:absolute;width:70%;height:70%;left:15%;top:10%;border-radius:50%;filter:blur(160px);opacity:.28}
+#brl{position:absolute;inset:-3%;}
+#br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.88) brightness(.92)}
+#grade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,90,110,.55),rgba(0,0,0,0) 45%,rgba(255,140,50,.45));mix-blend-mode:soft-light;opacity:.7}
+#dim{position:absolute;inset:0;background:#05040a}
+#gfx{position:absolute;inset:0}
+.scene{position:absolute;inset:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.anton{font-family:Anton;text-transform:uppercase;line-height:1;letter-spacing:.5px}
+.mont{font-family:Mont;font-weight:900}
+.inter{font-family:Inter;font-weight:700}
+.hand{font-family:Hand;font-weight:700;line-height:1}
+.marker{font-family:Marker;line-height:1.05}
+.serif{font-family:Serif;font-weight:900;line-height:1.05}
+.mono{font-family:Mono;font-weight:700}
+.ico svg{width:100%;height:100%;display:block}
+.sh{text-shadow:0 4px 24px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.6)}
+.paper{position:absolute;background-color:#efe9dc;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .18 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),linear-gradient(170deg,rgba(255,255,255,.35),rgba(0,0,0,.06));box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35);color:#1d1b18}
+.chip{display:inline-block;padding:.35em .8em .3em;border-radius:.35em;font-family:Inter;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tape{position:absolute;width:150px;height:44px;background:rgba(240,230,200,.62);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pol{position:absolute;background:#fbfaf6;padding:16px 16px 0;box-shadow:0 25px 60px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.4)}
+.pol img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.05) saturate(.9) sepia(.08)}
+.pol .cap{font-family:Hand;font-weight:700;color:#222;text-align:center;padding:10px 0 14px;line-height:1}
+.sticky{position:absolute;background:linear-gradient(160deg,#ffe866,#f7d42c);box-shadow:0 22px 40px rgba(0,0,0,.5),inset 0 -12px 20px rgba(0,0,0,.06);color:#1a1a1a;font-family:Marker;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.stamp{position:absolute;font-family:Anton;text-transform:uppercase;letter-spacing:3px;padding:10px 26px 4px;border:8px solid;border-radius:12px;line-height:1;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.08' numOctaves='3'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 0 1 1'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)' fill='black'/></svg>");white-space:nowrap}
+.cut{position:absolute;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+#bars{position:absolute;inset:0;pointer-events:none}
+#barT,#barB{position:absolute;left:0;right:0;background:#000;height:0}
+#barT{top:0}#barB{bottom:0}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(0,0,0,.62) 100%)}
+#grain{position:absolute;left:-100px;top:-100px;opacity:.07;mix-blend-mode:overlay}
+#flick{position:absolute;inset:0;background:#000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#caps{position:absolute;left:0;right:0;text-align:center}
+.capL{bottom:58px;font-family:Inter;font-weight:700;font-size:42px;color:#fff;letter-spacing:.2px;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.8)}
+.capL span{background:rgba(0,0,0,.38);padding:4px 16px 6px;border-radius:8px;-webkit-box-decoration-break:clone}
+.capP{top:1390px;padding:0 60px;font-family:Mont;font-weight:900;font-size:76px;line-height:1.12;color:#fff;text-transform:uppercase;text-shadow:0 6px 0 rgba(0,0,0,.65),0 0 30px rgba(0,0,0,.85);-webkit-text-stroke:3px rgba(0,0,0,.45);paint-order:stroke fill}
+.capP span{display:inline-block;margin:0 14px}
+#hook{position:absolute;left:0;right:0;top:120px;text-align:center}
+</style></head>
+<body><div id="stage">
+ <div id="world">
+  <div id="bg"><div id="bgglow"></div></div>
+  <div id="brl"><img id="br"></div>
+  <div id="grade"></div>
+  <div id="dim"></div>
+  <div id="gfx"></div>
+ </div>
+ <div id="leak"></div>
+ <div id="vig"></div>
+ <div id="bars"><div id="barT"></div><div id="barB"></div></div>
+ <div id="caps"></div>
+ <div id="hook"></div>
+ <canvas id="grain"></canvas>
+ <div id="flick"></div>
+ <div id="flash"></div>
+</div>
+<script>
+const CFG={"W":1080,"H":1920,"O":"P","name":"reel","hook":"<span style=\"color:#ff3b3b\">₹1.2 LAKH</span> KI DAWAI <span style=\"color:#2fe08a\">₹8,000</span> MEIN?","hookDur":3.4};const LOGOS={};const ICONS={"pill":"<svg\n  class=\"lucide lucide-pill\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7\" />\n  <path d=\"m8.5 8.5 7 7\" />\n</svg>","pill-bottle":"<svg\n  class=\"lucide lucide-pill-bottle\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 11h-4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h4\" />\n  <path d=\"M6 7v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7\" />\n  <rect width=\"16\" height=\"5\" x=\"4\" y=\"2\" rx=\"1\" />\n</svg>","flask-conical":"<svg\n  class=\"lucide lucide-flask-conical\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" />\n  <path d=\"M6.453 15h11.094\" />\n  <path d=\"M8.5 2h7\" />\n</svg>","microscope":"<svg\n  class=\"lucide lucide-microscope\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M6 18h8\" />\n  <path d=\"M3 22h18\" />\n  <path d=\"M14 22a7 7 0 1 0 0-14h-1\" />\n  <path d=\"M9 14h2\" />\n  <path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\" />\n  <path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\" />\n</svg>","globe":"<svg\n  class=\"lucide lucide-globe\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n  <path d=\"M2 12h20\" />\n</svg>","heart-pulse":"<svg\n  class=\"lucide lucide-heart-pulse\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />\n  <path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\" />\n</svg>","lock":"<svg\n  class=\"lucide lucide-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />\n</svg>","lock-open":"<svg\n  class=\"lucide lucide-lock-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />\n</svg>","gavel":"<svg\n  class=\"lucide lucide-gavel\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381\" />\n  <path d=\"m16 16 6-6\" />\n  <path d=\"m21.5 10.5-8-8\" />\n  <path d=\"m8 8 6-6\" />\n  <path d=\"m8.5 7.5 8 8\" />\n</svg>","scale":"<svg\n  class=\"lucide lucide-scale\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v18\" />\n  <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" />\n  <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M7 21h10\" />\n</svg>","store":"<svg\n  class=\"lucide lucide-store\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" />\n  <path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" />\n  <path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />\n</svg>","search":"<svg\n  class=\"lucide lucide-search\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m21 21-4.34-4.34\" />\n  <circle cx=\"11\" cy=\"11\" r=\"8\" />\n</svg>","stethoscope":"<svg\n  class=\"lucide lucide-stethoscope\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 2v2\" />\n  <path d=\"M5 2v2\" />\n  <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" />\n  <path d=\"M8 15a6 6 0 0 0 12 0v-3\" />\n  <circle cx=\"20\" cy=\"10\" r=\"2\" />\n</svg>","scroll-text":"<svg\n  class=\"lucide lucide-scroll-text\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 12h-5\" />\n  <path d=\"M15 8h-5\" />\n  <path d=\"M19 17V5a2 2 0 0 0-2-2H4\" />\n  <path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\" />\n</svg>","building-2":"<svg\n  class=\"lucide lucide-building-2\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 12h4\" />\n  <path d=\"M10 8h4\" />\n  <path d=\"M14 21v-3a2 2 0 0 0-4 0v3\" />\n  <path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\" />\n  <path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\" />\n</svg>","user":"<svg\n  class=\"lucide lucide-user\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" />\n</svg>","users":"<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>","circle-check":"<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>","circle-x":"<svg\n  class=\"lucide lucide-circle-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m15 9-6 6\" />\n  <path d=\"m9 9 6 6\" />\n</svg>","sparkles":"<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>","check":"<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>","x":"<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>","ban":"<svg\n  class=\"lucide lucide-ban\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" />\n</svg>","landmark":"<svg\n  class=\"lucide lucide-landmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 18v-7\" />\n  <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" />\n  <path d=\"M14 18v-7\" />\n  <path d=\"M18 18v-7\" />\n  <path d=\"M3 22h18\" />\n  <path d=\"M6 18v-7\" />\n</svg>"};const TL={
+"duration": 99.971,
+"segs": [
+{
+"id": "h1",
+"start": 0.038,
+"end": 3.381,
+"text": "Ek hi cancer ki dawai — exact same formula, exact same effect —"
+},
+{
+"id": "h2",
+"start": 3.61,
+"end": 6.305,
+"text": "foreign pharma company ₹1.2 lakh mahine mein bechti thi,"
+},
+{
+"id": "h3",
+"start": 6.495,
+"end": 8.41,
+"text": "aur India mein wahi dawai ₹8,000 mein milti hai."
+},
+{
+"id": "h4",
+"start": 9.019,
+"end": 11.819,
+"text": "15 guna sasti — aakhir India ne ye jaadu kiya kaise?"
+},
+{
+"id": "c1",
+"start": 12.429,
+"end": 18.952,
+"text": "Is kahani ke peeche hai ek brilliant Indian law aur ek Indian businessman jisne poori duniya ke pharma giants ki neend uda di thi."
+},
+{
+"id": "s1",
+"start": 19.562,
+"end": 22.257,
+"text": "1970 mein India ne ek genius law pass kiya —"
+},
+{
+"id": "s2",
+"start": 22.533,
+"end": 24.429,
+"text": "Indian Patents Act, 1970."
+},
+{
+"id": "s3",
+"start": 24.848,
+"end": 25.657,
+"text": "Is law ne kaha:"
+},
+{
+"id": "s4",
+"start": 25.867,
+"end": 27.829,
+"text": "India mein dawai par monopoly nahi milegi,"
+},
+{
+"id": "s5",
+"start": 28.038,
+"end": 30.162,
+"text": "sirf use banane ke tareeke par patent milega!"
+},
+{
+"id": "s6",
+"start": 30.676,
+"end": 33.571,
+"text": "Matlab Indian scientists ne alag chemical process se wahi dawai"
+},
+{
+"id": "s7",
+"start": 33.8,
+"end": 34.962,
+"text": "saste mein banana seekh liya."
+},
+{
+"id": "p1",
+"start": 35.571,
+"end": 39.762,
+"text": "Result? 2001 mein jab Western companies Africa mein HIV ki dawai"
+},
+{
+"id": "p2",
+"start": 39.971,
+"end": 42.533,
+"text": "$10,000 se $15,000 saal mein bech rahi thi,"
+},
+{
+"id": "p3",
+"start": 42.81,
+"end": 44.543,
+"text": "toh Cipla ke Dr. Yusuf Hamied"
+},
+{
+"id": "p4",
+"start": 44.724,
+"end": 47.095,
+"text": "ne exact wahi 3-in-1 dawai sirf"
+},
+{
+"id": "p5",
+"start": 47.276,
+"end": 49.705,
+"text": "$350 — lagbhag 1 dollar per day —"
+},
+{
+"id": "p6",
+"start": 49.886,
+"end": 50.676,
+"text": "mein offer kar di —"
+},
+{
+"id": "p7",
+"start": 50.952,
+"end": 52.095,
+"text": "lakhon zindagiyan bach gayi!"
+},
+{
+"id": "r1",
+"start": 52.8,
+"end": 55.581,
+"text": "Phir 2005 mein India ne Section 3(d) banaya —"
+},
+{
+"id": "r2",
+"start": 56.0,
+"end": 61.286,
+"text": "taaki foreign companies purani dawai mein chhota sa change karke naya 20-saal ka patent na le sakein."
+},
+{
+"id": "r3",
+"start": 61.8,
+"end": 69.152,
+"text": "Isi Section 3(d) par 1 April 2013 ko Supreme Court of India ne Swiss giant Novartis ka ₹1.2 lakh wala"
+},
+{
+"id": "r4",
+"start": 69.333,
+"end": 70.676,
+"text": "Glivec patent reject kiya!"
+},
+{
+"id": "g1",
+"start": 71.381,
+"end": 74.467,
+"text": "Par ek twist aaj India ke andar bhi hai — Branded Generics."
+},
+{
+"id": "g2",
+"start": 74.886,
+"end": 77.667,
+"text": "Aaj aapke medical store par exact same chemical salt,"
+},
+{
+"id": "g3",
+"start": 77.876,
+"end": 81.114,
+"text": "sirf alag company ke naam ki wajah se ₹150 mein bhi bikta hai"
+},
+{
+"id": "g4",
+"start": 81.343,
+"end": 83.762,
+"text": "aur Jan Aushadhi Kendra par ₹20 mein bhi!"
+},
+{
+"id": "e1",
+"start": 84.467,
+"end": 87.19,
+"text": "Agli baar dawai kharidte waqt packet par bada brand name nahi —"
+},
+{
+"id": "e2",
+"start": 87.4,
+"end": 91.676,
+"text": "neeche chhote aksharon mein likha \"Chemical Salt / Composition\" padhna aur doctor se poochhna."
+},
+{
+"id": "e3",
+"start": 92.286,
+"end": 94.867,
+"text": "Duniya mein kabhi-kabhi ek akela smart law"
+},
+{
+"id": "e4",
+"start": 95.057,
+"end": 97.305,
+"text": "trillion-dollar monopolies ko ghutno par le aata hai."
+},
+{
+"id": "#END",
+"start": 97.686,
+"end": 99.971,
+"silent": true
+}
+],
+"words": [
+{
+"w": "Ek",
+"s": 0.038,
+"e": 0.167,
+"seg": "h1"
+},
+{
+"w": "hi",
+"s": 0.167,
+"e": 0.295,
+"seg": "h1"
+},
+{
+"w": "cancer",
+"s": 0.295,
+"e": 0.681,
+"seg": "h1"
+},
+{
+"w": "ki",
+"s": 0.681,
+"e": 0.81,
+"seg": "h1"
+},
+{
+"w": "dawai",
+"s": 0.81,
+"e": 1.13,
+"seg": "h1"
+},
+{
+"w": "—",
+"s": 1.13,
+"e": 1.259,
+"seg": "h1"
+},
+{
+"w": "exact",
+"s": 1.259,
+"e": 1.581,
+"seg": "h1"
+},
+{
+"w": "same",
+"s": 1.581,
+"e": 1.838,
+"seg": "h1"
+},
+{
+"w": "formula,",
+"s": 1.838,
+"e": 2.288,
+"seg": "h1"
+},
+{
+"w": "exact",
+"s": 2.288,
+"e": 2.61,
+"seg": "h1"
+},
+{
+"w": "same",
+"s": 2.61,
+"e": 2.867,
+"seg": "h1"
+},
+{
+"w": "effect",
+"s": 2.867,
+"e": 3.252,
+"seg": "h1"
+},
+{
+"w": "—",
+"s": 3.252,
+"e": 3.381,
+"seg": "h1"
+},
+{
+"w": "foreign",
+"s": 3.61,
+"e": 3.994,
+"seg": "h2"
+},
+{
+"w": "pharma",
+"s": 3.994,
+"e": 4.325,
+"seg": "h2"
+},
+{
+"w": "company",
+"s": 4.325,
+"e": 4.71,
+"seg": "h2"
+},
+{
+"w": "₹1.2",
+"s": 4.71,
+"e": 5.04,
+"seg": "h2"
+},
+{
+"w": "lakh",
+"s": 5.04,
+"e": 5.26,
+"seg": "h2"
+},
+{
+"w": "mahine",
+"s": 5.26,
+"e": 5.59,
+"seg": "h2"
+},
+{
+"w": "mein",
+"s": 5.59,
+"e": 5.81,
+"seg": "h2"
+},
+{
+"w": "bechti",
+"s": 5.81,
+"e": 6.14,
+"seg": "h2"
+},
+{
+"w": "thi,",
+"s": 6.14,
+"e": 6.305,
+"seg": "h2"
+},
+{
+"w": "aur",
+"s": 6.495,
+"e": 6.635,
+"seg": "h3"
+},
+{
+"w": "India",
+"s": 6.635,
+"e": 6.869,
+"seg": "h3"
+},
+{
+"w": "mein",
+"s": 6.869,
+"e": 7.055,
+"seg": "h3"
+},
+{
+"w": "wahi",
+"s": 7.055,
+"e": 7.242,
+"seg": "h3"
+},
+{
+"w": "dawai",
+"s": 7.242,
+"e": 7.476,
+"seg": "h3"
+},
+{
+"w": "₹8,000",
+"s": 7.476,
+"e": 7.85,
+"seg": "h3"
+},
+{
+"w": "mein",
+"s": 7.85,
+"e": 8.036,
+"seg": "h3"
+},
+{
+"w": "milti",
+"s": 8.036,
+"e": 8.27,
+"seg": "h3"
+},
+{
+"w": "hai.",
+"s": 8.27,
+"e": 8.41,
+"seg": "h3"
+},
+{
+"w": "15",
+"s": 9.019,
+"e": 9.33,
+"seg": "h4"
+},
+{
+"w": "guna",
+"s": 9.33,
+"e": 9.579,
+"seg": "h4"
+},
+{
+"w": "sasti",
+"s": 9.579,
+"e": 9.89,
+"seg": "h4"
+},
+{
+"w": "—",
+"s": 9.89,
+"e": 10.014,
+"seg": "h4"
+},
+{
+"w": "aakhir",
+"s": 10.014,
+"e": 10.388,
+"seg": "h4"
+},
+{
+"w": "India",
+"s": 10.388,
+"e": 10.699,
+"seg": "h4"
+},
+{
+"w": "ne",
+"s": 10.699,
+"e": 10.824,
+"seg": "h4"
+},
+{
+"w": "ye",
+"s": 10.824,
+"e": 10.948,
+"seg": "h4"
+},
+{
+"w": "jaadu",
+"s": 10.948,
+"e": 11.259,
+"seg": "h4"
+},
+{
+"w": "kiya",
+"s": 11.259,
+"e": 11.508,
+"seg": "h4"
+},
+{
+"w": "kaise?",
+"s": 11.508,
+"e": 11.819,
+"seg": "h4"
+},
+{
+"w": "Is",
+"s": 12.429,
+"e": 12.551,
+"seg": "c1"
+},
+{
+"w": "kahani",
+"s": 12.551,
+"e": 12.921,
+"seg": "c1"
+},
+{
+"w": "ke",
+"s": 12.921,
+"e": 13.044,
+"seg": "c1"
+},
+{
+"w": "peeche",
+"s": 13.044,
+"e": 13.413,
+"seg": "c1"
+},
+{
+"w": "hai",
+"s": 13.413,
+"e": 13.598,
+"seg": "c1"
+},
+{
+"w": "ek",
+"s": 13.598,
+"e": 13.721,
+"seg": "c1"
+},
+{
+"w": "brilliant",
+"s": 13.721,
+"e": 14.275,
+"seg": "c1"
+},
+{
+"w": "Indian",
+"s": 14.275,
+"e": 14.644,
+"seg": "c1"
+},
+{
+"w": "law",
+"s": 14.644,
+"e": 14.829,
+"seg": "c1"
+},
+{
+"w": "aur",
+"s": 14.829,
+"e": 15.013,
+"seg": "c1"
+},
+{
+"w": "ek",
+"s": 15.013,
+"e": 15.136,
+"seg": "c1"
+},
+{
+"w": "Indian",
+"s": 15.136,
+"e": 15.506,
+"seg": "c1"
+},
+{
+"w": "businessman",
+"s": 15.506,
+"e": 16.183,
+"seg": "c1"
+},
+{
+"w": "jisne",
+"s": 16.183,
+"e": 16.49,
+"seg": "c1"
+},
+{
+"w": "poori",
+"s": 16.49,
+"e": 16.798,
+"seg": "c1"
+},
+{
+"w": "duniya",
+"s": 16.798,
+"e": 17.168,
+"seg": "c1"
+},
+{
+"w": "ke",
+"s": 17.168,
+"e": 17.29,
+"seg": "c1"
+},
+{
+"w": "pharma",
+"s": 17.29,
+"e": 17.66,
+"seg": "c1"
+},
+{
+"w": "giants",
+"s": 17.66,
+"e": 18.03,
+"seg": "c1"
+},
+{
+"w": "ki",
+"s": 18.03,
+"e": 18.152,
+"seg": "c1"
+},
+{
+"w": "neend",
+"s": 18.152,
+"e": 18.46,
+"seg": "c1"
+},
+{
+"w": "uda",
+"s": 18.46,
+"e": 18.645,
+"seg": "c1"
+},
+{
+"w": "di",
+"s": 18.645,
+"e": 18.768,
+"seg": "c1"
+},
+{
+"w": "thi.",
+"s": 18.768,
+"e": 18.952,
+"seg": "c1"
+},
+{
+"w": "1970",
+"s": 19.562,
+"e": 20.046,
+"seg": "s1"
+},
+{
+"w": "mein",
+"s": 20.046,
+"e": 20.322,
+"seg": "s1"
+},
+{
+"w": "India",
+"s": 20.322,
+"e": 20.668,
+"seg": "s1"
+},
+{
+"w": "ne",
+"s": 20.668,
+"e": 20.806,
+"seg": "s1"
+},
+{
+"w": "ek",
+"s": 20.806,
+"e": 20.944,
+"seg": "s1"
+},
+{
+"w": "genius",
+"s": 20.944,
+"e": 21.359,
+"seg": "s1"
+},
+{
+"w": "law",
+"s": 21.359,
+"e": 21.566,
+"seg": "s1"
+},
+{
+"w": "pass",
+"s": 21.566,
+"e": 21.843,
+"seg": "s1"
+},
+{
+"w": "kiya",
+"s": 21.843,
+"e": 22.119,
+"seg": "s1"
+},
+{
+"w": "—",
+"s": 22.119,
+"e": 22.257,
+"seg": "s1"
+},
+{
+"w": "Indian",
+"s": 22.533,
+"e": 23.028,
+"seg": "s2"
+},
+{
+"w": "Patents",
+"s": 23.028,
+"e": 23.605,
+"seg": "s2"
+},
+{
+"w": "Act,",
+"s": 23.605,
+"e": 23.851,
+"seg": "s2"
+},
+{
+"w": "1970.",
+"s": 23.851,
+"e": 24.429,
+"seg": "s2"
+},
+{
+"w": "Is",
+"s": 24.848,
+"e": 24.995,
+"seg": "s3"
+},
+{
+"w": "law",
+"s": 24.995,
+"e": 25.215,
+"seg": "s3"
+},
+{
+"w": "ne",
+"s": 25.215,
+"e": 25.363,
+"seg": "s3"
+},
+{
+"w": "kaha:",
+"s": 25.363,
+"e": 25.657,
+"seg": "s3"
+},
+{
+"w": "India",
+"s": 25.867,
+"e": 26.147,
+"seg": "s4"
+},
+{
+"w": "mein",
+"s": 26.147,
+"e": 26.371,
+"seg": "s4"
+},
+{
+"w": "dawai",
+"s": 26.371,
+"e": 26.651,
+"seg": "s4"
+},
+{
+"w": "par",
+"s": 26.651,
+"e": 26.82,
+"seg": "s4"
+},
+{
+"w": "monopoly",
+"s": 26.82,
+"e": 27.268,
+"seg": "s4"
+},
+{
+"w": "nahi",
+"s": 27.268,
+"e": 27.492,
+"seg": "s4"
+},
+{
+"w": "milegi,",
+"s": 27.492,
+"e": 27.829,
+"seg": "s4"
+},
+{
+"w": "sirf",
+"s": 28.038,
+"e": 28.268,
+"seg": "s5"
+},
+{
+"w": "use",
+"s": 28.268,
+"e": 28.44,
+"seg": "s5"
+},
+{
+"w": "banane",
+"s": 28.44,
+"e": 28.784,
+"seg": "s5"
+},
+{
+"w": "ke",
+"s": 28.784,
+"e": 28.899,
+"seg": "s5"
+},
+{
+"w": "tareeke",
+"s": 28.899,
+"e": 29.301,
+"seg": "s5"
+},
+{
+"w": "par",
+"s": 29.301,
+"e": 29.473,
+"seg": "s5"
+},
+{
+"w": "patent",
+"s": 29.473,
+"e": 29.817,
+"seg": "s5"
+},
+{
+"w": "milega!",
+"s": 29.817,
+"e": 30.162,
+"seg": "s5"
+},
+{
+"w": "Matlab",
+"s": 30.676,
+"e": 30.998,
+"seg": "s6"
+},
+{
+"w": "Indian",
+"s": 30.998,
+"e": 31.32,
+"seg": "s6"
+},
+{
+"w": "scientists",
+"s": 31.32,
+"e": 31.855,
+"seg": "s6"
+},
+{
+"w": "ne",
+"s": 31.855,
+"e": 31.963,
+"seg": "s6"
+},
+{
+"w": "alag",
+"s": 31.963,
+"e": 32.177,
+"seg": "s6"
+},
+{
+"w": "chemical",
+"s": 32.177,
+"e": 32.607,
+"seg": "s6"
+},
+{
+"w": "process",
+"s": 32.607,
+"e": 32.982,
+"seg": "s6"
+},
+{
+"w": "se",
+"s": 32.982,
+"e": 33.089,
+"seg": "s6"
+},
+{
+"w": "wahi",
+"s": 33.089,
+"e": 33.303,
+"seg": "s6"
+},
+{
+"w": "dawai",
+"s": 33.303,
+"e": 33.571,
+"seg": "s6"
+},
+{
+"w": "saste",
+"s": 33.8,
+"e": 34.042,
+"seg": "s7"
+},
+{
+"w": "mein",
+"s": 34.042,
+"e": 34.235,
+"seg": "s7"
+},
+{
+"w": "banana",
+"s": 34.235,
+"e": 34.526,
+"seg": "s7"
+},
+{
+"w": "seekh",
+"s": 34.526,
+"e": 34.769,
+"seg": "s7"
+},
+{
+"w": "liya.",
+"s": 34.769,
+"e": 34.962,
+"seg": "s7"
+},
+{
+"w": "Result?",
+"s": 35.571,
+"e": 36.02,
+"seg": "p1"
+},
+{
+"w": "2001",
+"s": 36.02,
+"e": 36.544,
+"seg": "p1"
+},
+{
+"w": "mein",
+"s": 36.544,
+"e": 36.844,
+"seg": "p1"
+},
+{
+"w": "jab",
+"s": 36.844,
+"e": 37.068,
+"seg": "p1"
+},
+{
+"w": "Western",
+"s": 37.068,
+"e": 37.591,
+"seg": "p1"
+},
+{
+"w": "companies",
+"s": 37.591,
+"e": 38.266,
+"seg": "p1"
+},
+{
+"w": "Africa",
+"s": 38.266,
+"e": 38.714,
+"seg": "p1"
+},
+{
+"w": "mein",
+"s": 38.714,
+"e": 39.013,
+"seg": "p1"
+},
+{
+"w": "HIV",
+"s": 39.013,
+"e": 39.238,
+"seg": "p1"
+},
+{
+"w": "ki",
+"s": 39.238,
+"e": 39.388,
+"seg": "p1"
+},
+{
+"w": "dawai",
+"s": 39.388,
+"e": 39.762,
+"seg": "p1"
+},
+{
+"w": "$10,000",
+"s": 39.971,
+"e": 40.563,
+"seg": "p2"
+},
+{
+"w": "se",
+"s": 40.563,
+"e": 40.694,
+"seg": "p2"
+},
+{
+"w": "$15,000",
+"s": 40.694,
+"e": 41.285,
+"seg": "p2"
+},
+{
+"w": "saal",
+"s": 41.285,
+"e": 41.548,
+"seg": "p2"
+},
+{
+"w": "mein",
+"s": 41.548,
+"e": 41.81,
+"seg": "p2"
+},
+{
+"w": "bech",
+"s": 41.81,
+"e": 42.073,
+"seg": "p2"
+},
+{
+"w": "rahi",
+"s": 42.073,
+"e": 42.336,
+"seg": "p2"
+},
+{
+"w": "thi,",
+"s": 42.336,
+"e": 42.533,
+"seg": "p2"
+},
+{
+"w": "toh",
+"s": 42.81,
+"e": 43.035,
+"seg": "p3"
+},
+{
+"w": "Cipla",
+"s": 43.035,
+"e": 43.412,
+"seg": "p3"
+},
+{
+"w": "ke",
+"s": 43.412,
+"e": 43.563,
+"seg": "p3"
+},
+{
+"w": "Dr.",
+"s": 43.563,
+"e": 43.714,
+"seg": "p3"
+},
+{
+"w": "Yusuf",
+"s": 43.714,
+"e": 44.09,
+"seg": "p3"
+},
+{
+"w": "Hamied",
+"s": 44.09,
+"e": 44.543,
+"seg": "p3"
+},
+{
+"w": "ne",
+"s": 44.724,
+"e": 44.899,
+"seg": "p4"
+},
+{
+"w": "exact",
+"s": 44.899,
+"e": 45.339,
+"seg": "p4"
+},
+{
+"w": "wahi",
+"s": 45.339,
+"e": 45.69,
+"seg": "p4"
+},
+{
+"w": "3-in-1",
+"s": 45.69,
+"e": 46.305,
+"seg": "p4"
+},
+{
+"w": "dawai",
+"s": 46.305,
+"e": 46.744,
+"seg": "p4"
+},
+{
+"w": "sirf",
+"s": 46.744,
+"e": 47.095,
+"seg": "p4"
+},
+{
+"w": "$350",
+"s": 47.276,
+"e": 47.762,
+"seg": "p5"
+},
+{
+"w": "—",
+"s": 47.762,
+"e": 47.901,
+"seg": "p5"
+},
+{
+"w": "lagbhag",
+"s": 47.901,
+"e": 48.387,
+"seg": "p5"
+},
+{
+"w": "1",
+"s": 48.387,
+"e": 48.733,
+"seg": "p5"
+},
+{
+"w": "dollar",
+"s": 48.733,
+"e": 49.15,
+"seg": "p5"
+},
+{
+"w": "per",
+"s": 49.15,
+"e": 49.358,
+"seg": "p5"
+},
+{
+"w": "day",
+"s": 49.358,
+"e": 49.566,
+"seg": "p5"
+},
+{
+"w": "—",
+"s": 49.566,
+"e": 49.705,
+"seg": "p5"
+},
+{
+"w": "mein",
+"s": 49.886,
+"e": 50.083,
+"seg": "p6"
+},
+{
+"w": "offer",
+"s": 50.083,
+"e": 50.33,
+"seg": "p6"
+},
+{
+"w": "kar",
+"s": 50.33,
+"e": 50.478,
+"seg": "p6"
+},
+{
+"w": "di",
+"s": 50.478,
+"e": 50.577,
+"seg": "p6"
+},
+{
+"w": "—",
+"s": 50.577,
+"e": 50.676,
+"seg": "p6"
+},
+{
+"w": "lakhon",
+"s": 50.952,
+"e": 51.238,
+"seg": "p7"
+},
+{
+"w": "zindagiyan",
+"s": 51.238,
+"e": 51.714,
+"seg": "p7"
+},
+{
+"w": "bach",
+"s": 51.714,
+"e": 51.905,
+"seg": "p7"
+},
+{
+"w": "gayi!",
+"s": 51.905,
+"e": 52.095,
+"seg": "p7"
+},
+{
+"w": "Phir",
+"s": 52.8,
+"e": 53.065,
+"seg": "r1"
+},
+{
+"w": "2005",
+"s": 53.065,
+"e": 53.529,
+"seg": "r1"
+},
+{
+"w": "mein",
+"s": 53.529,
+"e": 53.793,
+"seg": "r1"
+},
+{
+"w": "India",
+"s": 53.793,
+"e": 54.124,
+"seg": "r1"
+},
+{
+"w": "ne",
+"s": 54.124,
+"e": 54.256,
+"seg": "r1"
+},
+{
+"w": "Section",
+"s": 54.256,
+"e": 54.72,
+"seg": "r1"
+},
+{
+"w": "3(d)",
+"s": 54.72,
+"e": 55.051,
+"seg": "r1"
+},
+{
+"w": "banaya",
+"s": 55.051,
+"e": 55.449,
+"seg": "r1"
+},
+{
+"w": "—",
+"s": 55.449,
+"e": 55.581,
+"seg": "r1"
+},
+{
+"w": "taaki",
+"s": 56.0,
+"e": 56.308,
+"seg": "r2"
+},
+{
+"w": "foreign",
+"s": 56.308,
+"e": 56.737,
+"seg": "r2"
+},
+{
+"w": "companies",
+"s": 56.737,
+"e": 57.29,
+"seg": "r2"
+},
+{
+"w": "purani",
+"s": 57.29,
+"e": 57.659,
+"seg": "r2"
+},
+{
+"w": "dawai",
+"s": 57.659,
+"e": 57.967,
+"seg": "r2"
+},
+{
+"w": "mein",
+"s": 57.967,
+"e": 58.212,
+"seg": "r2"
+},
+{
+"w": "chhota",
+"s": 58.212,
+"e": 58.581,
+"seg": "r2"
+},
+{
+"w": "sa",
+"s": 58.581,
+"e": 58.704,
+"seg": "r2"
+},
+{
+"w": "change",
+"s": 58.704,
+"e": 59.073,
+"seg": "r2"
+},
+{
+"w": "karke",
+"s": 59.073,
+"e": 59.38,
+"seg": "r2"
+},
+{
+"w": "naya",
+"s": 59.38,
+"e": 59.627,
+"seg": "r2"
+},
+{
+"w": "20-saal",
+"s": 59.627,
+"e": 60.179,
+"seg": "r2"
+},
+{
+"w": "ka",
+"s": 60.179,
+"e": 60.302,
+"seg": "r2"
+},
+{
+"w": "patent",
+"s": 60.302,
+"e": 60.671,
+"seg": "r2"
+},
+{
+"w": "na",
+"s": 60.671,
+"e": 60.794,
+"seg": "r2"
+},
+{
+"w": "le",
+"s": 60.794,
+"e": 60.917,
+"seg": "r2"
+},
+{
+"w": "sakein.",
+"s": 60.917,
+"e": 61.286,
+"seg": "r2"
+},
+{
+"w": "Isi",
+"s": 61.8,
+"e": 62.04,
+"seg": "r3"
+},
+{
+"w": "Section",
+"s": 62.04,
+"e": 62.599,
+"seg": "r3"
+},
+{
+"w": "3(d)",
+"s": 62.599,
+"e": 62.999,
+"seg": "r3"
+},
+{
+"w": "par",
+"s": 62.999,
+"e": 63.238,
+"seg": "r3"
+},
+{
+"w": "1",
+"s": 63.238,
+"e": 63.638,
+"seg": "r3"
+},
+{
+"w": "April",
+"s": 63.638,
+"e": 64.038,
+"seg": "r3"
+},
+{
+"w": "2013",
+"s": 64.038,
+"e": 64.597,
+"seg": "r3"
+},
+{
+"w": "ko",
+"s": 64.597,
+"e": 64.757,
+"seg": "r3"
+},
+{
+"w": "Supreme",
+"s": 64.757,
+"e": 65.316,
+"seg": "r3"
+},
+{
+"w": "Court",
+"s": 65.316,
+"e": 65.716,
+"seg": "r3"
+},
+{
+"w": "of",
+"s": 65.716,
+"e": 65.876,
+"seg": "r3"
+},
+{
+"w": "India",
+"s": 65.876,
+"e": 66.275,
+"seg": "r3"
+},
+{
+"w": "ne",
+"s": 66.275,
+"e": 66.435,
+"seg": "r3"
+},
+{
+"w": "Swiss",
+"s": 66.435,
+"e": 66.834,
+"seg": "r3"
+},
+{
+"w": "giant",
+"s": 66.834,
+"e": 67.234,
+"seg": "r3"
+},
+{
+"w": "Novartis",
+"s": 67.234,
+"e": 67.873,
+"seg": "r3"
+},
+{
+"w": "ka",
+"s": 67.873,
+"e": 68.033,
+"seg": "r3"
+},
+{
+"w": "₹1.2",
+"s": 68.033,
+"e": 68.513,
+"seg": "r3"
+},
+{
+"w": "lakh",
+"s": 68.513,
+"e": 68.832,
+"seg": "r3"
+},
+{
+"w": "wala",
+"s": 68.832,
+"e": 69.152,
+"seg": "r3"
+},
+{
+"w": "Glivec",
+"s": 69.333,
+"e": 69.7,
+"seg": "r4"
+},
+{
+"w": "patent",
+"s": 69.7,
+"e": 70.066,
+"seg": "r4"
+},
+{
+"w": "reject",
+"s": 70.066,
+"e": 70.432,
+"seg": "r4"
+},
+{
+"w": "kiya!",
+"s": 70.432,
+"e": 70.676,
+"seg": "r4"
+},
+{
+"w": "Par",
+"s": 71.381,
+"e": 71.573,
+"seg": "g1"
+},
+{
+"w": "ek",
+"s": 71.573,
+"e": 71.702,
+"seg": "g1"
+},
+{
+"w": "twist",
+"s": 71.702,
+"e": 72.024,
+"seg": "g1"
+},
+{
+"w": "aaj",
+"s": 72.024,
+"e": 72.216,
+"seg": "g1"
+},
+{
+"w": "India",
+"s": 72.216,
+"e": 72.538,
+"seg": "g1"
+},
+{
+"w": "ke",
+"s": 72.538,
+"e": 72.667,
+"seg": "g1"
+},
+{
+"w": "andar",
+"s": 72.667,
+"e": 72.988,
+"seg": "g1"
+},
+{
+"w": "bhi",
+"s": 72.988,
+"e": 73.181,
+"seg": "g1"
+},
+{
+"w": "hai",
+"s": 73.181,
+"e": 73.373,
+"seg": "g1"
+},
+{
+"w": "—",
+"s": 73.373,
+"e": 73.502,
+"seg": "g1"
+},
+{
+"w": "Branded",
+"s": 73.502,
+"e": 73.952,
+"seg": "g1"
+},
+{
+"w": "Generics.",
+"s": 73.952,
+"e": 74.467,
+"seg": "g1"
+},
+{
+"w": "Aaj",
+"s": 74.886,
+"e": 75.075,
+"seg": "g2"
+},
+{
+"w": "aapke",
+"s": 75.075,
+"e": 75.391,
+"seg": "g2"
+},
+{
+"w": "medical",
+"s": 75.391,
+"e": 75.833,
+"seg": "g2"
+},
+{
+"w": "store",
+"s": 75.833,
+"e": 76.15,
+"seg": "g2"
+},
+{
+"w": "par",
+"s": 76.15,
+"e": 76.339,
+"seg": "g2"
+},
+{
+"w": "exact",
+"s": 76.339,
+"e": 76.655,
+"seg": "g2"
+},
+{
+"w": "same",
+"s": 76.655,
+"e": 76.909,
+"seg": "g2"
+},
+{
+"w": "chemical",
+"s": 76.909,
+"e": 77.414,
+"seg": "g2"
+},
+{
+"w": "salt,",
+"s": 77.414,
+"e": 77.667,
+"seg": "g2"
+},
+{
+"w": "sirf",
+"s": 77.876,
+"e": 78.125,
+"seg": "g3"
+},
+{
+"w": "alag",
+"s": 78.125,
+"e": 78.374,
+"seg": "g3"
+},
+{
+"w": "company",
+"s": 78.374,
+"e": 78.81,
+"seg": "g3"
+},
+{
+"w": "ke",
+"s": 78.81,
+"e": 78.934,
+"seg": "g3"
+},
+{
+"w": "naam",
+"s": 78.934,
+"e": 79.184,
+"seg": "g3"
+},
+{
+"w": "ki",
+"s": 79.184,
+"e": 79.309,
+"seg": "g3"
+},
+{
+"w": "wajah",
+"s": 79.309,
+"e": 79.62,
+"seg": "g3"
+},
+{
+"w": "se",
+"s": 79.62,
+"e": 79.744,
+"seg": "g3"
+},
+{
+"w": "₹150",
+"s": 79.744,
+"e": 80.18,
+"seg": "g3"
+},
+{
+"w": "mein",
+"s": 80.18,
+"e": 80.43,
+"seg": "g3"
+},
+{
+"w": "bhi",
+"s": 80.43,
+"e": 80.616,
+"seg": "g3"
+},
+{
+"w": "bikta",
+"s": 80.616,
+"e": 80.928,
+"seg": "g3"
+},
+{
+"w": "hai",
+"s": 80.928,
+"e": 81.114,
+"seg": "g3"
+},
+{
+"w": "aur",
+"s": 81.343,
+"e": 81.545,
+"seg": "g4"
+},
+{
+"w": "Jan",
+"s": 81.545,
+"e": 81.746,
+"seg": "g4"
+},
+{
+"w": "Aushadhi",
+"s": 81.746,
+"e": 82.284,
+"seg": "g4"
+},
+{
+"w": "Kendra",
+"s": 82.284,
+"e": 82.687,
+"seg": "g4"
+},
+{
+"w": "par",
+"s": 82.687,
+"e": 82.889,
+"seg": "g4"
+},
+{
+"w": "₹20",
+"s": 82.889,
+"e": 83.291,
+"seg": "g4"
+},
+{
+"w": "mein",
+"s": 83.291,
+"e": 83.56,
+"seg": "g4"
+},
+{
+"w": "bhi!",
+"s": 83.56,
+"e": 83.762,
+"seg": "g4"
+},
+{
+"w": "Agli",
+"s": 84.467,
+"e": 84.672,
+"seg": "e1"
+},
+{
+"w": "baar",
+"s": 84.672,
+"e": 84.878,
+"seg": "e1"
+},
+{
+"w": "dawai",
+"s": 84.878,
+"e": 85.134,
+"seg": "e1"
+},
+{
+"w": "kharidte",
+"s": 85.134,
+"e": 85.546,
+"seg": "e1"
+},
+{
+"w": "waqt",
+"s": 85.546,
+"e": 85.751,
+"seg": "e1"
+},
+{
+"w": "packet",
+"s": 85.751,
+"e": 86.06,
+"seg": "e1"
+},
+{
+"w": "par",
+"s": 86.06,
+"e": 86.214,
+"seg": "e1"
+},
+{
+"w": "bada",
+"s": 86.214,
+"e": 86.42,
+"seg": "e1"
+},
+{
+"w": "brand",
+"s": 86.42,
+"e": 86.676,
+"seg": "e1"
+},
+{
+"w": "name",
+"s": 86.676,
+"e": 86.882,
+"seg": "e1"
+},
+{
+"w": "nahi",
+"s": 86.882,
+"e": 87.088,
+"seg": "e1"
+},
+{
+"w": "—",
+"s": 87.088,
+"e": 87.19,
+"seg": "e1"
+},
+{
+"w": "neeche",
+"s": 87.4,
+"e": 87.725,
+"seg": "e2"
+},
+{
+"w": "chhote",
+"s": 87.725,
+"e": 88.05,
+"seg": "e2"
+},
+{
+"w": "aksharon",
+"s": 88.05,
+"e": 88.483,
+"seg": "e2"
+},
+{
+"w": "mein",
+"s": 88.483,
+"e": 88.699,
+"seg": "e2"
+},
+{
+"w": "likha",
+"s": 88.699,
+"e": 88.97,
+"seg": "e2"
+},
+{
+"w": "\"Chemical",
+"s": 88.97,
+"e": 89.403,
+"seg": "e2"
+},
+{
+"w": "Salt",
+"s": 89.403,
+"e": 89.619,
+"seg": "e2"
+},
+{
+"w": "/",
+"s": 89.619,
+"e": 89.728,
+"seg": "e2"
+},
+{
+"w": "Composition\"",
+"s": 89.728,
+"e": 90.323,
+"seg": "e2"
+},
+{
+"w": "padhna",
+"s": 90.323,
+"e": 90.648,
+"seg": "e2"
+},
+{
+"w": "aur",
+"s": 90.648,
+"e": 90.81,
+"seg": "e2"
+},
+{
+"w": "doctor",
+"s": 90.81,
+"e": 91.135,
+"seg": "e2"
+},
+{
+"w": "se",
+"s": 91.135,
+"e": 91.243,
+"seg": "e2"
+},
+{
+"w": "poochhna.",
+"s": 91.243,
+"e": 91.676,
+"seg": "e2"
+},
+{
+"w": "Duniya",
+"s": 92.286,
+"e": 92.729,
+"seg": "e3"
+},
+{
+"w": "mein",
+"s": 92.729,
+"e": 93.023,
+"seg": "e3"
+},
+{
+"w": "kabhi-kabhi",
+"s": 93.023,
+"e": 93.761,
+"seg": "e3"
+},
+{
+"w": "ek",
+"s": 93.761,
+"e": 93.908,
+"seg": "e3"
+},
+{
+"w": "akela",
+"s": 93.908,
+"e": 94.277,
+"seg": "e3"
+},
+{
+"w": "smart",
+"s": 94.277,
+"e": 94.646,
+"seg": "e3"
+},
+{
+"w": "law",
+"s": 94.646,
+"e": 94.867,
+"seg": "e3"
+},
+{
+"w": "trillion-dollar",
+"s": 95.057,
+"e": 95.772,
+"seg": "e4"
+},
+{
+"w": "monopolies",
+"s": 95.772,
+"e": 96.283,
+"seg": "e4"
+},
+{
+"w": "ko",
+"s": 96.283,
+"e": 96.386,
+"seg": "e4"
+},
+{
+"w": "ghutno",
+"s": 96.386,
+"e": 96.691,
+"seg": "e4"
+},
+{
+"w": "par",
+"s": 96.691,
+"e": 96.845,
+"seg": "e4"
+},
+{
+"w": "le",
+"s": 96.845,
+"e": 96.948,
+"seg": "e4"
+},
+{
+"w": "aata",
+"s": 96.948,
+"e": 97.151,
+"seg": "e4"
+},
+{
+"w": "hai.",
+"s": 97.151,
+"e": 97.305,
+"seg": "e4"
+}
+]
+};const BR=[{"t0":0,"t1":1.788,"c":12913,"o":0.5,"cx":null,"n":"00_12913","frames":56},{"t0":1.788,"t1":3.61,"c":34235,"o":0.5,"cx":null,"n":"01_34235","frames":58},{"t0":3.61,"t1":4.66,"c":46445,"o":0.5,"cx":null,"n":"02_46445","frames":34},{"t0":4.66,"t1":6.495,"c":18303,"o":0.5,"cx":null,"n":"03_18303","frames":58},{"t0":6.495,"t1":9.019,"c":5433,"o":0.5,"cx":null,"n":"04_5433","frames":78},{"t0":9.019,"t1":12.429,"c":5697,"o":0.5,"cx":null,"n":"05_5697","frames":105},{"t0":12.429,"t1":15.456,"c":4733,"o":0.5,"cx":null,"n":"06_4733","frames":94},{"t0":15.456,"t1":18.102,"c":30544,"o":0.5,"cx":null,"n":"07_30544","frames":82},{"t0":18.102,"t1":19.562,"c":4747,"o":0.5,"cx":null,"n":"08_4747","frames":47},{"t0":19.562,"t1":22.533,"c":46820,"o":0.5,"cx":null,"n":"09_46820","frames":92},{"t0":22.533,"t1":24.848,"c":46820,"o":3,"cx":null,"n":"10_46820","frames":72},{"t0":24.848,"t1":25.867,"c":47602,"o":0.5,"cx":null,"n":"11_47602","frames":33},{"t0":25.867,"t1":28.038,"c":5769,"o":0.5,"cx":null,"n":"12_5769","frames":68},{"t0":28.038,"t1":30.676,"c":4719,"o":0.5,"cx":null,"n":"13_4719","frames":82},{"t0":30.676,"t1":32.127,"c":4786,"o":0.5,"cx":null,"n":"14_4786","frames":59},{"t0":32.127,"t1":33.8,"c":46748,"o":0.5,"cx":null,"n":"15_46748","frames":63},{"t0":33.8,"t1":35.571,"c":4730,"o":0.5,"cx":null,"n":"16_4730","frames":56},{"t0":35.571,"t1":38.963,"c":30544,"o":3,"cx":null,"n":"17_30544","frames":105},{"t0":38.963,"t1":39.971,"c":48202,"o":0.5,"cx":null,"n":"18_48202","frames":33},{"t0":39.971,"t1":42.81,"c":18303,"o":3,"cx":null,"n":"19_18303","frames":88},{"t0":42.81,"t1":44.724,"c":4767,"o":0.5,"cx":null,"n":"20_4767","frames":60},{"t0":44.724,"t1":47.276,"c":4750,"o":0.5,"cx":null,"n":"21_4750","frames":79},{"t0":47.276,"t1":49.886,"c":30703,"o":0.5,"cx":null,"n":"22_30703","frames":81},{"t0":49.886,"t1":50.952,"c":30703,"o":2.5,"cx":null,"n":"23_30703","frames":35},{"t0":50.952,"t1":52.8,"c":46365,"o":0.5,"cx":null,"n":"24_46365","frames":103},{"t0":52.8,"t1":56,"c":47602,"o":3,"cx":null,"n":"25_47602","frames":99},{"t0":56,"t1":59.577,"c":5640,"o":0.5,"cx":null,"n":"26_5640","frames":110},{"t0":59.577,"t1":61.8,"c":17540,"o":0.5,"cx":null,"n":"27_17540","frames":69},{"t0":61.8,"t1":67.184,"c":46820,"o":6,"cx":null,"n":"28_46820","frames":165},{"t0":67.184,"t1":69.333,"c":46792,"o":0.5,"cx":null,"n":"29_46792","frames":67},{"t0":69.333,"t1":71.381,"c":47016,"o":0.5,"cx":null,"n":"30_47016","frames":64},{"t0":71.381,"t1":74.886,"c":5765,"o":0.5,"cx":null,"n":"31_5765","frames":108},{"t0":74.886,"t1":77.876,"c":5407,"o":0.5,"cx":null,"n":"32_5407","frames":92},{"t0":77.876,"t1":81.343,"c":5603,"o":0.5,"cx":null,"n":"33_5603","frames":107},{"t0":81.343,"t1":84.467,"c":5770,"o":0.5,"cx":null,"n":"34_5770","frames":96},{"t0":84.467,"t1":87.4,"c":2856,"o":0.5,"cx":null,"n":"35_2856","frames":90},{"t0":87.4,"t1":90.76,"c":1776,"o":0.5,"cx":null,"n":"36_1776","frames":103},{"t0":90.76,"t1":92.286,"c":17540,"o":3,"cx":null,"n":"37_17540","frames":49},{"t0":92.286,"t1":95.057,"c":47602,"o":5,"cx":null,"n":"38_47602","frames":86},{"t0":95.057,"t1":97.686,"c":48288,"o":0.5,"cx":null,"n":"39_48288","frames":82},{"t0":97.686,"t1":99.971,"c":35887,"o":0.5,"cx":null,"n":"40_35887","frames":72}];
+const W=CFG.W,H=CFG.H,LS=CFG.O==='L',DUR=TL.duration;const LP=(a,b)=>LS?a:b;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const P=(t,a,d)=>cl((t-a)/d);const lerp=(a,b,p)=>a+(b-a)*p;
+const Ez={out:p=>1-Math.pow(1-p,3),in:p=>p*p*p,io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+ back:p=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},
+ expo:p=>p===1?1:1-Math.pow(2,-10*p),sine:p=>-(Math.cos(Math.PI*p)-1)/2};
+function rnd(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function noise(t,s){const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return lerp(rnd(i+s*13.7),rnd(i+1+s*13.7),u)*2-1}
+function h(parent,cls,style,html){const e=document.createElement('div');if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!==undefined)e.innerHTML=html;parent.appendChild(e);return e}
+function icon(parent,name,size,color,style='',sw=2){return h(parent,'abs ico',`width:${size}px;height:${size}px;color:${color};${style}`,ICONS[name].replace(/stroke-width="2"/,`stroke-width="${sw}"`))}
+function im(parent,src,cls,style){const e=document.createElement('img');e.src=src;if(cls)e.className=cls;e.style.cssText=style;parent.appendChild(e);return e}
+function S(el,{x=0,y=0,s=1,r=0,o=1,b=0,sx=1,sy=1}={}){el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s*sx},${s*sy})`;el.style.opacity=o;el.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:''}
+function ent(el,t,t0,kind='up',d=.45,extra={}){
+ const p=P(t,t0,d);let st={o:t<t0?0:Ez.out(cl(p*2.2))};const r0=extra.r||0;
+ if(kind==='pop')st.s=lerp(.5,1,Ez.back(p));
+ else if(kind==='up'){st.y=lerp(70,0,Ez.out(p))}
+ else if(kind==='down'){st.y=lerp(-70,0,Ez.out(p))}
+ else if(kind==='left'){st.x=lerp(-140,0,Ez.out(p))}
+ else if(kind==='right'){st.x=lerp(140,0,Ez.out(p))}
+ else if(kind==='zoom'){st.s=lerp(1.35,1,Ez.expo(p))}
+ else if(kind==='slam'){st.s=lerp(2.4,1,Ez.expo(cl(p*1.3)));st.o=t<t0?0:cl(p*6)}
+ else if(kind==='drop'){st.y=lerp(-260,0,Ez.back(p));st.r=lerp(r0-10,r0,Ez.out(p))}
+ else if(kind==='rise'){st.y=lerp(H*.6,0,Ez.expo(p));st.o=t<t0?0:cl(p*4)}
+ else if(kind==='toss'){st.y=lerp(220,0,Ez.out(p));st.x=lerp(-60,0,Ez.out(p));st.r=lerp(r0-14,r0,Ez.back(p));st.s=lerp(1.15,1,Ez.out(p))}
+ Object.assign(st,extra);if(kind==='drop'||kind==='toss')st.r=lerp(r0-(kind==='drop'?10:14),r0,Ez.out(p));S(el,st);return p}
+function out(el,t,t1,d=.25,kind='fade'){if(t>t1){const p=Ez.in(P(t,t1,d));el.style.opacity=String(parseFloat(el.style.opacity||1)*(1-p));
+ if(kind==='down')el.style.transform+=` translateY(${p*260}px)`;if(kind==='up')el.style.transform+=` translateY(${-p*260}px)`;
+ if(kind==='left')el.style.transform+=` translateX(${-p*W*.6}px)`;if(kind==='right')el.style.transform+=` translateX(${p*W*.6}px)`;if(kind==='shrink')el.style.transform+=` scale(${1-p*.4})`}}
+const fmtIN=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const PINK='#fc2779',GREEN='#2fe08a',RED='#ff3b3b',GOLD='#ffd21f',CREAM='#efe9dc',INK='#1d1b18',TEAL='#59e0d0';
+// ---------- timeline helpers ----------
+const SEGS=TL.segs;const ST={};SEGS.forEach((s,i)=>{ST[s.id]={s:i===0?0:s.start,a:s.start,e:s.end,n:SEGS[i+1]?SEGS[i+1].start:DUR,i}});
+const has=id=>id in ST;
+const norm=w=>w.toLowerCase().replace(/[^\w₹°%#+.\-$]/g,'').replace(/[.\-]+$/,'');
+function WT(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].s}
+function WE(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].e}
+const SHAKES=[],FLASHES=[],SFX=[],PUNCH=[],WHIPS=[],LEAKS=[],BARS=[];
+function shakeAt(t0,amp=14,d=.3){SHAKES.push([t0,amp,d])}function flashAt(t0,a=.4,d=.16){FLASHES.push([t0,a,d])}function sfx(t0,name,vol=1){SFX.push([+t0.toFixed(3),name,vol])}
+let CUR_E=null;function punch(t0,z=1.08,t1=null){PUNCH.push([t0,z,t1??CUR_E??t0+2])}function whip(t0,dir=1){WHIPS.push([t0,dir]);sfx(t0-.08,'whoosh2',.45)}function leak(t0,d=.9,hue=0){LEAKS.push([t0,d,hue])}
+function bars(t0,t1){BARS.push([t0,t1])}
+const gfx=document.getElementById('gfx');const SC=[];
+function G(ids,build,opts={}){ids=[].concat(ids).filter(has);if(!ids.length)return;
+ const s=ST[ids[0]].s,e=ST[ids[ids.length-1]].n;const el=h(gfx,'scene','');el.style.display='none';
+ const K={A:[],ids,s,e,in(el,t0,kind,d,extra){this.A.push(t=>ent(el,t,t0,kind,d,extra));return el},out(el,t1,d,kind){this.A.push(t=>out(el,t,t1,d,kind));return el},fn(f){this.A.push(f)}};
+ CUR_E=e;build(el,K,s,e);CUR_E=null;SC.push({s,e,el,K,caps:opts.caps!==false,dim:opts.dim??.25,tint:opts.tint||'#3a2f5a'});}
+// ---------- components ----------
+function T(parent,cls,css,html){return h(parent,'abs '+cls,css,html)}
+function paper(parent,css,torn=false){const e=h(parent,'paper',css);if(torn){let pts=[];for(let i=0;i<=40;i++)pts.push(`${i*2.5}% ${100-rnd(i+7)*2.2}%`);e.style.clipPath=`polygon(0 0,100% 0,${pts.reverse().join(',')})`}return e}
+function polaroid(parent,src,cap,x,y,w,r){const e=h(parent,'pol',`left:${x}px;top:${y}px;width:${w}px`);if(src)im(e,src,'',`aspect-ratio:1/1`);else h(e,'',`width:100%;aspect-ratio:1/1;background:#222`);
+ h(e,'cap',`font-size:${Math.round(w*.11)}px`,cap);h(e,'tape',`left:${w/2-75}px;top:-22px;transform:rotate(${(rnd(x)-.5)*14}deg)`);e._r=r;return e}
+function sticky(parent,html,x,y,w,fs){return h(parent,'sticky',`left:${x}px;top:${y}px;width:${w}px;height:${w}px;font-size:${fs}px;padding:30px`,html)}
+function stamp(parent,text,color,css){return h(parent,'stamp',`color:${color};border-color:${color};${css}`,text)}
+// hand-drawn strokes. returns {el,set(p)}
+function scrib(parent,kind,x,y,w,hh,color=RED,sw=8,seed=1){
+ let d='',d2='';const J=(i,a)=>(rnd(i*3.1+seed)-.5)*a;
+ if(kind==='circle'){const n=42;for(let i=0;i<=n;i++){const a=-0.5+i/n*(Math.PI*2+0.7);const rx=w/2*(1+J(i,.06)+i/n*.05),ry=hh/2*(1+J(i+50,.08)+i/n*.04);d+=(i?'L':'M')+(w/2+Math.cos(a)*rx).toFixed(1)+' '+(hh/2+Math.sin(a)*ry).toFixed(1)}}
+ else if(kind==='under'){const n=16;for(let i=0;i<=n;i++){d+=(i?'L':'M')+(i/n*w).toFixed(1)+' '+(hh/2+Math.sin(i*.9+seed)*hh*.18+J(i,hh*.1)).toFixed(1)}}
+ else if(kind==='strike'){d=`M0 ${hh*.62} Q ${w*.5} ${hh*.38} ${w} ${hh*.48}`}
+ else if(kind==='cross'){d=`M0 0 L${w} ${hh}`;d2=`M${w} 0 L0 ${hh}`}
+ else if(kind==='check'){d=`M0 ${hh*.55} L${w*.36} ${hh} L${w} 0`}
+ else if(kind==='arrowR'){d=`M0 ${hh*.8} Q ${w*.45} ${-hh*.2} ${w} ${hh*.35}`;d2=`M${w-hh*.45} ${hh*.05} L${w} ${hh*.35} L${w-hh*.5} ${hh*.6}`}
+ else if(kind==='arrowD'){d=`M${w*.3} 0 Q ${w*1.0} ${hh*.45} ${w*.5} ${hh}`;d2=`M${w*.5-w*.35} ${hh-w*.25} L${w*.5} ${hh} L${w*.5+w*.12} ${hh-w*.42}`}
+ else if(kind==='box'){d=`M${J(1,8)} ${J(2,8)} L${w+J(3,8)} ${J(4,8)} L${w+J(5,8)} ${hh+J(6,8)} L${J(7,8)} ${hh+J(8,8)} Z`}
+ const e=h(parent,'abs',`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;overflow:visible`,`<svg width="${w}" height="${hh}" style="overflow:visible"><path d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>${d2?`<path d="${d2}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>`:''}</svg>`);
+ const ps=e.querySelectorAll('path');return {el:e,set(p){if(ps.length===1)ps[0].style.strokeDashoffset=1-p;else{ps[0].style.strokeDashoffset=1-cl(p*1.6);ps[1].style.strokeDashoffset=1-cl(p*2.6-1.6)}}}}
+function draw(K,sc,t0,d=.45){K.fn(t=>sc.set(Ez.io(P(t,t0,d))))}
+function write(K,el,t0,d=.6){K.fn(t=>{const p=P(t,t0,d);el.style.clipPath=`inset(-20% ${100-Ez.sine(p)*100}% -30% -5%)`;el.style.opacity=t<t0?0:1})}
+function typeOn(K,el,text,t0,cps=26){el.textContent='';K.fn(t=>{const n=t<t0?0:Math.min(text.length,Math.floor((t-t0)*cps)+1);el.textContent=text.slice(0,n)})}
+function count(K,el,a,b,t0,d,f){K.fn(t=>{el.innerHTML=f(lerp(a,b,Ez.out(P(t,t0,d))))})}
+function hiliter(parent,css,color='rgba(255,214,0,.85)'){return h(parent,'abs',`background:${color};transform-origin:0 50%;mix-blend-mode:multiply;border-radius:4px;${css}`)}
+function swing(K,el,t0,amp=14){K.fn(t=>{if(t<t0)return;const k=t-t0;el.style.transform+=` rotate(${amp*Math.exp(-k*2.2)*Math.sin(k*7)}deg)`})}
+function logo(parent,name,hh,color,css=''){const L=LOGOS[name];if(!L)return null;
+ if(L.png)return im(parent,L.png,'abs',`height:${hh}px;${css}`);
+ let s=L.svg.replace('<svg',`<svg style="width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;display:block;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);
+ return h(parent,'abs',`width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;${css}`,s)}
+function logoInline(name,hh,color,va='-0.12em'){const L=LOGOS[name];if(!L)return name;let s=L.svg.replace('<svg',`<svg style="display:inline-block;vertical-align:${va};width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);return s}
+function cutout(parent,src,css){return im(parent,src,'cut',css)}
+const DEE='../assets/deepika_cannes_cut.png',KAT='../assets/katrina_bharat_cut.png',RIH='../assets/rihanna_sq.jpg',HAI='../assets/hailey_sq.jpg',SEL=CFG.selena?'../assets/selena_sq.jpg':null;
+function srcNote(parent,text){if(!LS)return;return T(parent,'inter',`right:44px;top:36px;font-size:20px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.5px`,text)}
+
+// ====================== BYJU'S REEL (9:16) ======================
+const CX=W/2;const PUR='#8b3fd1';const BLUE='#4da3ff';
+function LG(parent,f,hh,css=''){return im(parent,'../assets/'+f,'abs',`height:${hh}px;${css}`)}
+function plate(parent,css){return h(parent,'abs',`border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6);${css}`)}
+function card(r,css){return T(r,'',`border-radius:26px;background:rgba(12,13,16,.88);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.6);${css}`,'')}
+function byju(parent,css,fs=120){return h(parent,'abs',`padding:10px 44px;border-radius:26px;background:linear-gradient(135deg,#9d4edd,#6a1fb0);color:#fff;font-family:Mont;font-weight:900;font-size:${fs}px;letter-spacing:2px;box-shadow:0 30px 70px rgba(106,31,176,.55);white-space:nowrap;${css}`,"BYJU'S")}
+function txtPlate(parent,text,css,fs=56,bg='#fff',fg='#111'){return h(parent,'abs',`padding:14px 30px;border-radius:18px;background:${bg};color:${fg};font-family:Mont;font-weight:900;font-size:${fs}px;white-space:nowrap;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.55);${css}`,text)}
+function chap(r,K,n,title,t0,col){const c=T(r,'',`left:40px;top:150px;display:flex;align-items:center;gap:14px`,'');h(c,'chip',`font-size:40px;background:${col};color:#fff`,'GALTI #'+n+'/3');h(c,'inter',`font-size:32px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:3px;text-shadow:0 2px 10px #000`,title);K.in(c,t0,'left',.3);return c}
+function bigCard(r,K,n,title,sub,col,t0,ic){const c=card(r,`left:90px;top:420px;width:900px;height:520px;text-align:center;padding-top:40px;border:4px solid ${col};box-shadow:0 0 90px ${col}66`);
+ h(c,'anton',`font-size:70px;color:${col};letter-spacing:6px`,'GALTI #'+n);const ib=h(c,'',`position:relative;display:inline-block;width:150px;height:150px;margin:10px 0`);const i=icon(ib,ic,150,'#fff','left:0;top:0',2);
+ h(c,'anton',`font-size:${title.length>22?68:84}px;color:#fff;line-height:1.05`,title);if(sub)h(c,'inter',`font-size:34px;color:rgba(255,255,255,.7);font-weight:700;margin-top:10px`,sub);
+ K.in(c,t0-.1,'slam',.32);sfx(t0,'bigimpact',.55);shakeAt(t0+.04,16,.3);flashAt(t0,.25);return {c,i}}
+function jersey(parent,css,col,txt){return h(parent,'abs',css,`<svg viewBox="0 0 400 420" width="100%" height="100%"><path d="M120 20 L160 10 Q200 50 240 10 L280 20 L390 80 L350 170 L310 150 L310 410 L90 410 L90 150 L50 170 L10 80 Z" fill="${col}" stroke="rgba(0,0,0,.35)" stroke-width="6"/><path d="M160 10 Q200 50 240 10" fill="none" stroke="#ffd21f" stroke-width="8"/><text x="200" y="215" text-anchor="middle" font-family="Mont" font-weight="900" font-size="58" fill="#fff">${txt}</text></svg>`)}
+
+
+function step(r,K,lab,title,t0,col){const c=T(r,'',`left:40px;top:150px;display:flex;align-items:center;gap:14px`,'');h(c,'chip',`font-size:40px;background:${col};color:#fff`,lab);h(c,'inter',`font-size:32px;font-weight:800;color:rgba(255,255,255,.88);letter-spacing:3px;text-shadow:0 2px 10px #000`,title);K.in(c,t0,'left',.3);return c}
+function logoPlate(r,f,hh,css){const p=plate(r,`display:flex;align-items:center;justify-content:center;${css}`);LG(p,f,hh,'position:relative');return p}
+function pillSVG(c1,c2){return `<svg viewBox="0 0 300 120" width="100%" height="100%"><rect x="6" y="6" width="288" height="108" rx="54" fill="${c2}"/><path d="M60 6 H150 V114 H60 A54 54 0 0 1 60 6Z" fill="${c1}"/><rect x="30" y="22" width="110" height="18" rx="9" fill="rgba(255,255,255,.45)"/></svg>`}
+function priceTag(r,lab,val,col,css,K,t0){const c=card(r,`text-align:center;padding:26px 10px;border-color:${col};${css}`);h(c,'inter',`font-size:30px;font-weight:800;letter-spacing:4px;color:rgba(255,255,255,.75)`,lab);const v=h(c,'anton',`font-size:120px;line-height:1.05;color:${col}`,val);K.in(c,t0-.12,'pop',.32);return {c,v}}
+
+// ---------- HOOK ----------
+G(['h1','h2','h3'],(r,K,s,e)=>{
+ const tC=WT('cancer','h1'),tFo=WT('formula','h1'),tEf=WT('effect','h1'),tFp=WT('foreign','h2'),t12=WT('₹1.2','h2'),tMa=WT('mahine','h2'),tIn=WT('India','h3'),t8=WT('₹8,000','h3');
+ const cd=T(r,'',`left:0;right:0;top:240px;text-align:center`,'');h(cd,'chip',`font-size:46px;background:#fff;color:#111`,'EK HI CANCER KI DAWAI');K.in(cd,tC-.1,'down',.3);sfx(tC,'whoosh2',.4);
+ const pl=[0,1].map(i=>{const p=h(r,'abs',`left:${i?600:180}px;top:360px;width:300px;height:120px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))`,pillSVG(i?'#ff3b3b':'#ff3b3b','#fff'));K.in(p,tC+.1+i*.12,'toss',.35,{r:i?12:-12});return p});
+ const eq=T(r,'anton',`left:${CX-40}px;top:360px;font-size:110px;color:${GOLD}`,'=');K.in(eq,tFo-.1,'pop',.25);sfx(tFo,'pop',.4);
+ const fe=T(r,'',`left:0;right:0;top:500px;text-align:center`,'');h(fe,'chip',`font-size:36px;background:${GREEN};color:#03301a`,'SAME FORMULA · SAME EFFECT');K.in(fe,tEf-.1,'up',.3);sfx(tEf,'pop2',.35);
+ const a=priceTag(r,'FOREIGN PHARMA','',RED,`left:90px;top:640px;width:430px`,K,tFp);count(K,a.v,0,1.2,t12-.1,.5,v=>'₹'+v.toFixed(1)+'L');sfx(t12,'impact',.5);
+ const am=h(a.c,'inter',`font-size:28px;font-weight:800;color:#fff`,'/ MAHINA');
+ const b=priceTag(r,'INDIA','',GREEN,`left:560px;top:640px;width:430px`,K,tIn);count(K,b.v,0,8000,t8-.1,.5,v=>'₹'+fmtIN(Math.round(v)));h(b.c,'inter',`font-size:28px;font-weight:800;color:#fff`,'/ MAHINA');sfx(t8,'ding',.5);
+ K.fn(t=>{pl.forEach((p,i)=>p.style.transform+=` translateY(${Math.sin(t*2+i)*8}px)`)});
+},{dim:.66,tint:'#0a2a2a'});
+
+G('h4',(r,K,s,e)=>{
+ const t15=WT('15','h4'),tSa=WT('sasti','h4'),tJa=WT('jaadu','h4'),tKa=WT('kaise','h4');
+ const n=T(r,'anton c',`top:330px;font-size:400px;line-height:1;color:${GOLD};text-shadow:0 0 80px rgba(255,210,31,.45)`,'');count(K,n,1,15,t15-.1,.5,v=>Math.round(v)+'X');K.in(n,t15-.15,'zoom',.35);sfx(t15,'bigimpact',.6);shakeAt(t15+.05,18,.35);flashAt(t15,.3);
+ const sa=T(r,'anton c',`top:740px;font-size:150px;color:#fff`,'SASTI!');K.in(sa,tSa-.1,'slam',.28);sfx(tSa,'impact',.45);
+ const q=T(r,'',`left:0;right:0;top:960px;text-align:center`,'');h(q,'chip',`font-size:52px;background:${TEAL};color:#012a27`,'YE JAADU KAISE? 🤔'.replace(' 🤔',''));K.in(q,tJa-.1,'up',.3);sfx(tJa,'whoosh',.4);
+ const sp=icon(r,'sparkles',140,GOLD,`left:820px;top:330px`,2);K.in(sp,tJa,'pop',.3);K.fn(t=>{sp.style.transform+=` rotate(${Math.sin(t*4)*15}deg)`});
+},{dim:.7,tint:'#2a2205'});
+
+// ---------- CONTEXT ----------
+G('c1',(r,K,s,e)=>{
+ const tKa=WT('kahani','c1'),tBr=WT('brilliant','c1'),tLa=WT('law','c1'),tBu=WT('businessman','c1'),tPh=WT('pharma','c1'),tNe=WT('neend','c1');
+ const a=card(r,`left:90px;top:320px;width:420px;height:330px;text-align:center;padding-top:30px;border-color:${GOLD}`);const ia=h(a,'',`position:relative;display:inline-block;width:130px;height:130px`);icon(ia,'scroll-text',130,GOLD,'left:0;top:0',2);h(a,'anton',`font-size:58px;color:#fff;margin-top:10px;line-height:1.05`,'1 BRILLIANT<br>LAW');K.in(a,tBr-.12,'left',.32);sfx(tBr,'pop',.42);
+ const pl=T(r,'anton',`left:${CX-28}px;top:420px;font-size:110px;color:#fff`,'+');K.in(pl,tBu-.3,'pop',.25);
+ const b=card(r,`left:570px;top:320px;width:420px;height:330px;text-align:center;padding-top:30px;border-color:${TEAL}`);const ib=h(b,'',`position:relative;display:inline-block;width:130px;height:130px`);icon(ib,'user',130,TEAL,'left:0;top:0',2);h(b,'anton',`font-size:58px;color:#fff;margin-top:10px;line-height:1.05`,'1 INDIAN<br>BUSINESSMAN');K.in(b,tBu-.12,'right',.32);sfx(tBu,'pop',.42);
+ const vs=T(r,'anton c',`top:700px;font-size:80px;color:rgba(255,255,255,.8)`,'VS');K.in(vs,tPh-.2,'pop',.25);
+ const g=card(r,`left:140px;top:810px;width:800px;height:200px;display:flex;align-items:center;justify-content:center;gap:30px;border-color:${RED}`);const ig=h(g,'',`position:relative;width:110px;height:110px`);icon(ig,'building-2',110,RED,'left:0;top:0',2);h(g,'anton',`font-size:76px;color:#fff`,'GLOBAL PHARMA GIANTS');K.in(g,tPh-.1,'up',.32);sfx(tPh,'impact',.45);
+ const n=T(r,'hand c',`top:1050px;font-size:72px;color:${GOLD}`,'neend uda di! 😴'.replace(' 😴',''));write(K,n,tNe,.5);sfx(tNe,'whoosh',.4);
+},{dim:.72,tint:'#0a1a2a'});
+
+// ---------- STORY: 1970 ----------
+G(['s1','s2','s3'],(r,K,s,e)=>{
+ const t19=WT('1970','s1'),tGe=WT('genius','s1'),tPa=WT('Patents','s2'),tKa=WT('kaha','s3');
+ step(r,K,'1970','THE GENIUS LAW',s,GOLD);
+ const yr=T(r,'anton c',`top:300px;font-size:260px;line-height:1;color:#fff`,'1970');K.in(yr,t19-.1,'zoom',.35);sfx(t19,'impact',.5);
+ const em=logoPlate(r,'Emblem_of_India.svg',230,`left:${CX-120}px;top:610px;width:240px;height:270px;background:#f3efe2`);K.in(em,tGe-.1,'drop',.35);sfx(tGe,'pop',.4);
+ const ac=card(r,`left:110px;top:920px;width:860px;height:200px;text-align:center;padding-top:20px;border-color:${GOLD}`);h(ac,'anton',`font-size:84px;color:${GOLD};line-height:1.05`,'INDIAN PATENTS ACT');h(ac,'inter',`font-size:34px;color:#fff;font-weight:800;letter-spacing:6px`,'1970');K.in(ac,tPa-.15,'slam',.3);sfx(tPa,'bigimpact',.5);shakeAt(tPa+.03,12,.3);
+ K.fn(t=>{if(t>tKa-.3){const p=P(t,tKa-.3,.25);[yr,em].forEach(x=>x.style.opacity=String(parseFloat(x.style.opacity||1)*(1-p)))}});
+},{dim:.72,tint:'#2a2205'});
+
+G(['s4','s5'],(r,K,s,e)=>{
+ const tDa=WT('dawai','s4'),tMo=WT('monopoly','s4'),tNa=WT('nahi','s4'),tSi=WT('sirf','s5'),tTa=WT('tareeke','s5'),tPa=WT('patent','s5');
+ step(r,K,'1970','THE GENIUS LAW',s,GOLD);
+ const a=card(r,`left:90px;top:300px;width:900px;height:330px;text-align:center;padding-top:26px;border-color:${RED}`);h(a,'inter',`font-size:32px;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.7)`,'PRODUCT PATENT');
+ const ar=h(a,'',`position:relative;display:inline-block;width:150px;height:150px;margin:10px 0`);icon(ar,'pill',150,'#fff','left:0;top:0',2);h(a,'anton',`font-size:66px;color:#fff`,'DAWAI PAR MONOPOLY');K.in(a,tDa-.15,'up',.32);sfx(tDa,'pop',.4);
+ const lk=icon(r,'lock',110,RED,`left:820px;top:330px`,2.4);K.in(lk,tMo-.1,'pop',.3);
+ const x=scrib(r,'cross',120,320,840,300,RED,14,3);draw(K,x,tNa-.1,.3);sfx(tNa,'buzzer',.4);shakeAt(tNa+.05,10,.25);
+ const b=card(r,`left:90px;top:690px;width:900px;height:360px;text-align:center;padding-top:26px;border-color:${GREEN};box-shadow:0 0 80px rgba(47,224,138,.3)`);h(b,'inter',`font-size:32px;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.7)`,'PROCESS PATENT');
+ const br=h(b,'',`position:relative;display:inline-block;width:150px;height:150px;margin:10px 0`);icon(br,'flask-conical',150,GREEN,'left:0;top:0',2);h(b,'anton',`font-size:66px;color:#fff`,'SIRF BANANE KA TAREEKA');K.in(b,tSi-.15,'up',.32);sfx(tSi,'whoosh2',.4);
+ const ck=icon(r,'circle-check',110,GREEN,`left:820px;top:720px`,2.4);K.in(ck,tPa-.1,'slam',.3);sfx(tPa,'ding',.5);
+},{dim:.74,tint:'#0a2a1a'});
+
+G(['s6','s7'],(r,K,s,e)=>{
+ const tSc=WT('scientists','s6'),tAl=WT('alag','s6'),tWa=WT('wahi','s6'),tSa=WT('saste','s7'),tSe=WT('seekh','s7');
+ step(r,K,'1970','THE GENIUS LAW',s,GOLD);
+ const sc=T(r,'',`left:0;right:0;top:290px;text-align:center`,'');h(sc,'chip',`font-size:46px;background:#fff;color:#111`,'INDIAN SCIENTISTS 🇮🇳'.replace(' 🇮🇳',''));K.in(sc,tSc-.1,'down',.3);sfx(tSc,'whoosh2',.35);
+ const p1=card(r,`left:90px;top:400px;width:420px;height:330px;text-align:center;padding-top:26px;border-color:${RED}`);h(p1,'inter',`font-size:30px;font-weight:800;letter-spacing:4px;color:rgba(255,255,255,.7)`,'PROCESS A');const i1=h(p1,'',`position:relative;display:inline-block;width:120px;height:120px;margin:10px 0`);icon(i1,'lock',120,RED,'left:0;top:0',2);h(p1,'anton',`font-size:48px;color:#fff`,'FOREIGN PATENT');K.in(p1,tSc+.1,'left',.32);
+ const p2=card(r,`left:570px;top:400px;width:420px;height:330px;text-align:center;padding-top:26px;border-color:${GREEN}`);h(p2,'inter',`font-size:30px;font-weight:800;letter-spacing:4px;color:rgba(255,255,255,.7)`,'PROCESS B');const i2=h(p2,'',`position:relative;display:inline-block;width:120px;height:120px;margin:10px 0`);icon(i2,'flask-conical',120,GREEN,'left:0;top:0',2);h(p2,'anton',`font-size:48px;color:#fff`,'INDIAN TAREEKA');K.in(p2,tAl-.1,'right',.32);sfx(tAl,'pop',.42);
+ const a1=scrib(r,'arrowD',280,750,60,90,'#fff',6,2),a2=scrib(r,'arrowD',760,750,60,90,'#fff',6,3);draw(K,a1,tWa-.2,.25);draw(K,a2,tWa-.1,.25);
+ const same=card(r,`left:240px;top:860px;width:600px;height:170px;display:flex;align-items:center;justify-content:center;gap:24px;border-color:${GOLD}`);const ip=h(same,'',`position:relative;width:110px;height:110px`);icon(ip,'pill',110,GOLD,'left:0;top:0',2);h(same,'anton',`font-size:68px;color:#fff`,'WAHI DAWAI');K.in(same,tWa-.05,'pop',.3);sfx(tWa,'impact',.45);
+ const ch=T(r,'anton c',`top:1060px;font-size:120px;color:${GREEN};text-shadow:0 0 50px rgba(47,224,138,.5)`,'SASTE MEIN!');K.in(ch,tSa-.1,'slam',.28);sfx(tSa,'bigimpact',.5);shakeAt(tSa+.03,12,.3);
+},{dim:.74,tint:'#0a2a1a'});
+
+// ---------- STORY: 2001 CIPLA ----------
+G(['p1','p2'],(r,K,s,e)=>{
+ const tRe=WT('Result','p1'),t20=WT('2001','p1'),tWe=WT('Western','p1'),tAf=WT('Africa','p1'),tHI=WT('HIV','p1'),t10=WT('$10','p2'),t15=WT('$15','p2'),tSa=WT('saal','p2');
+ step(r,K,'2001','AFRICA · HIV',s,RED);
+ const rs=T(r,'anton c',`top:280px;font-size:150px;color:${GOLD}`,'RESULT?');K.in(rs,tRe-.1,'zoom',.3);sfx(tRe,'impact',.45);K.out(rs,t20-.15,.15);
+ const yr=T(r,'',`left:0;right:0;top:290px;text-align:center`,'');h(yr,'chip',`font-size:50px;background:#fff;color:#111`,'2001');K.in(yr,t20-.1,'down',.3);sfx(t20,'whoosh2',.4);
+ const we=card(r,`left:90px;top:410px;width:420px;height:250px;text-align:center;padding-top:26px;border-color:${RED}`);const iw=h(we,'',`position:relative;display:inline-block;width:100px;height:100px`);icon(iw,'building-2',100,RED,'left:0;top:0',2);h(we,'anton',`font-size:50px;color:#fff;margin-top:8px`,'WESTERN PHARMA');K.in(we,tWe-.12,'left',.32);sfx(tWe,'pop',.4);
+ const af=card(r,`left:570px;top:410px;width:420px;height:250px;text-align:center;padding-top:26px;border-color:${GOLD}`);const ia=h(af,'',`position:relative;display:inline-block;width:100px;height:100px`);icon(ia,'globe',100,GOLD,'left:0;top:0',2);h(af,'anton',`font-size:50px;color:#fff;margin-top:8px`,'AFRICA · HIV');K.in(af,tAf-.12,'right',.32);sfx(tAf,'pop',.4);
+ const pr=card(r,`left:140px;top:720px;width:800px;height:300px;text-align:center;padding-top:26px;border-color:${RED};box-shadow:0 0 80px rgba(255,59,59,.3)`);h(pr,'inter',`font-size:32px;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.7)`,'HIV DAWAI · PER PATIENT / SAAL');
+ const pv=h(pr,'anton',`font-size:140px;color:${RED};line-height:1.15`,'');K.fn(t=>{if(t<t10-.1)pv.innerHTML='';else if(t<t15-.1){const p=Ez.out(P(t,t10-.1,.4));pv.innerHTML='$'+fmtIN(Math.round(10000*p))}else{const p=Ez.out(P(t,t15-.1,.4));pv.innerHTML='$10K–'+(Math.round((10+5*p)))+'K'}});
+ K.in(pr,t10-.2,'up',.3);sfx(t10,'impact',.5);sfx(t15,'impact',.5);shakeAt(t15+.1,14,.3);
+},{dim:.74,tint:'#3a0a0a'});
+
+G(['p3','p4','p5','p6','p7'],(r,K,s,e)=>{
+ const tCi=WT('Cipla','p3'),tYu=WT('Yusuf','p3'),t3=WT('3-in-1','p4'),tSi=WT('sirf','p4'),t350=WT('$350','p5'),t1=WT('1','p5'),tOf=WT('offer','p6'),tLa=WT('lakhon','p7'),tZi=WT('zindagiyan','p7'),tBa=WT('bach','p7');
+ step(r,K,'2001','CIPLA KA DHAMAKA',s,TEAL);
+ const cl=logoPlate(r,'Cipla_logo.svg',110,`left:${CX-240}px;top:280px;width:480px;height:170px`);K.in(cl,tCi-.1,'zoom',.35);sfx(tCi,'whoosh',.45);
+ const yh=T(r,'',`left:0;right:0;top:475px;text-align:center`,'');h(yh,'chip',`font-size:44px;background:#fff;color:#111`,'DR. YUSUF HAMIED');K.in(yh,tYu-.1,'up',.3);sfx(tYu,'pop',.4);
+ const ps=[0,1,2].map(i=>{const p=h(r,'abs',`left:${200+i*240}px;top:590px;width:200px;height:80px`,pillSVG(['#ff3b3b','#4da3ff','#ffd21f'][i],'#fff'));K.in(p,t3-.15+i*.08,'toss',.3,{r:-10+i*10});return p});sfx(t3,'pop2',.45);
+ K.fn(t=>{const p=Ez.io(P(t,t3+.45,.4));ps.forEach((x,i)=>{x.style.transform+=` translateX(${(1-i)*240*p}px) scale(${1+.3*p})`;if(i!==1)x.style.opacity=String(parseFloat(x.style.opacity||1)*(1-p))})});
+ const tl=T(r,'',`left:0;right:0;top:690px;text-align:center`,'');h(tl,'chip',`font-size:36px;background:${TEAL};color:#012a27`,'3 DAWAIYAN → 1 COMBO');K.in(tl,t3+.6,'pop',.3);
+ // price smash
+ const old=T(r,'anton c',`top:780px;font-size:110px;color:rgba(255,255,255,.55)`,'$10,000+');K.in(old,tSi-.1,'fade',.2);const st=scrib(r,'strike',260,830,560,40,RED,12,2);draw(K,st,t350-.25,.2);
+ const nv=T(r,'anton c',`top:900px;font-size:250px;line-height:1;color:${GREEN};text-shadow:0 0 70px rgba(47,224,138,.5)`,'$350');K.in(nv,t350-.08,'slam',.3);sfx(t350,'bigimpact',.6);shakeAt(t350+.04,20,.4);flashAt(t350,.3);
+ const pd=T(r,'',`left:0;right:0;top:1160px;text-align:center`,'');h(pd,'chip',`font-size:46px;background:${GOLD};color:#221a00`,'≈ $1 PER DAY');K.in(pd,t1-.1,'pop',.3);sfx(t1,'ding',.5);
+ // lives saved
+ [old,nv,pd,ps[0],ps[1],ps[2],tl].forEach(x=>K.out(x,tLa-.25,.2));K.out(st.el,tLa-.25,.2);
+ const ls=T(r,'anton c',`top:780px;font-size:150px;line-height:1;color:#fff`,'LAKHON<br><span style="color:'+GREEN+'">ZINDAGIYAN</span>');K.in(ls,tLa-.08,'zoom',.35);sfx(tLa,'impact',.5);
+ const hp=icon(r,'heart-pulse',150,RED,`left:${CX-75}px;top:1110px`,2.2);K.in(hp,tBa-.1,'pop',.3);sfx(tBa,'heartbeat',.5);K.fn(t=>{if(t>tBa)hp.style.transform+=` scale(${1+.12*Math.max(0,Math.sin((t-tBa)*9))})`});
+},{dim:.74,tint:'#062a2a'});
+
+// ---------- 2005 SECTION 3(d) ----------
+G(['r1','r2'],(r,K,s,e)=>{
+ const t05=WT('2005','r1'),tSe=WT('Section','r1'),tFo=WT('foreign','r2'),tPu=WT('purani','r2'),tCh=WT('chhota','r2'),t20=WT('20-saal','r2'),tNa=WT('na','r2',0);
+ step(r,K,'2005','ANTI-EVERGREENING',s,PUR);
+ const yr=T(r,'',`left:0;right:0;top:270px;text-align:center`,'');h(yr,'chip',`font-size:50px;background:#fff;color:#111`,'2005');K.in(yr,t05-.1,'down',.3);sfx(t05,'whoosh2',.4);
+ const sd=T(r,'anton c',`top:370px;font-size:170px;line-height:1;color:${GOLD};text-shadow:0 0 70px rgba(255,210,31,.45)`,'SECTION 3<span style="text-transform:none">(d)</span>');K.in(sd,tSe-.1,'slam',.32);sfx(tSe,'bigimpact',.55);shakeAt(tSe+.04,14,.3);
+ const old=card(r,`left:90px;top:640px;width:380px;height:260px;text-align:center;padding-top:26px`);const io=h(old,'',`position:relative;display:inline-block;width:110px;height:110px`);icon(io,'pill',110,'#aaa','left:0;top:0',2);h(old,'anton',`font-size:50px;color:#fff;margin-top:6px`,'PURANI DAWAI');K.in(old,tPu-.12,'left',.32);sfx(tPu,'pop',.4);
+ const tw=T(r,'',`left:470px;top:720px;width:140px;text-align:center`,'');h(tw,'chip',`font-size:28px;background:${GOLD};color:#221a00`,'+ CHHOTA<br>CHANGE');K.in(tw,tCh-.1,'pop',.3);sfx(tCh,'pop2',.4);
+ const nw=card(r,`left:610px;top:640px;width:380px;height:260px;text-align:center;padding-top:26px;border-color:${RED}`);const iN=h(nw,'',`position:relative;display:inline-block;width:110px;height:110px`);icon(iN,'lock',110,RED,'left:0;top:0',2);h(nw,'anton',`font-size:50px;color:#fff;margin-top:6px`,'NAYA 20-SAAL PATENT');K.in(nw,t20-.12,'right',.32);sfx(t20,'impact',.45);
+ const bn=stamp(r,'BLOCKED',RED,`left:250px;top:940px;font-size:130px;transform:rotate(-7deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(bn,t20+.7,'slam',.28,{r:-7});sfx(t20+.7,'bigimpact',.5);shakeAt(t20+.74,14,.3);
+ const ev=T(r,'hand c',`top:1150px;font-size:60px;color:${GOLD}`,'"evergreening" ka khel khatam');write(K,ev,t20+1.1,.6);
+},{dim:.74,tint:'#1a0a2a'});
+
+G(['r3','r4'],(r,K,s,e)=>{
+ const tIs=WT('Isi','r3'),t1=WT('1','r3'),tSu=WT('Supreme','r3'),tSw=WT('Swiss','r3'),tNo=WT('Novartis','r3'),t12=WT('₹1.2','r3'),tGl=WT('Glivec','r4'),tRe=WT('reject','r4');
+ step(r,K,'2013','INDIA vs NOVARTIS',s,PUR);
+ const dt=T(r,'',`left:0;right:0;top:270px;text-align:center`,'');h(dt,'chip',`font-size:46px;background:#fff;color:#111`,'1 APRIL 2013');K.in(dt,t1-.1,'down',.3);sfx(t1,'whoosh2',.4);
+ const em=logoPlate(r,'Emblem_of_India.svg',190,`left:90px;top:380px;width:230px;height:230px;background:#f3efe2`);K.in(em,tSu-.1,'drop',.35);sfx(tSu,'impact',.45);
+ const sc=T(r,'anton',`left:350px;top:420px;font-size:84px;color:#fff;line-height:1`,'SUPREME COURT<br><span style="font-size:48px;color:rgba(255,255,255,.7)">OF INDIA</span>');K.in(sc,tSu+.05,'left',.3);
+ const vs=T(r,'anton c',`top:640px;font-size:80px;color:${GOLD}`,'VS');K.in(vs,tSw-.2,'pop',.25);
+ const nv=logoPlate(r,'Novartis-Logo.svg',80,`left:${CX-300}px;top:750px;width:600px;height:150px`);K.in(nv,tNo-.12,'zoom',.35);sfx(tNo,'pop',.45);
+ const sw=T(r,'',`left:0;right:0;top:920px;text-align:center`,'');h(sw,'chip',`font-size:36px;background:${RED};color:#fff`,'SWISS GIANT · GLIVEC ₹1.2 LAKH/MAHINA');K.in(sw,t12-.1,'up',.3);sfx(t12,'pop2',.4);
+ const st=stamp(r,'PATENT REJECTED',RED,`left:110px;top:1060px;font-size:100px;transform:rotate(-6deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(st,tRe-.05,'slam',.28,{r:-6});sfx(tRe,'bigimpact',.65);shakeAt(tRe+.04,24,.45);flashAt(tRe,.4);
+ const gv=icon(r,'gavel',170,'#c98a3a',`left:820px;top:400px`,2);K.in(gv,tGl-.2,'drop',.3);K.fn(t=>{if(t>tRe-.1){const k=t-tRe+.1;gv.style.transform+=` rotate(${-30*Math.exp(-k*6)*Math.cos(k*14)}deg)`}});
+},{dim:.74,tint:'#1a0a2a'});
+
+// ---------- TWIST: BRANDED GENERICS ----------
+G(['g1','g2'],(r,K,s,e)=>{
+ const tTw=WT('twist','g1'),tAn=WT('andar','g1'),tBr=WT('Branded','g1'),tMe=WT('medical','g2'),tEx=WT('exact','g2'),tCh=WT('chemical','g2');
+ step(r,K,'TWIST','INDIA KE ANDAR',s,GOLD);
+ const tw=T(r,'anton c',`top:300px;font-size:170px;color:${GOLD};text-shadow:0 0 60px rgba(255,210,31,.5)`,'PAR EK TWIST…');K.in(tw,tTw-.15,'zoom',.32);sfx(tTw,'glitch',.4);
+ const bg=card(r,`left:140px;top:520px;width:800px;height:180px;display:flex;align-items:center;justify-content:center;gap:26px;border-color:${GOLD}`);const ib=h(bg,'',`position:relative;width:110px;height:110px`);icon(ib,'pill-bottle',110,GOLD,'left:0;top:0',2);h(bg,'anton',`font-size:82px;color:#fff`,'BRANDED GENERICS');K.in(bg,tBr-.12,'slam',.3);sfx(tBr,'impact',.5);
+ K.out(tw,tMe-.25,.2);K.out(bg,tMe-.25,.2);
+ const ms=T(r,'',`left:0;right:0;top:300px;text-align:center`,'');h(ms,'chip',`font-size:44px;background:#fff;color:#111`,'AAPKA MEDICAL STORE');K.in(ms,tMe-.1,'down',.3);sfx(tMe,'whoosh2',.35);
+ const sl=card(r,`left:140px;top:420px;width:800px;height:300px;text-align:center;padding-top:30px;border-color:${TEAL}`);h(sl,'inter',`font-size:32px;font-weight:800;letter-spacing:5px;color:rgba(255,255,255,.7)`,'EXACT SAME');const ii=h(sl,'',`position:relative;display:inline-block;width:120px;height:120px;margin:8px 0`);icon(ii,'flask-conical',120,TEAL,'left:0;top:0',2);h(sl,'anton',`font-size:74px;color:#fff`,'CHEMICAL SALT');K.in(sl,tEx-.12,'pop',.32);sfx(tCh,'ding',.45);
+},{dim:.74,tint:'#2a2205'});
+
+G(['g3','g4'],(r,K,s,e)=>{
+ const tAl=WT('alag','g3'),tNa=WT('naam','g3'),t150=WT('₹150','g3'),tJa=WT('Jan','g4'),t20=WT('₹20','g4');
+ step(r,K,'TWIST','INDIA KE ANDAR',s,GOLD);
+ const hd=T(r,'',`left:0;right:0;top:280px;text-align:center`,'');h(hd,'chip',`font-size:40px;background:#fff;color:#111`,'SAME SALT · ALAG NAAM');K.in(hd,tAl-.1,'down',.3);sfx(tAl,'whoosh2',.35);
+ const a=card(r,`left:90px;top:400px;width:430px;height:520px;text-align:center;padding-top:30px;border-color:${RED}`);const ia=h(a,'',`position:relative;display:inline-block;width:130px;height:130px`);icon(ia,'pill-bottle',130,RED,'left:0;top:0',2);h(a,'anton',`font-size:52px;color:#fff;margin-top:10px`,'BIG BRAND');const av=h(a,'anton',`font-size:150px;color:${RED};line-height:1.1;margin-top:20px`,'');count(K,av,0,150,t150-.1,.5,v=>'₹'+Math.round(v));K.in(a,tNa-.12,'left',.32);sfx(t150,'impact',.5);
+ const b=card(r,`left:560px;top:400px;width:430px;height:520px;text-align:center;padding-top:30px;border-color:${GREEN};box-shadow:0 0 80px rgba(47,224,138,.3)`);const ib=h(b,'',`position:relative;display:inline-block;width:130px;height:130px`);icon(ib,'store',130,GREEN,'left:0;top:0',2);h(b,'anton',`font-size:52px;color:#fff;margin-top:10px;line-height:1.05`,'JAN AUSHADHI<br><span style="font-size:36px">KENDRA</span>');const bv=h(b,'anton',`font-size:150px;color:${GREEN};line-height:1.1`,'');count(K,bv,0,20,t20-.1,.4,v=>'₹'+Math.round(v));K.in(b,tJa-.12,'right',.32);sfx(tJa,'pop',.42);sfx(t20,'bigimpact',.6);shakeAt(t20+.04,16,.35);flashAt(t20,.3);
+ const sv=T(r,'anton c',`top:960px;font-size:110px;color:${GOLD};text-shadow:0 0 50px rgba(255,210,31,.45)`,'7X+ SASTA!');K.in(sv,t20+.45,'slam',.3);sfx(t20+.45,'impact',.45);
+ const fn=T(r,'inter c',`top:1100px;font-size:24px;color:rgba(255,255,255,.6);font-weight:700`,'*example prices · alag dawai par alag');K.in(fn,t20+.5,'fade',.3);
+},{dim:.74,tint:'#0a2a1a'});
+
+// ---------- ENDING ----------
+G(['e1','e2'],(r,K,s,e)=>{
+ const tAg=WT('Agli','e1'),tPk=WT('packet','e1'),tBr=WT('brand','e1'),tNe=WT('neeche','e2'),tCh=WT('Chemical','e2'),tCo=WT('Composition','e2'),tDo=WT('doctor','e2'),tPo=WT('poochhna','e2');
+ const hd=T(r,'',`left:0;right:0;top:250px;text-align:center`,'');h(hd,'chip',`font-size:44px;background:${GOLD};color:#221a00`,'AGLI BAAR DAWAI LETE WAQT');K.in(hd,tAg-.1,'down',.3);sfx(tAg,'whoosh2',.4);
+ // medicine box
+ const bx=h(r,'abs',`left:160px;top:360px;width:760px;height:560px;border-radius:24px;background:linear-gradient(160deg,#fff,#e8eef5);box-shadow:0 40px 80px rgba(0,0,0,.6);overflow:hidden`);
+ h(bx,'abs',`left:0;top:0;right:0;height:120px;background:linear-gradient(90deg,#1e4fa8,#16c7b7)`);
+ const bn=h(bx,'abs',`left:0;right:0;top:170px;text-align:center;font-family:Mont;font-weight:900;font-size:110px;color:#1e2a44`,'BRANDEX®');
+ h(bx,'abs',`left:0;right:0;top:310px;text-align:center;font-family:Inter;font-weight:700;font-size:32px;color:#556`,'Tablets IP · 10 x 10');
+ const cp=h(bx,'abs',`left:40px;right:40px;top:400px;padding:14px 20px;border-radius:12px;background:#f1f4f8;font-family:Inter;font-weight:700;font-size:30px;color:#334;line-height:1.3`,'<b>Composition:</b> Each tablet contains<br>Chemical Salt ... 500 mg');
+ K.in(bx,tPk-.15,'up',.35);sfx(tPk,'pop',.45);
+ const x=scrib(r,'cross',220,520,640,140,RED,12,3);draw(K,x,tBr-.05,.3);sfx(tBr,'buzzer',.4);
+ const gl=icon(r,'search',220,GOLD,`left:620px;top:690px`,2.4);K.in(gl,tNe-.1,'pop',.3);sfx(tNe,'whoosh',.4);
+ K.fn(t=>{const p=Ez.io(P(t,tNe,.5));gl.style.transform+=` translate(${-300*p}px,${-20*p}px)`;if(t>tCh-.1){cp.style.background='#fff3b0';cp.style.boxShadow='0 0 0 6px '+GOLD;cp.style.transform=`scale(${1+.04*Math.min(1,(t-tCh+.1)*4)})`}});
+ const rd=T(r,'anton c',`top:960px;font-size:84px;color:#fff`,'<span style="color:'+GOLD+'">SALT</span> PADHO');K.in(rd,tCo-.1,'slam',.3);sfx(tCo,'impact',.45);
+ const dc=T(r,'',`left:0;right:0;top:1080px;text-align:center`,'');h(dc,'chip',`font-size:44px;background:${TEAL};color:#012a27`,'DOCTOR SE POOCHHO');K.in(dc,tDo-.1,'up',.3);sfx(tDo,'pop2',.4);
+ const st=icon(r,'stethoscope',120,TEAL,`left:820px;top:1050px`,2);K.in(st,tPo-.1,'pop',.3);
+},{dim:.78,tint:'#0a1a2a'});
+
+G(['e3','e4'],(r,K,s,e)=>{
+ const tDu=WT('Duniya','e3'),tAk=WT('akela','e3'),tLa=WT('law','e3'),tTr=WT('trillion-dollar','e4'),tMo=WT('monopolies','e4'),tGh=WT('ghutno','e4');
+ leak(s-.1,.9,.1);
+ const one=card(r,`left:${CX-220}px;top:300px;width:440px;height:340px;text-align:center;padding-top:30px;border-color:${GOLD};box-shadow:0 0 90px rgba(255,210,31,.4)`);const io=h(one,'',`position:relative;display:inline-block;width:150px;height:150px`);icon(io,'scroll-text',150,GOLD,'left:0;top:0',2);h(one,'anton',`font-size:64px;color:#fff;margin-top:10px`,'1 SMART LAW');K.in(one,tAk-.12,'zoom',.35);sfx(tAk,'impact',.45);
+ const tr=T(r,'anton c',`top:690px;font-size:96px;line-height:1;color:${RED}`,'$1,000,000,000,000');K.in(tr,tTr-.1,'up',.3);sfx(tTr,'whoosh2',.4);
+ const mo=T(r,'anton c',`top:810px;font-size:96px;color:#fff`,'MONOPOLIES');K.in(mo,tMo-.1,'pop',.3);sfx(tMo,'pop',.4);
+ const gh=T(r,'anton c',`top:950px;font-size:150px;color:${GOLD};text-shadow:0 0 60px rgba(255,210,31,.55)`,'GHUTNO PAR!');K.in(gh,tGh-.08,'slam',.3);sfx(tGh,'bigimpact',.65);shakeAt(tGh+.04,24,.45);flashAt(tGh,.35);
+ K.fn(t=>{if(t>tGh){const k=t-tGh;[tr,mo].forEach(x=>x.style.transform+=` translateY(${Math.min(1,k*3)*40}px) rotate(${Math.min(1,k*3)*4}deg)`)}});
+},{dim:.72,tint:'#2a1a05'});
+
+G('#END',(r,K,s,e)=>{
+ leak(s-.15,1.0,.12);
+ const a=T(r,'anton c',`top:380px;font-size:120px;color:#fff;line-height:1.05`,'<span style="color:'+RED+'">₹1.2 LAKH</span><br>vs <span style="color:'+GREEN+'">₹8,000</span>');K.in(a,s,'zoom',.4);sfx(s,'impact',.45);
+ const q=T(r,'',`left:0;right:0;top:680px;text-align:center`,'');h(q,'chip',`font-size:40px;background:#fff;color:#000`,'Kya aap salt padh ke dawai lete ho? 👇'.replace(' 👇',''));K.in(q,s+.4,'up',.35);sfx(s+.4,'pop',.4);
+ const n=T(r,'hand c',`top:790px;font-size:62px;color:${GOLD}`,'family group mein share karo 💊'.replace(' 💊',''));write(K,n,s+.8,.7);
+ K.fn(t=>{r.style.opacity=1-P(t,e-.4,.4)});
+},{caps:false,dim:.82,tint:'#062020'});
+
+
+// ---------- captions ----------
+const caps=document.getElementById('caps');caps.className=LS?'capL':'capP';
+const words=[];TL.words.forEach(w=>{if(/^[—–-]+$/.test(w.w)&&words.length){words[words.length-1].e=w.e;return}words.push({...w})});
+const groups=[];let g=[];
+if(LS){words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.?!:]$/.test(w.w)||(/[,—]$/.test(w.w)&&chars>18)||g.length>=8||chars>40||nx.s-w.e>.45||nx.seg!==w.seg){groups.push(g);g=[]}})}
+else{words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.,?:!—]$/.test(w.w)||g.length>=3||chars>14||nx.s-w.e>.3||nx.seg!==w.seg){groups.push(g);g=[]}})}
+groups.forEach((gr,i)=>{gr.s0=gr[0].s-.05;const nx=groups[i+1];gr.e0=Math.min(nx?nx[0].s-.05:gr[gr.length-1].e+.5,gr[gr.length-1].e+(LS?.6:.45))});
+let lastG=null,spans=[];
+const KEY=/^(₹|\$|\d|cancer|dawai|formula|effect|foreign|pharma|lakh|sasti|jaadu|law|brilliant|businessman|giants|neend|genius|patent|monopoly|tareeke|scientists|chemical|process|saste|hiv|africa|cipla|yusuf|hamied|zindagiyan|section|supreme|novartis|glivec|reject|twist|branded|generics|salt|jan|aushadhi|brand|composition|doctor|trillion|monopolies|ghutno|smart)/i;
+function capRender(t,show){const gr=show?groups.find(x=>t>=x.s0&&t<x.e0):null;
+ if(gr!==lastG){caps.innerHTML='';spans=[];if(gr){if(LS){const s=document.createElement('span');s.textContent=gr.map(w=>w.w).join(' ').replace(/\s*—\s*$/,'').replace(/[—]+$/,'');caps.appendChild(s);spans.push(s)}
+   else gr.forEach(w=>{const s=document.createElement('span');s.textContent=w.w.replace(/[.,—:]+$/,'');caps.appendChild(s);spans.push(s)})}lastG=gr}
+ if(!gr){caps.style.opacity=0;return}
+ if(LS){caps.style.opacity=cl(P(t,gr.s0,.08)*1);caps.style.transform='';return}
+ const p=P(t,gr.s0,.13);caps.style.transform=`scale(${lerp(.86,1,Ez.back(p))}) translateY(${lerp(18,0,Ez.out(p))}px)`;caps.style.opacity=cl(p*3);
+ gr.forEach((w,i)=>{const on=t>=w.s-.03;const cur=on&&(i===gr.length-1||t<gr[i+1].s-.03);const key=KEY.test(w.w);
+  spans[i].style.color=cur?GOLD:(on?(key?'#a6ffd2':'#fff'):'rgba(255,255,255,.6)');spans[i].style.transform=`scale(${cur?1.08:1})`})}
+// ---------- hook (shorts) ----------
+const hook=document.getElementById('hook');if(CFG.hook){h(hook,'anton',`display:inline-block;font-size:66px;color:#fff;background:#0b0b0b;padding:16px 30px 10px;border-radius:10px;box-shadow:0 0 0 4px ${GOLD},0 20px 50px rgba(0,0,0,.6);transform:rotate(-1.5deg)`,CFG.hook)}
+// ---------- globals ----------
+const gc=document.getElementById('grain');gc.width=W+200;gc.height=H+200;const gx=gc.getContext('2d');const gim=gx.createImageData(gc.width,gc.height);for(let i=0;i<gim.data.length;i+=4){const v=Math.random()*255;gim.data[i]=gim.data[i+1]=gim.data[i+2]=v;gim.data[i+3]=255}gx.putImageData(gim,0,0);
+const world=document.getElementById('world'),brl=document.getElementById('brl'),br=document.getElementById('br'),dimEl=document.getElementById('dim'),flash=document.getElementById('flash'),flick=document.getElementById('flick'),leakEl=document.getElementById('leak'),bgglow=document.getElementById('bgglow');
+const barT=document.getElementById('barT'),barB=document.getElementById('barB');
+const pad=n=>String(n).padStart(4,'0');
+function setSrc(el,src,proms){if(el.dataset.s!==src){el.dataset.s=src;el.src=src;proms.push(el.decode().catch(()=>{}))}}
+BR.forEach((b,i)=>{b.i=i});
+window.render=async function(t){
+ const proms=[];let cur=null;
+ SC.forEach(sc=>{const on=t>=sc.s&&t<sc.e;sc.el.style.display=on?'block':'none';if(on){cur=sc;sc.K.A.forEach(f=>f(t))}});
+ // broll
+ const b=BR.find(x=>t>=x.t0&&t<x.t1);
+ if(b&&b.c){const f=Math.min(b.frames,1+Math.floor((t-b.t0)*30));setSrc(br,`../frames/${CFG.name}/${b.n}/${pad(f)}.jpg`,proms);brl.style.display='block';
+  const len=b.t1-b.t0,p=P(t,b.t0,len);const dir=b.i%2?1:-1;const z=1.0+.05*p;const dx=dir*20*(p-.5);
+  brl.style.transform=`translate(${dx+noise(t*.7,1)*5}px,${noise(t*.6,2)*4}px) rotate(${noise(t*.5,3)*.25}deg) scale(${z})`;
+ }else brl.style.display='none';
+ dimEl.style.opacity=b&&b.c?(cur?cur.dim:.2):0;
+ bgglow.style.background=cur?cur.tint:'#3a2f5a';bgglow.style.transform=`translate(${noise(t*.2,5)*120}px,${noise(t*.17,6)*90}px)`;
+ // camera: punch-ins, whips, shakes
+ let z=1;PUNCH.forEach(([t0,zz,t1])=>{const end=t1;if(t>=t0-.001&&t<end)z*=lerp(1,zz,Ez.expo(P(t,t0,.18)))});
+ let wx=0,wb=0;WHIPS.forEach(([t0,dir])=>{const k=(t-t0)/.12;if(k>-1&&k<1){const A=W*.12;wx+=dir*(k<0?-A*(1+k):A*(1-k));wb=Math.max(wb,(1-Math.abs(k))*28)}});
+ let sx=0,sy=0,rz=0;SHAKES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d){const k=1-(t-t0)/d;const fr=Math.floor(t*60);sx+=(rnd(fr+t0)-.5)*2*a*k;sy+=(rnd(fr+t0+5)-.5)*2*a*k;rz+=(rnd(fr+9)-.5)*a*.04*k}});
+ world.style.transform=`translate(${sx+wx}px,${sy}px) rotate(${rz}deg) scale(${z})`;world.style.filter=wb>1?`blur(${wb.toFixed(1)}px)`:'';
+ let fa=0;FLASHES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d)fa=Math.max(fa,a*(1-(t-t0)/d))});flash.style.opacity=fa;
+ let lo=0,lx=0,lh=0;LEAKS.forEach(([t0,d,hue])=>{if(t>=t0&&t<t0+d){const p=(t-t0)/d;lo=Math.max(lo,Math.sin(p*Math.PI));lx=p;lh=hue}});
+ leakEl.style.opacity=lo*.85;if(lo>0)leakEl.style.background=`radial-gradient(ellipse 60% 90% at ${lerp(-10,110,lx)}% ${40+lh*10}%,rgba(255,${150-lh*60},60,.95),rgba(255,${70-lh*30},30,.45) 35%,rgba(0,0,0,0) 70%)`;
+ let bh=0;BARS.forEach(([t0,t1])=>{if(t>=t0&&t<t1+.4)bh=Math.max(bh,Ez.io(P(t,t0,.5))*(1-Ez.io(P(t,t1,.4))))});const bpx=bh*(LS?H*.1:H*.07);barT.style.height=bpx+'px';barB.style.height=bpx+'px';
+ flick.style.opacity=rnd(Math.floor(t*30)*1.3)*.035;
+ gc.style.transform=`translate(${-Math.floor(rnd(Math.floor(t*30))*100)}px,${-Math.floor(rnd(Math.floor(t*30)+3)*100)}px)`;
+ if(CFG.hook){const hd=CFG.hookDur||3.2;hook.style.display=t<hd?'block':'none';if(t<hd){const p=P(t,.0,.35);hook.style.transform=`translateY(${lerp(-40,0,Ez.out(p))}px)`;hook.style.opacity=(t<.05?1:cl(p*3))*(1-P(t,hd-.25,.25))}}
+ capRender(t,cur?cur.caps:true);
+ await Promise.all(proms);
+};
+window.CUES={sfx:SFX,shakes:SHAKES};
+</script></body></html>

@@ -1,0 +1,9 @@
+BP={
+'h1':[(47186,0.5,None,None)],'h2':[(17399,0.5,None,None)],'h3':[(30326,0.5,None,None),(12233,0.5,'Cricket',None)],'h4':[(47012,0.5,None,None)],'h5':[(18303,0.5,None,None)],
+'c1':[(48860,0.5,None,None),(5886,0.5,'school',None),(4328,0.5,'asli',None)],'c2':[(4328,3.0,None,None)],
+'t1':[(32026,0.5,None,None)],'t2':[(32026,2.0,None,None)],'t3':[(36114,0.5,None,None),(32034,0.5,'parents',None),(28360,0.5,'NBFC',None)],'t4':[(39858,0.5,None,None)],
+'t5':[(34096,0.5,None,None)],'t6':[(46504,0.5,None,None)],'t7':[(46504,2.0,None,None)],'t8':[(50111,0.5,None,None)],'t9':[(47012,3.0,None,None)],
+'d1':[(48288,0.5,None,None)],'d2':[(30544,0.5,None,None),(4442,0.5,'floating',None)],'d3':[(23112,0.5,None,None),(24229,0.5,'Aakash',None)],'d4':[(18305,0.5,None,None)],'d5':[(47016,0.5,None,None),(38818,0.5,'meter',None)],
+'x1':[(15478,0.5,None,None)],'x2':[(15478,2.0,None,None)],'x3':[(47006,0.5,None,None)],'x4':[(47006,3.0,None,None)],'x5':[(46820,0.5,None,None)],'x6':[(47602,0.5,None,None)],'x7':[(46820,3.0,None,None)],
+'e1':[(16160,0.5,None,None)],'e2':[(46445,0.5,None,None)],'e3':[(4813,0.5,None,None),(28362,0.5,'dollar',None)],'#END':[(18303,3.0,None,None)],
+}

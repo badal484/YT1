@@ -1,0 +1,472 @@
+TAKE REPORT  -  Long documentary narration (16 takes: IMG_3585 … IMG_3608)
+RULE: last complete, clean take of every sentence kept; earlier attempts / false starts / stumbles discarded.
+
+=== SEG_01  (9.4 s)   I:         -10.0 LUFS Peak:       -1.1 dBFS
+    1. IMG_3585    1.58-   6.15  ->    0.00s  "Duniya mein is waqt ek aisi cheez chal rahi hai jo history mein pehle kabhi nahi hui."
+    2. IMG_3585    8.34-  14.22  ->    4.37s  "Har taraf aise level ke cyber attacks ho rahe hain jinhe dekh kar poori duniya ke banks aur governments hil gaye hain."
+
+=== SEG_02  (36.7 s)   I:          -9.9 LUFS Peak:       -1.1 dBFS
+    1. IMG_3589    2.82-   5.84  ->   -0.00s  "Aur is ek darr ne America ke stock market mein"
+    2. IMG_3589    7.32-   9.48  ->    2.47s  "seedha shockwave bhej diya!"
+    3. IMG_3589   12.14-  18.38  ->    4.86s  "Zara ye numbers dekho. Meta, Amazon, Microsoft aur Google — ye chaar companies poori duniya mein AI ka sabse bada chehra hain."
+    4. IMG_3589   42.24-  46.14  ->   10.81s  "Par pichle ek saal mein ye mushkil se 10–12% se zyada nahi hili."
+    5. IMG_3589   58.22-  66.40  ->   14.67s  "Meta sirf lagbhag 6.6% upar. Microsoft 9% neeche. Amazon 12% upar. Aur Google lagbhag 10.5% neeche!"
+    6. IMG_3589   75.30-  80.08  ->   22.65s  "Par ab in teen companies ko dekho — jinka naam humne shayad kabhi dhyan se suna bhi nahi hoga."
+    7. IMG_3589   80.48-  84.60  ->   27.23s  "Palo Alto Networks, Fortinet aur CrowdStrike."
+    8. IMG_3589   85.32-  87.10  ->   30.33s  "Teeno cybersecurity companies hain —"
+    9. IMG_3589   91.92-  96.90  ->   32.13s  "aur pichle ek saal mein ye 106% se lekar 153% tak bhaag gayi hain!"
+
+=== SEG_03  (27.1 s)   I:          -9.7 LUFS Peak:       -1.1 dBFS
+    1. IMG_3591    4.20-   9.36  ->    0.00s  "2 December 2026 ko America ki sarkar ne ek document publish kiya —"
+    2. IMG_3591   11.48-  14.02  ->    4.56s  "aur us ek document ne poore market ko hila diya."
+    3. IMG_3591   23.14-  27.92  ->    7.24s  "Sirf 24 din ke andar, jab poora NASDAQ-100 lagbhag 2.5% neeche gir raha tha,"
+    4. IMG_3591   33.04-  38.20  ->   11.84s  "in 15 cybersecurity companies ki value achanak lagbhag 24% upar bhaag gayi!"
+    5. IMG_3591   46.60-  50.02  ->   16.86s  "Usi waqt Germany ki cyber agency ne urgent warning jaari kar di."
+    6. IMG_3591   50.28-  54.74  ->   20.28s  "Elon Musk ne X par warn kiya ki purane encryption protocols ab safe nahi hain."
+    7. IMG_3591   70.56-  73.22  ->   24.66s  "Aur European Union ki leadership ne khul kar bol diya —"
+
+=== SEG_04  (17.7 s)   I:          -9.9 LUFS Peak:       -1.1 dBFS
+    1. IMG_3592    5.36-  13.88  ->    0.00s  "Aur 7 December 2026 ke aas-paas Indian government aur CERT-In ne bhi India ke banks, companies aur sarkari offices ko seedha alert bhej diya!"
+    2. IMG_3592   15.50-  17.64  ->    8.25s  "Yaar, ye koi door ki foreign news nahi hai —"
+    3. IMG_3592   17.98-  23.88  ->   10.42s  "is darr ki wajah se aapka WhatsApp, UPI, Aadhaar, bank account aur Bitcoin — sab par khatra mandra raha hai."
+    4. IMG_3592   27.64-  29.38  ->   16.15s  "India mein hi dekho abhi kya hua —"
+
+=== SEG_05  (346.3 s)   I:          -9.9 LUFS Peak:       -1.1 dBFS
+    1. IMG_3593    2.14-   3.92  ->   -0.00s  "Toh agar aap ek entrepreneur ho,"
+    2. IMG_3593    4.38-   5.18  ->    1.69s  "tech mein ho,"
+    3. IMG_3593    5.46-   7.40  ->    2.49s  "ya stock market mein invest karte ho —"
+    4. IMG_3593    7.68-  10.18  ->    4.36s  "toh ye agle 8 minute aapki aankhein khol denge."
+    5. IMG_3593   14.68-  20.40  ->    7.14s  "Aakhir ek sarkari document ki kuch lines ne cybersecurity stocks ko aasmaan par kaise pahuncha diya?"
+    6. IMG_3593   20.88-  24.00  ->   12.61s  "Duniya bhar ki sarkarein achanak itni ghabrayi hui kyun hain?"
+    7. IMG_3593   24.44-  25.54  ->   15.72s  "Aur sabse zaroori —"
+    8. IMG_3593   26.14-  30.16  ->   16.83s  "is poore crisis se hum Indians ke liye kaunsa billion-dollar mauka nikal raha hai?"
+    9. IMG_3593   35.88-  38.44  ->   21.03s  "Chalo, bilkul simple tareeke se shuruat se samajhte hain —"
+   10. IMG_3593   38.86-  41.00  ->   23.46s  "aur iske liye aapko koi coder nahi ban'na,"
+   11. IMG_3593   41.38-  43.70  ->   25.50s  "bas apni roz ki ₹20 ki chai yaad karo."
+   12. IMG_3593   59.62-  63.18  ->   28.15s  "Jab aap nukkad par QR code scan karke ₹20 UPI karte ho,"
+   13. IMG_3593   68.72-  73.48  ->   31.48s  "toh us ek second mein aapka phone aapke paise ki saari details khule internet par bhej deta hai."
+   14. IMG_3593   86.34-  89.88  ->   36.08s  "Wo data phone se nikal kar Wi-Fi router ya network tower,"
+   15. IMG_3593   90.00-  91.04  ->   39.37s  "wahan se cables,"
+   16. IMG_3593   91.20-  94.78  ->   40.39s  "aur seedha chaiwale ke bank tak jaata hai."
+   17. IMG_3593  109.80- 113.14  ->   43.21s  "Toh seedha sawaal hai — raste mein itni saari wires aur servers hain,"
+   18. IMG_3593  113.26- 118.46  ->   46.35s  "koi bhi smart hacker beech mein baith kar wo message padh sakta hai aur aapka paisa uda sakta hai, hai na?"
+   19. IMG_3593  121.20- 127.20  ->   51.58s  "Phir wo uda kyun nahi paata? Kyunki aapka phone aur aapka bank us message par ek aisa secret taala laga dete hain,"
+   20. IMG_3593  129.62- 132.20  ->   57.11s  "jise sirf aur sirf aapka bank hi khol sakta hai."
+   21. IMG_3594   15.70-  20.50  ->   60.00s  "Ise aise imagine karo. Maan lo aapke bank ne poori duniya mein karodon khule hue taale baant diye hain."
+   22. IMG_3594   20.98-  24.36  ->   64.64s  "Koi bhi ek taala utha kar kisi bhi box par band kar sakta hai —"
+   23. IMG_3594   25.50-  27.88  ->   67.94s  "par un sabhi taalon ki chaabi sirf bank ke paas hai."
+   24. IMG_3595    6.16-  10.10  ->   70.55s  "Toh jab aap ₹20 bhejte ho, aapka phone payment ko ek box mein daalta hai,"
+   25. IMG_3595   20.66-  24.30  ->   74.34s  "bank ka wo khula taala lagakar CLICK band kar deta hai, aur bhej deta hai."
+   26. IMG_3595   36.92-  41.24  ->   77.96s  "Ab agar raste mein koi chor wo box chura bhi le, toh bhi wo use khol nahi payega!"
+   27. IMG_3595   51.02-  54.22  ->   82.39s  "Par internet ki wires ke andar koi lohe ka taala toh hota nahi —"
+   28. IMG_3595   58.04-  59.28  ->   85.50s  "phir ye hota kaise hai?"
+   29. IMG_3595   67.94-  73.46  ->   87.08s  "Math ki wajah se. Aur sach bolun, kaash school mein kisi ne humein math aise padhaya hota! Ab dhyan se sunna."
+   30. IMG_3595   81.62-  87.72  ->   92.51s  "Math mein kuch ajeeb se sawaal hote hain — jinhe ek taraf se solve karna bachchon ka khel hai, par ulta solve karna lagbhag namumkin!"
+   31. IMG_3596    0.82-   4.26  ->   98.51s  "Example dekho. Maan lo aap do bahut bade prime numbers lete ho —"
+   32. IMG_3596    4.48-   5.28  ->  101.77s  "P aur Q,"
+   33. IMG_3596    5.76-   7.46  ->  102.64s  "dono 300 digits lambe!"
+   34. IMG_3596    7.78-  12.14  ->  104.50s  "Aaj ka koi bhi normal computer 1 second mein in dono ko multiply kar dega,"
+   35. IMG_3596   12.26-  13.74  ->  108.63s  "aur aapko answer de dega:"
+   36. IMG_3596   14.26-  17.56  ->  110.14s  "N = P × Q — ek giant 600-digit ka number."
+   37. IMG_3596   38.66-  41.60  ->  113.59s  "Par ab usi computer ko sirf wo answer N do aur bolo —"
+   38. IMG_3597    1.26-   6.16  ->  116.46s  ""Chal, wapas dhoondh kar bata kin do numbers P aur Q ko multiply karke ye bana tha" —"
+   39. IMG_3597   11.08-  15.34  ->  120.92s  "toh aaj ke sabse tez supercomputer ko bhi lakhon saal lag jayenge!"
+   40. IMG_3598   20.94-  27.82  ->  125.11s  "Yahi exact math aapke UPI ke peeche chalti hai! Aapka bank chupke se do bade prime numbers P aur Q chunta hai."
+   41. IMG_3598   27.96-  29.52  ->  131.35s  "Ye uski secret chaabi hai —"
+   42. IMG_3598   33.82-  35.42  ->  132.95s  "bank ye kisi ko nahi batata,"
+   43. IMG_3598   35.56-  37.90  ->  134.55s  "na aapko, na chaiwale ko, kisi ko nahi!"
+   44. IMG_3598   44.68-  47.30  ->  137.04s  "Phir bank dono ko multiply karke N bana leta hai"
+   45. IMG_3598   47.42-  49.56  ->  139.53s  "aur wo N poori duniya ko de deta hai."
+   46. IMG_3598   55.82-  57.80  ->  141.75s  "Yahi N hai wo khula taala!"
+   47. IMG_3598   75.86-  82.64  ->  143.78s  "Aapka phone isi N se aapka payment lock karta hai. Par twist ye hai ki N sirf payment ko lock kar sakta hai, unlock nahi!"
+   48. IMG_3598   83.20-  88.94  ->  150.17s  "Unlock karne ke liye jo special number chahiye, wo sirf tab nikalta hai jab aapko asli P aur Q pata hon."
+   49. IMG_3598   95.94-  99.66  ->  155.66s  "Aur wo sirf bank ke paas hain — toh bank ek second mein payment khol leta hai."
+   50. IMG_3598  101.80- 107.30  ->  159.50s  "Ab agar koi hacker raste mein box pakad bhi le — uske paas box hai, uske paas public N bhi hai,"
+   51. IMG_3598  107.44- 109.20  ->  164.61s  "par N se taala khulega nahi!"
+   52. IMG_3598  109.38- 112.52  ->  166.39s  "Kholne ke liye use N ko tod kar P aur Q nikaalna padega —"
+   53. IMG_3598  112.64- 114.28  ->  169.35s  "jismein lakhon saal lag jayenge!"
+   54. IMG_3598  119.20- 121.48  ->  171.35s  "Ek second socho ye kitni kamaal ki cheez hai:"
+   55. IMG_3598  137.54- 141.20  ->  173.60s  "aap ek aise chaiwale ko paisa bhej dete ho jisse aap kabhi mile nahi,"
+   56. IMG_3598  155.60- 158.12  ->  177.09s  "ek aise bank ke through jahan aap kabhi gaye nahi,"
+   57. IMG_3598  158.62- 161.68  ->  179.56s  "bina koi password share kiye! Taala poori duniya ke paas tha,"
+   58. IMG_3598  161.80- 163.98  ->  182.45s  "par chaabi kabhi bank se bahar nikli hi nahi!"
+   59. IMG_3598  165.40- 167.50  ->  184.89s  "Ise kehte hain RSA Algorithm —"
+   60. IMG_3598  174.90- 179.22  ->  186.98s  "aur yahi aapke UPI, net banking, Aadhaar aur debit card chip ko safe rakhta hai."
+   61. IMG_3601    4.12-   8.90  ->  191.45s  "Par RSA akela taala nahi hai. Doosra taala hai Elliptic Curve Cryptography —"
+   62. IMG_3601   21.46-  24.54  ->  195.88s  "aur trust me, is poori kahani ki sabse khoobsurat cheez yahi hai!"
+   63. IMG_3601   25.56-  28.32  ->  199.14s  "Ye shuru hota hai ek simple si math ki curve se:"
+   64. IMG_3601   28.58-  30.94  ->  201.83s  "y² = x³ + 7."
+   65. IMG_3601   33.98-  38.88  ->  204.34s  "Bitcoin exact isi equation par chalta hai, aur isi wajah se Bitcoin ko todna itna mushkil hai."
+   66. IMG_3601   69.62-  73.22  ->  209.25s  "Is curve par sab ek starting point maan lete hain — chalo use G bolte hain."
+   67. IMG_3602    2.12-   3.74  ->  212.84s  "Ab game dekho kitna simple hai:"
+   68. IMG_3602    6.58-  11.34  ->  214.49s  "aap G ko chhooti hui ek seedhi line khichte ho, wo curve par ek aur jagah takrati hai."
+   69. IMG_3602   11.46-  13.46  ->  218.95s  "Us point ko neeche flip kar do —"
+   70. IMG_3602   13.68-  17.66  ->  220.88s  "ye ho gaya 1 Jump. Phir G aur us naye point se line khicho,"
+   71. IMG_3602   17.80-  18.92  ->  224.44s  "wo phir takrayegi,"
+   72. IMG_3602   19.04-  21.60  ->  225.56s  "use phir flip kar do — ye ho gaya 2 Jumps."
+   73. IMG_3602   23.80-  26.16  ->  228.16s  "Aur aise aap jitni baar chaaho jump maarte jao!"
+   74. IMG_3602   43.48-  47.96  ->  230.81s  "Ab asli jaadu dekho: aapne chupke se kitni jumps maari, wo aapki secret chaabi hai."
+   75. IMG_3602   55.44-  58.26  ->  235.11s  "Aur aap aakhir mein jis point par ruke, wo hai khula taala!"
+   76. IMG_3602   60.42-  66.90  ->  238.13s  "Ab kisi ko bhi aapka account kholne ke liye sirf landing point dekh kar ye guess karna padega ki aapne kitni jumps maari thi —"
+   77. IMG_3602   70.40-  76.90  ->  244.18s  "aur ismein aaj ke computers ko arabon saal lag jayenge! Exact isi tarike se Bitcoin aur aapka WhatsApp safe rehta hai."
+   78. IMG_3602   83.50-  91.18  ->  250.64s  "Toh ab aap samajh gaye na? Aapka UPI, net banking, WhatsApp, Aadhaar, debit card, har shopping website — sab sirf ek bharose par tike hain:"
+   79. IMG_3602  112.60- 115.48  ->  257.75s  "ki koi hacker in math tricks ko jaldi solve nahi kar payega."
+   80. IMG_3602  118.68- 121.86  ->  260.87s  "Par pichle 30 saal se scientists ko ek kadwa sach pata tha —"
+   81. IMG_3602  122.08- 124.42  ->  263.93s  "jis din ek bada Quantum Computer ban gaya,"
+   82. IMG_3602  124.62- 128.20  ->  266.16s  "wo in dono math taalon ko badi aasaani se ulta solve kar dega,"
+   83. IMG_3602  128.54- 130.90  ->  269.53s  "aur ye saare taale bina chaabi ke khul jayenge!"
+   84. IMG_3602  133.16- 137.18  ->  272.17s  "Ab aap poochoge — "Toh kya AI ki wajah se ye math solve karna aasan ho gaya?""
+   85. IMG_3602  139.68- 142.98  ->  276.19s  "Ruko — us AI wale twist par abhi ek minute mein aate hain."
+   86. IMG_3603    1.44-   5.92  ->  279.69s  "Kyunki usse pehle ek aur darawna sach hai. Bada quantum computer toh abhi bana hi nahi hai!"
+   87. IMG_3603    6.56-  10.04  ->  283.99s  "Par problem ye hai ki hackers ko wo computer AAJ chahiye hi nahi!"
+   88. IMG_3603   14.30-  19.14  ->  287.41s  "Wo aaj saara locked data chura kar save kar sakte hain, aur 10 saal baad jab wo computer ban jayega,"
+   89. IMG_3603   19.32-  20.54  ->  291.92s  "tab aaram se khol lenge!"
+   90. IMG_3603   28.30-  35.45  ->  293.53s  "Imagine karo — agar kuch hackers ya dushman desh aaj India ke Defence Ministry se nikalne wala encrypted data chupchaap record kar rahe hain."
+   91. IMG_3603   43.06-  46.12  ->  300.30s  "Aaj unke liye wo sab kachra hai — ek shabd samajh nahi aayega..."
+   92. IMG_3603   46.28-  47.54  ->  303.35s  "par sirf AAJ ke liye."
+   93. IMG_3603   47.74-  50.36  ->  304.77s  "Wo har ek byte save karke intezaar karenge."
+   94. IMG_3603   50.74-  55.46  ->  307.56s  "Aur 10 saal baad, jab bada quantum computer ready hoga, wo saari purani recordings khol denge!"
+   95. IMG_3603   55.60-  58.50  ->  312.08s  "Unhe humare spies ke naam, weapons ke blueprints,"
+   96. IMG_3603   64.18-  68.42  ->  314.90s  "aur wo har secret mil jayega jo 10 saal baad bhi desh ke khilaaf use ho sakta hai!"
+   97. IMG_3604    1.92-  11.38  ->  319.30s  "Ye koi Hollywood script nahi hai. 2 December 2026 ko khud NSA ne bola ki adversaries aaj hi encrypted data collect kar rahe hain taaki future mein decrypt kar sakein!"
+   98. IMG_3604   11.84-  13.28  ->  328.17s  "Experts ise kehte hain"
+   99. IMG_3605    0.98-   2.60  ->  329.62s  ""Harvest Now, Decrypt Later.""
+  100. IMG_3605   18.46-  25.74  ->  331.64s  "2015 mein hackers ne America ke government systems se 2.15 crore logon ki security files aur 56 lakh fingerprints chura liye the!"
+  101. IMG_3605   26.20-  29.10  ->  338.57s  "Socho — aap password badal sakte ho, apne fingerprints nahi!"
+  102. IMG_3605   33.24-  38.48  ->  341.53s  "Aur India mein bhi 2020 se 2022 ke beech aisi hi khabrein saamne aayi thi —"
+
+=== SEG_06  (63.7 s)   I:          -9.8 LUFS Peak:       -1.1 dBFS
+    1. IMG_3605   56.42-  61.82  ->   -0.00s  "Isi darr ki wajah se, duniya bhar ki sarkaron ne dheere-dheere ek aur bhi khatarnak taale par shift hona shuru kiya —"
+    2. IMG_3605   65.64-  66.96  ->    5.05s  "jise kehte hain Lattices."
+    3. IMG_3606   10.88-  14.56  ->    6.70s  "Simple words mein samjho: ek giant points ka jaal imagine karo — 3D mein nahi,"
+    4. IMG_3606   14.70-  15.94  ->   10.15s  "hundreds of dimensions mein!"
+    5. IMG_3606   16.20-  19.25  ->   11.55s  "Us jaal ke andar ek chhupa hua dot dhoondhna itna mushkil tha ki"
+    6. IMG_3606   24.71-  28.30  ->   14.42s  "maana jaata tha Quantum Computer bhi ise nahi tod payega."
+    7. IMG_3606   40.56-  45.92  ->   17.64s  "Ye waada tha! Toh duniya bhar ke banks aur governments ne karodon kharch karke dheere-dheere apne purane taale"
+    8. IMG_3606   50.84-  53.32  ->   22.60s  "in naye Lattice taalon mein badalne shuru kar diye."
+    9. IMG_3606   54.12-  55.98  ->   25.40s  "Par phir aaya November 2026."
+   10. IMG_3606   56.80-  60.40  ->   27.50s  "Claude banane wali AI company Anthropic ne ek research paper publish kiya —"
+   11. IMG_3606   67.10-  74.64  ->   30.91s  "jismein dikhaya ki unke AI models ne aise theoretical tareeke dhoondh nikale hain jinse future ka quantum computer Lattice taalon par bhi attack kar sakta hai!"
+   12. IMG_3607    5.40-   7.28  ->   38.26s  "Ab ek honest fact check zaroori hai:"
+   13. IMG_3607    7.62-  10.84  ->   40.17s  "kai logon ko laga ki Claude aaj hi ye saare taale tod sakta hai —"
+   14. IMG_3607   10.98-  11.72  ->   43.24s  "ye galat hai."
+   15. IMG_3607   16.36-  21.98  ->   44.18s  "Khud Anthropic ne saaf likha ki is research se aaj ke real-world security systems ko koi practical khatra nahi hai."
+   16. IMG_3607   33.22-  38.92  ->   49.56s  "Par unhone ishaara de diya ki ye naye structured Lattice taale bhi bahut lambe time tak safe nahi rahenge!"
+   17. IMG_3607   55.02-  58.40  ->   54.94s  "Toh poori picture jodo — ek taraf hackers roz data jama kar rahe hain,"
+   18. IMG_3607   62.92-  65.40  ->   58.15s  "doosri taraf AI models har mahine aur tez ho rahe hain,"
+   19. IMG_3607   65.56-  69.06  ->   60.56s  "aur duniya ke sabse bade tech leaders khud kya bol rahe hain, zara suno —"
+
+=== SEG_07  (106.0 s)   I:          -9.8 LUFS Peak:       -1.1 dBFS
+    1. IMG_3609   16.40-  20.38  ->    0.00s  "Yahi wajah hai ki jaise hi Wall Street khula, cybersecurity stocks phat pade!"
+    2. IMG_3609   25.98-  29.56  ->    3.89s  "Kyunki agar duniya ke har ek bank, har government aur har system"
+    3. IMG_3609   29.72-  31.22  ->    7.22s  "ko dobara lock karna padega,"
+    4. IMG_3609   31.46-  33.91  ->    8.72s  "toh jo companies ye naye locks banati hain,"
+    5. IMG_3609   36.34-  38.44  ->   11.05s  "wo aage chalkar beintehaa paisa banayengi!"
+    6. IMG_3609   39.06-  41.90  ->   13.51s  "Ab asli sawaal — hum Indians ke liye ismein kya mauka hai?"
+    7. IMG_3609   42.14-  43.80  ->   16.32s  "Teen baatein bilkul dhyaan se sunna."
+    8. IMG_3610    1.94-   4.92  ->   18.37s  "Pehli baat — agar aap stock market mein invest karte ho,"
+    9. IMG_3610   12.24-  17.08  ->   21.22s  "toh cybersecurity companies par nazar zaroor rakhna, kyunki ab ye kisi company ke liye optional nahi,"
+   10. IMG_3610   17.34-  18.78  ->   25.69s  "majboori ban chuki hai."
+   11. IMG_3610   23.86-  26.38  ->   27.55s  "Doosri baat — agar aap IT ya tech services mein ho,"
+   12. IMG_3610   26.50-  28.78  ->   29.95s  "toh ye India ke liye 1999 ke"
+   13. IMG_3610   28.92-  31.28  ->   32.06s  "Y2K jaisa naya mauka ban sakta hai!"
+   14. IMG_3610   49.92-  53.94  ->   34.57s  "1999 mein purane computers saal ko sirf do digits mein save karte the."
+   15. IMG_3610   67.00-  70.16  ->   38.50s  "Kisi ko nahi pata tha 99 se 00 hone par kya hoga —"
+   16. IMG_3610   82.56-  84.40  ->   41.48s  "banks aur flights crash hone ka darr tha."
+   17. IMG_3610   86.72-  89.12  ->   43.38s  "Karodon lines ka code line-by-line theek karna pada —"
+   18. IMG_3610   89.36-  95.36  ->   45.70s  "kaam bada boring tha, par usi ek crisis ne TCS, Infosys aur Wipro ko billion-dollar global companies bana diya!"
+   19. IMG_3610   95.90- 100.44  ->   51.43s  "Aaj Post-Quantum Migration India ke liye exact wahi mini-Y2K moment hai!"
+   20. IMG_3610  102.72- 105.58  ->   56.10s  "Aur teesri baat — agar aap ek entrepreneur ya founder ho,"
+   21. IMG_3610  105.70- 107.30  ->   58.81s  "toh ye bahut dhyaan se sunna."
+   22. IMG_3610  130.80- 139.45  ->   60.58s  "India ki cyber agency CERT-In ne India ke banks, companies aur sarkari offices ko bol diya hai ki apne system mein lage har ek purane taale ki"
+   23. IMG_3610  145.38- 148.74  ->   68.49s  "list banao aur naye locks par shift hone ka plan ready karo."
+   24. IMG_3611    9.26-  13.50  ->   72.05s  "Aur sach bataun? Is desh ke kuch sabse bade banks khud is khatre ke saamne kamzor hain —"
+   25. IMG_3611   14.08-  17.58  ->   76.04s  "main naam nahi lunga, aap thoda sa Google karoge toh turant mil jayega."
+   26. IMG_3611   25.54-  31.44  ->   79.67s  "Toh tech founders ke liye — in purane locks ko dhoondhna, map karna aur replace karna ek massive business opportunity ban sakti hai!"
+   27. IMG_3611   35.40-  39.64  ->   85.26s  "America mein startups sirf yahi kaam karne ke liye abhi millions of dollars raise kar rahe hain."
+   28. IMG_3611   43.14-  47.76  ->   89.66s  "Mujhe lagta hai aane wale time mein Cryptography chupchaap market ka agla sabse bada sector banne wala hai —"
+   29. IMG_3611   57.18-  61.46  ->   94.00s  "kyunki AI jitna tez aage badhega, duniya ko utne hi mazboot naye taale chahiye honge."
+   30. IMG_3611   68.80-  71.50  ->   98.44s  "Aur jaisa kaha jaata hai — jab duniya mein bada chaos aata hai,"
+   31. IMG_3611   71.78-  73.02  ->  101.00s  "aam log usse darte hain,"
+   32. IMG_3611   82.16-  86.32  ->  102.26s  "par smart investors aur founders usi chaos ko agle bade empire ki seedhi bana lete hain."
+
+=== NOT FOUND IN THE UPLOADED TAKES (need recording / upload) ===
+
+=== DISCARDED (earlier takes, false starts, stumbles, noise) ===
+  IMG_3585   17.68-  18.06  ASR: प्रवाद प्रव
+  IMG_3589    0.74-   1.06  ASR: प्रप्राइ
+  IMG_3589    9.78-  10.60  ASR: प्रूप प्रूप प्रूप प्रूप
+  IMG_3589   20.76-  22.40  ASR: पर पिछले साल एक साल
+  IMG_3589   22.90-  25.90  ASR: पर पिछले एक साल में ये मुश्किल से 10 से 15 पर पर
+  IMG_3589   27.60-  29.14  ASR: पर पीचल एक साल मेएमुस.
+  IMG_3589   30.36-  34.20  ASR: पर पिछले एक साल में ये मुश्किल से 10 से 12% से जादा नहीं हुई
+  IMG_3589   35.62-  35.92  ASR: कि यह
+  IMG_3589   37.08-  38.08  ASR: अजय दो दो
+  IMG_3589   46.72-  48.32  ASR: मेटा सीर्फ लगबग छेप।
+  IMG_3589   48.98-  49.80  ASR: मेट जिफल
+  IMG_3589   50.40-  52.04  ASR: मेटा सिर्फ लगबग सेप वेंड सेप
+  IMG_3589   52.24-  52.72  ASR: परसे
+  IMG_3589   54.26-  55.44  ASR: युझ निस्मा वाल को बाद
+  IMG_3589   55.78-  56.76  ASR: प्रूप प्रूप प्रूप प्रूप प्रू
+  IMG_3589   68.26-  70.10  ASR: पर अब इन तीन कंपपनीज को देखो।
+  IMG_3589   70.26-  73.12  ASR: जिनका नाम हमने इस आयद कभी ध्यान से सुना भी नहीं है।
+  IMG_3589   88.88-  90.84  ASR: और पिछले एक साल में ये वो
+  IMG_3589   97.36-  98.20  ASR: प्रूप प्रूप प्रूप प्रूप
+  IMG_3589  101.24- 103.34  ASR: December 2nd, 2020-26
+  IMG_3589  105.14- 105.96  ASR: गले दो सुदी
+  IMG_3589  106.12- 107.50  ASR: तर दिस दिए जट जट जट जट जट जट जट
+  IMG_3591    0.00-   2.54  ASR: तो गेरा तर्कि से एक सेस्टम है
+  IMG_3591    9.64-  10.92  ASR: अरूस एक डग
+  IMG_3591   14.64-  15.02  ASR: सिर्प
+  IMG_3591   17.26-  18.90  ASR: सिर्फ 24 दिन के अंदर
+  IMG_3591   19.22-  21.32  ASR: जब पूरा नैस्टेक लग
+  IMG_3591   28.52-  29.12  ASR: इन फाउ
+  IMG_3591   39.18-  42.96  ASR: उसी वक्त जर्मनी की साइबर एजेंसी ने अरजेंट वार्निंग जारी की।
+  IMG_3591   43.28-  45.96  ASR: उसी वक्द जर्मनी की साइबर एजनसी ने अर्जेंट वार वार
+  IMG_3591   54.92-  56.58  ASR: और European Union की लीडर
+  IMG_3591   57.20-  57.84  ASR: आर यूने पूद आर यूने
+  IMG_3591   58.14-  59.40  ASR: are European you
+  IMG_3591   59.74-  61.00  ASR: अर European ली
+  IMG_3591   61.36-  62.98  ASR: चुक या के लाग या
+  IMG_3591   63.22-  63.96  ASR: प्रूप प्रूप प्रूप प्र
+  IMG_3591   65.28-  68.16  ASR: और यूरपेयन यूनियन की लीडर्शिप ने खुल कर बोल दिया।
+  IMG_3591   69.56-  69.90  ASR: प्रूप प्र
+  IMG_3591   79.78-  85.20  ASR: और दिसम्बर 7 त, 2026 के आसपास इंडियन गवर्मेंट और सर्ट इन ने भी इंडिया के बैंक्स
+  IMG_3591   85.34-  87.42  ASR: companies और सरकारी ओफिसिस
+  IMG_3591   88.34-  90.00  ASR: पीसिस
+  IMG_3592    0.00-   0.48  ASR: प्राइब दो
+  IMG_3592   14.10-  14.44  ASR: प्रप्राइब
+  IMG_3592   24.08-  25.42  ASR: इंडिया में ही देखो
+  IMG_3592   26.14-  26.86  ASR: इंडिया ही प।
+  IMG_3592   30.64-  30.98  ASR: प्रवादा प्
+  IMG_3592   33.80-  35.44  ASR: इन या में ही देको अभी क्या वा
+  IMG_3592   36.68-  36.98  ASR: प्रवार
+  IMG_3593   10.42-  13.64  ASR: आखिर एक सरकारी डॉक्यूमेंट की कुछ लाइन्स दॉक्यूमेंट की कुछ लाइन्स
+  IMG_3593   32.52-  34.44  ASR: चलो बिल्कुल सिंपल तरीके से सुरुवाद
+  IMG_3593   52.06-  53.62  ASR: जब आप नुकर पड़ाए
+  IMG_3593   54.52-  57.80  ASR: जब आप नुकड पर QR कोड स्कैन करके 20 रुपे करते हैं
+  IMG_3593   63.32-  66.14  ASR: तो उस एक सेकेंड में आपका फोन आपके पैसे
+  IMG_3593   67.24-  68.42  ASR: तो उस एकेक्स
+  IMG_3593   73.90-  76.96  ASR: वो data phone से निकल कर wifi router या network तौर
+  IMG_3593   77.10-  80.38  ASR: वहाँ से केवल्स और सीधे चाई वाले के बैंक तक जाता है
+  IMG_3593   94.90-  99.16  ASR: तो सीधा सवाल है रास्ते में इतनी सारी वायर्स और सर्वर हैं
+  IMG_3593   99.58- 101.26  ASR: कोई भी स्मार्ट हैकर बीच में
+  IMG_3593  103.26- 104.06  ASR: तुसी दस
+  IMG_3593  104.60- 105.68  ASR: तो सीधा सवाल है
+  IMG_3593  105.80- 107.36  ASR: रास्ते में इतने सारी लुटाइब लुटाइब
+  IMG_3593  108.58- 109.06  ASR: प्रवादा
+  IMG_3593  119.62- 120.26  ASR: प्रवादा
+  IMG_3593  134.20- 137.62  ASR: इसे ऐसे imagine करो माल लो आपके बैंक ने पूरी दुनिया में का
+  IMG_3593  138.38- 138.90  ASR: इस यद
+  IMG_3593  139.34- 143.68  ASR: इसे ऐसे इमेजिन करो, माल लो आपके बैंक ने पूरी दुनिया में करोडों खुले हुए ताले
+  IMG_3593  143.96- 144.28  ASR: प्रूप प्र
+  IMG_3594    1.22-   4.10  ASR: इसे ऐसे imagine करो माल लो आपके bank ने पूरे
+  IMG_3594    7.42-  13.06  ASR: इसे ऐसे इमेजिन करो, माल लो आपके बैंक ने पूरी दुनिया में करोडों खुले हुए ताले बांट दियें
+  IMG_3594   29.06-  30.76  ASR: तो जब आप 20 रुपे भेजते हो।
+  IMG_3594   32.90-  34.34  ASR: आपका phone payment को
+  IMG_3594   35.96-  36.78  ASR: एक्सम लिए
+  IMG_3594   37.96-  42.42  ASR: तो जब आप 20 रुपए भिजते हो आपका फोन पेमेंट को एक वाक्स में डालता है
+  IMG_3594   42.58-  43.40  ASR: बेंकुबुक
+  IMG_3594   44.98-  47.04  ASR: बैंक का वो खुलत ताले लगाकर बैंक का वो खुलत ताले लगाकर
+  IMG_3594   47.70-  49.02  ASR: क्या हो जान है
+  IMG_3595    0.00-   1.00  ASR: प्रवादा
+  IMG_3595    1.40-   5.72  ASR: तो जब आप 20 रुपए भेजते हो आपका फोन आप
+  IMG_3595   12.48-  15.62  ASR: मैंक का वो खुला ताला लगा कर क्लिक बंद कर देता है
+  IMG_3595   15.74-  16.72  ASR: प्रवादा प्रवादा
+  IMG_3595   24.50-  27.16  ASR: अब अगर रास्ते में कोई चोर वो बॉक्स चुरा भी ले
+  IMG_3595   29.06-  32.04  ASR: अब अगर रास्ते में कोई चोर वो बॉक्स चुरा भी ले तो भी वो
+  IMG_3595   34.04-  35.52  ASR: अब कर रस ते में को इब ओ
+  IMG_3595   42.48-  44.86  ASR: पर इंटरनेट की वायस के अंदर कोई लूप
+  IMG_3595   45.38-  48.62  ASR: पर इंटरनेट की वायस के अंदर कोई लोही के इताला तो नहीं होता।
+  IMG_3595   62.90-  66.34  ASR: मैट की वज़ा से और सच बोलू का स स्कूल में किसी हा
+  IMG_3595   75.20-  79.80  ASR: मैट्स में कुछ अजीव से सवाल होते हैं जिने एक तरफ से सौल्ब करना बच्चों के जिन्यूज
+  IMG_3595   88.08-  92.10  ASR: example दे कुमाल लो आप दो बहुत बड़े prime numbers लेते हो P and P
+  IMG_3595   93.46-  94.22  ASR: P and Q
+  IMG_3595   95.06-  96.78  ASR: दोनुद 300 डिजिट लंब्बे
+  IMG_3595   97.40-  98.10  ASR: आस्तिक
+  IMG_3596    0.00-   0.26  ASR: प्रूप प
+  IMG_3596   19.42-  20.00  ASR: पर बूबू
+  IMG_3596   20.32-  23.40  ASR: पर अब उसी number को सिर्फ वो answer N दो और
+  IMG_3596   25.22-  28.98  ASR: पर अब उसी computer को सिर्फ वो answer N दो और बोलो
+  IMG_3596   29.10-  31.70  ASR: चल वापस ढूंड कर बैए बता किन दोनो नमबर्स
+  IMG_3596   35.18-  37.24  ASR: पर आप उसी कंप्यूटर को सिर्फ वन और
+  IMG_3596   43.26-  45.86  ASR: किन दो numbers P और Q को multiply करें
+  IMG_3596   47.84-  50.20  ASR: चलो वापस जून कर बता किन दोर नमबर पर जो
+  IMG_3596   51.16-  51.44  ASR: प्रवादा
+  IMG_3596   52.90-  57.64  ASR: चलो वापस जून कर बता किन दो नमबर P और Q को मल्टिप्लाई करके ये बना था
+  IMG_3597    0.00-   0.22  ASR: प्रूप
+  IMG_3597    6.52-  10.28  ASR: तो आज के सबसे तेज सूपर कंप्पिटर भी लाखों साल लग जाएंगे
+  IMG_3597   22.60-  25.90  ASR: यही exact math आपके UPI के पीछे चलती है
+  IMG_3597   26.04-  29.58  ASR: आपका बैंक चुपके से दोनों बड़े प्राइम नंबर्स पी और क्यू चुनता है।
+  IMG_3597   29.76-  31.22  ASR: ये उसकी सीक्रेट चाबीद
+  IMG_3598    0.30-   1.02  ASR: प्रवादा
+  IMG_3598    9.34-  10.16  ASR: प्रवाद प्रवाद
+  IMG_3598   10.28-  10.76  ASR: प्रवादा
+  IMG_3598   11.00-  11.88  ASR: प्रवादा प्रवादा
+  IMG_3598   17.94-  20.08  ASR: यही एक्षाट मेक्स
+  IMG_3598   29.90-  32.18  ASR: बैंक ने किसी को नहीं बताता
+  IMG_3598   38.64-  41.22  ASR: फिर bank दोनों को multiply करके N मनाता है।
+  IMG_3598   50.34-  51.22  ASR: यही एन
+  IMG_3598   52.40-  53.62  ASR: यही एन है वो
+  IMG_3598   59.04-  61.94  ASR: आपका फोन इसी N से आपका पेमेंट लॉक करता है
+  IMG_3598   62.10-  65.28  ASR: पर twist यह है कि N सिर्फ payment को लॉग कर
+  IMG_3598   67.22-  68.20  ASR: प्रूपल
+  IMG_3598   68.36-  72.94  ASR: आपका फोन इसी N से आपका payment लॉग करता है पर ट्विस्ट ये है कि इसी
+  IMG_3598   74.82-  75.16  ASR: प्रप्राइब
+  IMG_3598   90.08-  94.22  ASR: और सिर्फ बैंक के पास है तो बैंक के एक सेकेंड में पेमिन्ट खोल लेता है
+  IMG_3598  114.94- 117.58  ASR: एक सेकेंड सोचो यह कितनी कमाल की चीज है
+  IMG_3598  121.76- 125.92  ASR: आप एक ऐसे चाय वाले को पैसे भेज देते हो जिसे आप कभी नहीं मिले।
+  IMG_3598  126.90- 127.76  ASR: एक एसब
+  IMG_3598  130.46- 134.74  ASR: आप एक ऐसे चाय वाले को पैसे भेज देतो हो जिसे आप कभी मिले नहीं
+  IMG_3598  136.00- 136.36  ASR: प्रप्राइब
+  IMG_3598  141.50- 143.74  ASR: एक ऐसे बैंक के तुरू जहां आप कभी तुरू जाहां आप कभी
+  IMG_3598  145.32- 147.86  ASR: एक ऐसे बैंक की तुरू जहां आप कभी गय भी नहीं
+  IMG_3598  152.02- 154.40  ASR: एक ऐसे बैंक के तुरू जहां आप कभी गये ही।
+  IMG_3598  168.82- 170.58  ASR: इसे कहते हैं आरेस एए और आप
+  IMG_3598  172.02- 173.80  ASR: इसे कहते आरेस ये येल्गोरादीम
+  IMG_3598  182.60- 183.04  ASR: बड़ बड़
+  IMG_3598  183.52- 186.74  ASR: पर आरे से ये अकिला ताला नहीं है, दूसरे ताला है लेप्टिक,
+  IMG_3598  188.22- 190.06  ASR: अब दो
+  IMG_3598  191.36- 191.64  ASR: प्रप्
+  IMG_3601    0.54-   1.16  ASR: प्रूप प्रूप प्रूप
+  IMG_3601   12.38-  17.46  ASR: एलिप्टिक कर्प क्रिप्टोग्राफी और ट्रस्ट मी इस पूरी कहानी की सबसे खुबसूरा चीजे यही हैं
+  IMG_3601   44.56-  46.28  ASR: इस गर पर एक सबसे
+  IMG_3601   46.76-  47.86  ASR: इसकर पर्जब
+  IMG_3601   49.72-  51.16  ASR: इस करपर सब्रेक
+  IMG_3601   53.44-  55.34  ASR: इस कर पर सब एक है
+  IMG_3601   55.46-  57.90  ASR: इस कर पर सब एक starting point माल लेते हैं
+  IMG_3601   58.02-  58.86  ASR: चलो यूस
+  IMG_3601   63.28-  67.16  ASR: इस कर पर सब एक स्टार्टिंग पॉइंट माल लेते हैं चलो उसे जाए
+  IMG_3601   73.48-  75.18  ASR: अब गेम देखो कितना सिंपल है।
+  IMG_3601   75.32-  76.72  ASR: अब जी को छुट।
+  IMG_3602    4.16-   5.36  ASR: अप जी को छूट।
+  IMG_3602   22.08-  22.60  ASR: अरे!
+  IMG_3602   26.56-  27.76  ASR: अब असली जादू देखो
+  IMG_3602   28.06-  31.58  ASR: आपने चुपके से कितनी जम मारी वो आपकी सिक्रेच चाबी है।
+  IMG_3602   31.76-  34.88  ASR: और आप आखिर में जिस point पर रुके वो
+  IMG_3602   36.58-  39.78  ASR: अब असली जादू देखो आपने चुपके से कितनी जम्स मा
+  IMG_3602   40.80-  41.44  ASR: अबस्किन
+  IMG_3602   41.68-  42.90  ASR: अब असली जादू देखो।
+  IMG_3602   50.02-  52.28  ASR: और आप आखिर में जिस point पर रुके।
+  IMG_3602   52.42-  53.10  ASR: वोका
+  IMG_3602   54.82-  55.30  ASR: प्रूप प्रूप प्
+  IMG_3602   67.56-  68.50  ASR: आदे इन मेजिए
+  IMG_3602   82.54-  83.26  ASR: तो आबा
+  IMG_3602   91.42-  92.86  ASR: कि कोई hacker की in math
+  IMG_3602   93.88-  94.16  ASR: प्रवादा
+  IMG_3602   94.50-  98.68  ASR: सब सिर्फ एक भरोसे पर ठीके है कि कोई हैकर इन मैट्स ट्रिक्स को सॉल जल
+  IMG_3602  101.74- 103.90  ASR: सब सिर्फ एक बरोसे पर ठीके हैं कि
+  IMG_3602  105.52- 108.86  ASR: सब सिर्फ एक बरोसे पर ठीके हैं कि कोई hacker in map
+  IMG_3602  108.98- 111.00  ASR: ट्रिक्स को जल्दी सॉल्व नहीं कर पाएगा।
+  IMG_3602  143.58- 145.44  ASR: प्यूंकि उससे पहले एक order प्यूंकि उससे पहले एक order प्यूंकि उससे पहले एक order प्य
+  IMG_3603   10.54-  13.20  ASR: वो आद सारा लॉक डेटा चुरा कर सेब कर रहे हैं
+  IMG_3603   20.84-  23.90  ASR: imagine करो अगर कुछ hackers या दुस्मन देश्क आ
+  IMG_3603   24.46-  25.40  ASR: यमाजिन करोग
+  IMG_3603   25.90-  28.02  ASR: imagine करो अगर कुछ hackers
+  IMG_3603   38.74-  40.48  ASR: आज उनके लिए वो सब कच्रा है
+  IMG_3603   40.76-  42.44  ASR: एक सब्द समझ नहीं आएगा
+  IMG_3603   55.60-  61.72  ASR: उन्हें हमारे स्पाइस के नाम वीपन के ब्लूप्रिंट्स और वो हर सिक्रेट मिल जाएगा जो दस सल बाद
+  IMG_3603   71.10-  73.34  ASR: यह कोई Hollywood यह कोई Hollywood यह को Hollywood
+  IMG_3603   73.48-  75.22  ASR: ये को Hollywood script नहीं है
+  IMG_3603   76.72-  78.36  ASR: ये को हॉल्यू डिस्क्रिप्ट नहीं है
+  IMG_3603   78.56-  80.46  ASR: 2nd 2026
+  IMG_3603   80.74-  84.24  ASR: दिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2 डिसम्बर 2
+  IMG_3603   84.74-  85.12  ASR: प्रूप्राइब
+  IMG_3603   91.82-  92.62  ASR: ये क्या है
+  IMG_3603   93.14-  98.72  ASR: ये को Hollywood स्क्रिप्ट नहीं है December 2nd 2026 को खुद NSA ने बोला कि adversaries जो
+  IMG_3603  103.52- 105.68  ASR: December 2nd, 2026 को खूख।
+  IMG_3603  105.92- 109.72  ASR: देसमबर 2nd 2026 को खुद NSEA ने बोला की एडवर्सरीज
+  IMG_3603  111.62- 117.34  ASR: December 2nd, 2026 कु खुद NSA ने बोला की adversaries आजी encrypted data collect कर ले
+  IMG_3603  119.92- 120.64  ASR: अगलम
+  IMG_3604   13.54-  15.08  ASR: हर्वेस न देक्रिप्त लेटर
+  IMG_3605    0.56-   0.84  ASR: प्रप्राप
+  IMG_3605    2.90-   4.18  ASR: 2015
+  IMG_3605    6.12-  10.76  ASR: 2015 में hackers ने अमेरिका के government system से 2.15 crore
+  IMG_3605   29.30-  32.64  ASR: और इंडिया में भी 2022 से 2022 तॉइटी त्वैटी त्वैटी त्वैटी तॉइटी तॉइटी तॉइटी तॉइटी तॉइटी तॉइटी तॉइटी तॉइटी तॉ
+  IMG_3605   38.64-  39.00  ASR: प्रवादा प्र
+  IMG_3605   41.26-  45.82  ASR: इसी डर के वज़ा से दुनिया भर की सरकारों ने धीरे धीरे एक और भी खत्रे
+  IMG_3605   46.52-  51.18  ASR: इसी डर के वज़ा से दुनिया भर की सरकारों ने धीरे धीरे एक और भी खतरनाक तालिप
+  IMG_3605   51.56-  51.92  ASR: पर त
+  IMG_3605   52.70-  54.68  ASR: इसी डर की वज़ा से दुनिया की बूद
+  IMG_3605   55.40-  56.04  ASR: एसी पूदा एसी पूदा एस
+  IMG_3605   61.96-  63.20  ASR: जिसे कहते हैं लेटिक्स
+  IMG_3605   69.72-  71.70  ASR: simple word में समझो, एक जाइंट्स,
+  IMG_3605   72.50-  73.62  ASR: सेंपल वनस भूद
+  IMG_3605   73.80-  76.12  ASR: Simple words में समझो, एक जैंच's points,
+  IMG_3605   76.88-  77.28  ASR: प्रप्राइब दो
+  IMG_3605   78.52-  81.60  ASR: जाइन पॉइंट्स का जाल इमेजन करो 3D में नहीं
+  IMG_3605   83.60-  84.74  ASR: संकार
+  IMG_3605   84.88-  85.92  ASR: संक्रो
+  IMG_3605   86.96-  88.20  ASR: शुम्कुरो डाय बेंसेला
+  IMG_3605   89.80-  91.34  ASR: एंदे सोब देप बन जा
+  IMG_3605   91.66-  93.34  ASR: वन दो शो दो देम जन्यूद जो
+  IMG_3605   93.60-  96.18  ASR: उजाल के अंदर एक छुपा हुआ है
+  IMG_3606    1.94-   4.96  ASR: Simple words में समझो, एक giant points का
+  IMG_3606    5.56-   8.42  ASR: एक जाइंट पॉइंट्स का जाल इमेजिन क्रो 3D में नहीं सा
+  IMG_3606   28.92-  29.76  ASR: यवादाता
+  IMG_3606   30.16-  36.60  ASR: तो दुनिया भर के बैंक्स और गॉवर्मेंट्स ने करोडों खर्च करके धीरे धीरे अपने पुराने ताले नए लैटीस तालोग के
+  IMG_3606   47.18-  47.86  ASR: तालूग
+  IMG_3606   56.80-  63.98  ASR: क्लॉड बनाने वाली AI कंपनी एंत्रॉपिक ने एक रिसर्च पेपर पब्लीज किया, जिसमें दिखा है कि उनके AI मोडल्स ने ऐसे थियोरेटिकल तरीको डूड
+  IMG_3606   64.68-  66.02  ASR: जिसमें दिखाया
+  IMG_3606   66.26-  66.64  ASR: प्रूप प्रू
+  IMG_3606   76.62-  78.00  ASR: अब एक honest fact
+  IMG_3606   78.84-  80.50  ASR: अब एक honest fact चेक करूँ
+  IMG_3606   80.96-  83.06  ASR: अब एक honest fact चिक जरूरी है
+  IMG_3606   83.56-  85.28  ASR: अब एक honest fact चेक जुरूरी है
+  IMG_3607    1.26-   1.66  ASR: प्रप्राप प्र
+  IMG_3607    2.70-   4.38  ASR: अबिक टेस्ट पर चिंजर
+  IMG_3607   12.12-  15.18  ASR: खुद एंत्रोपिक ने साफ लिखा कि रिसर्च से आज एक
+  IMG_3607   22.32-  24.10  ASR: पर उन्होंने इस सारा दे दिया कीए।
+  IMG_3607   24.62-  29.12  ASR: पर उन्होंने इसारा दे दिया कि ये नए structure lattice ताले भी बहुत लंबे
+  IMG_3607   29.96-  32.18  ASR: पर उन्होंने इसारा दे दिया कि ये नए
+  IMG_3607   40.24-  45.34  ASR: तो पूरी पिक्चर जोडो एक तरप hackers जो data जमा कर रहे हैं दूसरी तरप AI models हर्ज मैं
+  IMG_3607   45.80-  47.22  ASR: एक तरप हैकर जो
+  IMG_3607   49.18-  51.46  ASR: तो पूरी पिक्चर जोडो एक तरफ हैकर्स जो
+  IMG_3607   58.56-  60.44  ASR: दूसरी तरप AI models हर महिने,
+  IMG_3607   60.92-  61.98  ASR: और तेज हो रहे हैं।
+  IMG_3608    3.42-   4.22  ASR: अब दो
+  IMG_3608    5.92-   6.22  ASR: प्रप्र
+  IMG_3609    1.26-   5.40  ASR: यही वज़ा है कि जैसे ही वाल स्टीट खुला, साइबर सीकुरिटी ए स्टॉक फैट बाए
+  IMG_3609    8.34-  12.14  ASR: यही वज़ा है कि जैसे ही वाल स्ट्रीट कुला, साइबर सेकुरिटी, स्टॉक्स, फैट,
+  IMG_3609   21.54-  24.14  ASR: क्योंकि अगर दुनिया के हर एक bank हर एक
+  IMG_3610    0.00-   0.88  ASR: प्रप्राइब प्रप्राइब प्रप्रा
+  IMG_3610    1.94-   7.06  ASR: पहली बात अगर आप stock market में invest करते हो तो cyber security companies पर अगर आप
+  IMG_3610    8.56-  10.40  ASR: तो cyber security companies पर नच
+  IMG_3610   19.40-  22.42  ASR: दूसरी बात अगर आप IT या टेक सर्विस में हैं
+  IMG_3610   31.48-  34.16  ASR: 1999 में पुराने कंप्यूटर साल को सिर्ख जाना
+  IMG_3610   37.40-  40.90  ASR: 1999 में पुराने कंप्यूटर साल को सिर्फ 2 डिजिट्स
+  IMG_3610   44.08-  47.38  ASR: 1999 में पुराने कंप्यूटर साल को सिर्फ दो डिजिट्स
+  IMG_3610   47.52-  48.62  ASR: मेश एब करकार
+  IMG_3610   54.60-  55.38  ASR: किसी को नी
+  IMG_3610   55.84-  57.84  ASR: किसी को नहीं पता था नाइंडी नाइंडीन
+  IMG_3610   59.42-  63.02  ASR: किसी को नहीं पता था 99-00
+  IMG_3610   70.56-  72.56  ASR: बैंक्स और फ्लाइट्स क्राश होने कब।
+  IMG_3610   73.82-  75.04  ASR: बंक्स और फ्लाइट क्राप
+  IMG_3610   75.48-  77.66  ASR: बैंच और फ्लाइट क्रैस होने का डर था
+  IMG_3610   78.14-  80.68  ASR: करोडो लाइन्स का कोड लाइन बै लाइन ठीक करना
+  IMG_3610  105.70- 114.48  ASR: तो ये बहुत ध्यान से सुनना, इंदिया की साइबर एजनसी सर्ट इन ने इंदिया के बैंक्स, कमपनीज और सरकारी ओफिसेज को बोल दिया है कि अपने सिस्टम में लगे
+  IMG_3610  116.84- 118.82  ASR: इंदिया की साइबर एजनसी सर्टीन ने इन
+  IMG_3610  119.66- 121.70  ASR: इंडिया की साइबर एजनसी सर्टीन ने ने
+  IMG_3610  123.08- 125.88  ASR: इंडिया की साइबर एजनसी सर्टी ने इंडियन बैंक्स
+  IMG_3610  126.20- 126.48  ASR: प्यूद
+  IMG_3610  127.38- 129.90  ASR: इंडिया की साइबर एजेंसी सर्टी निब इंडिया बैए
+  IMG_3610  152.88- 153.80  ASR: और स्थे बताँ
+  IMG_3610  153.98- 157.04  ASR: इस देश के कुछ सबसे बड़े बैंक्स खूद खत्रे में है।
+  IMG_3610  158.14- 160.74  ASR: और सच बताओ, इस देज के कुछ सबसे बड़े बैंक,
+  IMG_3610  160.88- 161.70  ASR: कुदगी
+  IMG_3610  162.18- 163.04  ASR: तो जग गजसाद
+  IMG_3610  164.56- 165.02  ASR: प्लिए प्लिए
+  IMG_3611    3.20-   6.24  ASR: और सच बताओ, इस देश के कुछ सबसे बड़े बैंक्स की तुछ
+  IMG_3611    7.04-   8.54  ASR: और 7 बताँ इस देज के
+  IMG_3611   19.50-  21.36  ASR: तो टेक founders के लिए इन पुराने
+  IMG_3611   22.26-  24.82  ASR: तो टेक फाउंडर्स के लिए इन पुराने लॉक्स देखें
+  IMG_3611   31.88-  34.40  ASR: अमेरिका में स्टार्टप सिर्फ यही काम करने वाले वाले वाले वाले वाले वाले वाले वाले वाले वाले वाले वाले
+  IMG_3611   39.96-  42.38  ASR: मुझे लगता है आने वाले टाइम में क्रिप्टोग्राफिक तुर्ण
+  IMG_3611   48.22-  51.62  ASR: क्योंकि AI जितना तेज आगे बढ़ेगा दुनिया को उतने ही
+  IMG_3611   52.12-  55.92  ASR: क्योंकि AI जितना तेज आगे बढ़ेगा दुनिया को उतने ही मजबूत नए तालिक नग
+  IMG_3611   62.66-  65.24  ASR: और जैसा कहा जाता है जब दुनिया में बड़ा क्यों
+  IMG_3611   65.88-  66.72  ASR: और यसका
+  IMG_3611   71.78-  76.70  ASR: आम लोग उसे डरते हैं पर स्मार्ट इंवेस्टर और फॉंडर उसी के उस को अगले बड़े इंपायर की सीधी
+  IMG_3611   76.86-  77.38  ASR: बनाख
+  IMG_3611   79.16-  79.78  ASR: बरेन मा
+  IMG_3611   79.92-  81.34  ASR: पर smart investor और

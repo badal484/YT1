@@ -1,0 +1,94 @@
+## airport 24
+   27760 Woman walking slowly towards a terminal.
+   28000 Plane taking off at dusk.
+   4008 People walking down an airport corridor in fast motion.
+   23976 Checking in at the airport counter.
+   27988 Airplane taking off in the sun.
+   4642 Rolling corridor at an airport.
+   36351 Dusk from the boarding area of ​​an airport.
+   7023 Rear view of airplane landing.
+   27461 People walking around an airport.
+   7374 Airplane landing in illuminated airport tracks.
+   27989 Airplane taking off from an airport at sunrise.
+   27752 Baggage claim inside a modern airport.
+   23269 Angry passengers in the airplane boarding gates.
+   22433 Bags on an airport conveyor belt.
+   6933 Airplane lands and wheels make smoke.
+   6753 Cockpit view of pilot landing commercial plane.
+   6855 Big Airplane Landing in the afternoon.
+   4065 Flight getting ready for departure.
+   4007 Plane landing on the track in the airport.
+   24188 Removing personal belongings at the airport.
+   3298 Plane taking off on a runway, view from a window.
+   4083 Passenger plane preparing for takeoff.
+   4003 Staff preparing passenger plane for take-off.
+   4625 Empty airport luggage cart close up.
+## lounge 21
+   46393 Man turns on the lamp in the lounge to read a book.
+   46395 Man reads a book lying on the sofa in the lounge.
+   49406 Young woman lounging next to an indoor pool .
+   49009 Elderly woman sitting on a couch while drinking coffee in the morning.
+   48894 Man in a pink t-shirt resting on a chair outside.
+   46396 Couple watches movies on the computer sitting on a couch in the lounge.
+   46394 Man listens to an audio message while sitting in the lounge.
+   48893 Woman working on her laptop outside in the sun.
+   48697 Mother and daughter lounging on the couch looking at a tablet.
+   51462 Tourist beach with lounge chairs and umbrellas seen from the air.
+   36878 Woman in bikini sunbathing on a lounge chair.
+   3166 Young woman lying on inflatable pool lounge.
+   14521 Paradise beach with lounge chairs and umbrellas.
+   256 Beautiful Indian Model Posing.
+   311 Little girl laying on bed using a tablet with a pen.
+   3162 Businesswoman in glasses talking on mobile phone.
+   3167 Woman sunbathing in the swimming pool.
+   52487 Smiling girl using her tablet laying on bed.
+   52500 Aerial view of a young black woman wearing a bikini enjoys the refreshing water of the swi
+   52478 A young woman wearing a bikini is sunbathing over a vibrant orange floaty in the pool on a
+   43072 A young beautiful woman wearing a colorful bikini enjoys the shimmering sun on a orange fl
+## bill 24
+   18297 Man searching for a banknote in his wallet close up view.
+   18299 Person realizes that they no longer have money in his wallet.
+   21780 Using a card machine at the counter.
+   46984 Administration of expenses and incomes.
+   23524 Man separating money for different budgets.
+   23075 Couple worrying about the bills.
+   18296 Man counting a wad of bills seen very closely.
+   18302 Person counting money.
+   18305 Banknotes falling on a dark background.
+   18304 Hands flipping through a wad of dollars seen very close.
+   18261 Fast sequence of detailed photos of banknote parts.
+   18247 Hands of people during a money transaction.
+   18249 100 dollar bills on a rotating surface.
+   18303 Tower of 100 dollars being burned with a flame.
+   5024 One dollar bill in detail.
+   46980 Close up to a counting money machine.
+   18262 Surface while 100 dollar bills fall messily.
+   47517 A bunch of dollar bills background.
+   5023 Different banknotes a close up of money.
+   47015 Hands counting euro bills .
+   18301 100 dollar bill seen in great detail.
+   18259 Detailed shot of pictures for a dollar bill.
+   46972 Coins inside a crystal piggy.
+   18248 Scrambled American coins and bills seen very close.
+## calculator 21
+   47416 Accountant using a calculator to calculate expenses .
+   47415 Accountant working at her desk with a calculator .
+   47007 Calculating expenses and profit.
+   34126 Solving accounts in a notebook with a calculator.
+   34125 Person doing calculations with a calculator.
+   46505 Woman completing paperwork with a calculator.
+   50133 A young man wearing a hoodie studying at night in the library with a calculator.
+   50129 Vintage Adding Machine Typing.
+   46977 Teacher helping a student with directions to use the calculator.
+   47014 Documents with magnifying glass on a desk.
+   47017 Woman Typing on Antique Adding Machine.
+   47627 A lot of coins falling in slow motion.
+   47015 Man at home tallies receipts for his tax refund.
+   50130 Hands counting euro bills .
+   47732 A teacher helping a young student overcome a mathematical problem with guidance to use a c
+   46994 Documents with magnifying glass on a table.
+   47013 Calculating expenses of the month .
+   49131 Slow motion of falling coins.
+   48537 Young woman calculating taxes.
+   38490 Man counting money on a old calculator.
+   49134 Reviewing graphs with a calculator.

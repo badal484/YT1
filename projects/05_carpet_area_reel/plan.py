@@ -1,0 +1,9 @@
+BP={
+'h1':[(36087,0.5,None,None)],'h2':[(34125,0.5,None,None)],'h3':[(None,0,None,None)],
+'c1':[(32529,0.5,None,None)],'c2':[(22276,0.5,None,None),(9686,0.5,'Super',None)],'c3':[(3110,0.5,None,None),(3112,0.5,'bed',None)],
+'s1':[(6021,0.5,None,None)],'s2':[(3112,0.5,None,None)],'s3':[(35827,0.5,None,None)],
+'s4':[(34613,0.5,None,None),(12854,0.5,'lift',None),(3093,0.5,'stairs',None),(48501,0.5,'lobby',None)],
+'s5':[(12946,0.5,None,None)],'s6':[(47416,0.5,None,None)],'s7':[(3110,4.0,None,None)],'s8':[(34126,0.5,None,None)],
+'s11':[(32529,0.5,None,None)],'r1':[(6518,0.5,None,None)],'r2':[(28362,0.5,None,None)],'r3':[(17050,0.5,None,None),(12946,3.0,'koi',None)],
+'e1':[(40735,0.5,None,None),(46505,0.5,'GST',None),(9686,3.0,'aasani',None)],'e2':[(12877,0.5,None,None)],'e3':[(15064,0.5,None,None)],'#END':[(None,0,None,None)],
+}

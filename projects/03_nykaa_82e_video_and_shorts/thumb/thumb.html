@@ -1,0 +1,49 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}body{overflow:hidden;background:#000}
+#c{position:relative;overflow:hidden;background:radial-gradient(ellipse at 65% 45%,#3a1430 0%,#140810 55%,#050305 100%)}
+.a{position:absolute}.anton{font-family:Anton;text-transform:uppercase;line-height:.95}
+.cut{position:absolute;filter:drop-shadow(0 14px 30px rgba(0,0,0,.85));-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent 100%)}
+.st{position:absolute;font-family:Marker;color:#ff3b3b}
+.pol{position:absolute;background:#fbfaf6;padding:12px 12px 46px;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.pol img{display:block;width:100%}
+.grain{position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");mix-blend-mode:overlay}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
+.box{display:inline-block;background:#ffd21f;color:#000;padding:8px 22px 2px;transform:rotate(-2deg)}
+</style></head><body><div id="c"></div><script>
+const m=location.hash.slice(1);const c=document.getElementById('c');
+const A='../assets/';const D=A+'deepika_cannes_cut.png',K=A+'katrina_bharat_cut.png';
+function h(css,html='',cls='a'){const e=document.createElement('div');e.className=cls;e.style.cssText=css;e.innerHTML=html;c.appendChild(e);return e}
+function im(src,css,cls='cut'){const e=document.createElement('img');e.src=src;e.className=cls;e.style.cssText=css;c.appendChild(e);return e}
+if(m==='long'){c.style.cssText+=';width:1280px;height:720px';
+ im(D,'left:-30px;top:40px;width:560px');
+ h('left:520px;top:60px;width:740px','<img src="../logos_dl/commons_Nykaa_New_Logo.svg" style="height:70px;width:210px;vertical-align:-14px;filter:drop-shadow(0 0 2px #fff)"> <span class="anton" style="font-size:56px;color:#fff;letter-spacing:1px">NE</span><br><span class="anton" style="font-size:150px;color:#ffd21f">KYUN</span> <span class="anton" style="font-size:150px;color:#fff">KHARIDA?</span>');
+ h('left:530px;top:428px','<div class="anton" style="font-size:44px;color:#fff;opacity:.85">TURNOVER</div><div class="anton" style="font-size:84px;color:#fff;white-space:nowrap">₹23.7 CR <span style="color:#ff3b3b">→ ₹5.7 CR</span></div>');
+ h('left:960px;top:540px;font-size:110px;transform:rotate(-10deg)','-76%','st');
+ h('left:40px;top:28px','<span class="anton box" style="font-size:40px">82°E</span>');
+}else{c.style.cssText+=';width:1080px;height:1920px';
+ if(m==='s1'){
+  const p1=h('left:60px;top:780px;width:430px;transform:rotate(-7deg)','<img src="'+A+'rihanna_sq.jpg">','pol');
+  const p2=h('left:590px;top:820px;width:430px;transform:rotate(6deg)','<img src="'+A+'hailey_sq.jpg">','pol');
+  im(D,'left:180px;top:980px;width:760px');
+  h('left:0;right:0;top:200px;text-align:center','<div class="anton" style="font-size:150px;color:#fff">CELEBRITY</div><div class="anton" style="font-size:110px;color:#fff">= FREE</div><div class="anton box" style="font-size:150px;margin-top:14px">MARKETING?</div>');
+  h('left:40px;top:1620px;font-size:86px;transform:rotate(-8deg);white-space:nowrap;background:#000;padding:6px 20px','INDIA MEIN NAHI!','st');
+ }else if(m==='s2'){
+  im(D,'left:140px;top:820px;width:940px');
+  h('left:60px;top:200px','<div class="anton" style="font-size:90px;color:#fff">FUNDING</div><div class="anton" style="font-size:230px;color:#2fe08a">₹52 CR</div><div class="anton" style="font-size:90px;color:#fff;margin-top:20px">4 SAAL BAAD</div><div class="anton" style="font-size:230px;color:#ff3b3b">₹5.67 CR</div>');
+  h('left:60px;top:1160px;font-size:90px;transform:rotate(-8deg)','kya hua?','st').style.color='#ffd21f';
+ }else{
+  const L=h('left:0;top:0;width:540px;height:1920px;background:linear-gradient(#0d3a22,#03120a);overflow:hidden','');
+  const R=h('left:540px;top:0;width:540px;height:1920px;background:linear-gradient(#3a0d12,#120305);overflow:hidden','');
+  im(K,'left:-260px;top:620px;width:900px');im(D,'left:430px;top:640px;width:860px');
+  h('left:532px;top:0;width:16px;height:1920px;background:#ffd21f','');
+  h('left:0;width:540px;top:220px;text-align:center','<div class="anton" style="font-size:96px;color:#ffd21f">KAY BEAUTY</div><div class="anton" style="font-size:150px;color:#2fe08a">₹350CR</div>');
+  h('left:540px;width:540px;top:220px;text-align:center','<div class="anton" style="font-size:96px;color:#fff">82°E</div><div class="anton" style="font-size:150px;color:#ff3b3b">₹5.67CR</div>');
+  h('left:430px;top:470px;width:220px;height:220px;border-radius:50%;background:#ffd21f;text-align:center;line-height:236px;box-shadow:0 0 0 10px #000','<span class="anton" style="font-size:120px;color:#000">VS</span>');
+  h('left:0;right:0;bottom:120px;text-align:center','<span class="anton box" style="font-size:110px">SAME FAME. ALAG FATE.</span>').querySelector('span').style.fontSize='92px';
+ }}
+h('','', 'grain');h('','','vig');
+</script></body></html>

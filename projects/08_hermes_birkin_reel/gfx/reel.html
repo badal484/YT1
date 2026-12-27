@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+@font-face{font-family:Hand;font-weight:700;src:url(node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2)}
+@font-face{font-family:Marker;src:url(node_modules/@fontsource/permanent-marker/files/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Serif;font-weight:900;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-900-italic.woff2)}
+@font-face{font-family:Serif;font-weight:700;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Serif;font-weight:700;font-style:italic;src:url(node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(node_modules/@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden;background:#08070b}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1a1722 0%,#0b0a0f 60%,#050407 100%)}
+#bgglow{position:absolute;width:70%;height:70%;left:15%;top:10%;border-radius:50%;filter:blur(160px);opacity:.28}
+#brl{position:absolute;inset:-3%;}
+#br{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.88) brightness(.92)}
+#grade{position:absolute;inset:0;background:linear-gradient(160deg,rgba(0,90,110,.55),rgba(0,0,0,0) 45%,rgba(255,140,50,.45));mix-blend-mode:soft-light;opacity:.7}
+#dim{position:absolute;inset:0;background:#05040a}
+#gfx{position:absolute;inset:0}
+.scene{position:absolute;inset:0}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+.anton{font-family:Anton;text-transform:uppercase;line-height:1;letter-spacing:.5px}
+.mont{font-family:Mont;font-weight:900}
+.inter{font-family:Inter;font-weight:700}
+.hand{font-family:Hand;font-weight:700;line-height:1}
+.marker{font-family:Marker;line-height:1.05}
+.serif{font-family:Serif;font-weight:900;line-height:1.05}
+.mono{font-family:Mono;font-weight:700}
+.ico svg{width:100%;height:100%;display:block}
+.sh{text-shadow:0 4px 24px rgba(0,0,0,.85),0 2px 4px rgba(0,0,0,.6)}
+.paper{position:absolute;background-color:#efe9dc;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .18 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),linear-gradient(170deg,rgba(255,255,255,.35),rgba(0,0,0,.06));box-shadow:0 30px 70px rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.35);color:#1d1b18}
+.chip{display:inline-block;padding:.35em .8em .3em;border-radius:.35em;font-family:Inter;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.tape{position:absolute;width:150px;height:44px;background:rgba(240,230,200,.62);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pol{position:absolute;background:#fbfaf6;padding:16px 16px 0;box-shadow:0 25px 60px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.4)}
+.pol img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.05) saturate(.9) sepia(.08)}
+.pol .cap{font-family:Hand;font-weight:700;color:#222;text-align:center;padding:10px 0 14px;line-height:1}
+.sticky{position:absolute;background:linear-gradient(160deg,#ffe866,#f7d42c);box-shadow:0 22px 40px rgba(0,0,0,.5),inset 0 -12px 20px rgba(0,0,0,.06);color:#1a1a1a;font-family:Marker;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05}
+.stamp{position:absolute;font-family:Anton;text-transform:uppercase;letter-spacing:3px;padding:10px 26px 4px;border:8px solid;border-radius:12px;line-height:1;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.08' numOctaves='3'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1 1 0 1 1'/></feComponentTransfer></filter><rect width='200' height='200' filter='url(%23n)' fill='black'/></svg>");white-space:nowrap}
+.cut{position:absolute;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%)}
+#bars{position:absolute;inset:0;pointer-events:none}
+#barT,#barB{position:absolute;left:0;right:0;background:#000;height:0}
+#barT{top:0}#barB{bottom:0}
+#leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(0,0,0,.62) 100%)}
+#grain{position:absolute;left:-100px;top:-100px;opacity:.07;mix-blend-mode:overlay}
+#flick{position:absolute;inset:0;background:#000;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#caps{position:absolute;left:0;right:0;text-align:center}
+.capL{bottom:58px;font-family:Inter;font-weight:700;font-size:42px;color:#fff;letter-spacing:.2px;text-shadow:0 2px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.8)}
+.capL span{background:rgba(0,0,0,.38);padding:4px 16px 6px;border-radius:8px;-webkit-box-decoration-break:clone}
+.capP{top:1390px;padding:0 60px;font-family:Mont;font-weight:900;font-size:76px;line-height:1.12;color:#fff;text-transform:uppercase;text-shadow:0 6px 0 rgba(0,0,0,.65),0 0 30px rgba(0,0,0,.85);-webkit-text-stroke:3px rgba(0,0,0,.45);paint-order:stroke fill}
+.capP span{display:inline-block;margin:0 14px}
+#hook{position:absolute;left:0;right:0;top:120px;text-align:center}
+</style></head>
+<body><div id="stage">
+ <div id="world">
+  <div id="bg"><div id="bgglow"></div></div>
+  <div id="brl"><img id="br"></div>
+  <div id="grade"></div>
+  <div id="dim"></div>
+  <div id="gfx"></div>
+ </div>
+ <div id="leak"></div>
+ <div id="vig"></div>
+ <div id="bars"><div id="barT"></div><div id="barB"></div></div>
+ <div id="caps"></div>
+ <div id="hook"></div>
+ <canvas id="grain"></canvas>
+ <div id="flick"></div>
+ <div id="flash"></div>
+</div>
+<script>
+const CFG={"W":1080,"H":1920,"O":"P","name":"reel","hook":"HERMÈS <span style=\"color:#ff3b3b\">AMEER CUSTOMERS KO MANA</span> KARTA HAI","hookDur":3.4};const LOGOS={};const ICONS={"factory":"<svg\n  class=\"lucide lucide-factory\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 16h.01\" />\n  <path d=\"M16 16h.01\" />\n  <path d=\"M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z\" />\n  <path d=\"M8 16h.01\" />\n</svg>","package":"<svg\n  class=\"lucide lucide-package\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\" />\n  <path d=\"M12 22V12\" />\n  <polyline points=\"3.29 7 12 12 20.71 7\" />\n  <path d=\"m7.5 4.27 9 5.15\" />\n</svg>","gavel":"<svg\n  class=\"lucide lucide-gavel\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m14 13-8.381 8.38a1 1 0 0 1-3.001-3l8.384-8.381\" />\n  <path d=\"m16 16 6-6\" />\n  <path d=\"m21.5 10.5-8-8\" />\n  <path d=\"m8 8 6-6\" />\n  <path d=\"m8.5 7.5 8 8\" />\n</svg>","scale":"<svg\n  class=\"lucide lucide-scale\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3v18\" />\n  <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" />\n  <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" />\n  <path d=\"M7 21h10\" />\n</svg>","watch":"<svg\n  class=\"lucide lucide-watch\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 10v2.2l1.6 1\" />\n  <path d=\"m16.13 7.66-.81-4.05a2 2 0 0 0-2-1.61h-2.68a2 2 0 0 0-2 1.61l-.78 4.05\" />\n  <path d=\"m7.88 16.36.8 4a2 2 0 0 0 2 1.61h2.72a2 2 0 0 0 2-1.61l.81-4.05\" />\n  <circle cx=\"12\" cy=\"12\" r=\"6\" />\n</svg>","footprints":"<svg\n  class=\"lucide lucide-footprints\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" />\n  <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" />\n  <path d=\"M16 17h4\" />\n  <path d=\"M4 13h4\" />\n</svg>","utensils":"<svg\n  class=\"lucide lucide-utensils\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" />\n  <path d=\"M7 2v20\" />\n  <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\" />\n</svg>","ribbon":"<svg\n  class=\"lucide lucide-ribbon\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22\" />\n  <path d=\"m12 18 2.57-3.5\" />\n  <path d=\"M6.243 9.016a7 7 0 0 1 11.507-.009\" />\n  <path d=\"M9.35 14.53 12 11.22\" />\n  <path d=\"M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z\" />\n</svg>","ticket":"<svg\n  class=\"lucide lucide-ticket\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" />\n  <path d=\"M13 5v2\" />\n  <path d=\"M13 17v2\" />\n  <path d=\"M13 11v2\" />\n</svg>","lock":"<svg\n  class=\"lucide lucide-lock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />\n</svg>","lock-open":"<svg\n  class=\"lucide lucide-lock-open\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 9.9-1\" />\n</svg>","crown":"<svg\n  class=\"lucide lucide-crown\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" />\n  <path d=\"M5 21h14\" />\n</svg>","scissors":"<svg\n  class=\"lucide lucide-scissors\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"6\" cy=\"6\" r=\"3\" />\n  <path d=\"M8.12 8.12 12 12\" />\n  <path d=\"M20 4 8.12 15.88\" />\n  <circle cx=\"6\" cy=\"18\" r=\"3\" />\n  <path d=\"M14.8 14.8 20 20\" />\n</svg>","hand":"<svg\n  class=\"lucide lucide-hand\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2\" />\n  <path d=\"M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2\" />\n  <path d=\"M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8\" />\n  <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />\n</svg>","users":"<svg\n  class=\"lucide lucide-users\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" />\n  <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n</svg>","user-x":"<svg\n  class=\"lucide lucide-user-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"9\" cy=\"7\" r=\"4\" />\n  <line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" />\n  <line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" />\n</svg>","user":"<svg\n  class=\"lucide lucide-user\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" />\n</svg>","trending-up":"<svg\n  class=\"lucide lucide-trending-up\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 7h6v6\" />\n  <path d=\"m22 7-8.5 8.5-5-5L2 17\" />\n</svg>","trending-down":"<svg\n  class=\"lucide lucide-trending-down\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 17h6v-6\" />\n  <path d=\"m22 17-8.5-8.5-5 5L2 7\" />\n</svg>","circle-x":"<svg\n  class=\"lucide lucide-circle-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m15 9-6 6\" />\n  <path d=\"m9 9 6 6\" />\n</svg>","badge-check":"<svg\n  class=\"lucide lucide-badge-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>","sparkles":"<svg\n  class=\"lucide lucide-sparkles\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" />\n  <path d=\"M20 2v4\" />\n  <path d=\"M22 4h-4\" />\n  <circle cx=\"4\" cy=\"20\" r=\"2\" />\n</svg>","clock":"<svg\n  class=\"lucide lucide-clock\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6l4 2\" />\n</svg>","flame":"<svg\n  class=\"lucide lucide-flame\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" />\n</svg>","tag":"<svg\n  class=\"lucide lucide-tag\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" />\n  <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />\n</svg>","percent":"<svg\n  class=\"lucide lucide-percent\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\" />\n  <circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\" />\n  <circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\" />\n</svg>","shirt":"<svg\n  class=\"lucide lucide-shirt\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23\" />\n</svg>","gem":"<svg\n  class=\"lucide lucide-gem\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" />\n  <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" />\n  <path d=\"M2 9h20\" />\n</svg>","banknote":"<svg\n  class=\"lucide lucide-banknote\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <path d=\"M6 12h.01M18 12h.01\" />\n</svg>","shopping-bag":"<svg\n  class=\"lucide lucide-shopping-bag\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M16 10a4 4 0 0 1-8 0\" />\n  <path d=\"M3.103 6.034h17.794\" />\n  <path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\" />\n</svg>","map-pin":"<svg\n  class=\"lucide lucide-map-pin\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />\n</svg>","hourglass":"<svg\n  class=\"lucide lucide-hourglass\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M5 22h14\" />\n  <path d=\"M5 2h14\" />\n  <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" />\n  <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />\n</svg>","ban":"<svg\n  class=\"lucide lucide-ban\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" />\n</svg>","check":"<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>","x":"<svg\n  class=\"lucide lucide-x\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />\n</svg>","star":"<svg\n  class=\"lucide lucide-star\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" />\n</svg>","store":"<svg\n  class=\"lucide lucide-store\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\" />\n  <path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\" />\n  <path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\" />\n</svg>"};const TL={
+"duration": 91.286,
+"segs": [
+{
+"id": "h1",
+"start": 0.038,
+"end": 2.914,
+"text": "Agar aapke haath mein ₹12 lakh cash hai aur aap"
+},
+{
+"id": "h2",
+"start": 3.086,
+"end": 4.305,
+"text": "Hermès ke store mein jaakar"
+},
+{
+"id": "h3",
+"start": 4.476,
+"end": 6.571,
+"text": "Birkin bag maango —"
+},
+{
+"id": "h4",
+"start": 6.819,
+"end": 8.457,
+"text": "toh wo aapko bechne se mana kar denge."
+},
+{
+"id": "h5",
+"start": 9.019,
+"end": 12.4,
+"text": "Duniya ka akela business jo ameer customers ko bhagata hai — par kyun?"
+},
+{
+"id": "c1",
+"start": 13.057,
+"end": 15.324,
+"text": "Normal economics kehta hai: jab demand zyada ho,"
+},
+{
+"id": "c2",
+"start": 15.552,
+"end": 17.181,
+"text": "toh zyada product banao aur becho."
+},
+{
+"id": "c3",
+"start": 17.695,
+"end": 18.895,
+"text": "Hermès bilkul ulta karta hai —"
+},
+{
+"id": "c4",
+"start": 19.124,
+"end": 22.695,
+"text": "aur isi wajah se uska operating profit margin 42.1% hai —"
+},
+{
+"id": "c5",
+"start": 22.905,
+"end": 24.59,
+"text": "Apple aur Louis Vuitton dono se zyada!"
+},
+{
+"id": "s1",
+"start": 25.2,
+"end": 27.371,
+"text": "Dekho unka reverse sales funnel kaise kaam karta hai."
+},
+{
+"id": "s2",
+"start": 27.838,
+"end": 29.743,
+"text": "Ek Birkin bag France mein"
+},
+{
+"id": "s3",
+"start": 29.933,
+"end": 33.657,
+"text": "ek single artisan 18 se 25 ghante mein haath se silta hai."
+},
+{
+"id": "s4",
+"start": 34.124,
+"end": 36.048,
+"text": "Supply jaan-boojh kar bahut kam rakhi jaati hai."
+},
+{
+"id": "s5",
+"start": 36.562,
+"end": 39.495,
+"text": "Retail mein ye bag lagbhag ₹9 se ₹11 lakh ka aata hai —"
+},
+{
+"id": "s6",
+"start": 39.724,
+"end": 40.705,
+"text": "par resale market mein"
+},
+{
+"id": "s7",
+"start": 40.895,
+"end": 42.333,
+"text": "turant ₹20 lakh+ mein bikta hai!"
+},
+{
+"id": "s8",
+"start": 42.895,
+"end": 44.857,
+"text": "Matlab Birkin kharidna lottery jeetne jaisa hai!"
+},
+{
+"id": "s9",
+"start": 45.419,
+"end": 47.914,
+"text": "Par store mein Birkin ka \"offer\" paane ke liye customers"
+},
+{
+"id": "s10",
+"start": 48.105,
+"end": 49.933,
+"text": "pehle mahino tak ₹10 se ₹15 lakh ke"
+},
+{
+"id": "s11",
+"start": 50.105,
+"end": 53.59,
+"text": "Hermès scarves, joote, ghadiyan aur plates kharidte hain —"
+},
+{
+"id": "s12",
+"start": 53.819,
+"end": 55.962,
+"text": "taaki sales associate unhe \"loyal client\" maane!"
+},
+{
+"id": "r1",
+"start": 56.619,
+"end": 59.124,
+"text": "Result dekho: FY23 mein Hermès ki"
+},
+{
+"id": "r2",
+"start": 59.314,
+"end": 60.657,
+"text": "€13.4 billion sales"
+},
+{
+"id": "r3",
+"start": 60.829,
+"end": 64.8,
+"text": "mein se 59% paisa leather bags se nahi, balki unhi side products se aaya —"
+},
+{
+"id": "r4",
+"start": 65.029,
+"end": 68.21,
+"text": "wo bhi 0% discount aur lagbhag 4% marketing spend par!"
+},
+{
+"id": "r5",
+"start": 68.819,
+"end": 71.552,
+"text": "March 2024 mein America mein is practice par"
+},
+{
+"id": "r6",
+"start": 71.762,
+"end": 73.667,
+"text": "ek antitrust lawsuit bhi file hua —"
+},
+{
+"id": "r7",
+"start": 73.876,
+"end": 75.533,
+"text": "jise Hermès ne strictly deny kiya."
+},
+{
+"id": "e1",
+"start": 76.238,
+"end": 79.571,
+"text": "Aaj har doosra brand \"50% Off\" lagakar customer ke peeche bhaag raha hai."
+},
+{
+"id": "e2",
+"start": 80.371,
+"end": 81.324,
+"text": "Hermès ne prove kiya —"
+},
+{
+"id": "e3",
+"start": 81.6,
+"end": 88.619,
+"text": "jab aapki brand positioning aur scarcity asli ho, toh aap customers ko chase nahi karte; customers aapse kharidne ki permission maangte hain."
+},
+{
+"id": "#END",
+"start": 89.0,
+"end": 91.286,
+"silent": true
+}
+],
+"words": [
+{
+"w": "Agar",
+"s": 0.038,
+"e": 0.319,
+"seg": "h1"
+},
+{
+"w": "aapke",
+"s": 0.319,
+"e": 0.67,
+"seg": "h1"
+},
+{
+"w": "haath",
+"s": 0.67,
+"e": 1.02,
+"seg": "h1"
+},
+{
+"w": "mein",
+"s": 1.02,
+"e": 1.301,
+"seg": "h1"
+},
+{
+"w": "₹12",
+"s": 1.301,
+"e": 1.722,
+"seg": "h1"
+},
+{
+"w": "lakh",
+"s": 1.722,
+"e": 2.002,
+"seg": "h1"
+},
+{
+"w": "cash",
+"s": 2.002,
+"e": 2.283,
+"seg": "h1"
+},
+{
+"w": "hai",
+"s": 2.283,
+"e": 2.493,
+"seg": "h1"
+},
+{
+"w": "aur",
+"s": 2.493,
+"e": 2.704,
+"seg": "h1"
+},
+{
+"w": "aap",
+"s": 2.704,
+"e": 2.914,
+"seg": "h1"
+},
+{
+"w": "Hermès",
+"s": 3.086,
+"e": 3.404,
+"seg": "h2"
+},
+{
+"w": "ke",
+"s": 3.404,
+"e": 3.51,
+"seg": "h2"
+},
+{
+"w": "store",
+"s": 3.51,
+"e": 3.774,
+"seg": "h2"
+},
+{
+"w": "mein",
+"s": 3.774,
+"e": 3.987,
+"seg": "h2"
+},
+{
+"w": "jaakar",
+"s": 3.987,
+"e": 4.305,
+"seg": "h2"
+},
+{
+"w": "Birkin",
+"s": 4.476,
+"e": 5.215,
+"seg": "h3"
+},
+{
+"w": "bag",
+"s": 5.215,
+"e": 5.586,
+"seg": "h3"
+},
+{
+"w": "maango",
+"s": 5.586,
+"e": 6.325,
+"seg": "h3"
+},
+{
+"w": "—",
+"s": 6.325,
+"e": 6.571,
+"seg": "h3"
+},
+{
+"w": "toh",
+"s": 6.819,
+"e": 6.983,
+"seg": "h4"
+},
+{
+"w": "wo",
+"s": 6.983,
+"e": 7.092,
+"seg": "h4"
+},
+{
+"w": "aapko",
+"s": 7.092,
+"e": 7.365,
+"seg": "h4"
+},
+{
+"w": "bechne",
+"s": 7.365,
+"e": 7.692,
+"seg": "h4"
+},
+{
+"w": "se",
+"s": 7.692,
+"e": 7.802,
+"seg": "h4"
+},
+{
+"w": "mana",
+"s": 7.802,
+"e": 8.02,
+"seg": "h4"
+},
+{
+"w": "kar",
+"s": 8.02,
+"e": 8.184,
+"seg": "h4"
+},
+{
+"w": "denge.",
+"s": 8.184,
+"e": 8.457,
+"seg": "h4"
+},
+{
+"w": "Duniya",
+"s": 9.019,
+"e": 9.369,
+"seg": "h5"
+},
+{
+"w": "ka",
+"s": 9.369,
+"e": 9.486,
+"seg": "h5"
+},
+{
+"w": "akela",
+"s": 9.486,
+"e": 9.777,
+"seg": "h5"
+},
+{
+"w": "business",
+"s": 9.777,
+"e": 10.243,
+"seg": "h5"
+},
+{
+"w": "jo",
+"s": 10.243,
+"e": 10.36,
+"seg": "h5"
+},
+{
+"w": "ameer",
+"s": 10.36,
+"e": 10.651,
+"seg": "h5"
+},
+{
+"w": "customers",
+"s": 10.651,
+"e": 11.176,
+"seg": "h5"
+},
+{
+"w": "ko",
+"s": 11.176,
+"e": 11.292,
+"seg": "h5"
+},
+{
+"w": "bhagata",
+"s": 11.292,
+"e": 11.7,
+"seg": "h5"
+},
+{
+"w": "hai",
+"s": 11.7,
+"e": 11.875,
+"seg": "h5"
+},
+{
+"w": "—",
+"s": 11.875,
+"e": 11.992,
+"seg": "h5"
+},
+{
+"w": "par",
+"s": 11.992,
+"e": 12.167,
+"seg": "h5"
+},
+{
+"w": "kyun?",
+"s": 12.167,
+"e": 12.4,
+"seg": "h5"
+},
+{
+"w": "Normal",
+"s": 13.057,
+"e": 13.406,
+"seg": "c1"
+},
+{
+"w": "economics",
+"s": 13.406,
+"e": 13.929,
+"seg": "c1"
+},
+{
+"w": "kehta",
+"s": 13.929,
+"e": 14.219,
+"seg": "c1"
+},
+{
+"w": "hai:",
+"s": 14.219,
+"e": 14.394,
+"seg": "c1"
+},
+{
+"w": "jab",
+"s": 14.394,
+"e": 14.569,
+"seg": "c1"
+},
+{
+"w": "demand",
+"s": 14.569,
+"e": 14.917,
+"seg": "c1"
+},
+{
+"w": "zyada",
+"s": 14.917,
+"e": 15.208,
+"seg": "c1"
+},
+{
+"w": "ho,",
+"s": 15.208,
+"e": 15.324,
+"seg": "c1"
+},
+{
+"w": "toh",
+"s": 15.552,
+"e": 15.727,
+"seg": "c2"
+},
+{
+"w": "zyada",
+"s": 15.727,
+"e": 16.018,
+"seg": "c2"
+},
+{
+"w": "product",
+"s": 16.018,
+"e": 16.425,
+"seg": "c2"
+},
+{
+"w": "banao",
+"s": 16.425,
+"e": 16.715,
+"seg": "c2"
+},
+{
+"w": "aur",
+"s": 16.715,
+"e": 16.89,
+"seg": "c2"
+},
+{
+"w": "becho.",
+"s": 16.89,
+"e": 17.181,
+"seg": "c2"
+},
+{
+"w": "Hermès",
+"s": 17.695,
+"e": 17.972,
+"seg": "c3"
+},
+{
+"w": "bilkul",
+"s": 17.972,
+"e": 18.25,
+"seg": "c3"
+},
+{
+"w": "ulta",
+"s": 18.25,
+"e": 18.433,
+"seg": "c3"
+},
+{
+"w": "karta",
+"s": 18.433,
+"e": 18.665,
+"seg": "c3"
+},
+{
+"w": "hai",
+"s": 18.665,
+"e": 18.803,
+"seg": "c3"
+},
+{
+"w": "—",
+"s": 18.803,
+"e": 18.895,
+"seg": "c3"
+},
+{
+"w": "aur",
+"s": 19.124,
+"e": 19.338,
+"seg": "c4"
+},
+{
+"w": "isi",
+"s": 19.338,
+"e": 19.552,
+"seg": "c4"
+},
+{
+"w": "wajah",
+"s": 19.552,
+"e": 19.91,
+"seg": "c4"
+},
+{
+"w": "se",
+"s": 19.91,
+"e": 20.052,
+"seg": "c4"
+},
+{
+"w": "uska",
+"s": 20.052,
+"e": 20.338,
+"seg": "c4"
+},
+{
+"w": "operating",
+"s": 20.338,
+"e": 20.981,
+"seg": "c4"
+},
+{
+"w": "profit",
+"s": 20.981,
+"e": 21.41,
+"seg": "c4"
+},
+{
+"w": "margin",
+"s": 21.41,
+"e": 21.838,
+"seg": "c4"
+},
+{
+"w": "42.1%",
+"s": 21.838,
+"e": 22.338,
+"seg": "c4"
+},
+{
+"w": "hai",
+"s": 22.338,
+"e": 22.552,
+"seg": "c4"
+},
+{
+"w": "—",
+"s": 22.552,
+"e": 22.695,
+"seg": "c4"
+},
+{
+"w": "Apple",
+"s": 22.905,
+"e": 23.176,
+"seg": "c5"
+},
+{
+"w": "aur",
+"s": 23.176,
+"e": 23.34,
+"seg": "c5"
+},
+{
+"w": "Louis",
+"s": 23.34,
+"e": 23.611,
+"seg": "c5"
+},
+{
+"w": "Vuitton",
+"s": 23.611,
+"e": 23.992,
+"seg": "c5"
+},
+{
+"w": "dono",
+"s": 23.992,
+"e": 24.21,
+"seg": "c5"
+},
+{
+"w": "se",
+"s": 24.21,
+"e": 24.318,
+"seg": "c5"
+},
+{
+"w": "zyada!",
+"s": 24.318,
+"e": 24.59,
+"seg": "c5"
+},
+{
+"w": "Dekho",
+"s": 25.2,
+"e": 25.447,
+"seg": "s1"
+},
+{
+"w": "unka",
+"s": 25.447,
+"e": 25.644,
+"seg": "s1"
+},
+{
+"w": "reverse",
+"s": 25.644,
+"e": 25.99,
+"seg": "s1"
+},
+{
+"w": "sales",
+"s": 25.99,
+"e": 26.236,
+"seg": "s1"
+},
+{
+"w": "funnel",
+"s": 26.236,
+"e": 26.532,
+"seg": "s1"
+},
+{
+"w": "kaise",
+"s": 26.532,
+"e": 26.779,
+"seg": "s1"
+},
+{
+"w": "kaam",
+"s": 26.779,
+"e": 26.976,
+"seg": "s1"
+},
+{
+"w": "karta",
+"s": 26.976,
+"e": 27.224,
+"seg": "s1"
+},
+{
+"w": "hai.",
+"s": 27.224,
+"e": 27.371,
+"seg": "s1"
+},
+{
+"w": "Ek",
+"s": 27.838,
+"e": 28.019,
+"seg": "s2"
+},
+{
+"w": "Birkin",
+"s": 28.019,
+"e": 28.564,
+"seg": "s2"
+},
+{
+"w": "bag",
+"s": 28.564,
+"e": 28.836,
+"seg": "s2"
+},
+{
+"w": "France",
+"s": 28.836,
+"e": 29.38,
+"seg": "s2"
+},
+{
+"w": "mein",
+"s": 29.38,
+"e": 29.743,
+"seg": "s2"
+},
+{
+"w": "ek",
+"s": 29.933,
+"e": 30.076,
+"seg": "s3"
+},
+{
+"w": "single",
+"s": 30.076,
+"e": 30.507,
+"seg": "s3"
+},
+{
+"w": "artisan",
+"s": 30.507,
+"e": 31.008,
+"seg": "s3"
+},
+{
+"w": "18",
+"s": 31.008,
+"e": 31.366,
+"seg": "s3"
+},
+{
+"w": "se",
+"s": 31.366,
+"e": 31.509,
+"seg": "s3"
+},
+{
+"w": "25",
+"s": 31.509,
+"e": 31.867,
+"seg": "s3"
+},
+{
+"w": "ghante",
+"s": 31.867,
+"e": 32.296,
+"seg": "s3"
+},
+{
+"w": "mein",
+"s": 32.296,
+"e": 32.583,
+"seg": "s3"
+},
+{
+"w": "haath",
+"s": 32.583,
+"e": 32.941,
+"seg": "s3"
+},
+{
+"w": "se",
+"s": 32.941,
+"e": 33.084,
+"seg": "s3"
+},
+{
+"w": "silta",
+"s": 33.084,
+"e": 33.442,
+"seg": "s3"
+},
+{
+"w": "hai.",
+"s": 33.442,
+"e": 33.657,
+"seg": "s3"
+},
+{
+"w": "Supply",
+"s": 34.124,
+"e": 34.42,
+"seg": "s4"
+},
+{
+"w": "jaan-boojh",
+"s": 34.42,
+"e": 34.864,
+"seg": "s4"
+},
+{
+"w": "kar",
+"s": 34.864,
+"e": 35.011,
+"seg": "s4"
+},
+{
+"w": "bahut",
+"s": 35.011,
+"e": 35.258,
+"seg": "s4"
+},
+{
+"w": "kam",
+"s": 35.258,
+"e": 35.407,
+"seg": "s4"
+},
+{
+"w": "rakhi",
+"s": 35.407,
+"e": 35.653,
+"seg": "s4"
+},
+{
+"w": "jaati",
+"s": 35.653,
+"e": 35.9,
+"seg": "s4"
+},
+{
+"w": "hai.",
+"s": 35.9,
+"e": 36.048,
+"seg": "s4"
+},
+{
+"w": "Retail",
+"s": 36.562,
+"e": 36.914,
+"seg": "s5"
+},
+{
+"w": "mein",
+"s": 36.914,
+"e": 37.149,
+"seg": "s5"
+},
+{
+"w": "ye",
+"s": 37.149,
+"e": 37.266,
+"seg": "s5"
+},
+{
+"w": "bag",
+"s": 37.266,
+"e": 37.442,
+"seg": "s5"
+},
+{
+"w": "lagbhag",
+"s": 37.442,
+"e": 37.852,
+"seg": "s5"
+},
+{
+"w": "₹9",
+"s": 37.852,
+"e": 38.146,
+"seg": "s5"
+},
+{
+"w": "se",
+"s": 38.146,
+"e": 38.263,
+"seg": "s5"
+},
+{
+"w": "₹11",
+"s": 38.263,
+"e": 38.615,
+"seg": "s5"
+},
+{
+"w": "lakh",
+"s": 38.615,
+"e": 38.85,
+"seg": "s5"
+},
+{
+"w": "ka",
+"s": 38.85,
+"e": 38.968,
+"seg": "s5"
+},
+{
+"w": "aata",
+"s": 38.968,
+"e": 39.202,
+"seg": "s5"
+},
+{
+"w": "hai",
+"s": 39.202,
+"e": 39.378,
+"seg": "s5"
+},
+{
+"w": "—",
+"s": 39.378,
+"e": 39.495,
+"seg": "s5"
+},
+{
+"w": "par",
+"s": 39.724,
+"e": 39.879,
+"seg": "s6"
+},
+{
+"w": "resale",
+"s": 39.879,
+"e": 40.189,
+"seg": "s6"
+},
+{
+"w": "market",
+"s": 40.189,
+"e": 40.498,
+"seg": "s6"
+},
+{
+"w": "mein",
+"s": 40.498,
+"e": 40.705,
+"seg": "s6"
+},
+{
+"w": "turant",
+"s": 40.895,
+"e": 41.204,
+"seg": "s7"
+},
+{
+"w": "₹20",
+"s": 41.204,
+"e": 41.511,
+"seg": "s7"
+},
+{
+"w": "lakh+",
+"s": 41.511,
+"e": 41.717,
+"seg": "s7"
+},
+{
+"w": "mein",
+"s": 41.717,
+"e": 41.923,
+"seg": "s7"
+},
+{
+"w": "bikta",
+"s": 41.923,
+"e": 42.179,
+"seg": "s7"
+},
+{
+"w": "hai!",
+"s": 42.179,
+"e": 42.333,
+"seg": "s7"
+},
+{
+"w": "Matlab",
+"s": 42.895,
+"e": 43.182,
+"seg": "s8"
+},
+{
+"w": "Birkin",
+"s": 43.182,
+"e": 43.47,
+"seg": "s8"
+},
+{
+"w": "kharidna",
+"s": 43.47,
+"e": 43.852,
+"seg": "s8"
+},
+{
+"w": "lottery",
+"s": 43.852,
+"e": 44.188,
+"seg": "s8"
+},
+{
+"w": "jeetne",
+"s": 44.188,
+"e": 44.474,
+"seg": "s8"
+},
+{
+"w": "jaisa",
+"s": 44.474,
+"e": 44.713,
+"seg": "s8"
+},
+{
+"w": "hai!",
+"s": 44.713,
+"e": 44.857,
+"seg": "s8"
+},
+{
+"w": "Par",
+"s": 45.419,
+"e": 45.586,
+"seg": "s9"
+},
+{
+"w": "store",
+"s": 45.586,
+"e": 45.863,
+"seg": "s9"
+},
+{
+"w": "mein",
+"s": 45.863,
+"e": 46.085,
+"seg": "s9"
+},
+{
+"w": "Birkin",
+"s": 46.085,
+"e": 46.417,
+"seg": "s9"
+},
+{
+"w": "ka",
+"s": 46.417,
+"e": 46.528,
+"seg": "s9"
+},
+{
+"w": "\"offer\"",
+"s": 46.528,
+"e": 46.806,
+"seg": "s9"
+},
+{
+"w": "paane",
+"s": 46.806,
+"e": 47.083,
+"seg": "s9"
+},
+{
+"w": "ke",
+"s": 47.083,
+"e": 47.193,
+"seg": "s9"
+},
+{
+"w": "liye",
+"s": 47.193,
+"e": 47.415,
+"seg": "s9"
+},
+{
+"w": "customers",
+"s": 47.415,
+"e": 47.914,
+"seg": "s9"
+},
+{
+"w": "pehle",
+"s": 48.105,
+"e": 48.373,
+"seg": "s10"
+},
+{
+"w": "mahino",
+"s": 48.373,
+"e": 48.696,
+"seg": "s10"
+},
+{
+"w": "tak",
+"s": 48.696,
+"e": 48.858,
+"seg": "s10"
+},
+{
+"w": "₹10",
+"s": 48.858,
+"e": 49.18,
+"seg": "s10"
+},
+{
+"w": "se",
+"s": 49.18,
+"e": 49.288,
+"seg": "s10"
+},
+{
+"w": "₹15",
+"s": 49.288,
+"e": 49.61,
+"seg": "s10"
+},
+{
+"w": "lakh",
+"s": 49.61,
+"e": 49.826,
+"seg": "s10"
+},
+{
+"w": "ke",
+"s": 49.826,
+"e": 49.933,
+"seg": "s10"
+},
+{
+"w": "Hermès",
+"s": 50.105,
+"e": 50.531,
+"seg": "s11"
+},
+{
+"w": "scarves,",
+"s": 50.531,
+"e": 51.03,
+"seg": "s11"
+},
+{
+"w": "joote,",
+"s": 51.03,
+"e": 51.385,
+"seg": "s11"
+},
+{
+"w": "ghadiyan",
+"s": 51.385,
+"e": 51.954,
+"seg": "s11"
+},
+{
+"w": "aur",
+"s": 51.954,
+"e": 52.168,
+"seg": "s11"
+},
+{
+"w": "plates",
+"s": 52.168,
+"e": 52.594,
+"seg": "s11"
+},
+{
+"w": "kharidte",
+"s": 52.594,
+"e": 53.164,
+"seg": "s11"
+},
+{
+"w": "hain",
+"s": 53.164,
+"e": 53.449,
+"seg": "s11"
+},
+{
+"w": "—",
+"s": 53.449,
+"e": 53.59,
+"seg": "s11"
+},
+{
+"w": "taaki",
+"s": 53.819,
+"e": 54.093,
+"seg": "s12"
+},
+{
+"w": "sales",
+"s": 54.093,
+"e": 54.369,
+"seg": "s12"
+},
+{
+"w": "associate",
+"s": 54.369,
+"e": 54.863,
+"seg": "s12"
+},
+{
+"w": "unhe",
+"s": 54.863,
+"e": 55.083,
+"seg": "s12"
+},
+{
+"w": "\"loyal",
+"s": 55.083,
+"e": 55.357,
+"seg": "s12"
+},
+{
+"w": "client\"",
+"s": 55.357,
+"e": 55.688,
+"seg": "s12"
+},
+{
+"w": "maane!",
+"s": 55.688,
+"e": 55.962,
+"seg": "s12"
+},
+{
+"w": "Result",
+"s": 56.619,
+"e": 57.12,
+"seg": "r1"
+},
+{
+"w": "dekho:",
+"s": 57.12,
+"e": 57.537,
+"seg": "r1"
+},
+{
+"w": "FY23",
+"s": 57.537,
+"e": 58.122,
+"seg": "r1"
+},
+{
+"w": "mein",
+"s": 58.122,
+"e": 58.456,
+"seg": "r1"
+},
+{
+"w": "Hermès",
+"s": 58.456,
+"e": 58.957,
+"seg": "r1"
+},
+{
+"w": "ki",
+"s": 58.957,
+"e": 59.124,
+"seg": "r1"
+},
+{
+"w": "€13.4",
+"s": 59.314,
+"e": 59.762,
+"seg": "r2"
+},
+{
+"w": "billion",
+"s": 59.762,
+"e": 60.284,
+"seg": "r2"
+},
+{
+"w": "sales",
+"s": 60.284,
+"e": 60.657,
+"seg": "r2"
+},
+{
+"w": "mein",
+"s": 60.829,
+"e": 61.081,
+"seg": "r3"
+},
+{
+"w": "se",
+"s": 61.081,
+"e": 61.207,
+"seg": "r3"
+},
+{
+"w": "59%",
+"s": 61.207,
+"e": 61.585,
+"seg": "r3"
+},
+{
+"w": "paisa",
+"s": 61.585,
+"e": 61.9,
+"seg": "r3"
+},
+{
+"w": "leather",
+"s": 61.9,
+"e": 62.342,
+"seg": "r3"
+},
+{
+"w": "bags",
+"s": 62.342,
+"e": 62.593,
+"seg": "r3"
+},
+{
+"w": "se",
+"s": 62.593,
+"e": 62.72,
+"seg": "r3"
+},
+{
+"w": "nahi,",
+"s": 62.72,
+"e": 62.971,
+"seg": "r3"
+},
+{
+"w": "balki",
+"s": 62.971,
+"e": 63.287,
+"seg": "r3"
+},
+{
+"w": "unhi",
+"s": 63.287,
+"e": 63.539,
+"seg": "r3"
+},
+{
+"w": "side",
+"s": 63.539,
+"e": 63.791,
+"seg": "r3"
+},
+{
+"w": "products",
+"s": 63.791,
+"e": 64.295,
+"seg": "r3"
+},
+{
+"w": "se",
+"s": 64.295,
+"e": 64.422,
+"seg": "r3"
+},
+{
+"w": "aaya",
+"s": 64.422,
+"e": 64.674,
+"seg": "r3"
+},
+{
+"w": "—",
+"s": 64.674,
+"e": 64.8,
+"seg": "r3"
+},
+{
+"w": "wo",
+"s": 65.029,
+"e": 65.156,
+"seg": "r4"
+},
+{
+"w": "bhi",
+"s": 65.156,
+"e": 65.347,
+"seg": "r4"
+},
+{
+"w": "0%",
+"s": 65.347,
+"e": 65.665,
+"seg": "r4"
+},
+{
+"w": "discount",
+"s": 65.665,
+"e": 66.173,
+"seg": "r4"
+},
+{
+"w": "aur",
+"s": 66.173,
+"e": 66.365,
+"seg": "r4"
+},
+{
+"w": "lagbhag",
+"s": 66.365,
+"e": 66.81,
+"seg": "r4"
+},
+{
+"w": "4%",
+"s": 66.81,
+"e": 67.128,
+"seg": "r4"
+},
+{
+"w": "marketing",
+"s": 67.128,
+"e": 67.701,
+"seg": "r4"
+},
+{
+"w": "spend",
+"s": 67.701,
+"e": 68.019,
+"seg": "r4"
+},
+{
+"w": "par!",
+"s": 68.019,
+"e": 68.21,
+"seg": "r4"
+},
+{
+"w": "March",
+"s": 68.819,
+"e": 69.161,
+"seg": "r5"
+},
+{
+"w": "2024",
+"s": 69.161,
+"e": 69.639,
+"seg": "r5"
+},
+{
+"w": "mein",
+"s": 69.639,
+"e": 69.912,
+"seg": "r5"
+},
+{
+"w": "America",
+"s": 69.912,
+"e": 70.39,
+"seg": "r5"
+},
+{
+"w": "mein",
+"s": 70.39,
+"e": 70.664,
+"seg": "r5"
+},
+{
+"w": "is",
+"s": 70.664,
+"e": 70.801,
+"seg": "r5"
+},
+{
+"w": "practice",
+"s": 70.801,
+"e": 71.348,
+"seg": "r5"
+},
+{
+"w": "par",
+"s": 71.348,
+"e": 71.552,
+"seg": "r5"
+},
+{
+"w": "ek",
+"s": 71.762,
+"e": 71.889,
+"seg": "r6"
+},
+{
+"w": "antitrust",
+"s": 71.889,
+"e": 72.46,
+"seg": "r6"
+},
+{
+"w": "lawsuit",
+"s": 72.46,
+"e": 72.905,
+"seg": "r6"
+},
+{
+"w": "bhi",
+"s": 72.905,
+"e": 73.095,
+"seg": "r6"
+},
+{
+"w": "file",
+"s": 73.095,
+"e": 73.35,
+"seg": "r6"
+},
+{
+"w": "hua",
+"s": 73.35,
+"e": 73.54,
+"seg": "r6"
+},
+{
+"w": "—",
+"s": 73.54,
+"e": 73.667,
+"seg": "r6"
+},
+{
+"w": "jise",
+"s": 73.876,
+"e": 74.113,
+"seg": "r7"
+},
+{
+"w": "Hermès",
+"s": 74.113,
+"e": 74.468,
+"seg": "r7"
+},
+{
+"w": "ne",
+"s": 74.468,
+"e": 74.587,
+"seg": "r7"
+},
+{
+"w": "strictly",
+"s": 74.587,
+"e": 75.06,
+"seg": "r7"
+},
+{
+"w": "deny",
+"s": 75.06,
+"e": 75.296,
+"seg": "r7"
+},
+{
+"w": "kiya.",
+"s": 75.296,
+"e": 75.533,
+"seg": "r7"
+},
+{
+"w": "Aaj",
+"s": 76.238,
+"e": 76.402,
+"seg": "e1"
+},
+{
+"w": "har",
+"s": 76.402,
+"e": 76.566,
+"seg": "e1"
+},
+{
+"w": "doosra",
+"s": 76.566,
+"e": 76.893,
+"seg": "e1"
+},
+{
+"w": "brand",
+"s": 76.893,
+"e": 77.167,
+"seg": "e1"
+},
+{
+"w": "\"50%",
+"s": 77.167,
+"e": 77.495,
+"seg": "e1"
+},
+{
+"w": "Off\"",
+"s": 77.495,
+"e": 77.659,
+"seg": "e1"
+},
+{
+"w": "lagakar",
+"s": 77.659,
+"e": 78.041,
+"seg": "e1"
+},
+{
+"w": "customer",
+"s": 78.041,
+"e": 78.478,
+"seg": "e1"
+},
+{
+"w": "ke",
+"s": 78.478,
+"e": 78.588,
+"seg": "e1"
+},
+{
+"w": "peeche",
+"s": 78.588,
+"e": 78.915,
+"seg": "e1"
+},
+{
+"w": "bhaag",
+"s": 78.915,
+"e": 79.189,
+"seg": "e1"
+},
+{
+"w": "raha",
+"s": 79.189,
+"e": 79.408,
+"seg": "e1"
+},
+{
+"w": "hai.",
+"s": 79.408,
+"e": 79.571,
+"seg": "e1"
+},
+{
+"w": "Hermès",
+"s": 80.371,
+"e": 80.672,
+"seg": "e2"
+},
+{
+"w": "ne",
+"s": 80.672,
+"e": 80.772,
+"seg": "e2"
+},
+{
+"w": "prove",
+"s": 80.772,
+"e": 81.023,
+"seg": "e2"
+},
+{
+"w": "kiya",
+"s": 81.023,
+"e": 81.224,
+"seg": "e2"
+},
+{
+"w": "—",
+"s": 81.224,
+"e": 81.324,
+"seg": "e2"
+},
+{
+"w": "jab",
+"s": 81.6,
+"e": 81.78,
+"seg": "e3"
+},
+{
+"w": "aapki",
+"s": 81.78,
+"e": 82.08,
+"seg": "e3"
+},
+{
+"w": "brand",
+"s": 82.08,
+"e": 82.38,
+"seg": "e3"
+},
+{
+"w": "positioning",
+"s": 82.38,
+"e": 83.04,
+"seg": "e3"
+},
+{
+"w": "aur",
+"s": 83.04,
+"e": 83.22,
+"seg": "e3"
+},
+{
+"w": "scarcity",
+"s": 83.22,
+"e": 83.7,
+"seg": "e3"
+},
+{
+"w": "asli",
+"s": 83.7,
+"e": 83.94,
+"seg": "e3"
+},
+{
+"w": "ho,",
+"s": 83.94,
+"e": 84.06,
+"seg": "e3"
+},
+{
+"w": "toh",
+"s": 84.06,
+"e": 84.24,
+"seg": "e3"
+},
+{
+"w": "aap",
+"s": 84.24,
+"e": 84.42,
+"seg": "e3"
+},
+{
+"w": "customers",
+"s": 84.42,
+"e": 84.959,
+"seg": "e3"
+},
+{
+"w": "ko",
+"s": 84.959,
+"e": 85.079,
+"seg": "e3"
+},
+{
+"w": "chase",
+"s": 85.079,
+"e": 85.379,
+"seg": "e3"
+},
+{
+"w": "nahi",
+"s": 85.379,
+"e": 85.619,
+"seg": "e3"
+},
+{
+"w": "karte;",
+"s": 85.619,
+"e": 85.919,
+"seg": "e3"
+},
+{
+"w": "customers",
+"s": 85.919,
+"e": 86.459,
+"seg": "e3"
+},
+{
+"w": "aapse",
+"s": 86.459,
+"e": 86.759,
+"seg": "e3"
+},
+{
+"w": "kharidne",
+"s": 86.759,
+"e": 87.239,
+"seg": "e3"
+},
+{
+"w": "ki",
+"s": 87.239,
+"e": 87.359,
+"seg": "e3"
+},
+{
+"w": "permission",
+"s": 87.359,
+"e": 87.959,
+"seg": "e3"
+},
+{
+"w": "maangte",
+"s": 87.959,
+"e": 88.379,
+"seg": "e3"
+},
+{
+"w": "hain.",
+"s": 88.379,
+"e": 88.619,
+"seg": "e3"
+}
+]
+};const BR=[{"t0":0,"t1":3.086,"c":45705,"o":0.5,"cx":null,"n":"00_45705","frames":95},{"t0":3.086,"t1":4.476,"c":49381,"o":0.5,"cx":null,"n":"01_49381","frames":44},{"t0":4.476,"t1":6.819,"c":9060,"o":0.5,"cx":null,"n":"02_9060","frames":73},{"t0":6.819,"t1":9.019,"c":35987,"o":0.3,"cx":null,"n":"03_35987","frames":69},{"t0":9.019,"t1":13.057,"c":31086,"o":0.5,"cx":null,"n":"04_31086","frames":124},{"t0":13.057,"t1":15.552,"c":23327,"o":3,"cx":null,"n":"05_23327","frames":78},{"t0":15.552,"t1":17.695,"c":13948,"o":0.5,"cx":null,"n":"06_13948","frames":67},{"t0":17.695,"t1":19.124,"c":41428,"o":0.5,"cx":null,"n":"07_41428","frames":46},{"t0":19.124,"t1":22.905,"c":47018,"o":0.5,"cx":null,"n":"08_47018","frames":116},{"t0":22.905,"t1":25.2,"c":47006,"o":2,"cx":null,"n":"09_47006","frames":72},{"t0":25.2,"t1":27.838,"c":31086,"o":3,"cx":null,"n":"10_31086","frames":82},{"t0":27.838,"t1":29.933,"c":4145,"o":0.5,"cx":null,"n":"11_4145","frames":66},{"t0":29.933,"t1":32.533,"c":12528,"o":0.5,"cx":null,"n":"12_12528","frames":81},{"t0":32.533,"t1":34.124,"c":32433,"o":0.5,"cx":null,"n":"13_32433","frames":51},{"t0":34.124,"t1":36.562,"c":34499,"o":0.5,"cx":null,"n":"14_34499","frames":76},{"t0":36.562,"t1":39.724,"c":34213,"o":0.5,"cx":null,"n":"15_34213","frames":97},{"t0":39.724,"t1":40.895,"c":47005,"o":0.5,"cx":null,"n":"16_47005","frames":38},{"t0":40.895,"t1":42.895,"c":47005,"o":2,"cx":null,"n":"17_47005","frames":63},{"t0":42.895,"t1":45.419,"c":9119,"o":0.5,"cx":null,"n":"18_9119","frames":79},{"t0":45.419,"t1":48.105,"c":51216,"o":0.5,"cx":null,"n":"19_51216","frames":84},{"t0":48.105,"t1":50.105,"c":15914,"o":0.5,"cx":null,"n":"20_15914","frames":62},{"t0":50.105,"t1":50.98,"c":1841,"o":0.5,"cx":null,"n":"21_1841","frames":29},{"t0":50.98,"t1":51.335,"c":15999,"o":0.5,"cx":null,"n":"22_15999","frames":14},{"t0":51.335,"t1":53.819,"c":3672,"o":0.5,"cx":null,"n":"23_3672","frames":78},{"t0":53.819,"t1":56.619,"c":23412,"o":0.5,"cx":null,"n":"24_23412","frames":87},{"t0":56.619,"t1":59.314,"c":47016,"o":0.5,"cx":null,"n":"25_47016","frames":84},{"t0":59.314,"t1":60.829,"c":18249,"o":0.5,"cx":null,"n":"26_18249","frames":48},{"t0":60.829,"t1":65.029,"c":34611,"o":0.5,"cx":null,"n":"27_34611","frames":129},{"t0":65.029,"t1":68.819,"c":47926,"o":0.5,"cx":null,"n":"28_47926","frames":116},{"t0":68.819,"t1":71.762,"c":47602,"o":0.5,"cx":null,"n":"29_47602","frames":91},{"t0":71.762,"t1":73.876,"c":46820,"o":0.5,"cx":null,"n":"30_46820","frames":66},{"t0":73.876,"t1":76.238,"c":47602,"o":3,"cx":null,"n":"31_47602","frames":74},{"t0":76.238,"t1":77.991,"c":48216,"o":0.5,"cx":null,"n":"32_48216","frames":55},{"t0":77.991,"t1":80.371,"c":21326,"o":0.5,"cx":null,"n":"33_21326","frames":74},{"t0":80.371,"t1":81.6,"c":28888,"o":0.5,"cx":null,"n":"34_28888","frames":40},{"t0":81.6,"t1":84.37,"c":44070,"o":0.5,"cx":null,"n":"35_44070","frames":86},{"t0":84.37,"t1":89,"c":51217,"o":0.5,"cx":null,"n":"36_51217","frames":142},{"t0":89,"t1":91.286,"c":17149,"o":0.5,"cx":null,"n":"37_17149","frames":72}];
+const W=CFG.W,H=CFG.H,LS=CFG.O==='L',DUR=TL.duration;const LP=(a,b)=>LS?a:b;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const P=(t,a,d)=>cl((t-a)/d);const lerp=(a,b,p)=>a+(b-a)*p;
+const Ez={out:p=>1-Math.pow(1-p,3),in:p=>p*p*p,io:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,
+ back:p=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)},
+ expo:p=>p===1?1:1-Math.pow(2,-10*p),sine:p=>-(Math.cos(Math.PI*p)-1)/2};
+function rnd(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function noise(t,s){const i=Math.floor(t),f=t-i,u=f*f*(3-2*f);return lerp(rnd(i+s*13.7),rnd(i+1+s*13.7),u)*2-1}
+function h(parent,cls,style,html){const e=document.createElement('div');if(cls)e.className=cls;if(style)e.style.cssText=style;if(html!==undefined)e.innerHTML=html;parent.appendChild(e);return e}
+function icon(parent,name,size,color,style='',sw=2){return h(parent,'abs ico',`width:${size}px;height:${size}px;color:${color};${style}`,ICONS[name].replace(/stroke-width="2"/,`stroke-width="${sw}"`))}
+function im(parent,src,cls,style){const e=document.createElement('img');e.src=src;if(cls)e.className=cls;e.style.cssText=style;parent.appendChild(e);return e}
+function S(el,{x=0,y=0,s=1,r=0,o=1,b=0,sx=1,sy=1}={}){el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s*sx},${s*sy})`;el.style.opacity=o;el.style.filter=b>0.3?`blur(${b.toFixed(1)}px)`:''}
+function ent(el,t,t0,kind='up',d=.45,extra={}){
+ const p=P(t,t0,d);let st={o:t<t0?0:Ez.out(cl(p*2.2))};const r0=extra.r||0;
+ if(kind==='pop')st.s=lerp(.5,1,Ez.back(p));
+ else if(kind==='up'){st.y=lerp(70,0,Ez.out(p))}
+ else if(kind==='down'){st.y=lerp(-70,0,Ez.out(p))}
+ else if(kind==='left'){st.x=lerp(-140,0,Ez.out(p))}
+ else if(kind==='right'){st.x=lerp(140,0,Ez.out(p))}
+ else if(kind==='zoom'){st.s=lerp(1.35,1,Ez.expo(p))}
+ else if(kind==='slam'){st.s=lerp(2.4,1,Ez.expo(cl(p*1.3)));st.o=t<t0?0:cl(p*6)}
+ else if(kind==='drop'){st.y=lerp(-260,0,Ez.back(p));st.r=lerp(r0-10,r0,Ez.out(p))}
+ else if(kind==='rise'){st.y=lerp(H*.6,0,Ez.expo(p));st.o=t<t0?0:cl(p*4)}
+ else if(kind==='toss'){st.y=lerp(220,0,Ez.out(p));st.x=lerp(-60,0,Ez.out(p));st.r=lerp(r0-14,r0,Ez.back(p));st.s=lerp(1.15,1,Ez.out(p))}
+ Object.assign(st,extra);if(kind==='drop'||kind==='toss')st.r=lerp(r0-(kind==='drop'?10:14),r0,Ez.out(p));S(el,st);return p}
+function out(el,t,t1,d=.25,kind='fade'){if(t>t1){const p=Ez.in(P(t,t1,d));el.style.opacity=String(parseFloat(el.style.opacity||1)*(1-p));
+ if(kind==='down')el.style.transform+=` translateY(${p*260}px)`;if(kind==='up')el.style.transform+=` translateY(${-p*260}px)`;
+ if(kind==='left')el.style.transform+=` translateX(${-p*W*.6}px)`;if(kind==='right')el.style.transform+=` translateX(${p*W*.6}px)`;if(kind==='shrink')el.style.transform+=` scale(${1-p*.4})`}}
+const fmtIN=(n,d=0)=>n.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const PINK='#fc2779',GREEN='#2fe08a',RED='#ff3b3b',GOLD='#ffd21f',CREAM='#efe9dc',INK='#1d1b18',TEAL='#59e0d0';
+// ---------- timeline helpers ----------
+const SEGS=TL.segs;const ST={};SEGS.forEach((s,i)=>{ST[s.id]={s:i===0?0:s.start,a:s.start,e:s.end,n:SEGS[i+1]?SEGS[i+1].start:DUR,i}});
+const has=id=>id in ST;
+const norm=w=>w.toLowerCase().replace(/[^\w₹°%#+.\-$]/g,'').replace(/[.\-]+$/,'');
+function WT(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].s}
+function WE(word,id,n=0){const ws=TL.words.filter(w=>w.seg===id&&norm(w.w).startsWith(norm(word)));if(!ws[n])throw new Error('word '+word+' in '+id);return ws[n].e}
+const SHAKES=[],FLASHES=[],SFX=[],PUNCH=[],WHIPS=[],LEAKS=[],BARS=[];
+function shakeAt(t0,amp=14,d=.3){SHAKES.push([t0,amp,d])}function flashAt(t0,a=.4,d=.16){FLASHES.push([t0,a,d])}function sfx(t0,name,vol=1){SFX.push([+t0.toFixed(3),name,vol])}
+let CUR_E=null;function punch(t0,z=1.08,t1=null){PUNCH.push([t0,z,t1??CUR_E??t0+2])}function whip(t0,dir=1){WHIPS.push([t0,dir]);sfx(t0-.08,'whoosh2',.45)}function leak(t0,d=.9,hue=0){LEAKS.push([t0,d,hue])}
+function bars(t0,t1){BARS.push([t0,t1])}
+const gfx=document.getElementById('gfx');const SC=[];
+function G(ids,build,opts={}){ids=[].concat(ids).filter(has);if(!ids.length)return;
+ const s=ST[ids[0]].s,e=ST[ids[ids.length-1]].n;const el=h(gfx,'scene','');el.style.display='none';
+ const K={A:[],ids,s,e,in(el,t0,kind,d,extra){this.A.push(t=>ent(el,t,t0,kind,d,extra));return el},out(el,t1,d,kind){this.A.push(t=>out(el,t,t1,d,kind));return el},fn(f){this.A.push(f)}};
+ CUR_E=e;build(el,K,s,e);CUR_E=null;SC.push({s,e,el,K,caps:opts.caps!==false,dim:opts.dim??.25,tint:opts.tint||'#3a2f5a'});}
+// ---------- components ----------
+function T(parent,cls,css,html){return h(parent,'abs '+cls,css,html)}
+function paper(parent,css,torn=false){const e=h(parent,'paper',css);if(torn){let pts=[];for(let i=0;i<=40;i++)pts.push(`${i*2.5}% ${100-rnd(i+7)*2.2}%`);e.style.clipPath=`polygon(0 0,100% 0,${pts.reverse().join(',')})`}return e}
+function polaroid(parent,src,cap,x,y,w,r){const e=h(parent,'pol',`left:${x}px;top:${y}px;width:${w}px`);if(src)im(e,src,'',`aspect-ratio:1/1`);else h(e,'',`width:100%;aspect-ratio:1/1;background:#222`);
+ h(e,'cap',`font-size:${Math.round(w*.11)}px`,cap);h(e,'tape',`left:${w/2-75}px;top:-22px;transform:rotate(${(rnd(x)-.5)*14}deg)`);e._r=r;return e}
+function sticky(parent,html,x,y,w,fs){return h(parent,'sticky',`left:${x}px;top:${y}px;width:${w}px;height:${w}px;font-size:${fs}px;padding:30px`,html)}
+function stamp(parent,text,color,css){return h(parent,'stamp',`color:${color};border-color:${color};${css}`,text)}
+// hand-drawn strokes. returns {el,set(p)}
+function scrib(parent,kind,x,y,w,hh,color=RED,sw=8,seed=1){
+ let d='',d2='';const J=(i,a)=>(rnd(i*3.1+seed)-.5)*a;
+ if(kind==='circle'){const n=42;for(let i=0;i<=n;i++){const a=-0.5+i/n*(Math.PI*2+0.7);const rx=w/2*(1+J(i,.06)+i/n*.05),ry=hh/2*(1+J(i+50,.08)+i/n*.04);d+=(i?'L':'M')+(w/2+Math.cos(a)*rx).toFixed(1)+' '+(hh/2+Math.sin(a)*ry).toFixed(1)}}
+ else if(kind==='under'){const n=16;for(let i=0;i<=n;i++){d+=(i?'L':'M')+(i/n*w).toFixed(1)+' '+(hh/2+Math.sin(i*.9+seed)*hh*.18+J(i,hh*.1)).toFixed(1)}}
+ else if(kind==='strike'){d=`M0 ${hh*.62} Q ${w*.5} ${hh*.38} ${w} ${hh*.48}`}
+ else if(kind==='cross'){d=`M0 0 L${w} ${hh}`;d2=`M${w} 0 L0 ${hh}`}
+ else if(kind==='check'){d=`M0 ${hh*.55} L${w*.36} ${hh} L${w} 0`}
+ else if(kind==='arrowR'){d=`M0 ${hh*.8} Q ${w*.45} ${-hh*.2} ${w} ${hh*.35}`;d2=`M${w-hh*.45} ${hh*.05} L${w} ${hh*.35} L${w-hh*.5} ${hh*.6}`}
+ else if(kind==='arrowD'){d=`M${w*.3} 0 Q ${w*1.0} ${hh*.45} ${w*.5} ${hh}`;d2=`M${w*.5-w*.35} ${hh-w*.25} L${w*.5} ${hh} L${w*.5+w*.12} ${hh-w*.42}`}
+ else if(kind==='box'){d=`M${J(1,8)} ${J(2,8)} L${w+J(3,8)} ${J(4,8)} L${w+J(5,8)} ${hh+J(6,8)} L${J(7,8)} ${hh+J(8,8)} Z`}
+ const e=h(parent,'abs',`left:${x}px;top:${y}px;width:${w}px;height:${hh}px;overflow:visible`,`<svg width="${w}" height="${hh}" style="overflow:visible"><path d="${d}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>${d2?`<path d="${d2}" pathLength="1" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 2" stroke-dashoffset="1"/>`:''}</svg>`);
+ const ps=e.querySelectorAll('path');return {el:e,set(p){if(ps.length===1)ps[0].style.strokeDashoffset=1-p;else{ps[0].style.strokeDashoffset=1-cl(p*1.6);ps[1].style.strokeDashoffset=1-cl(p*2.6-1.6)}}}}
+function draw(K,sc,t0,d=.45){K.fn(t=>sc.set(Ez.io(P(t,t0,d))))}
+function write(K,el,t0,d=.6){K.fn(t=>{const p=P(t,t0,d);el.style.clipPath=`inset(-20% ${100-Ez.sine(p)*100}% -30% -5%)`;el.style.opacity=t<t0?0:1})}
+function typeOn(K,el,text,t0,cps=26){el.textContent='';K.fn(t=>{const n=t<t0?0:Math.min(text.length,Math.floor((t-t0)*cps)+1);el.textContent=text.slice(0,n)})}
+function count(K,el,a,b,t0,d,f){K.fn(t=>{el.innerHTML=f(lerp(a,b,Ez.out(P(t,t0,d))))})}
+function hiliter(parent,css,color='rgba(255,214,0,.85)'){return h(parent,'abs',`background:${color};transform-origin:0 50%;mix-blend-mode:multiply;border-radius:4px;${css}`)}
+function swing(K,el,t0,amp=14){K.fn(t=>{if(t<t0)return;const k=t-t0;el.style.transform+=` rotate(${amp*Math.exp(-k*2.2)*Math.sin(k*7)}deg)`})}
+function logo(parent,name,hh,color,css=''){const L=LOGOS[name];if(!L)return null;
+ if(L.png)return im(parent,L.png,'abs',`height:${hh}px;${css}`);
+ let s=L.svg.replace('<svg',`<svg style="width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;display:block;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);
+ return h(parent,'abs',`width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;${css}`,s)}
+function logoInline(name,hh,color,va='-0.12em'){const L=LOGOS[name];if(!L)return name;let s=L.svg.replace('<svg',`<svg style="display:inline-block;vertical-align:${va};width:${(hh*L.ar).toFixed(1)}px;height:${hh}px;overflow:visible"`+(color?` fill="${color}"`:''));if(color)s=s.replace(/fill="#[0-9a-fA-F]+"/g,`fill="${color}"`);return s}
+function cutout(parent,src,css){return im(parent,src,'cut',css)}
+const DEE='../assets/deepika_cannes_cut.png',KAT='../assets/katrina_bharat_cut.png',RIH='../assets/rihanna_sq.jpg',HAI='../assets/hailey_sq.jpg',SEL=CFG.selena?'../assets/selena_sq.jpg':null;
+function srcNote(parent,text){if(!LS)return;return T(parent,'inter',`right:44px;top:36px;font-size:20px;font-weight:500;color:rgba(255,255,255,.6);letter-spacing:.5px`,text)}
+
+// ====================== HERMÈS REEL (9:16) ======================
+const CX=W/2;const OR='#f37021';const BLUE='#4da3ff';
+function chipEl(r,text,bg,fg,css,fs=36){const w=T(r,'',css,'');h(w,'chip',`font-size:${fs}px;background:${bg};color:${fg}`,text);return w}
+function LG(parent,f,hh,css=''){return im(parent,'../assets/'+f,'abs',`height:${hh}px;${css}`)}
+function plate(parent,css){return h(parent,'abs',`border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.6);${css}`)}
+function card(r,css){return T(r,'',`border-radius:26px;background:rgba(12,13,16,.88);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.6);${css}`,'')}
+// generic luxury handbag (SVG)
+function bag(parent,css,col=OR){return h(parent,'abs',css,`<svg viewBox="0 0 400 340" width="100%" height="100%"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="#b8480c"/></linearGradient></defs>
+<path d="M120 120 Q120 30 200 30 Q280 30 280 120" fill="none" stroke="#7a2e05" stroke-width="22" stroke-linecap="round"/>
+<path d="M40 120 L360 120 L385 320 Q385 335 370 335 L30 335 Q15 335 15 320 Z" fill="url(#bg1)"/>
+<path d="M40 120 L360 120 L350 205 Q200 235 50 205 Z" fill="#d95a12"/>
+<path d="M40 120 L360 120" stroke="#7a2e05" stroke-width="5"/><path d="M50 205 Q200 235 350 205" fill="none" stroke="#7a2e05" stroke-width="4" stroke-dasharray="10 8"/>
+<rect x="175" y="195" width="50" height="58" rx="8" fill="#e8c66a" stroke="#8a6a1c" stroke-width="4"/><circle cx="200" cy="222" r="7" fill="#8a6a1c"/>
+<path d="M30 320 L370 320" stroke="#7a2e05" stroke-width="3" stroke-dasharray="10 8"/></svg>`)}
+function tagEl(parent,text,bg,fg,css,fs=60){const t=h(parent,'abs',`padding:14px 34px 14px 56px;background:${bg};color:${fg};font-family:Anton;font-size:${fs}px;border-radius:12px 22px 22px 12px;clip-path:polygon(28px 0,100% 0,100% 100%,28px 100%,0 50%);box-shadow:0 18px 40px rgba(0,0,0,.5);white-space:nowrap;${css}`,text);h(t,'abs',`left:14px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:rgba(0,0,0,.45)`);return t}
+
+// ---------- HOOK ----------
+G(['h1','h2','h3','h4'],(r,K,s,e)=>{
+ const t12=WT('₹12','h1'),tC=WT('cash','h1'),tH=WT('Hermès','h2'),tB=WT('Birkin','h3'),tM=WT('mana','h4'),tBe=WT('bechne','h4');
+ // cash stack
+ const cs=T(r,'',`left:${CX-330}px;top:330px;width:660px;height:300px`,'');
+ for(let i=0;i<6;i++){const b=h(cs,'abs',`left:${40+i*14}px;top:${200-i*34}px;width:520px;height:90px;border-radius:10px;background:linear-gradient(90deg,#3f7d4a,#6fbf73 50%,#3f7d4a);border:3px solid #2a5a33;box-shadow:0 10px 20px rgba(0,0,0,.5)`);h(b,'abs',`left:230px;top:0;width:70px;height:100%;background:#e9e2c8`);K.in(b,s+i*.07,'drop',.3)}
+ sfx(s+.05,'whoosh2',.4);
+ const n=T(r,'anton c',`top:660px;font-size:170px;color:#fff;line-height:1;text-shadow:0 10px 40px rgba(0,0,0,.7)`,'');count(K,n,0,12,t12-.15,.6,v=>'₹'+Math.round(v)+' LAKH');K.in(n,t12-.2,'zoom',.3);sfx(t12,'impact',.45);
+ const cl=T(r,'',`left:0;right:0;top:850px;text-align:center`,'');h(cl,'chip',`font-size:48px;background:${GOLD};color:#221a00`,'CASH IN HAND 💵'.replace(' 💵',''));K.in(cl,tC-.1,'pop',.3);sfx(tC,'pop',.4);
+ [cs,n,cl].forEach(x=>K.out(x,tH-.2,.2));
+ // Hermès storefront plate
+ const pl=plate(r,`left:${CX-300}px;top:330px;width:600px;height:350px;display:flex;align-items:center;justify-content:center`);LG(pl,'Hermes.svg',290,'position:relative');K.in(pl,tH-.12,'zoom',.35);sfx(tH,'whoosh',.4);
+ const st=T(r,'inter c',`top:700px;font-size:38px;color:#fff;font-weight:800;letter-spacing:10px`,'STORE · PARIS');K.in(st,tH+.15,'up',.3);
+ K.out(st,tB-.2,.2);K.fn(t=>{const p=Ez.io(P(t,tB-.25,.35));pl.style.transform+=` translate(0px,${-120*p}px) scale(${1-.45*p})`});
+ const bg=bag(r,`left:${CX-260}px;top:560px;width:520px;height:442px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.7))`);K.in(bg,tB-.12,'rise',.4);sfx(tB,'ding',.45);
+ const bl=T(r,'',`left:0;right:0;top:1030px;text-align:center`,'');h(bl,'chip',`font-size:52px;background:#fff;color:#111`,'"EK BIRKIN DE DO"');K.in(bl,tB+.15,'up',.3);
+ K.out(bl,tBe-.1,.2);
+ K.fn(t=>{if(t>tM)bg.style.filter=`drop-shadow(0 30px 50px rgba(0,0,0,.7)) grayscale(${P(t,tM,.3)*.8})`});
+ const no=stamp(r,'NOT FOR SALE',RED,`left:110px;top:700px;font-size:128px;transform:rotate(-9deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(no,tM-.05,'slam',.28,{r:-9});sfx(tM,'bigimpact',.6);shakeAt(tM+.03,20,.35);flashAt(tM,.3);
+},{dim:.62,tint:'#3a1e0a'});
+
+G('h5',(r,K,s,e)=>{
+ const tD=WT('Duniya','h5'),tA=WT('ameer','h5'),tBh=WT('bhagata','h5'),tK=WT('kyun','h5');
+ const a=T(r,'anton c',`top:330px;font-size:96px;color:#fff;line-height:1.05`,'DUNIYA KA <span style="color:'+OR+'">AKELA</span><br>BUSINESS');K.in(a,tD-.1,'up',.35);sfx(tD,'whoosh2',.4);
+ const row=T(r,'',`left:${CX-330}px;top:640px;width:660px;height:220px`,'');
+ const us=[0,1,2].map(i=>{const c=h(row,'abs',`left:${i*230}px;top:0;width:200px;height:200px;border-radius:50%;background:rgba(255,210,31,.12);border:4px solid ${GOLD}`);icon(c,'crown',70,GOLD,'left:63px;top:22px',2);icon(c,'user',90,'#fff','left:55px;top:80px',2);K.in(c,tA-.1+i*.08,'pop',.3);return c});sfx(tA,'pop',.4);
+ K.fn(t=>{const p=Ez.in(P(t,tBh,.45));us.forEach((c,i)=>{c.style.transform+=` translate(${(i-1)*60*p}px,${-20*p}px)`;c.style.opacity=String(parseFloat(c.style.opacity||1)*(1-p*.85))})});
+ const arr=T(r,'anton c',`top:880px;font-size:70px;color:${RED}`,'← BHAGATA HAI →');K.in(arr,tBh,'zoom',.3);sfx(tBh,'swoosh',.45);
+ const q=T(r,'anton c',`top:600px;font-size:300px;color:${GOLD};line-height:1;text-shadow:0 0 80px rgba(255,210,31,.5)`,'KYUN?');K.in(q,tK-.08,'slam',.3);sfx(tK,'bigimpact',.55);shakeAt(tK+.03,14,.3);
+ K.fn(t=>{if(t>tK-.1){row.style.opacity=String(1-P(t,tK-.1,.15));arr.style.opacity=String(1-P(t,tK-.1,.15))}});
+},{dim:.66,tint:'#3a1e0a'});
+
+// ---------- CONTEXT ----------
+G(['c1','c2','c3'],(r,K,s,e)=>{
+ const tD=WT('demand','c1'),tZ=WT('zyada','c2'),tBe=WT('becho','c2'),tH=WT('Hermès','c3'),tU=WT('ulta','c3');
+ const hd=T(r,'',`left:0;right:0;top:320px;text-align:center`,'');h(hd,'chip',`font-size:46px;background:#fff;color:#111`,'NORMAL ECONOMICS');K.in(hd,s,'down',.3);sfx(s,'whoosh2',.35);
+ const rowF=(y,ic,txt,col,t0)=>{const c=card(r,`left:170px;top:${y}px;width:740px;height:150px;display:flex;align-items:center;gap:28px;padding:0 40px`);const ib=h(c,'',`position:relative;width:90px;height:90px;flex:none`);icon(ib,ic,90,col,'left:0;top:0',2.2);h(c,'anton',`font-size:70px;color:#fff`,txt);K.in(c,t0-.12,'left',.32);sfx(t0,'pop',.4);return c};
+ const r1=rowF(440,'trending-up','DEMAND ↑',GREEN,tD),r2=rowF(620,'factory','ZYADA BANAO',BLUE,tZ),r3=rowF(800,'shopping-bag','ZYADA BECHO',GOLD,tBe);
+ // Hermès flips it
+ K.fn(t=>{const p=Ez.io(P(t,tH-.1,.4));[r1,r2,r3,hd].forEach(x=>{x.style.opacity=String(parseFloat(x.style.opacity||1)*(1-p))})});
+ const pl=plate(r,`left:${CX-220}px;top:380px;width:440px;height:260px;display:flex;align-items:center;justify-content:center`);LG(pl,'Hermes.svg',215,'position:relative');K.in(pl,tH-.1,'toss',.4,{r:-4});sfx(tH,'whoosh',.4);
+ const ul=T(r,'anton c',`top:720px;font-size:230px;color:${RED};line-height:1;text-shadow:0 10px 40px rgba(0,0,0,.8)`,'ULTA!');K.in(ul,tU-.06,'slam',.28);sfx(tU,'impact',.55);shakeAt(tU+.03,16,.3);
+ K.fn(t=>{if(t>tU){const p=Ez.out(P(t,tU,.5));ul.style.transform+=` rotate(${180*p}deg)`}});
+},{dim:.7,tint:'#1e2a3a'});
+
+G(['c4','c5'],(r,K,s,e)=>{
+ const tO=WT('operating','c4'),t42=WT('42.1%','c4'),tA=WT('Apple','c5'),tL=WT('Louis','c5'),tZ=WT('zyada','c5');
+ const lb=T(r,'inter c',`top:330px;font-size:42px;color:rgba(255,255,255,.85);font-weight:800;letter-spacing:6px`,'OPERATING PROFIT MARGIN');K.in(lb,tO-.1,'up',.3);sfx(tO,'whoosh2',.35);
+ const n=T(r,'anton c',`top:400px;font-size:250px;color:${OR};line-height:1;text-shadow:0 0 70px rgba(243,112,33,.5)`,'');count(K,n,0,42.1,t42-.2,.9,v=>v.toFixed(1)+'%');K.in(n,t42-.2,'zoom',.35);sfx(t42,'bigimpact',.55);shakeAt(t42+.05,12,.3);
+ const yr=T(r,'inter c',`top:670px;font-size:30px;color:rgba(255,255,255,.6);font-weight:700;letter-spacing:4px`,'HERMÈS · 2023');K.in(yr,t42+.2,'fade',.3);
+ // comparison bars
+ const box=card(r,`left:110px;top:740px;width:860px;padding:34px 40px`);K.in(box,tA-.25,'up',.35);
+ const rows=[['Hermes.svg',42.1,OR,'42.1%',tA-.2],['Apple_logo_black.svg',29.8,'#c9ccd3','~30%',tA],['Louis_Vuitton_logo_and_wordmark.svg',40,'#8a6a3a','~40%*',tL]];
+ rows.forEach(([lg,v,col,txt,t0],i)=>{const rw=h(box,'',`position:relative;height:96px;margin-top:${i?22:0}px`);const lp=h(rw,'abs',`left:0;top:3px;width:150px;height:90px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center`);im(lp,'../assets/'+lg,'',`max-height:72px;max-width:128px`);
+  const tr=h(rw,'abs',`left:170px;top:18px;right:150px;height:60px;border-radius:12px;background:rgba(255,255,255,.08);overflow:hidden`);const f=h(tr,'abs',`left:0;top:0;height:100%;width:${v/45*100}%;background:${col};transform-origin:0 50%;border-radius:12px`);
+  const tv=h(rw,'abs anton',`right:0;top:10px;font-size:62px;color:${col}`,txt);K.fn(t=>{f.style.transform=`scaleX(${Ez.out(P(t,t0,.5))})`;tv.style.opacity=String(P(t,t0+.2,.2))});sfx(t0,'pop2',.4)});
+ h(box,'inter',`font-size:22px;color:rgba(255,255,255,.55);margin-top:18px;font-weight:600`,'*LVMH Fashion &amp; Leather Goods segment, 2023. Apple FY23.');
+ const z=T(r,'',`left:0;right:0;top:1200px;text-align:center`,'');h(z,'chip',`font-size:50px;background:${GREEN};color:#03301a`,'DONO SE ZYADA!');K.in(z,tZ-.1,'slam',.3);sfx(tZ,'impact',.45);
+},{dim:.72,tint:'#3a1e0a'});
+
+// ---------- STORY ----------
+G('s1',(r,K,s,e)=>{
+ const tR=WT('reverse','s1'),tF=WT('funnel','s1');
+ const a=T(r,'anton c',`top:330px;font-size:110px;color:#fff;line-height:1`,'REVERSE<br><span style="color:'+OR+'">SALES FUNNEL</span>');K.in(a,tR-.1,'up',.35);sfx(tR,'whoosh2',.4);
+ const fn=T(r,'',`left:${CX-260}px;top:640px;width:520px;height:420px`,`<svg viewBox="0 0 520 420" width="100%" height="100%"><path d="M20 20 L500 20 L320 230 L320 400 L200 400 L200 230 Z" fill="rgba(243,112,33,.25)" stroke="${OR}" stroke-width="10" stroke-linejoin="round"/><path d="M60 80 H460 M120 150 H400" stroke="rgba(255,255,255,.5)" stroke-width="6" stroke-dasharray="14 10"/></svg>`);
+ K.in(fn,tF-.15,'pop',.35);sfx(tF,'pop2',.45);K.fn(t=>{const p=Ez.back(P(t,tF+.25,.55));fn.style.transform+=` rotate(${180*p}deg)`});sfx(tF+.3,'swoosh',.4);
+},{dim:.66,tint:'#3a1e0a'});
+
+G(['s2','s3'],(r,K,s,e)=>{
+ const tF=WT('France','s2'),tS=WT('single','s3'),t18=WT('18','s3'),tG=WT('ghante','s3'),tHa=WT('haath','s3');
+ const pin=T(r,'',`left:0;right:0;top:330px;text-align:center`,'');h(pin,'chip',`font-size:52px;background:#fff;color:#111`,'📍 MADE IN FRANCE'.replace('📍 ',''));K.in(pin,tF-.1,'drop',.35);sfx(tF,'pop',.4);
+ const c=card(r,`left:140px;top:500px;width:800px;height:230px;display:flex;align-items:center;gap:30px;padding:0 44px`);const ib=h(c,'',`position:relative;width:130px;height:130px;flex:none;border-radius:50%;background:${OR}`);icon(ib,'user',86,'#fff','left:22px;top:20px',2.2);
+ h(c,'anton',`font-size:84px;color:#fff;line-height:1`,'1 ARTISAN<br><span style="font-size:44px;color:rgba(255,255,255,.7)">EK BAG, SHURU SE AAKHIR TAK</span>');K.in(c,tS-.12,'left',.35);sfx(tS,'whoosh',.4);
+ const ck=card(r,`left:140px;top:770px;width:800px;height:230px;display:flex;align-items:center;gap:30px;padding:0 44px`);const ib2=h(ck,'',`position:relative;width:130px;height:130px;flex:none`);const cicon=icon(ib2,'clock',130,GOLD,'left:0;top:0',2);
+ const gn=h(ck,'anton',`font-size:110px;color:${GOLD};line-height:1`,'');count(K,gn,0,25,t18-.1,1.0,v=>v<18?Math.round(v)+'':'18–'+Math.round(v));h(ck,'anton',`font-size:60px;color:#fff;margin-left:6px`,'GHANTE');
+ K.in(ck,t18-.15,'left',.35);sfx(t18,'type',.35);K.fn(t=>{cicon.style.transform=`rotate(${t>t18?(t-t18)*220:0}deg)`});
+ const hs=T(r,'',`left:0;right:0;top:1040px;text-align:center`,'');h(hs,'chip',`font-size:50px;background:${OR};color:#fff`,'✋ HAATH SE SILAI'.replace('✋ ',''));K.in(hs,tHa-.1,'pop',.3);sfx(tHa,'pop2',.4);
+},{dim:.6,tint:'#3a1e0a'});
+
+G('s4',(r,K,s,e)=>{
+ const tSu=WT('Supply','s4'),tK=WT('kam','s4');
+ const c=card(r,`left:140px;top:420px;width:800px;padding:40px 44px`);h(c,'anton',`font-size:70px;color:#fff`,'SUPPLY');
+ const tr=h(c,'',`position:relative;margin-top:20px;height:70px;border-radius:35px;background:#2a2d34;overflow:hidden`);const f=h(tr,'abs',`left:0;top:0;height:100%;width:100%;background:linear-gradient(90deg,${GREEN},${GOLD},${RED});transform-origin:0 50%`);
+ K.in(c,tSu-.12,'up',.35);sfx(tSu,'whoosh2',.35);K.fn(t=>{f.style.transform=`scaleX(${1-.88*Ez.io(P(t,tSu+.2,.7))})`});
+ h(c,'',`display:flex;justify-content:space-between;margin-top:14px;font-family:Anton;font-size:40px;color:rgba(255,255,255,.6)`,'<span>KAM</span><span>ZYADA</span>');
+ const lk=T(r,'',`left:${CX-110}px;top:760px;width:220px;height:220px;border-radius:50%;background:rgba(255,59,59,.15);border:5px solid ${RED}`,'');icon(lk,'lock',120,RED,'left:45px;top:42px',2.2);K.in(lk,tK-.1,'slam',.3);sfx(tK,'impact',.5);
+ const jb=T(r,'hand c',`top:1010px;font-size:76px;color:${GOLD}`,'jaan-boojh kar!');write(K,jb,tK+.1,.6);
+},{dim:.66,tint:'#3a1e0a'});
+
+G(['s5','s6','s7'],(r,K,s,e)=>{
+ const tR=WT('Retail','s5'),t9=WT('₹9','s5'),tRe=WT('resale','s6'),tT=WT('turant','s7'),t20=WT('₹20','s7');
+ const bg=bag(r,`left:${CX-170}px;top:300px;width:340px;height:289px;filter:drop-shadow(0 26px 40px rgba(0,0,0,.7))`);K.in(bg,s,'rise',.4);sfx(s,'whoosh2',.35);
+ const t1=tagEl(r,'RETAIL: ₹9–11 LAKH','#fff','#111',`left:120px;top:660px;transform:rotate(-4deg)`,70);K.in(t1,t9-.12,'left',.35,{r:-4});sfx(t9,'pop',.45);
+ const t2=tagEl(r,'RESALE: ₹20 LAKH+',GREEN,'#03301a',`left:180px;top:880px;transform:rotate(3deg)`,80);K.in(t2,t20-.12,'slam',.3,{r:3});sfx(t20,'bigimpact',.5);shakeAt(t20+.03,12,.3);
+ const ar=icon(r,'trending-up',130,GREEN,`left:800px;top:740px`,2.6);K.in(ar,tRe-.05,'pop',.3);sfx(tRe,'swoosh',.35);
+ const dx=T(r,'anton c',`top:1080px;font-size:120px;color:${GOLD};text-shadow:0 0 50px rgba(255,210,31,.5)`,'~2X 🤯'.replace(' 🤯',''));K.in(dx,t20+.35,'zoom',.3);sfx(t20+.35,'ding',.45);
+},{dim:.66,tint:'#3a1e0a'});
+
+G('s8',(r,K,s,e)=>{
+ const tL=WT('lottery','s8');
+ const tk=T(r,'',`left:${CX-380}px;top:430px;width:760px;height:400px;border-radius:30px;background:linear-gradient(135deg,#ffd21f,#ff9f1a);box-shadow:0 40px 80px rgba(0,0,0,.6);transform:rotate(-5deg);overflow:hidden`,'');
+ h(tk,'abs',`left:0;top:0;bottom:0;width:150px;border-right:8px dashed rgba(0,0,0,.25);background:rgba(0,0,0,.08)`);icon(tk,'ticket',100,'#3a2400','left:25px;top:150px',2.2);
+ h(tk,'abs anton',`left:190px;top:50px;font-size:130px;color:#3a2400;line-height:1`,'LOTTERY');h(tk,'abs anton',`left:190px;top:200px;font-size:72px;color:#7a3a00`,'BIRKIN = JACKPOT');
+ K.in(tk,s,'toss',.45,{r:-5});sfx(s,'whoosh2',.4);
+ const w=stamp(r,'WINNER',GREEN,`left:560px;top:760px;font-size:90px;transform:rotate(10deg);background:rgba(0,30,10,.92);-webkit-mask:none;mask:none`);K.in(w,tL+.05,'slam',.28,{r:10});sfx(tL+.05,'impact',.5);
+ const sp=[0,1,2,3,4].map(i=>{const x=icon(r,'sparkles',70+i*8,GOLD,`left:${120+i*190}px;top:${330+(i%2)*600}px`,2);K.in(x,tL+.1+i*.05,'pop',.3);return x});sfx(tL+.15,'ding',.4);
+},{dim:.62,tint:'#3a2a0a'});
+
+G(['s9','s10','s11','s12'],(r,K,s,e)=>{
+ const tO=WT('offer','s9'),tP=WT('pehle','s10'),t10=WT('₹10','s10'),tSc=WT('scarves','s11'),tJ=WT('joote','s11'),tG=WT('ghadiyan','s11'),tPl=WT('plates','s11'),tSa=WT('sales','s12'),tLo=WT('loyal','s12');
+ // locked Birkin offer
+ const lk=card(r,`left:${CX-330}px;top:300px;width:660px;height:150px;display:flex;align-items:center;gap:24px;padding:0 36px;border-color:${OR}`);const lb=h(lk,'',`position:relative;width:90px;height:90px;flex:none`);const lic=icon(lb,'lock',90,OR,'left:0;top:0',2.2);const uic=icon(lb,'lock-open',90,GREEN,'left:0;top:0;opacity:0',2.2);
+ const lt=h(lk,'anton',`font-size:62px;color:#fff`,'BIRKIN "OFFER"');K.in(lk,tO-.15,'down',.35);sfx(tO,'click',.5);
+ // spend meter
+ const sm=card(r,`left:110px;top:480px;width:860px;padding:28px 36px`);h(sm,'inter',`font-size:30px;color:rgba(255,255,255,.7);font-weight:800;letter-spacing:4px`,'PEHLE KHARCH KARO (MAHINO TAK)');
+ const sv=h(sm,'anton',`font-size:96px;color:${GOLD};line-height:1.1`,'₹0');const trk=h(sm,'',`position:relative;margin-top:8px;height:28px;border-radius:14px;background:#2a2d34;overflow:hidden`);const fl=h(trk,'abs',`left:0;top:0;height:100%;width:100%;background:${GOLD};transform-origin:0 50%`);
+ K.in(sm,tP-.15,'up',.35);sfx(tP,'whoosh2',.35);
+ const steps=[[t10,4],[tSc,6],[tJ,9],[tG,12],[tPl,15]];
+ K.fn(t=>{let v=0;steps.forEach(([tt,val],i)=>{const prev=i?steps[i-1][1]:0;v=t>tt?lerp(prev,val,Ez.out(P(t,tt,.35))):v});sv.innerHTML=v<.05?'₹0':(v<10?'₹'+v.toFixed(1):'₹10–'+Math.round(v))+' LAKH';fl.style.transform=`scaleX(${v/15})`});
+ // items
+ const items=[['ribbon','SCARVES',tSc],['footprints','JOOTE',tJ],['watch','GHADIYAN',tG],['utensils','PLATES',tPl]];
+ items.forEach(([ic,lab,t0],i)=>{const c=card(r,`left:${110+(i%2)*440}px;top:${780+Math.floor(i/2)*230}px;width:420px;height:200px;text-align:center;padding-top:22px;border-color:${OR}88`);const ib=h(c,'',`position:relative;display:inline-block;width:90px;height:90px`);icon(ib,ic,90,OR,'left:0;top:0',2);h(c,'anton',`font-size:54px;color:#fff;margin-top:6px`,lab);K.in(c,t0-.12,'pop',.32);sfx(t0,'pop',.42)});
+ // loyal client badge → unlock
+ const lc=T(r,'',`left:0;right:0;top:1250px;text-align:center`,'');h(lc,'chip',`font-size:54px;background:${GREEN};color:#03301a`,'✔ "LOYAL CLIENT"'.replace('✔ ',''));K.in(lc,tLo-.1,'slam',.3);sfx(tLo,'impact',.5);
+ K.fn(t=>{const p=P(t,tLo,.25);lic.style.opacity=String(1-p);uic.style.opacity=String(p);if(t>tLo){lk.style.borderColor=GREEN;lk.style.boxShadow=`0 0 ${50*p}px rgba(47,224,138,.6)`}});sfx(tLo+.1,'ding',.45);
+ const sa=T(r,'hand c',`top:1170px;font-size:56px;color:#fff`,'sales associate ki nazar mein');write(K,sa,tSa,.5);K.out(sa,tLo-.15,.15);
+},{dim:.72,tint:'#3a1e0a'});
+
+// ---------- REVELATION ----------
+G(['r1','r2','r3','r4'],(r,K,s,e)=>{
+ const tFY=WT('FY23','r1'),t13=WT('€13.4','r2'),t59=WT('59%','r3'),tLe=WT('leather','r3'),tSi=WT('side','r3'),t0=WT('0%','r4'),t4=WT('4%','r4');
+ const fy=T(r,'',`left:0;right:0;top:310px;text-align:center`,'');h(fy,'chip',`font-size:46px;background:#fff;color:#111`,'HERMÈS · FY23');K.in(fy,tFY-.1,'down',.3);sfx(tFY,'whoosh2',.35);
+ const n=T(r,'anton c',`top:390px;font-size:180px;color:#fff;line-height:1`,'');count(K,n,0,13.4,t13-.15,.8,v=>'€'+v.toFixed(1)+'B');K.in(n,t13-.2,'zoom',.35);sfx(t13,'impact',.5);
+ const sl=T(r,'inter c',`top:580px;font-size:40px;color:rgba(255,255,255,.75);font-weight:800;letter-spacing:6px`,'TOTAL SALES');K.in(sl,t13+.2,'up',.3);
+ // donut 59 / 41
+ const R=190,C=2*Math.PI*R;const dn=T(r,'',`left:${CX-240}px;top:650px;width:480px;height:480px`,`<svg viewBox="0 0 480 480" width="100%" height="100%"><circle cx="240" cy="240" r="${R}" fill="none" stroke="#5a4a3a" stroke-width="70"/><circle id="dA" cx="240" cy="240" r="${R}" fill="none" stroke="${OR}" stroke-width="70" stroke-dasharray="0 ${C}" transform="rotate(-90 240 240)"/></svg>`);
+ const dA=dn.querySelector('#dA');K.in(dn,t59-.3,'pop',.35);K.fn(t=>{const p=Ez.out(P(t,t59-.1,.8))*.59;dA.setAttribute('stroke-dasharray',`${C*p} ${C}`)});sfx(t59,'pop2',.45);
+ const cn=T(r,'anton c',`top:810px;font-size:130px;color:${OR};line-height:1`,'59%');K.in(cn,t59,'zoom',.3);
+ const lL=T(r,'',`left:60px;top:1150px;width:440px;text-align:center`,'');h(lL,'chip',`font-size:38px;background:#5a4a3a;color:#fff`,'41% LEATHER BAGS');K.in(lL,tLe-.1,'up',.3);sfx(tLe,'pop',.35);
+ const lS=T(r,'',`left:560px;top:1150px;width:460px;text-align:center`,'');h(lS,'chip',`font-size:38px;background:${OR};color:#fff`,'59% SIDE PRODUCTS');K.in(lS,tSi-.1,'up',.3);sfx(tSi,'pop',.35);
+ [fy,n,sl,dn,cn,lL,lS].forEach(x=>K.out(x,t0-.3,.25));
+ const b1=card(r,`left:110px;top:440px;width:860px;height:300px;text-align:center;padding-top:30px;border-color:${GREEN}`);h(b1,'anton',`font-size:170px;color:${GREEN};line-height:1`,'0%');h(b1,'anton',`font-size:60px;color:#fff`,'DISCOUNT');K.in(b1,t0-.15,'slam',.3);sfx(t0,'impact',.5);
+ const b2=card(r,`left:110px;top:780px;width:860px;height:300px;text-align:center;padding-top:30px;border-color:${GOLD}`);h(b2,'anton',`font-size:170px;color:${GOLD};line-height:1`,'~4%');h(b2,'anton',`font-size:60px;color:#fff`,'MARKETING SPEND');K.in(b2,t4-.15,'slam',.3);sfx(t4,'impact',.5);
+},{dim:.74,tint:'#3a1e0a'});
+
+G(['r5','r6','r7'],(r,K,s,e)=>{
+ const tM=WT('March','r5'),tAm=WT('America','r5'),tAn=WT('antitrust','r6'),tL=WT('lawsuit','r6'),tD=WT('deny','r7'),tS=WT('strictly','r7');
+ const dt=T(r,'',`left:0;right:0;top:310px;text-align:center`,'');h(dt,'chip',`font-size:48px;background:#fff;color:#111`,'MARCH 2024 · USA');K.in(dt,tM-.1,'down',.3);sfx(tM,'whoosh2',.35);
+ const doc=paper(r,`left:${CX-320}px;top:420px;width:640px;height:720px;transform:rotate(-3deg);padding:50px`);
+ h(doc,'mono',`font-size:30px;color:#555;letter-spacing:3px;text-align:center`,'UNITED STATES DISTRICT COURT');h(doc,'anton',`font-size:88px;color:#111;text-align:center;margin-top:30px;line-height:1`,'ANTITRUST<br>LAWSUIT');
+ for(let i=0;i<7;i++)h(doc,'',`height:16px;margin-top:${i?18:50}px;border-radius:8px;background:#d4d0c4;width:${90-rnd(i+3)*30}%`);
+ K.in(doc,tAm-.1,'toss',.45,{r:-3});sfx(tAm,'shutter',.4);
+ const gv=icon(r,'gavel',200,'#c98a3a',`left:800px;top:430px`,2);K.in(gv,tL-.1,'drop',.3);sfx(tL,'bigimpact',.5);shakeAt(tL+.05,14,.3);
+ K.fn(t=>{if(t>tL-.1){const k=t-tL+.1;gv.style.transform+=` rotate(${-30*Math.exp(-k*6)*Math.cos(k*14)}deg)`}});
+ const pl=plate(r,`left:${CX-200}px;top:1000px;width:400px;height:200px;display:flex;align-items:center;justify-content:center`);LG(pl,'Hermes.svg',165,'position:relative');K.in(pl,tS-.25,'up',.3);
+ const dn=stamp(r,'DENIED',RED,`left:560px;top:930px;font-size:100px;transform:rotate(-10deg);background:rgba(20,0,0,.92);-webkit-mask:none;mask:none`);K.in(dn,tD-.05,'slam',.28,{r:-10});sfx(tD,'impact',.55);
+},{dim:.72,tint:'#2a1e2a'});
+
+// ---------- ENDING ----------
+G('e1',(r,K,s,e)=>{
+ const t50=WT('"50%','e1'),tC=WT('customer','e1'),tBh=WT('bhaag','e1');
+ const tags=[[120,340,-10],[600,300,8],[300,560,4],[700,620,-6],[140,820,9],[560,880,-4]].map(([x,y,rt],i)=>{const tg=tagEl(r,'50% OFF',i%2?RED:GOLD,i%2?'#fff':'#221a00',`left:${x}px;top:${y}px;transform:rotate(${rt}deg)`,72);K.in(tg,t50-.15+i*.07,'pop',.3,{r:rt});K.fn(t=>{tg.style.transform+=` translateY(${Math.sin(t*3+i)*8}px)`});return tg});sfx(t50,'pop',.45);sfx(t50+.2,'pop2',.4);
+ const ch=T(r,'anton c',`top:1100px;font-size:90px;color:#fff;line-height:1`,'CUSTOMER KE <span style="color:'+RED+'">PEECHE</span>');K.in(ch,tBh-.15,'up',.3);sfx(tBh,'swoosh',.45);
+ K.fn(t=>{if(t>tBh){const p=P(t,tBh,.5);tags.forEach((tg,i)=>{tg.style.transform+=` translateX(${(i%2?1:-1)*30*p}px)`})}});
+},{dim:.62,tint:'#3a0a0a'});
+
+G(['e2','e3'],(r,K,s,e)=>{
+ const tP=WT('prove','e2'),tB=WT('brand','e3'),tSc=WT('scarcity','e3'),tCh=WT('chase','e3'),tPe=WT('permission','e3');
+ leak(s-.1,.9,.1);
+ const pl=plate(r,`left:${CX-260}px;top:320px;width:520px;height:300px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 90px rgba(243,112,33,.55)`);LG(pl,'Hermes.svg',250,'position:relative');K.in(pl,s,'zoom',.4);sfx(s,'whoosh2',.4);
+ const cr=icon(r,'crown',120,GOLD,`left:${CX-60}px;top:200px`,2.2);K.in(cr,tP-.05,'drop',.35);sfx(tP,'ding',.45);
+ const eq=T(r,'anton c',`top:670px;font-size:84px;color:#fff;line-height:1.1`,'');
+ const a1=h(eq,'',`display:inline-block`,'POSITIONING');const pl2=h(eq,'',`display:inline-block;color:${GOLD};margin:0 20px`,'+');const a2=h(eq,'',`display:inline-block;color:${OR}`,'SCARCITY');
+ K.in(a1,tB-.1,'left',.3);K.in(pl2,tSc-.2,'pop',.25);K.in(a2,tSc-.1,'right',.3);sfx(tB,'pop',.4);sfx(tSc,'impact',.45);
+ const r1=card(r,`left:110px;top:820px;width:860px;height:150px;display:flex;align-items:center;gap:26px;padding:0 40px`);const i1=h(r1,'',`position:relative;width:90px;height:90px;flex:none`);icon(i1,'circle-x',90,RED,'left:0;top:0',2.2);h(r1,'anton',`font-size:60px;color:#fff`,'CUSTOMERS KO CHASE');K.in(r1,tCh-.15,'left',.32);sfx(tCh,'buzzer',.3);
+ const r2=card(r,`left:110px;top:1000px;width:860px;height:170px;display:flex;align-items:center;gap:26px;padding:0 40px;border-color:${GREEN}`);const i2=h(r2,'',`position:relative;width:100px;height:100px;flex:none`);icon(i2,'badge-check',100,GREEN,'left:0;top:0',2.2);h(r2,'anton',`font-size:58px;color:#fff;line-height:1.05`,'CUSTOMERS <span style="color:'+GREEN+'">PERMISSION</span><br>MAANGTE HAIN');K.in(r2,tPe-.2,'up',.35);sfx(tPe,'impact',.5);punch(tPe,1.04);
+},{dim:.7,tint:'#3a1e0a'});
+
+G('#END',(r,K,s,e)=>{
+ leak(s-.15,1.0,.12);
+ const a=T(r,'anton c',`top:430px;font-size:118px;color:#fff;line-height:1.05`,'DEMAND <span style="color:'+GOLD+'">&gt;</span> SUPPLY<br><span style="color:'+OR+'">= POWER</span>');K.in(a,s,'zoom',.4);sfx(s,'impact',.45);
+ const q=T(r,'',`left:0;right:0;top:760px;text-align:center`,'');h(q,'chip',`font-size:42px;background:#fff;color:#000`,'Aap ₹15 lakh pehle kharchoge? 👇'.replace(' 👇',''));K.in(q,s+.4,'up',.35);sfx(s+.4,'pop',.4);
+ const n=T(r,'hand c',`top:880px;font-size:64px;color:${GOLD}`,'comment karo · save karo · share karo');write(K,n,s+.8,.7);
+ K.fn(t=>{r.style.opacity=1-P(t,e-.4,.4)});
+},{caps:false,dim:.85,tint:'#1a0e05'});
+
+
+// ---------- captions ----------
+const caps=document.getElementById('caps');caps.className=LS?'capL':'capP';
+const words=[];TL.words.forEach(w=>{if(/^[—–-]+$/.test(w.w)&&words.length){words[words.length-1].e=w.e;return}words.push({...w})});
+const groups=[];let g=[];
+if(LS){words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.?!:]$/.test(w.w)||(/[,—]$/.test(w.w)&&chars>18)||g.length>=8||chars>40||nx.s-w.e>.45||nx.seg!==w.seg){groups.push(g);g=[]}})}
+else{words.forEach((w,i)=>{g.push(w);const nx=words[i+1];const chars=g.map(x=>x.w).join(' ').length;
+  if(!nx||/[.,?:!—]$/.test(w.w)||g.length>=3||chars>14||nx.s-w.e>.3||nx.seg!==w.seg){groups.push(g);g=[]}})}
+groups.forEach((gr,i)=>{gr.s0=gr[0].s-.05;const nx=groups[i+1];gr.e0=Math.min(nx?nx[0].s-.05:gr[gr.length-1].e+.5,gr[gr.length-1].e+(LS?.6:.45))});
+let lastG=null,spans=[];
+const KEY=/^(₹|€|\$|\d|herm|birkin|lakh|cash|mana|ulta|apple|louis|vuitton|margin|reverse|funnel|artisan|supply|resale|lottery|loyal|offer|billion|discount|antitrust|lawsuit|deny|off|scarcity|permission|kyun|akela)/i;
+function capRender(t,show){const gr=show?groups.find(x=>t>=x.s0&&t<x.e0):null;
+ if(gr!==lastG){caps.innerHTML='';spans=[];if(gr){if(LS){const s=document.createElement('span');s.textContent=gr.map(w=>w.w).join(' ').replace(/\s*—\s*$/,'').replace(/[—]+$/,'');caps.appendChild(s);spans.push(s)}
+   else gr.forEach(w=>{const s=document.createElement('span');s.textContent=w.w.replace(/[.,—:]+$/,'');caps.appendChild(s);spans.push(s)})}lastG=gr}
+ if(!gr){caps.style.opacity=0;return}
+ if(LS){caps.style.opacity=cl(P(t,gr.s0,.08)*1);caps.style.transform='';return}
+ const p=P(t,gr.s0,.13);caps.style.transform=`scale(${lerp(.86,1,Ez.back(p))}) translateY(${lerp(18,0,Ez.out(p))}px)`;caps.style.opacity=cl(p*3);
+ gr.forEach((w,i)=>{const on=t>=w.s-.03;const cur=on&&(i===gr.length-1||t<gr[i+1].s-.03);const key=KEY.test(w.w);
+  spans[i].style.color=cur?GOLD:(on?(key?'#a6ffd2':'#fff'):'rgba(255,255,255,.6)');spans[i].style.transform=`scale(${cur?1.08:1})`})}
+// ---------- hook (shorts) ----------
+const hook=document.getElementById('hook');if(CFG.hook){h(hook,'anton',`display:inline-block;font-size:66px;color:#fff;background:#0b0b0b;padding:16px 30px 10px;border-radius:10px;box-shadow:0 0 0 4px ${GOLD},0 20px 50px rgba(0,0,0,.6);transform:rotate(-1.5deg)`,CFG.hook)}
+// ---------- globals ----------
+const gc=document.getElementById('grain');gc.width=W+200;gc.height=H+200;const gx=gc.getContext('2d');const gim=gx.createImageData(gc.width,gc.height);for(let i=0;i<gim.data.length;i+=4){const v=Math.random()*255;gim.data[i]=gim.data[i+1]=gim.data[i+2]=v;gim.data[i+3]=255}gx.putImageData(gim,0,0);
+const world=document.getElementById('world'),brl=document.getElementById('brl'),br=document.getElementById('br'),dimEl=document.getElementById('dim'),flash=document.getElementById('flash'),flick=document.getElementById('flick'),leakEl=document.getElementById('leak'),bgglow=document.getElementById('bgglow');
+const barT=document.getElementById('barT'),barB=document.getElementById('barB');
+const pad=n=>String(n).padStart(4,'0');
+function setSrc(el,src,proms){if(el.dataset.s!==src){el.dataset.s=src;el.src=src;proms.push(el.decode().catch(()=>{}))}}
+BR.forEach((b,i)=>{b.i=i});
+window.render=async function(t){
+ const proms=[];let cur=null;
+ SC.forEach(sc=>{const on=t>=sc.s&&t<sc.e;sc.el.style.display=on?'block':'none';if(on){cur=sc;sc.K.A.forEach(f=>f(t))}});
+ // broll
+ const b=BR.find(x=>t>=x.t0&&t<x.t1);
+ if(b&&b.c){const f=Math.min(b.frames,1+Math.floor((t-b.t0)*30));setSrc(br,`../frames/${CFG.name}/${b.n}/${pad(f)}.jpg`,proms);brl.style.display='block';
+  const len=b.t1-b.t0,p=P(t,b.t0,len);const dir=b.i%2?1:-1;const z=1.0+.05*p;const dx=dir*20*(p-.5);
+  brl.style.transform=`translate(${dx+noise(t*.7,1)*5}px,${noise(t*.6,2)*4}px) rotate(${noise(t*.5,3)*.25}deg) scale(${z})`;
+ }else brl.style.display='none';
+ dimEl.style.opacity=b&&b.c?(cur?cur.dim:.2):0;
+ bgglow.style.background=cur?cur.tint:'#3a2f5a';bgglow.style.transform=`translate(${noise(t*.2,5)*120}px,${noise(t*.17,6)*90}px)`;
+ // camera: punch-ins, whips, shakes
+ let z=1;PUNCH.forEach(([t0,zz,t1])=>{const end=t1;if(t>=t0-.001&&t<end)z*=lerp(1,zz,Ez.expo(P(t,t0,.18)))});
+ let wx=0,wb=0;WHIPS.forEach(([t0,dir])=>{const k=(t-t0)/.12;if(k>-1&&k<1){const A=W*.12;wx+=dir*(k<0?-A*(1+k):A*(1-k));wb=Math.max(wb,(1-Math.abs(k))*28)}});
+ let sx=0,sy=0,rz=0;SHAKES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d){const k=1-(t-t0)/d;const fr=Math.floor(t*60);sx+=(rnd(fr+t0)-.5)*2*a*k;sy+=(rnd(fr+t0+5)-.5)*2*a*k;rz+=(rnd(fr+9)-.5)*a*.04*k}});
+ world.style.transform=`translate(${sx+wx}px,${sy}px) rotate(${rz}deg) scale(${z})`;world.style.filter=wb>1?`blur(${wb.toFixed(1)}px)`:'';
+ let fa=0;FLASHES.forEach(([t0,a,d])=>{if(t>=t0&&t<t0+d)fa=Math.max(fa,a*(1-(t-t0)/d))});flash.style.opacity=fa;
+ let lo=0,lx=0,lh=0;LEAKS.forEach(([t0,d,hue])=>{if(t>=t0&&t<t0+d){const p=(t-t0)/d;lo=Math.max(lo,Math.sin(p*Math.PI));lx=p;lh=hue}});
+ leakEl.style.opacity=lo*.85;if(lo>0)leakEl.style.background=`radial-gradient(ellipse 60% 90% at ${lerp(-10,110,lx)}% ${40+lh*10}%,rgba(255,${150-lh*60},60,.95),rgba(255,${70-lh*30},30,.45) 35%,rgba(0,0,0,0) 70%)`;
+ let bh=0;BARS.forEach(([t0,t1])=>{if(t>=t0&&t<t1+.4)bh=Math.max(bh,Ez.io(P(t,t0,.5))*(1-Ez.io(P(t,t1,.4))))});const bpx=bh*(LS?H*.1:H*.07);barT.style.height=bpx+'px';barB.style.height=bpx+'px';
+ flick.style.opacity=rnd(Math.floor(t*30)*1.3)*.035;
+ gc.style.transform=`translate(${-Math.floor(rnd(Math.floor(t*30))*100)}px,${-Math.floor(rnd(Math.floor(t*30)+3)*100)}px)`;
+ if(CFG.hook){const hd=CFG.hookDur||3.2;hook.style.display=t<hd?'block':'none';if(t<hd){const p=P(t,.0,.35);hook.style.transform=`translateY(${lerp(-40,0,Ez.out(p))}px)`;hook.style.opacity=(t<.05?1:cl(p*3))*(1-P(t,hd-.25,.25))}}
+ capRender(t,cur?cur.caps:true);
+ await Promise.all(proms);
+};
+window.CUES={sfx:SFX,shakes:SHAKES};
+</script></body></html>
