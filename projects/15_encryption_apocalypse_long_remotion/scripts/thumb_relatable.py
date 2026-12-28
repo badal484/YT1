@@ -1,0 +1,18 @@
+"""#13: relatable long-video thumbnail: your ₹20 chai UPI payment intercepted, Musk + Gates worried."""
+import sys; sys.argv=['x']
+exec(open('/home/user/v15/scripts/thumb_pro.py').read().split('# --- 7')[0])
+im=base()
+ph=Image.open('/home/user/v15/build/rel/phone.png').convert('RGBA'); ph=ph.resize((1000,1000),Image.LANCZOS)
+l=L(); l.paste(ph,(-10,90),ph); im=Image.alpha_composite(im,l)
+g=bottomfade(grade(cut('gates'),0.8,1.15,0.95)); e=bottomfade(grade(cut('elon'),0.85,1.12))
+im=place(im,g,1250,470,620,rim=(255,90,100),ra=80)
+im=place(im,e,1620,380,720,rim=(255,255,255),ra=70)
+o=L(); d=ImageDraw.Draw(o)
+for y in range(900,H): d.line([(0,y),(W,y)],fill=(0,0,0,int(230*((y-900)/(H-900))**1.2)))
+im=Image.alpha_composite(im,o)
+f=F('JetBrainsMono-800',38); s='NSA WARNING  •  2026'; w=f.getlength(s)
+o=L(); ImageDraw.Draw(o).rounded_rectangle([960,40,960+w+56,106],14,fill=(255,42,60,255)); im=Image.alpha_composite(im,o)
+im=txt(im,(988,73),s,f,WH,anchor='lm')
+im=txt(im,(960,180),'AAPKA',F('Montserrat-900',124),WH,anchor='lm',stroke=6)
+im=txt(im,(960,310),'UPI SAFE HAI?',F('Montserrat-900',104),RD,anchor='lm',glow=RD+(255,),ga=1.2,stroke=6)
+save(im,13)
